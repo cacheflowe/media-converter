@@ -229,7 +229,7 @@ var Yt = ":host,:root{--pico-font-family-emoji:\"Apple Color Emoji\",\"Segoe UI 
                 Original Video Player
               </header>
               <div class="video-container">
-                <video id="preview-video" controls muted playsinline></video>
+                <video id="preview-video" controls muted playsinline preload="auto"></video>
                 <!-- crop overlay is injected by src/cropEditor.ts -->
               </div>
               <small style="display: block; text-align: center; margin-top: 0.5rem; color: var(--pico-muted-color)">
@@ -1074,7 +1074,7 @@ None detected</pre
         <article class="result-card">
           <header class="card-header success">Processed Output</header>
           <div class="video-container">
-            <video id="output-video" controls autoplay></video>
+            <video id="output-video" controls autoplay playsinline></video>
           </div>
         </article>
 
@@ -11852,9 +11852,9 @@ function Os(e, { themeElement: t }) {
 		let e = Wt(g.currentTime);
 		Math.abs(_.currentTime - e) > .03 && (_.currentTime = e);
 	};
-	_.addEventListener("loadedmetadata", () => {
+	_.addEventListener("loadeddata", () => {
 		_.currentTime = Wt(g.currentTime);
-	}), g.addEventListener("seeked", Gt), g.addEventListener("loadedmetadata", () => {
+	}), g.addEventListener("seeked", Gt), g.addEventListener("loadeddata", () => {
 		g.currentTime === 0 && (g.currentTime = .001), Gt();
 	}), g.addEventListener("timeupdate", () => {
 		g.paused && Gt();

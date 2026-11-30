@@ -770,11 +770,13 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       trimMobileVideo.currentTime = target;
     }
   };
-  trimMobileVideo.addEventListener("loadedmetadata", () => {
+  // Wait for loadeddata (a decoded frame is available) before seeking; seeking
+  // on metadata alone often leaves iOS WebKit with a black frame.
+  trimMobileVideo.addEventListener("loadeddata", () => {
     trimMobileVideo.currentTime = frameTime(previewVideo.currentTime);
   });
   previewVideo.addEventListener("seeked", syncTrimMobileVideo);
-  previewVideo.addEventListener("loadedmetadata", () => {
+  previewVideo.addEventListener("loadeddata", () => {
     // Paint the main player's first frame without waiting for Play
     if (previewVideo.currentTime === 0) previewVideo.currentTime = 0.001;
     syncTrimMobileVideo();

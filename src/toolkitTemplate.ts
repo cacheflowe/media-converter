@@ -232,7 +232,7 @@ export const TOOLKIT_MARKUP = /*html*/ `
                 Original Video Player
               </header>
               <div class="video-container">
-                <video id="preview-video" controls muted playsinline></video>
+                <video id="preview-video" controls muted playsinline preload="auto"></video>
                 <!-- crop overlay is injected by src/cropEditor.ts -->
               </div>
               <small style="display: block; text-align: center; margin-top: 0.5rem; color: var(--pico-muted-color)">
@@ -1077,7 +1077,7 @@ None detected</pre
         <article class="result-card">
           <header class="card-header success">Processed Output</header>
           <div class="video-container">
-            <video id="output-video" controls autoplay></video>
+            <video id="output-video" controls autoplay playsinline></video>
           </div>
         </article>
 
