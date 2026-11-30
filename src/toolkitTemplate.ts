@@ -332,6 +332,10 @@ None detected</pre
                   </fieldset>
 
                   <div id="trim-controls-group" style="display: none; padding-top: 0.5rem">
+                    <!-- Phone-only copy of the player, so the frame under the handles is visible without scrolling up -->
+                    <div class="trim-mobile-preview">
+                      <video id="trim-mobile-video" muted playsinline preload="auto" aria-label="Frame at the trim handles"></video>
+                    </div>
                     <div class="slider-group" style="margin-bottom: 0.5rem">
                       <div
                         style="

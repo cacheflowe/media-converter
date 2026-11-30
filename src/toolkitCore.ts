@@ -152,6 +152,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   const batchWorkspace = root.getElementById("batch-workspace") as HTMLElement;
   const videoBatchWorkspace = root.getElementById("video-batch-workspace") as HTMLElement;
   const previewVideo = root.getElementById("preview-video") as HTMLVideoElement;
+  const trimMobileVideo = root.getElementById("trim-mobile-video") as HTMLVideoElement;
 
   // Metadata Elements
   const metaName = root.getElementById("meta-name") as HTMLSpanElement;
@@ -281,6 +282,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   // Result Block
   const resultSection = root.getElementById("result-section") as HTMLElement;
   const downloadAnchor = root.getElementById("download-anchor") as HTMLAnchorElement;
+  // Last exported video, kept as a Blob so the phone share sheet can get a File synchronously from the tap
+  let lastVideoExport: { blob: Blob; name: string } | null = null;
   const outputSizeTag = root.getElementById("output-size-tag") as HTMLSpanElement;
   const outputVideo = root.getElementById("output-video") as HTMLVideoElement;
   const outputPlaceholder = root.getElementById("output-placeholder") as HTMLElement;
@@ -580,6 +583,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     // Setup preview URL
     const fileUrl = URL.createObjectURL(file);
     previewVideo.src = fileUrl;
+    trimMobileVideo.src = fileUrl;
 
     // Render original static descriptors
     metaName.textContent = file.name;
@@ -751,6 +755,38 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     // Shift-drag moves a handle one frame per pixel
     fineSecondsPerPixel: () => 1 / (sourceFps || 30),
     onChange: () => updateSizeEstimate(),
+  });
+
+  // Keep the phone-only mini player on the same frame as the main player. It
+  // follows seeks (handle drags, playback resets) and, while paused, the timeline.
+  const syncTrimMobileVideo = () => {
+    if (!trimMobileVideo.src || !Number.isFinite(previewVideo.currentTime)) return;
+    if (Math.abs(trimMobileVideo.currentTime - previewVideo.currentTime) > 0.03) {
+      trimMobileVideo.currentTime = previewVideo.currentTime;
+    }
+  };
+  previewVideo.addEventListener("seeked", syncTrimMobileVideo);
+  previewVideo.addEventListener("loadedmetadata", syncTrimMobileVideo);
+  previewVideo.addEventListener("timeupdate", () => {
+    if (previewVideo.paused) syncTrimMobileVideo();
+  });
+
+  // On touch devices the video download goes through the share sheet instead,
+  // so "Save Video" can put it in the phone's photo roll. Desktop keeps the plain download.
+  downloadAnchor.addEventListener("click", (e) => {
+    const exp = lastVideoExport;
+    if (!exp || !window.matchMedia("(pointer: coarse)").matches || !navigator.share) return;
+    const file = new File([exp.blob], exp.name, { type: exp.blob.type });
+    if (!navigator.canShare?.({ files: [file] })) return;
+    e.preventDefault();
+    navigator.share({ files: [file], title: exp.name }).catch((err: any) => {
+      if (err?.name === "AbortError") return; // user dismissed the sheet
+      // Sharing failed for another reason: fall back to a regular download
+      const a = document.createElement("a");
+      a.href = downloadAnchor.href;
+      a.download = exp.name;
+      a.click();
+    });
   });
 
   // --- Custom Compression Bitrate Handlers ---
@@ -1639,6 +1675,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       const dotIndex = currentFile.name.lastIndexOf(".");
       const baseName = dotIndex > 0 ? currentFile.name.slice(0, dotIndex) : currentFile.name;
       downloadAnchor.download = `${baseName}_web_export.${ext}`;
+      lastVideoExport = { blob: outputBlob, name: downloadAnchor.download };
       outputSizeTag.textContent = `Size: ${formatBytes(outputBlob.size)}`;
 
       // Set inline output compare sources
@@ -1804,6 +1841,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     previewVideo.pause();
     if (previewVideo.src) URL.revokeObjectURL(previewVideo.src);
     previewVideo.removeAttribute("src");
+    trimMobileVideo.pause();
+    trimMobileVideo.removeAttribute("src");
     if (outputVideo.src) URL.revokeObjectURL(outputVideo.src);
     outputVideo.removeAttribute("src");
     resultSection.style.display = "none";

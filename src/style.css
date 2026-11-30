@@ -1179,6 +1179,28 @@ nav.brand-nav > ul:last-child {
   }
 }
 
+/* Trim panel: on phones the main player sits far above the sliders, so a
+   muted copy of it is shown right above them (hidden on larger screens). */
+.trim-mobile-preview {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .trim-mobile-preview {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .trim-mobile-preview video {
+    display: block;
+    width: 100%;
+    max-height: 40vh;
+    object-fit: contain;
+    background: #000;
+    border-radius: 6px;
+  }
+}
+
 .image-canvas-stage canvas {
   position: absolute;
   display: block;
