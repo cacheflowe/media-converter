@@ -218,22 +218,33 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
   // accumulated as deltas, normally at the slider's own seconds-per-pixel (the
   // handle follows the cursor) and with Shift at `fineSecondsPerPixel`.
   // Only the thumbs take pointer events, so a pointerdown here is a thumb grab.
+  // Touch has no Shift key, so dragging down from the thumb ramps the scrub
+  // toward fine control: the further down, the finer the horizontal movement.
+  // Reaching FINE_DRAG_PX gives the same one-frame-per-pixel rate as Shift.
+  const FINE_DRAG_PX = 120;
+
   [startInput, endInput].forEach((el) => {
-    let drag: { pointerId: number; lastX: number; value: number } | null = null;
+    let drag: { pointerId: number; lastX: number; startY: number; value: number } | null = null;
 
     el.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
       e.preventDefault(); // suppress the native thumb drag
       el.focus(); // keep arrow-key nudging available
       el.setPointerCapture(e.pointerId);
-      drag = { pointerId: e.pointerId, lastX: e.clientX, value: parseFloat(el.value) };
+      drag = { pointerId: e.pointerId, lastX: e.clientX, startY: e.clientY, value: parseFloat(el.value) };
     });
 
     el.addEventListener("pointermove", (e) => {
       if (!drag || e.pointerId !== drag.pointerId) return;
       const width = el.getBoundingClientRect().width;
       if (!width || !duration) return;
-      const perPixel = e.shiftKey ? (opts.fineSecondsPerPixel?.() ?? 0.01) : duration / width;
+      const normal = duration / width;
+      const fine = opts.fineSecondsPerPixel?.() ?? 0.01;
+      // 0 = normal speed, 1 = fine speed; Shift forces fine, dragging down ramps to it
+      const dragFineness =
+        e.pointerType === "touch" ? Math.min(1, Math.max(0, (e.clientY - drag.startY) / FINE_DRAG_PX)) : 0;
+      const fineness = e.shiftKey ? 1 : dragFineness;
+      const perPixel = normal + (fine - normal) * fineness;
       drag.value = Math.max(0, Math.min(duration, drag.value + (e.clientX - drag.lastX) * perPixel));
       drag.lastX = e.clientX;
       el.value = String(drag.value);

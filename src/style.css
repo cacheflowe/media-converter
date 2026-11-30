@@ -1032,6 +1032,8 @@ nav.brand-nav > ul:last-child {
   position: absolute;
   width: 100%;
   pointer-events: none;
+  /* Keep a vertical drag on a thumb from scrolling the page on touch screens */
+  touch-action: none;
   background: none !important;
   border: none !important;
   margin: 0 !important;

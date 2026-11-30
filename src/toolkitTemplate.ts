@@ -391,7 +391,8 @@ None detected</pre
                         "
                       >
                         💡 Drag the left/right handles above to set your trimming window. Hold
-                        <kbd>Shift</kbd> while dragging for frame-by-frame precision.
+                        <kbd>Shift</kbd> while dragging for frame-by-frame precision. On a touch screen, drag down
+                        from a handle, then slide sideways for fine control.
                       </small>
                     </div>
 
