@@ -1191,7 +1191,7 @@ nav.brand-nav > ul:last-child {
     margin-bottom: 0.75rem;
   }
 
-  .trim-mobile-preview video {
+  .trim-mobile-preview canvas {
     display: block;
     width: 100%;
     max-height: 40vh;

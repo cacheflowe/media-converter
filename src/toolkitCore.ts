@@ -152,7 +152,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   const batchWorkspace = root.getElementById("batch-workspace") as HTMLElement;
   const videoBatchWorkspace = root.getElementById("video-batch-workspace") as HTMLElement;
   const previewVideo = root.getElementById("preview-video") as HTMLVideoElement;
-  const trimMobileVideo = root.getElementById("trim-mobile-video") as HTMLVideoElement;
+  const trimMobileCanvas = root.getElementById("trim-mobile-canvas") as HTMLCanvasElement;
 
   // Metadata Elements
   const metaName = root.getElementById("meta-name") as HTMLSpanElement;
@@ -583,7 +583,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     // Setup preview URL
     const fileUrl = URL.createObjectURL(file);
     previewVideo.src = fileUrl;
-    trimMobileVideo.src = fileUrl;
 
     // Render original static descriptors
     metaName.textContent = file.name;
@@ -757,50 +756,35 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     onChange: () => updateSizeEstimate(),
   });
 
-  // Keep the phone-only mini player on the same frame as the main player. It
-  // follows seeks (handle drags, playback resets) and, while paused, the timeline.
-  // Mobile browsers only paint a paused video once it has decoded a frame, which
-  // happens after a seek. A time of exactly 0 can be a no-op, so use a tiny
-  // offset to force the first frame to decode.
-  const frameTime = (t: number) => (t > 0 ? t : 0.001);
-  const syncTrimMobileVideo = () => {
-    if (!trimMobileVideo.src || trimMobileVideo.readyState < 1) return;
-    const target = frameTime(previewVideo.currentTime);
-    if (Math.abs(trimMobileVideo.currentTime - target) > 0.03) {
-      trimMobileVideo.currentTime = target;
+  // Phone-only frame copy: draw the main player's current frame into a canvas.
+  // The canvas reuses the frame the main player already decoded, so there is no
+  // second <video> decoder for mobile browsers to fail on, and drawing works even
+  // while the trim panel is hidden or collapsed.
+  const drawTrimMobileFrame = () => {
+    if (!previewVideo.videoWidth || previewVideo.readyState < 2) return;
+    const w = Math.min(640, previewVideo.videoWidth);
+    const h = Math.round((w * previewVideo.videoHeight) / previewVideo.videoWidth);
+    if (trimMobileCanvas.width !== w || trimMobileCanvas.height !== h) {
+      trimMobileCanvas.width = w;
+      trimMobileCanvas.height = h;
     }
+    trimMobileCanvas.getContext("2d")?.drawImage(previewVideo, 0, 0, w, h);
   };
-  // Wait for loadeddata (a decoded frame is available) before seeking; seeking
-  // on metadata alone often leaves iOS WebKit with a black frame.
-  trimMobileVideo.addEventListener("loadeddata", () => {
-    trimMobileVideo.currentTime = frameTime(previewVideo.currentTime);
+  // A paused video only has a frame to draw after it decodes one, which happens
+  // after a seek. Time 0 can be a no-op, so nudge the first frame off zero.
+  previewVideo.addEventListener("loadeddata", () => {
+    if (previewVideo.currentTime === 0) previewVideo.currentTime = 0.001;
+    drawTrimMobileFrame();
   });
-  // The mini player is inside the trim panel, which is hidden until trimming is
-  // enabled and may sit in a closed <details>. Phones don't load or decode hidden
-  // video, so the frame events fire too early. Re-run the frame paint whenever
-  // the panel is shown.
-  const refreshTrimMobileVideo = () => {
-    if (!trimMobileVideo.src) return;
-    if (trimMobileVideo.readyState < 1) {
-      trimMobileVideo.load(); // loadeddata seeks once data arrives
-      return;
-    }
-    trimMobileVideo.currentTime = frameTime(previewVideo.currentTime);
-  };
+  previewVideo.addEventListener("seeked", drawTrimMobileFrame);
+  previewVideo.addEventListener("timeupdate", () => {
+    if (previewVideo.paused) drawTrimMobileFrame();
+  });
   enableTrim.addEventListener("change", () => {
-    if (enableTrim.checked) refreshTrimMobileVideo();
+    if (enableTrim.checked) drawTrimMobileFrame();
   });
   (root.getElementById("panel-trim") as HTMLDetailsElement).addEventListener("toggle", (e) => {
-    if ((e.currentTarget as HTMLDetailsElement).open) refreshTrimMobileVideo();
-  });
-  previewVideo.addEventListener("seeked", syncTrimMobileVideo);
-  previewVideo.addEventListener("loadeddata", () => {
-    // Paint the main player's first frame without waiting for Play
-    if (previewVideo.currentTime === 0) previewVideo.currentTime = 0.001;
-    syncTrimMobileVideo();
-  });
-  previewVideo.addEventListener("timeupdate", () => {
-    if (previewVideo.paused) syncTrimMobileVideo();
+    if ((e.currentTarget as HTMLDetailsElement).open) drawTrimMobileFrame();
   });
 
   // On touch devices the video download goes through the share sheet instead,
@@ -1873,8 +1857,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     previewVideo.pause();
     if (previewVideo.src) URL.revokeObjectURL(previewVideo.src);
     previewVideo.removeAttribute("src");
-    trimMobileVideo.pause();
-    trimMobileVideo.removeAttribute("src");
+    trimMobileCanvas.getContext("2d")?.clearRect(0, 0, trimMobileCanvas.width, trimMobileCanvas.height);
     if (outputVideo.src) URL.revokeObjectURL(outputVideo.src);
     outputVideo.removeAttribute("src");
     resultSection.style.display = "none";
