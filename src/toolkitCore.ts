@@ -21,6 +21,7 @@ import { createImageBatchWorkflow } from "./imageBatchWorkflow";
 import { createVideoBatchWorkflow } from "./videoBatchWorkflow";
 import { createTrimController } from "./trimController";
 import { createCropEditor } from "./cropEditor";
+import { createCropProcess, type CropFrameRect } from "./cropProcess";
 import { createTimelapseProcess, type TimelapseFrameMode } from "./timelapse";
 import { createAudioSpeedProcess, type AudioSpeedMode } from "./audioStretch";
 import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
@@ -1305,6 +1306,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
       // 2. Setup Video Settings
       const videoConfig: ConversionVideoOptions = {};
+      // Crop done by our canvas hook on phones (see src/cropProcess.ts), else null
+      let mobileCrop: CropFrameRect | null = null;
       const wantsFastCopy = fastCopyTag.checked;
       const wantsUpscale = !wantsFastCopy && enableUpscale.checked;
       // With AI upscale, resizing happens after it (in the process hook), not in Mediabunny
@@ -1334,14 +1337,19 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         }
 
         if (enableCropVideo.checked) {
-          videoConfig.crop = {
-            left: videoCrop.x,
-            top: videoCrop.y,
-            width: videoCrop.width,
-            height: videoCrop.height,
-          };
+          if (window.matchMedia("(pointer: coarse)").matches) {
+            // Phones: crop with our own canvas hook (Mediabunny's crop is wrong on iOS)
+            mobileCrop = { x: videoCrop.x, y: videoCrop.y, width: videoCrop.width, height: videoCrop.height };
+          } else {
+            videoConfig.crop = {
+              left: videoCrop.x,
+              top: videoCrop.y,
+              width: videoCrop.width,
+              height: videoCrop.height,
+            };
+          }
           console.log(
-            `Cropping frame to ${videoCrop.width}x${videoCrop.height} at (${videoCrop.x}, ${videoCrop.y}).`,
+            `Cropping frame to ${videoCrop.width}x${videoCrop.height} at (${videoCrop.x}, ${videoCrop.y})${mobileCrop ? " via canvas (touch device)" : ""}.`,
           );
         } else if (
           !enableResize.checked &&
@@ -1636,15 +1644,26 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         videoConfig.process = createUpscaleProcess(upscaler, videoConfig.process, upscaleResize);
 
         // Tell the encoder the final frame size (crop is applied after rotation)
-        let frameW = videoConfig.crop?.width ?? sourceVideoWidth;
-        let frameH = videoConfig.crop?.height ?? sourceVideoHeight;
-        if (!videoConfig.crop && (rVal === 90 || rVal === 270)) [frameW, frameH] = [frameH, frameW];
+        const cropForFrames = videoConfig.crop ?? mobileCrop;
+        let frameW = cropForFrames?.width ?? sourceVideoWidth;
+        let frameH = cropForFrames?.height ?? sourceVideoHeight;
+        if (!cropForFrames && (rVal === 90 || rVal === 270)) [frameW, frameH] = [frameH, frameW];
         videoConfig.processedWidth = upscaleResize?.width ?? frameW * OUTPUT_SCALE;
         videoConfig.processedHeight = upscaleResize?.height ?? frameH * OUTPUT_SCALE;
         console.log(
           `✨ AI upscale (${upscaler.label}): ${frameW}x${frameH} → ${frameW * OUTPUT_SCALE}x${frameH * OUTPUT_SCALE}` +
             (upscaleResize ? `, then resized to ${upscaleResize.width}x${upscaleResize.height}` : ""),
         );
+      }
+
+      // Phone crop runs first in the frame chain (outermost hook). With AI upscale
+      // on, the upscale step already set the processed size from the cropped frame.
+      if (mobileCrop) {
+        videoConfig.process = createCropProcess(mobileCrop, videoConfig.process);
+        if (!wantsUpscale) {
+          videoConfig.processedWidth = mobileCrop.width;
+          videoConfig.processedHeight = mobileCrop.height;
+        }
       }
 
       // Initialize the Conversion engine thread

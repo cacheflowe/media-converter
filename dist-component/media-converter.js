@@ -10397,8 +10397,22 @@ function No({ root: e }) {
 		setActive: g.setActive
 	};
 }
+// src/cropProcess.ts
+function Po(e, t) {
+	let n = document.createElement("canvas");
+	n.width = e.width, n.height = e.height;
+	let r = n.getContext("2d");
+	return r.imageSmoothingEnabled = !1, (i) => {
+		r.clearRect(0, 0, e.width, e.height), r.drawImage(i.toCanvasImageSource(), e.x, e.y, e.width, e.height, 0, 0, e.width, e.height);
+		let a = new Gt(n, {
+			timestamp: i.timestamp,
+			duration: i.duration
+		});
+		return t ? t(a) : a;
+	};
+}
 // src/timelapse.ts
-function Po(e, t, n) {
+function Fo(e, t, n) {
 	let r = 1 / t, i = r * .001, a = null, o = null, s = null, c = 0;
 	function l() {
 		let e = new Gt(o, {
@@ -10427,11 +10441,11 @@ function Po(e, t, n) {
 	};
 }
 // src/audioStretch.ts
-var Fo = .04, Io = .012;
-function Lo(e, t) {
+var Io = .04, Lo = .012;
+function Ro(e, t) {
 	let n = 0, r = 0, i = null, a = 0, o = [], s = /* @__PURE__ */ new Float32Array(), c = 0, l = 0, u = 0, d = 0, f = 0, p, m = 0, h = 0, g = [], _ = 0;
 	function v(t) {
-		n = t.sampleRate, r = t.numberOfChannels, o = Array.from({ length: r }, () => /* @__PURE__ */ new Float32Array()), u = Math.round(n * Fo) & -2, d = u / 2, f = Math.round(n * Io), p = new Float32Array(u);
+		n = t.sampleRate, r = t.numberOfChannels, o = Array.from({ length: r }, () => /* @__PURE__ */ new Float32Array()), u = Math.round(n * Io) & -2, d = u / 2, f = Math.round(n * Lo), p = new Float32Array(u);
 		for (let e = 0; e < u; e++) p[e] = .5 - .5 * Math.cos(2 * Math.PI * e / u);
 		g = Array.from({ length: r }, () => new Float32Array(u)), i = t.timestamp / e;
 	}
@@ -10522,7 +10536,7 @@ function Lo(e, t) {
 	return (e) => (i === null && v(e), y(e), t === "stretch" ? C() : w());
 }
 // src/sectionJoin.ts
-function Ro(e) {
+function zo(e) {
 	let t = e[0].start, n = [], r = 0;
 	for (let t of e) n.push(r), r += t.end - t.start;
 	return (r) => {
@@ -10530,7 +10544,7 @@ function Ro(e) {
 		return a === -1 ? null : i - e[a].start + n[a];
 	};
 }
-function zo(e) {
+function Bo(e) {
 	return (t) => {
 		let n = e(t.timestamp + t.duration / 2);
 		if (n === null) return null;
@@ -10539,7 +10553,7 @@ function zo(e) {
 	};
 }
 // src/audioExtract.ts
-async function Bo(e) {
+async function Vo(e) {
 	let { input: t, spec: n, ranges: r, enhance: i } = e, a = await t.getPrimaryAudioTrack();
 	if (!a) throw Error("This video has no audio track.");
 	let o = new ni(), s = new Hi({
@@ -10554,7 +10568,7 @@ async function Bo(e) {
 		start: r[0].start,
 		end: r[r.length - 1].end
 	} : null;
-	if (r && r.length > 1 && (c.process = zo(Ro(r))), i) {
+	if (r && r.length > 1 && (c.process = Bo(zo(r))), i) {
 		let t = await bo({
 			track: a,
 			options: i,
@@ -10578,7 +10592,7 @@ async function Bo(e) {
 	if (!d) throw Error("Audio extraction produced an empty file.");
 	return new File([d], `${e.baseName}.${n.ext}`, { type: n.mime });
 }
-var Vo = [
+var Ho = [
 	0,
 	8,
 	2,
@@ -10596,7 +10610,7 @@ var Vo = [
 	13,
 	5
 ];
-function Ho(e, t) {
+function Uo(e, t) {
 	let n = e / t, r = new Int32Array(t), i = [];
 	for (let a = 0; a < t; a++) {
 		let t = a * n, o = (a + 1) * n, s = Math.min(e - 1, Math.floor(t)), c = Math.max(s + 1, Math.min(e, Math.ceil(o - 1e-9))), l = new Float32Array(c - s), u = 0;
@@ -10613,9 +10627,9 @@ function Ho(e, t) {
 		weights: i
 	};
 }
-function Uo(e, t, n, r, i = "area") {
-	if (i === "nearest") return Wo(e, t, n, r);
-	let a = Ho(e, n), o = Ho(t, r), s = new Float32Array(n * t * 3);
+function Wo(e, t, n, r, i = "area") {
+	if (i === "nearest") return Go(e, t, n, r);
+	let a = Uo(e, n), o = Uo(t, r), s = new Float32Array(n * t * 3);
 	return (i, c) => {
 		for (let r = 0; r < t; r++) {
 			let t = r * e * 4;
@@ -10649,7 +10663,7 @@ function Uo(e, t, n, r, i = "area") {
 		return l;
 	};
 }
-function Wo(e, t, n, r) {
+function Go(e, t, n, r) {
 	let i = new Int32Array(n), a = new Int32Array(r);
 	for (let t = 0; t < n; t++) i[t] = Math.min(e - 1, Math.floor((t + .5) * e / n));
 	for (let e = 0; e < r; e++) a[e] = Math.min(t - 1, Math.floor((e + .5) * t / r));
@@ -10667,8 +10681,8 @@ function Wo(e, t, n, r) {
 		return s;
 	};
 }
-var Go = () => new Promise((e) => setTimeout(e, 0));
-async function Ko(e, n, r, i, a = {}) {
+var Ko = () => new Promise((e) => setTimeout(e, 0));
+async function qo(e, n, r, i, a = {}) {
 	let o = await import("./gifenc-CYiZ_4j1.js").then((e) => /* @__PURE__ */ t(e.default, 1)), { GIFEncoder: s, quantize: c } = "GIFEncoder" in o ? o : o.default, { width: l, height: u } = i, d = l * u, f = n.length;
 	if (!e.length || !f) throw Error("No frames to encode.");
 	let p = () => {
@@ -10717,7 +10731,7 @@ async function Ko(e, n, r, i, a = {}) {
 		for (let e = 0, t = 0; e < d; e++, t += 3) {
 			let n = s[t], r = s[t + 1], a = s[t + 2], o;
 			if (i.dither) {
-				let t = (Vo[(e / l & 3) * 4 + (e % l & 3)] / 16 - .5) * T;
+				let t = (Ho[(e / l & 3) * 4 + (e % l & 3)] / 16 - .5) * T;
 				o = w(n + t, r + t, a + t);
 			} else o = w(n, r, a);
 			let d = !1;
@@ -10735,7 +10749,7 @@ async function Ko(e, n, r, i, a = {}) {
 			diffIdx: u,
 			fullIdx: O.slice(),
 			time: r
-		}), t % 8 == 0 && (a.onProgress?.(t / f * .8), p(), await Go());
+		}), t % 8 == 0 && (a.onProgress?.(t / f * .8), p(), await Ko());
 	}
 	let A = [], j = 0, M = 0;
 	for (let e of D) {
@@ -10765,8 +10779,8 @@ async function Ko(e, n, r, i, a = {}) {
 		transparentIndex: i.diff && D.length > 1 ? S : -1
 	};
 }
-var qo = 4e3;
-function Jo(e, t, n, r) {
+var Jo = 4e3;
+function Yo(e, t, n, r) {
 	let i = Math.max(1, Math.round(t)), a = Math.max(1, Math.round(n > 0 ? n : i * e.height / e.width)), { x: o, y: s, width: c, height: l } = e;
 	if (r === "fill") {
 		let e = i / a;
@@ -10789,15 +10803,15 @@ function Jo(e, t, n, r) {
 		}
 	};
 }
-async function Yo(e) {
+async function Xo(e) {
 	let t = await e.input.getPrimaryVideoTrack();
 	if (!t) throw Error("This file has no video track.");
-	let n = () => !!e.isCancelled?.(), r = () => /* @__PURE__ */ Error("GIF export canceled."), { outW: i, outH: a, rect: o } = Jo(e.region, e.width, e.height, e.fit), s = e.speed && e.speed > 0 ? e.speed : 1, c = e.ranges ?? [{
+	let n = () => !!e.isCancelled?.(), r = () => /* @__PURE__ */ Error("GIF export canceled."), { outW: i, outH: a, rect: o } = Yo(e.region, e.width, e.height, e.fit), s = e.speed && e.speed > 0 ? e.speed : 1, c = e.ranges ?? [{
 		start: await t.getFirstTimestamp(),
 		end: e.sourceDuration
 	}], l = c.reduce((e, t) => e + (t.end - t.start), 0) / s;
 	e.limitSeconds && e.limitSeconds < l && (l = e.limitSeconds);
-	let u = Math.max(1, Math.min(50, e.fps)), d = Math.max(50, Math.min(qo, Math.floor(3e8 / (i * a * 3)))), f = Math.max(1, Math.round(l * u));
+	let u = Math.max(1, Math.min(50, e.fps)), d = Math.max(50, Math.min(Jo, Math.floor(3e8 / (i * a * 3)))), f = Math.max(1, Math.round(l * u));
 	f > d && console.warn(`GIF: ${f} frames requested, limiting to ${d} (lowering the frame rate).`);
 	let p = Math.min(d, f), m = l / p, h = Math.max(640, Math.max(i, a) * 3), g = e.resample === "nearest" ? 1 : Math.min(1, h / Math.max(o.width, o.height)), _ = new re(t, {
 		crop: {
@@ -10810,7 +10824,7 @@ async function Yo(e) {
 		height: Math.max(1, Math.round(o.height * g)),
 		fit: "fill"
 	}), v = [], y = new Int32Array(p), b = 0, x = null, S = null, C = null, w = (t) => {
-		x && x.width === t.width && x.height === t.height || (x = document.createElement("canvas"), x.width = t.width, x.height = t.height, S = x.getContext("2d", { willReadFrequently: !0 }), C = Uo(t.width, t.height, i, a, e.resample)), S.drawImage(t, 0, 0);
+		x && x.width === t.width && x.height === t.height || (x = document.createElement("canvas"), x.width = t.width, x.height = t.height, S = x.getContext("2d", { willReadFrequently: !0 }), C = Wo(t.width, t.height, i, a, e.resample)), S.drawImage(t, 0, 0);
 		let n = S.getImageData(0, 0, t.width, t.height).data;
 		return C(n, e.punch);
 	}, T = null, E = (e) => {
@@ -10830,7 +10844,7 @@ async function Yo(e) {
 	if (E(Infinity), !v.length) throw Error("No video frames could be decoded for this range.");
 	for (; b < p;) y[b++] = v.length - 1;
 	if (n()) throw r();
-	let k = await Ko(v, y, m, {
+	let k = await qo(v, y, m, {
 		width: i,
 		height: a,
 		colors: e.colors,
@@ -10851,7 +10865,7 @@ async function Yo(e) {
 	};
 }
 // src/gifPanel.ts
-var Xo = {
+var Zo = {
 	width: 480,
 	height: 0,
 	fps: 12,
@@ -10864,37 +10878,37 @@ var Xo = {
 	punch: !1,
 	loop: !0,
 	budgetMB: 0
-}, Zo = {
-	...Xo,
+}, Qo = {
+	...Zo,
 	width: 32,
 	height: 32,
 	fps: 20,
 	colors: 256,
 	budgetMB: 1.2
-}, Qo = {
+}, $o = {
 	tiny: {
-		...Xo,
+		...Zo,
 		width: 320,
 		fps: 10,
 		colors: 64,
 		tolerance: 10
 	},
-	balanced: { ...Xo },
+	balanced: { ...Zo },
 	sharp: {
-		...Xo,
+		...Zo,
 		width: 640,
 		fps: 15,
 		colors: 256,
 		tolerance: 6
 	},
-	led32: { ...Zo },
+	led32: { ...Qo },
 	led64x32: {
-		...Zo,
+		...Qo,
 		width: 64,
 		height: 32
 	}
 };
-function $o(e) {
+function es(e) {
 	let t = new URLSearchParams(e.replace(/^#/, ""));
 	if (![
 		"gif-preset",
@@ -10918,12 +10932,12 @@ function $o(e) {
 	(a === "area" || a === "nearest") && (r.resample = a), t.has("gif-dither") && i("dither", t.get("gif-dither") === "1" || t.get("gif-dither") === "true");
 	let o = t.get("gif-preset");
 	return {
-		preset: o && Qo[o] ? o : null,
+		preset: o && $o[o] ? o : null,
 		overrides: r
 	};
 }
-function es(e, t) {
-	let n = (t) => e.getElementById(t), r = n("panel-gif"), i = n("gif-preset"), a = n("gif-width"), o = n("gif-height"), s = n("gif-fps"), c = n("gif-colors"), l = n("gif-fit"), u = n("gif-resample"), d = n("gif-budget"), f = n("gif-tolerance"), p = n("gif-tolerance-val"), m = n("gif-diff"), h = n("gif-dither"), g = n("gif-punch"), _ = n("gif-loop"), v = n("gif-export-btn"), y = n("gif-estimate-btn"), b = n("gif-cancel-btn"), x = n("gif-progress"), S = n("gif-status"), C = n("gif-result"), w = n("gif-preview-real"), T = n("gif-preview-zoom"), E = n("gif-zoom-fig"), D = n("gif-real-caption"), O = n("gif-zoom-caption"), k = n("gif-stats"), A = n("gif-download"), j = null, M = !1, N = !1, P = $o(window.location.hash);
+function ts(e, t) {
+	let n = (t) => e.getElementById(t), r = n("panel-gif"), i = n("gif-preset"), a = n("gif-width"), o = n("gif-height"), s = n("gif-fps"), c = n("gif-colors"), l = n("gif-fit"), u = n("gif-resample"), d = n("gif-budget"), f = n("gif-tolerance"), p = n("gif-tolerance-val"), m = n("gif-diff"), h = n("gif-dither"), g = n("gif-punch"), _ = n("gif-loop"), v = n("gif-export-btn"), y = n("gif-estimate-btn"), b = n("gif-cancel-btn"), x = n("gif-progress"), S = n("gif-status"), C = n("gif-result"), w = n("gif-preview-real"), T = n("gif-preview-zoom"), E = n("gif-zoom-fig"), D = n("gif-real-caption"), O = n("gif-zoom-caption"), k = n("gif-stats"), A = n("gif-download"), j = null, M = !1, N = !1, P = es(window.location.hash);
 	function ee(e) {
 		a.value = String(e.width), o.value = e.height ? String(e.height) : "", s.value = String(e.fps), c.value = String(e.colors), l.value = e.fit, u.value = e.resample, d.value = String(e.budgetMB), f.value = String(e.tolerance), p.textContent = String(e.tolerance), m.checked = e.diff, h.checked = e.dither, g.checked = e.punch, _.checked = e.loop;
 	}
@@ -10932,7 +10946,7 @@ function es(e, t) {
 		e.disabled = !1, i.value = "custom";
 	}
 	i.addEventListener("change", () => {
-		let e = Qo[i.value];
+		let e = $o[i.value];
 		e && ee(e);
 	}), [
 		a,
@@ -10957,7 +10971,7 @@ function es(e, t) {
 	});
 	function ne(e) {
 		ee({
-			...Qo[e.preset ?? i.value] ?? Xo,
+			...$o[e.preset ?? i.value] ?? Zo,
 			...e.overrides
 		}), e.preset && (i.value = e.preset), Object.keys(e.overrides).length && te(), r.open = !0, r.scrollIntoView({
 			behavior: "smooth",
@@ -10965,7 +10979,7 @@ function es(e, t) {
 		}), console.log(`🎞️ GIF panel opened from the URL${e.preset ? ` (preset: ${e.preset})` : ""}.`);
 	}
 	window.addEventListener("hashchange", () => {
-		let e = $o(window.location.hash);
+		let e = es(window.location.hash);
 		e && (t.getInput() ? ne(e) : P = e);
 	});
 	function re() {
@@ -11011,7 +11025,7 @@ function es(e, t) {
 		let n = ae(t), r = ie(e ? Math.min(1.5, n) : void 0);
 		r.onProgress = (e) => x.value = Math.round(e * 100), M = !1, e || re(), L(!0, e ? "Encoding a short sample…" : "Creating GIF…");
 		try {
-			let t = await Yo(r);
+			let t = await Xo(r);
 			if (e) {
 				let e = t.blob.size * (n / Math.max(.01, t.clipDuration)), r = F();
 				S.style.color = r && e > r ? "var(--pico-del-color, #c0392b)" : "", S.textContent = `Estimated size ≈ ${I(e)} (rough, from the first ${t.clipDuration.toFixed(1)} s of ${n.toFixed(1)} s)` + (r ? e > r ? ` — likely over the ${I(r)} budget.` : ` — within the ${I(r)} budget.` : ".");
@@ -11049,19 +11063,19 @@ function es(e, t) {
 	};
 }
 // src/capturePreview.ts
-var ts = (e) => {
+var ns = (e) => {
 	try {
 		return localStorage.getItem(e) || void 0;
 	} catch {
 		return;
 	}
-}, ns = (e, t) => {
+}, rs = (e, t) => {
 	try {
 		localStorage.setItem(e, t);
 	} catch {}
-}, rs = (e) => e ? { ideal: e } : void 0;
-function is(e) {
-	let { kind: t, checkbox: n, select: r, wrap: i, constraints: a, onStream: o, onError: s, storageKey: c } = e, l = null, u = 0, d = ts(c);
+}, is = (e) => e ? { ideal: e } : void 0;
+function as(e) {
+	let { kind: t, checkbox: n, select: r, wrap: i, constraints: a, onStream: o, onError: s, storageKey: c } = e, l = null, u = 0, d = ns(c);
 	async function f(e) {
 		let n = (await navigator.mediaDevices.enumerateDevices()).filter((e) => e.kind === t && e.deviceId !== "communications");
 		r.replaceChildren(...n.map((e, n) => {
@@ -11078,7 +11092,7 @@ function is(e) {
 		p();
 		let e = u;
 		try {
-			let t = await navigator.mediaDevices.getUserMedia(a(rs(r.value || d)));
+			let t = await navigator.mediaDevices.getUserMedia(a(is(r.value || d)));
 			if (e !== u || !n.checked) {
 				t.getTracks().forEach((e) => e.stop());
 				return;
@@ -11092,7 +11106,7 @@ function is(e) {
 	return n.addEventListener("change", () => {
 		i.style.display = n.checked ? "" : "none", n.checked ? m() : p();
 	}), r.addEventListener("change", () => {
-		d = r.value, ns(c, d), m();
+		d = r.value, rs(c, d), m();
 	}), navigator.mediaDevices.addEventListener?.("devicechange", () => {
 		n.checked && l && f(r.value);
 	}), i.style.display = "none", {
@@ -11103,7 +11117,7 @@ function is(e) {
 		}
 	};
 }
-function as(e, t) {
+function os(e, t) {
 	let n = new AudioContext(), r = n.createAnalyser();
 	r.fftSize = 1024, n.createMediaStreamSource(e).connect(r);
 	let i = new Float32Array(r.fftSize), a = window.setInterval(() => {
@@ -11118,12 +11132,12 @@ function as(e, t) {
 	};
 }
 // src/webcamCompositor.ts
-var os = {
+var ss = {
 	small: .16,
 	medium: .22,
 	large: .3
 };
-function ss(e) {
+function cs(e) {
 	let t = window.MediaStreamTrackProcessor;
 	if (!t) throw Error("This browser can't composite a webcam into the recording.");
 	let n = new t({ track: e }).readable.getReader(), r = null, i = !1;
@@ -11146,14 +11160,14 @@ function ss(e) {
 		}
 	};
 }
-function cs(e, t) {
+function ls(e, t) {
 	let n = URL.createObjectURL(new Blob([`setInterval(() => postMessage(0), ${t})`], { type: "text/javascript" })), r = new Worker(n);
 	return r.onmessage = e, () => {
 		r.terminate(), URL.revokeObjectURL(n);
 	};
 }
-function ls(e) {
-	let { canvas: t, source: n, fps: r, corner: i, size: a, onError: o } = e, s = t.getContext("2d"), c = ss(e.screenTrack), l = ss(e.webcamTrack), u = null, d = 0, f = 0, p = null;
+function us(e) {
+	let { canvas: t, source: n, fps: r, corner: i, size: a, onError: o } = e, s = t.getContext("2d"), c = cs(e.screenTrack), l = cs(e.webcamTrack), u = null, d = 0, f = 0, p = null;
 	function m() {
 		let e = c.latest;
 		if (!e) return !1;
@@ -11177,7 +11191,7 @@ function ls(e) {
 	}
 	return {
 		start() {
-			d = performance.now(), u = cs(h, Math.max(4, Math.floor(500 / r)));
+			d = performance.now(), u = ls(h, Math.max(4, Math.floor(500 / r)));
 		},
 		async stop() {
 			u?.(), u = null, await p, c.close(), l.close();
@@ -11185,13 +11199,13 @@ function ls(e) {
 	};
 }
 // src/screenCapture.ts
-var us = {
+var ds = {
 	low: Ie,
 	medium: st,
 	high: Dt,
 	"very-high": Nt
 };
-function ds() {
+function fs() {
 	let e = document.createElement("canvas");
 	e.width = e.height = 64;
 	let t = e.getContext("2d"), n = null, r = [], i = "", a = 0;
@@ -11216,7 +11230,7 @@ function ds() {
 		}
 	};
 }
-async function fs(e) {
+async function ps(e) {
 	let t = document.createElement("canvas"), n = t.getContext("2d"), r = window.ImageCapture;
 	if (r) try {
 		let i = await new r(e).grabFrame();
@@ -11225,37 +11239,37 @@ async function fs(e) {
 	let i = document.createElement("video");
 	return i.muted = !0, i.playsInline = !0, i.srcObject = new MediaStream([e]), await i.play(), "requestVideoFrameCallback" in i && await new Promise((e) => i.requestVideoFrameCallback(e)), t.width = i.videoWidth, t.height = i.videoHeight, n.drawImage(i, 0, 0), i.pause(), i.srcObject = null, t;
 }
-var ps = {
+var ms = {
 	echoCancellation: !1,
 	noiseSuppression: !1,
 	autoGainControl: !1
-}, ms = {
+}, hs = {
 	echoCancellation: !0,
 	noiseSuppression: !0,
 	autoGainControl: !0,
 	voiceIsolation: !0
-}, hs = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-"), gs = (e) => new Promise((t) => setTimeout(t, e));
-function _s({ root: e, onCaptured: t }) {
+}, gs = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-"), _s = (e) => new Promise((t) => setTimeout(t, e));
+function vs({ root: e, onCaptured: t }) {
 	let n = (t) => e.getElementById(t), r = n("screen-capture-bar"), i = n("capture-start"), a = n("capture-audio"), o = n("capture-stop"), s = n("capture-system-audio"), c = n("capture-mic"), l = n("capture-cam"), u = n("capture-cam-corner"), f = n("capture-cam-size"), p = n("capture-fps"), m = n("capture-quality"), h = n("capture-options"), g = n("capture-status"), _ = n("capture-shot"), v = n("capture-screenshot"), y = n("capture-shot-delay"), b = n("capture-options").querySelector(".capture-devices");
 	if (!navigator.mediaDevices?.getDisplayMedia) {
 		r.style.display = "none";
 		return;
 	}
-	let x = null, S = !1, C = null, w = ds(), T = (e) => Math.max(2, Math.floor(e / 2) * 2), E = n("capture-cam-preview"), D = n("capture-mic-level"), O = null, k = is({
+	let x = null, S = !1, C = null, w = fs(), T = (e) => Math.max(2, Math.floor(e / 2) * 2), E = n("capture-cam-preview"), D = n("capture-mic-level"), O = null, k = as({
 		kind: "audioinput",
 		checkbox: c,
 		select: n("capture-mic-device"),
 		wrap: n("capture-mic-row"),
 		constraints: (e) => ({ audio: {
-			...ms,
+			...hs,
 			deviceId: e
 		} }),
 		onStream: (e) => {
-			O?.(), O = e ? as(e, D) : null;
+			O?.(), O = e ? os(e, D) : null;
 		},
 		onError: (e) => g.textContent = e,
 		storageKey: "media-converter.mic-device"
-	}), A = is({
+	}), A = as({
 		kind: "videoinput",
 		checkbox: l,
 		select: n("capture-cam-device"),
@@ -11298,11 +11312,11 @@ function _s({ root: e, onCaptured: t }) {
 				audio: !1
 			});
 			let r = n.getVideoTracks()[0];
-			for (let t = e; t > 0; t--) g.textContent = `📸 Capturing in ${t}…`, await gs(1e3);
-			e || await gs(300);
-			let i = await fs(r), a = await new Promise((e) => i.toBlob(e, "image/png"));
+			for (let t = e; t > 0; t--) g.textContent = `📸 Capturing in ${t}…`, await _s(1e3);
+			e || await _s(300);
+			let i = await ps(r), a = await new Promise((e) => i.toBlob(e, "image/png"));
 			if (!a) throw Error("Could not encode the screenshot.");
-			let o = new File([a], `screenshot_${hs()}.png`, { type: "image/png" });
+			let o = new File([a], `screenshot_${gs()}.png`, { type: "image/png" });
 			ee(o, `Screenshot ${i.width}×${i.height} (${ya(o.size)}) — loaded below for editing. `), console.log(`Screenshot captured: ${o.name}, ${i.width}x${i.height}, ${ya(o.size)}.`), n.getTracks().forEach((e) => e.stop()), n = null, await t(o);
 		} catch (e) {
 			e?.name === "NotAllowedError" ? g.textContent = "Screenshot was cancelled." : (console.error("Screenshot failed:", e), g.textContent = `Screenshot failed: ${e?.message || e}`);
@@ -11331,7 +11345,7 @@ function _s({ root: e, onCaptured: t }) {
 			if (l.checked) try {
 				let r = await navigator.mediaDevices.getUserMedia({
 					video: {
-						deviceId: rs(A.deviceId()),
+						deviceId: is(A.deviceId()),
 						width: { ideal: 1280 },
 						height: { ideal: 720 },
 						frameRate: { ideal: e }
@@ -11344,12 +11358,12 @@ function _s({ root: e, onCaptured: t }) {
 			}
 			let r = await navigator.mediaDevices.getDisplayMedia({
 				video: { frameRate: { ideal: e } },
-				audio: s.checked && ps
+				audio: s.checked && ms
 			});
 			if (t.push(r), c.checked) try {
 				t.push(await navigator.mediaDevices.getUserMedia({ audio: {
-					...ms,
-					deviceId: rs(k.deviceId())
+					...hs,
+					deviceId: is(k.deviceId())
 				} }));
 			} catch (e) {
 				console.warn("Microphone unavailable; recording without it:", e);
@@ -11367,7 +11381,7 @@ function _s({ root: e, onCaptured: t }) {
 			let v = _ === "avc" || _ === "av1", y = v ? new Ei({ fastStart: "in-memory" }) : new Ai(), b = new ni(), S = new Hi({
 				format: y,
 				target: b
-			}), C = us[m.value] ?? (parseFloat(m.value) || 5) * 1e6, E = [], D;
+			}), C = ds[m.value] ?? (parseFloat(m.value) || 5) * 1e6, E = [], D;
 			if (n) {
 				let t = document.createElement("canvas");
 				t.width = p, t.height = h;
@@ -11376,14 +11390,14 @@ function _s({ root: e, onCaptured: t }) {
 					bitrate: C,
 					contentHint: "detail"
 				});
-				S.addVideoTrack(r, { frameRate: e }), D = ls({
+				S.addVideoTrack(r, { frameRate: e }), D = us({
 					canvas: t,
 					source: r,
 					screenTrack: i,
 					webcamTrack: n,
 					fps: e,
 					corner: u.value,
-					size: os[f.value] ?? os.medium,
+					size: ss[f.value] ?? ss.medium,
 					onError: (e) => {
 						console.error("Screen capture error:", e), g.textContent = `Recording error: ${e?.message || e}`, ae();
 					}
@@ -11442,13 +11456,13 @@ function _s({ root: e, onCaptured: t }) {
 		try {
 			let t = await navigator.mediaDevices.getDisplayMedia({
 				video: !0,
-				audio: ps
+				audio: ms
 			});
 			if (e.push(t), !t.getAudioTracks().length && !c.checked) throw Error("No audio was shared. In the picker, choose a tab or entire screen and enable \"Share audio\".");
 			if (c.checked) try {
 				e.push(await navigator.mediaDevices.getUserMedia({ audio: {
-					...ms,
-					deviceId: rs(k.deviceId())
+					...hs,
+					deviceId: is(k.deviceId())
 				} }));
 			} catch (e) {
 				console.warn("Microphone unavailable; recording without it:", e);
@@ -11504,7 +11518,7 @@ function _s({ root: e, onCaptured: t }) {
 			g.textContent = "Recording was empty.";
 			return;
 		}
-		let r = new File([n], `${e.prefix}_${hs()}.${e.ext}`, { type: e.mime });
+		let r = new File([n], `${e.prefix}_${gs()}.${e.ext}`, { type: e.mime });
 		ee(r, `Recorded ${ya(r.size)} — loaded below for editing. `), console.log(`Screen capture finished: ${r.name}, ${ya(r.size)}.`), await t(r);
 	}
 	i.addEventListener("click", () => void re()), l.addEventListener("change", () => {
@@ -11512,7 +11526,7 @@ function _s({ root: e, onCaptured: t }) {
 	}), a.addEventListener("click", () => void ie()), o.addEventListener("click", () => void ae()), v.addEventListener("click", () => void te());
 }
 // src/videoUpscale.ts
-function vs(e, t, n) {
+function ys(e, t, n) {
 	let r = document.createElement("canvas"), i = r.getContext("2d");
 	n && (r.width = n.width, r.height = n.height);
 	function a(e, t) {
@@ -11542,22 +11556,22 @@ function vs(e, t, n) {
 	};
 }
 // src/frameInterpolation.ts
-var ys = {
+var bs = {
 	label: "RIFE 4.9",
 	url: "https://huggingface.co/yuvraj108c/rife-onnx/resolve/64de7265b6a06637c2f2c6a92ecd1972326499fe/rife49_ensemble_True_scale_1_sim.onnx",
 	bytes: 21458882
-}, bs = 64, xs = .2;
-async function Ss(e = () => {}) {
-	let { ort: t, session: n } = await Ot(ys, e), r = document.createElement("canvas"), i = r.getContext("2d", { willReadFrequently: !0 }), a = document.createElement("canvas"), o = a.getContext("2d"), s = 0, c = 0, l = null, u = null;
+}, xs = 64, Ss = .2;
+async function Cs(e = () => {}) {
+	let { ort: t, session: n } = await Ot(bs, e), r = document.createElement("canvas"), i = r.getContext("2d", { willReadFrequently: !0 }), a = document.createElement("canvas"), o = a.getContext("2d"), s = 0, c = 0, l = null, u = null;
 	function d(e, t, n) {
-		let a = Math.ceil(t / bs) * bs, o = Math.ceil(n / bs) * bs;
+		let a = Math.ceil(t / xs) * xs, o = Math.ceil(n / xs) * xs;
 		(r.width !== a || r.height !== o) && (r.width = a, r.height = o), i.drawImage(e, 0, 0, t, n), a > t && i.drawImage(r, t - 1, 0, 1, n, t, 0, a - t, n), o > n && i.drawImage(r, 0, n - 1, a, 1, 0, n, a, o - n);
 		let s = i.getImageData(0, 0, a, o).data, c = a * o, l = new Float32Array(3 * c);
 		for (let e = 0, t = 0; e < c; e++, t += 4) l[e] = s[t] / 255, l[c + e] = s[t + 1] / 255, l[2 * c + e] = s[t + 2] / 255;
 		return l;
 	}
 	return {
-		label: ys.label,
+		label: bs.label,
 		push(e, t, n) {
 			(t !== s || n !== c) && (s = t, c = n, u = null), l = u, u = d(e, t, n);
 		},
@@ -11565,7 +11579,7 @@ async function Ss(e = () => {}) {
 			if (!l || !u) return !1;
 			let e = 0, t = 0;
 			for (let n = 0; n < u.length; n += 97, t++) e += Math.abs(u[n] - l[n]);
-			return e / t > xs;
+			return e / t > Ss;
 		},
 		async interpolate(e) {
 			if (!l || !u) throw Error("Interpolation needs two frames.");
@@ -11584,7 +11598,7 @@ async function Ss(e = () => {}) {
 		}
 	};
 }
-function Cs(e, t, n = 1) {
+function ws(e, t, n = 1) {
 	let r = 1 / t, i = r * .001, a = null, o = 0, s = 0, c = 0, l = (e, t) => {
 		let n = e.clone();
 		return n.setTimestamp(t), n.setDuration(r), n;
@@ -11606,8 +11620,8 @@ function Cs(e, t, n = 1) {
 	};
 }
 // src/toolkitCore.ts
-var ws = [], Ts = !1;
-function Es(e) {
+var Ts = [], Es = !1;
+function Ds(e) {
 	if (typeof e != "object" || !e) return String(e);
 	try {
 		return JSON.stringify(e);
@@ -11615,19 +11629,19 @@ function Es(e) {
 		return String(e);
 	}
 }
-function Ds() {
-	if (Ts) return;
-	Ts = !0;
+function Os() {
+	if (Es) return;
+	Es = !0;
 	let e = console.log, t = console.warn, n = console.error, r = (e, t, n) => {
-		if (n.apply(console, t), ws.length === 0) return;
-		let r = (/* @__PURE__ */ new Date()).toLocaleTimeString(), i = t.map(Es).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;"), a = "#a6e22e";
+		if (n.apply(console, t), Ts.length === 0) return;
+		let r = (/* @__PURE__ */ new Date()).toLocaleTimeString(), i = t.map(Ds).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;"), a = "#a6e22e";
 		e === "warn" && (a = "#fd971f"), e === "error" && (a = "#f92672");
-		for (let e of ws) e.innerHTML += `<div style="color: ${a}">[${r}] ${i}</div>`, e.scrollTop = e.scrollHeight;
+		for (let e of Ts) e.innerHTML += `<div style="color: ${a}">[${r}] ${i}</div>`, e.scrollTop = e.scrollHeight;
 	};
 	console.log = (...t) => r("log", t, e), console.warn = (...e) => r("warn", e, t), console.error = (...e) => r("error", e, n);
 }
-function Os(e, { themeElement: t }) {
-	Ds();
+function ks(e, { themeElement: t }) {
+	Os();
 	let n = [
 		e.getElementById("log-console"),
 		e.getElementById("log-console-img"),
@@ -11635,7 +11649,7 @@ function Os(e, { themeElement: t }) {
 		e.getElementById("log-console-batch"),
 		e.getElementById("log-console-vbatch")
 	].filter((e) => e != null);
-	n.forEach((e) => ws.push(e)), [
+	n.forEach((e) => Ts.push(e)), [
 		e.getElementById("clear-console-btn"),
 		e.getElementById("clear-console-btn-img"),
 		e.getElementById("clear-console-btn-audio"),
@@ -11698,7 +11712,7 @@ function Os(e, { themeElement: t }) {
 		root: e,
 		formatBytes: ya,
 		revealLoadedSection: Ft
-	}), kt = jo({ root: e }), At = No({ root: e }), _s({
+	}), kt = jo({ root: e }), At = No({ root: e }), vs({
 		root: e,
 		onCaptured: (e) => Lt([e], () => Ht(e))
 	});
@@ -12134,8 +12148,8 @@ function Os(e, { themeElement: t }) {
 			let e = W.value === "mp4", n = e ? new Ei() : new Ai(), r = new ni(), i = new Hi({
 				format: n,
 				target: r
-			}), a = {}, o = ve.checked, s = !o && oe.checked, c = null;
-			if (o) console.log("⚡ Fast Copy trim mode enabled. Omitting size / quality alterations."), a.forceTranscode = !1;
+			}), a = {}, o = null, s = ve.checked, c = !s && oe.checked, l = null;
+			if (s) console.log("⚡ Fast Copy trim mode enabled. Omitting size / quality alterations."), a.forceTranscode = !1;
 			else {
 				if (a.forceTranscode = !0, a.codec = G.value, He.checked) {
 					let e = parseInt(We.value);
@@ -12144,33 +12158,38 @@ function Os(e, { themeElement: t }) {
 					let e = parseInt(K.value);
 					a.bitrate = xa[e] || st, console.log(`Using video quality preset level: ${e} (${Sa[e] || "Medium"})`);
 				}
-				if (ye.checked ? (a.crop = {
+				if (ye.checked ? (window.matchMedia("(pointer: coarse)").matches ? o = {
+					x: X.x,
+					y: X.y,
+					width: X.width,
+					height: X.height
+				} : a.crop = {
 					left: X.x,
 					top: X.y,
 					width: X.width,
 					height: X.height
-				}, console.log(`Cropping frame to ${X.width}x${X.height} at (${X.x}, ${X.y}).`)) : !re.checked && (xt || yt % 2 || bt % 2) && (a.crop = {
+				}, console.log(`Cropping frame to ${X.width}x${X.height} at (${X.x}, ${X.y})${o ? " via canvas (touch device)" : ""}.`)) : !re.checked && (xt || yt % 2 || bt % 2) && (a.crop = {
 					left: 0,
 					top: 0,
 					width: ln(yt),
 					height: ln(bt)
-				}, console.log(`Pinning output to ${a.crop.width}x${a.crop.height} (decoded ${yt}x${bt}).`)), re.checked && s) {
+				}, console.log(`Pinning output to ${a.crop.width}x${a.crop.height} (decoded ${yt}x${bt}).`)), re.checked && c) {
 					let e = parseInt(F.value), t = parseInt(I.value);
-					(e > 0 || t > 0) && (c = {
+					(e > 0 || t > 0) && (l = {
 						width: rn(e > 0 ? e : on(t)),
 						height: rn(t > 0 ? t : an(e)),
 						fit: R.value
-					}, console.log(`Resizing upscaled frames to ${c.width}x${c.height} (${c.fit})`));
+					}, console.log(`Resizing upscaled frames to ${l.width}x${l.height} (${l.fit})`));
 				} else re.checked && (F.value && (a.width = rn(parseInt(F.value))), I.value && (a.height = rn(parseInt(I.value))), a.fit = R.value, console.log(`Setting resize dimensions: ${a.width}x${a.height} (${a.fit})`));
 				let e = qt();
 				if (z.checked) {
-					let t = Qt(), n = await Ss((e) => {
+					let t = Qt(), n = await Cs((e) => {
 						it.textContent = `✨ ${e}`;
 					});
-					a.process = Cs(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${Zt(Ct || 30)} source → ${e ?? 1}× speed at ${Zt(t)}.`);
+					a.process = ws(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${Zt(Ct || 30)} source → ${e ?? 1}× speed at ${Zt(t)}.`);
 				} else if (e) {
 					let t = Jt(), n = ze.value;
-					a.process = Po(e, t, n), console.log(`Time-lapse: ${e}× speed at ${t} FPS (${n} frames).`);
+					a.process = Fo(e, t, n), console.log(`Time-lapse: ${e}× speed at ${t} FPS (${n} frames).`);
 				} else if (Ae.checked) {
 					let e = parseInt(Me.value);
 					if (!isNaN(e) && e > 0) {
@@ -12203,94 +12222,94 @@ function Os(e, { themeElement: t }) {
 					}
 				}
 			}
-			let l = parseInt(Oe.value);
-			l !== 0 && (a.rotate = l, a.forceTranscode = !0, console.log(`Applying manual rotation adjustment: ${l}° CW.`)), a.allowRotationMetadata = ke.checked;
-			let u = {};
-			if (Je.checked) console.log("🔇 Mutex setting: Stripping entire audio stream from output."), u.discard = !0;
-			else if (!o && qt() && Xt() === "remove") console.log("🔇 Speed change is on with audio set to Remove: dropping the audio track."), u.discard = !0;
-			else if (Ke.checked) console.log("⚡ Audio block: Direct pass-through copy selected."), u.forceTranscode = !1;
+			let u = parseInt(Oe.value);
+			u !== 0 && (a.rotate = u, a.forceTranscode = !0, console.log(`Applying manual rotation adjustment: ${u}° CW.`)), a.allowRotationMetadata = ke.checked;
+			let d = {};
+			if (Je.checked) console.log("🔇 Mutex setting: Stripping entire audio stream from output."), d.discard = !0;
+			else if (!s && qt() && Xt() === "remove") console.log("🔇 Speed change is on with audio set to Remove: dropping the audio track."), d.discard = !0;
+			else if (Ke.checked) console.log("⚡ Audio block: Direct pass-through copy selected."), d.forceTranscode = !1;
 			else if (qe.checked) {
-				u.forceTranscode = !0, u.codec = Xe.value, u.bitrate = parseInt(Ze.value);
+				d.forceTranscode = !0, d.codec = Xe.value, d.bitrate = parseInt(Ze.value);
 				let e = parseInt(Qe.value);
-				e > 0 && (u.numberOfChannels = e);
+				e > 0 && (d.numberOfChannels = e);
 				let t = parseInt($e.value);
-				t > 0 && (u.sampleRate = t), console.log(`Transcoding Audio Stream: ${u.codec} at ${parseInt(Ze.value) / 1e3}kbps, SampleRate: ${t || "Original"}, Channels: ${e || "Original"}`);
+				t > 0 && (d.sampleRate = t), console.log(`Transcoding Audio Stream: ${d.codec} at ${parseInt(Ze.value) / 1e3}kbps, SampleRate: ${t || "Original"}, Channels: ${e || "Original"}`);
 			}
-			let d = {}, f = Wt.getRanges(), p = St;
-			if (f && (d.start = f[0].start, d.end = f[f.length - 1].end, p = f.reduce((e, t) => e + (t.end - t.start), 0), console.log(`Clip window enabled: ${f.map((e) => `${e.start.toFixed(2)}s–${e.end.toFixed(2)}s`).join(", ")} (output duration: ${p.toFixed(2)}s)`)), f && f.length > 1) {
-				if (o) throw Error("Joining multiple sections requires re-encoding. Turn off Fast Copy, or use a single section.");
-				let e = Ro(f), t = a.process;
+			let f = {}, p = Wt.getRanges(), m = St;
+			if (p && (f.start = p[0].start, f.end = p[p.length - 1].end, m = p.reduce((e, t) => e + (t.end - t.start), 0), console.log(`Clip window enabled: ${p.map((e) => `${e.start.toFixed(2)}s–${e.end.toFixed(2)}s`).join(", ")} (output duration: ${m.toFixed(2)}s)`)), p && p.length > 1) {
+				if (s) throw Error("Joining multiple sections requires re-encoding. Turn off Fast Copy, or use a single section.");
+				let e = zo(p), t = a.process;
 				a.process = (n) => {
 					let r = e(n.timestamp);
 					return r === null ? null : (n.setTimestamp(r), t ? t(n) : n);
-				}, u.discard || (u.process = zo(e), Ke.checked && console.log("Audio will be re-encoded to join sections."));
+				}, d.discard || (d.process = Bo(e), Ke.checked && console.log("Audio will be re-encoded to join sections."));
 			}
-			let m = o ? null : qt();
-			if (m && !u.discard) {
-				let e = Xt(), t = Lo(m, e), n = u.process;
-				u.process = async (e) => {
+			let h = s ? null : qt();
+			if (h && !d.discard) {
+				let e = Xt(), t = Ro(h, e), n = d.process;
+				d.process = async (e) => {
 					if (!n) return t(e);
 					let r = await n(e);
 					if (!r || Array.isArray(r)) return null;
 					let i = t(r);
 					return r.close(), i;
-				}, console.log(`Audio ${e === "stretch" ? "time-stretched (pitch kept)" : "resampled (pitch shifts)"} to ${m}× speed.`);
+				}, console.log(`Audio ${e === "stretch" ? "time-stretched (pitch kept)" : "resampled (pitch shifts)"} to ${h}× speed.`);
 			}
-			let h = !o && !u.discard && wt ? et.getOptions() : null;
-			if (h) {
+			let g = !s && !d.discard && wt ? et.getOptions() : null;
+			if (g) {
 				let e = await vt.getPrimaryAudioTrack();
 				if (e) {
 					Et = !1;
 					let t = await bo({
 						track: e,
-						options: h,
-						span: f ? {
-							start: f[0].start,
-							end: f[f.length - 1].end
+						options: g,
+						span: p ? {
+							start: p[0].start,
+							end: p[p.length - 1].end
 						} : null,
-						ranges: f ?? [],
+						ranges: p ?? [],
 						onStatus: (e) => it.textContent = e,
 						isCancelled: () => Et
 					});
-					t.sampleRate && (u.sampleRate && u.sampleRate !== t.sampleRate && console.log(`🧠 AI noise reduction works at ${t.sampleRate} Hz; overriding the ${u.sampleRate} Hz output setting.`), u.sampleRate = t.sampleRate), u.forceTranscode = !0, u.process = t.wrap(u.process), console.log(`🎙️ Voice enhance on (audio is re-encoded)${t.denoised ? " with AI noise reduction" : ""}${h.targetDb === null ? "" : `, loudness gain ${t.gainDb >= 0 ? "+" : ""}${t.gainDb.toFixed(1)} dB`}.`);
+					t.sampleRate && (d.sampleRate && d.sampleRate !== t.sampleRate && console.log(`🧠 AI noise reduction works at ${t.sampleRate} Hz; overriding the ${d.sampleRate} Hz output setting.`), d.sampleRate = t.sampleRate), d.forceTranscode = !0, d.process = t.wrap(d.process), console.log(`🎙️ Voice enhance on (audio is re-encoded)${t.denoised ? " with AI noise reduction" : ""}${g.targetDb === null ? "" : `, loudness gain ${t.gainDb >= 0 ? "+" : ""}${t.gainDb.toFixed(1)} dB`}.`);
 				}
 			}
-			if (s) {
+			if (c) {
 				let e = se.value, t = await La(e, (e) => {
 					it.textContent = `✨ ${e}`;
 				});
-				a.process = vs(t, a.process, c);
-				let n = a.crop?.width ?? yt, r = a.crop?.height ?? bt;
-				a.crop || l !== 90 && l !== 270 || ([n, r] = [r, n]), a.processedWidth = c?.width ?? n * 2, a.processedHeight = c?.height ?? r * 2, console.log(`✨ AI upscale (${t.label}): ${n}x${r} → ${n * 2}x${r * 2}` + (c ? `, then resized to ${c.width}x${c.height}` : ""));
+				a.process = ys(t, a.process, l);
+				let n = a.crop ?? o, r = n?.width ?? yt, i = n?.height ?? bt;
+				n || u !== 90 && u !== 270 || ([r, i] = [i, r]), a.processedWidth = l?.width ?? r * 2, a.processedHeight = l?.height ?? i * 2, console.log(`✨ AI upscale (${t.label}): ${r}x${i} → ${r * 2}x${i * 2}` + (l ? `, then resized to ${l.width}x${l.height}` : ""));
 			}
-			if (Tt = await Xi.init({
+			if (o && (a.process = Po(o, a.process), c || (a.processedWidth = o.width, a.processedHeight = o.height)), Tt = await Xi.init({
 				input: vt,
 				output: i,
 				video: a,
-				audio: u,
-				trim: j.checked ? d : void 0
+				audio: d,
+				trim: j.checked ? f : void 0
 			}), !Tt.isValid) throw console.error("Transcode pipeline validation failed!"), Tt.discardedTracks.forEach((e) => {
 				console.warn(`Track ${e.track.id} discarded. Reason: ${e.reason}`);
 			}), Error("Chosen tracks make for an invalid or unsupported file conversion combination.");
-			let g = f ? d.end - d.start : St;
+			let _ = p ? f.end - f.start : St;
 			Tt.onProgress = (e, n) => {
 				let r = Math.min(100, Math.round(e * 100));
-				at.textContent = `${r}%`, ot.value = r, it.textContent = `🐰 Transcoding active clip frames (${r}%)`, ct.textContent = `Processed Time: ${n.toFixed(1)}s / ${g.toFixed(1)}s`;
+				at.textContent = `${r}%`, ot.value = r, it.textContent = `🐰 Transcoding active clip frames (${r}%)`, ct.textContent = `Processed Time: ${n.toFixed(1)}s / ${_.toFixed(1)}s`;
 				let i = (performance.now() - t) / 1e3;
 				if (n > 0) {
 					let e = n / i;
 					lt.textContent = `Processing speed: ${e.toFixed(2)}x real-time`;
 				}
 			}, console.log("🚀 Launching conversion backend. Please wait..."), await Tt.execute();
-			let _ = r.buffer;
-			if (!_) throw Error("Conversion processed but target buffer remains empty!");
-			let v = e ? "video/mp4" : "video/webm", y = e ? "mp4" : "webm", b = new Blob([_], { type: v }), x = URL.createObjectURL(b);
-			dt.href = x;
-			let S = _t.name.lastIndexOf("."), C = S > 0 ? _t.name.slice(0, S) : _t.name;
-			dt.download = `${C}_web_export.${y}`, ft = {
-				blob: b,
+			let v = r.buffer;
+			if (!v) throw Error("Conversion processed but target buffer remains empty!");
+			let y = e ? "video/mp4" : "video/webm", b = e ? "mp4" : "webm", x = new Blob([v], { type: y }), S = URL.createObjectURL(x);
+			dt.href = S;
+			let C = _t.name.lastIndexOf("."), w = C > 0 ? _t.name.slice(0, C) : _t.name;
+			dt.download = `${w}_web_export.${b}`, ft = {
+				blob: x,
 				name: dt.download
-			}, pt.textContent = `Size: ${ya(b.size)}`, mt.src = x, console.log(`🎉 Transcoding successfully finished! Outfile Size: ${ya(b.size)}.`), ut.style.display = "block", ut.scrollIntoView({ behavior: "smooth" });
+			}, pt.textContent = `Size: ${ya(x.size)}`, mt.src = S, console.log(`🎉 Transcoding successfully finished! Outfile Size: ${ya(x.size)}.`), ut.style.display = "block", ut.scrollIntoView({ behavior: "smooth" });
 		} catch (e) {
 			e.name === "ConversionCanceledError" || e.message?.includes("canceled") ? console.warn("Transcoding canceled by the operator.") : (console.error("Transcoder failure: ", e), alert(`Conversion failure: ${e.message || e}`));
 		} finally {
@@ -12313,7 +12332,7 @@ function Os(e, { themeElement: t }) {
 		let t = e === "edit" ? Ga.wav : Ga[gn.value] || Ga.mp3, n = e === "export" && !ve.checked ? et.getOptions() : null, r = _t.name.lastIndexOf("."), i = `${r > 0 ? _t.name.slice(0, r) : _t.name}_audio`;
 		Et = !1, vn.disabled = yn.disabled = tt.disabled = !0, nt.style.display = "inline-block", rt.style.display = "block", ht.style.display = "none", it.textContent = "🎵 Extracting audio...", at.textContent = "0%", ot.value = 0, ct.textContent = "", lt.textContent = "", bn.textContent = "";
 		try {
-			let r = await Bo({
+			let r = await Vo({
 				input: vt,
 				baseName: i,
 				spec: t,
@@ -12342,7 +12361,7 @@ function Os(e, { themeElement: t }) {
 		}
 	}
 	vn.addEventListener("click", () => void Sn("export")), yn.addEventListener("click", () => void Sn("edit"));
-	let Cn = es(e, {
+	let Cn = ts(e, {
 		getInput: () => vt,
 		getFileName: () => _t?.name ?? null,
 		getSourceDuration: () => St,
@@ -12366,14 +12385,14 @@ function Os(e, { themeElement: t }) {
 	});
 }
 // src/component.ts
-var ks = Yt.replace(/:root\b/g, ":host"), As = "\n:host { display: block; }\n.mb-app {\n  font-family: var(--pico-font-family, system-ui, sans-serif);\n  line-height: var(--pico-line-height, 1.5);\n  color: var(--pico-color);\n  background-color: var(--pico-background-color);\n  -webkit-font-smoothing: antialiased;\n  padding: 0.5rem 1.5rem 2rem;\n}\n", js = class extends HTMLElement {
+var As = Yt.replace(/:root\b/g, ":host"), js = "\n:host { display: block; }\n.mb-app {\n  font-family: var(--pico-font-family, system-ui, sans-serif);\n  line-height: var(--pico-line-height, 1.5);\n  color: var(--pico-color);\n  background-color: var(--pico-background-color);\n  -webkit-font-smoothing: antialiased;\n  padding: 0.5rem 1.5rem 2rem;\n}\n", Ms = class extends HTMLElement {
 	connectedCallback() {
 		if (this.shadowRoot) return;
 		let e = this.attachShadow({ mode: "open" }), t = document.createElement("style");
-		t.textContent = ks + As, e.appendChild(t);
+		t.textContent = As + js, e.appendChild(t);
 		let n = document.createElement("div");
-		n.className = "mb-app", n.setAttribute("data-theme", this.getAttribute("theme") || "dark"), n.innerHTML = Zt, e.appendChild(n), Os(e, { themeElement: n });
+		n.className = "mb-app", n.setAttribute("data-theme", this.getAttribute("theme") || "dark"), n.innerHTML = Zt, e.appendChild(n), ks(e, { themeElement: n });
 	}
 };
-customElements.get("media-converter") || customElements.define("media-converter", js), customElements.get("mediabunny-toolkit") || customElements.define("mediabunny-toolkit", class extends js {});
-export { js as MediaConverter };
+customElements.get("media-converter") || customElements.define("media-converter", Ms), customElements.get("mediabunny-toolkit") || customElements.define("mediabunny-toolkit", class extends Ms {});
+export { Ms as MediaConverter };
