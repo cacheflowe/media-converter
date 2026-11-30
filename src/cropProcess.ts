@@ -24,20 +24,21 @@ export function createCropProcess(crop: CropFrameRect, inner: VideoProcess | und
   const ctx = canvas.getContext("2d")!;
   ctx.imageSmoothingEnabled = false; // crop is a 1:1 copy, so no resampling
 
+  // Full-frame staging canvas. iOS ignores the source rectangle when drawing a
+  // decoded video frame directly (the whole frame lands in the destination), but
+  // honors it when the source is a canvas. So draw the full frame first, then crop.
+  const full = document.createElement("canvas");
+  const fullCtx = full.getContext("2d")!;
+
   return (sample: VideoSample) => {
-    // Source rectangle in display pixels, drawn 1:1 into the output canvas
+    if (full.width !== sample.displayWidth || full.height !== sample.displayHeight) {
+      full.width = sample.displayWidth;
+      full.height = sample.displayHeight;
+    }
+    // sample.draw() applies rotation metadata, so coordinates are in display space
+    sample.draw(fullCtx, 0, 0);
     ctx.clearRect(0, 0, crop.width, crop.height);
-    ctx.drawImage(
-      sample.toCanvasImageSource() as CanvasImageSource,
-      crop.x,
-      crop.y,
-      crop.width,
-      crop.height,
-      0,
-      0,
-      crop.width,
-      crop.height,
-    );
+    ctx.drawImage(full, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
     // VideoSample copies the canvas on construction, so reusing it is safe
     const cropped = new VideoSample(canvas, { timestamp: sample.timestamp, duration: sample.duration });
     return inner ? inner(cropped) : cropped;

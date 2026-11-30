@@ -648,6 +648,29 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
                 `Container declares ${metadataWidth}x${metadataHeight} but frames decode at ${sourceVideoWidth}x${sourceVideoHeight}. Using the decoded size.`,
               );
             }
+            // iOS often won't load <video> data until Play, leaving the player blank.
+            // This frame was decoded with WebCodecs, so use it as the poster and for
+            // the trim preview instead of waiting on the element.
+            try {
+              const scale = Math.min(1, 1280 / Math.max(firstSample.displayWidth, firstSample.displayHeight));
+              const pw = Math.max(1, Math.round(firstSample.displayWidth * scale));
+              const ph = Math.max(1, Math.round(firstSample.displayHeight * scale));
+              const posterCanvas = document.createElement("canvas");
+              posterCanvas.width = pw;
+              posterCanvas.height = ph;
+              firstSample.draw(posterCanvas.getContext("2d")!, 0, 0, pw, ph);
+              if (!posterFrameSet) {
+                posterFrameSet = true;
+                previewVideo.poster = posterCanvas.toDataURL("image/jpeg", 0.85);
+              }
+              const mw = Math.min(640, pw);
+              const mh = Math.round((mw * ph) / pw);
+              trimMobileCanvas.width = mw;
+              trimMobileCanvas.height = mh;
+              trimMobileCanvas.getContext("2d")?.drawImage(posterCanvas, 0, 0, mw, mh);
+            } catch (err) {
+              console.warn("Could not draw the first frame as a poster:", err);
+            }
             firstSample.close();
           }
         } catch (err) {

@@ -10402,13 +10402,15 @@ function Po(e, t) {
 	let n = document.createElement("canvas");
 	n.width = e.width, n.height = e.height;
 	let r = n.getContext("2d");
-	return r.imageSmoothingEnabled = !1, (i) => {
-		r.clearRect(0, 0, e.width, e.height), r.drawImage(i.toCanvasImageSource(), e.x, e.y, e.width, e.height, 0, 0, e.width, e.height);
-		let a = new Gt(n, {
-			timestamp: i.timestamp,
-			duration: i.duration
+	r.imageSmoothingEnabled = !1;
+	let i = document.createElement("canvas"), a = i.getContext("2d");
+	return (o) => {
+		(i.width !== o.displayWidth || i.height !== o.displayHeight) && (i.width = o.displayWidth, i.height = o.displayHeight), o.draw(a, 0, 0), r.clearRect(0, 0, e.width, e.height), r.drawImage(i, e.x, e.y, e.width, e.height, 0, 0, e.width, e.height);
+		let s = new Gt(n, {
+			timestamp: o.timestamp,
+			duration: o.duration
 		});
-		return t ? t(a) : a;
+		return t ? t(s) : s;
 	};
 }
 // src/timelapse.ts
@@ -11822,7 +11824,18 @@ function ks(e, { themeElement: t }) {
 				xt = !1;
 				try {
 					let e = await new ce(i).getSample(await i.getFirstTimestamp());
-					e && ((e.displayWidth !== o || e.displayHeight !== s) && (yt = e.displayWidth, bt = e.displayHeight, xt = !0, console.warn(`Container declares ${o}x${s} but frames decode at ${yt}x${bt}. Using the decoded size.`)), e.close());
+					if (e) {
+						(e.displayWidth !== o || e.displayHeight !== s) && (yt = e.displayWidth, bt = e.displayHeight, xt = !0, console.warn(`Container declares ${o}x${s} but frames decode at ${yt}x${bt}. Using the decoded size.`));
+						try {
+							let t = Math.min(1, 1280 / Math.max(e.displayWidth, e.displayHeight)), n = Math.max(1, Math.round(e.displayWidth * t)), r = Math.max(1, Math.round(e.displayHeight * t)), i = document.createElement("canvas");
+							i.width = n, i.height = r, e.draw(i.getContext("2d"), 0, 0, n, r), v || (v = !0, g.poster = i.toDataURL("image/jpeg", .85));
+							let a = Math.min(640, n), o = Math.round(a * r / n);
+							_.width = a, _.height = o, _.getContext("2d")?.drawImage(i, 0, 0, a, o);
+						} catch (e) {
+							console.warn("Could not draw the first frame as a poster:", e);
+						}
+						e.close();
+					}
 				} catch (e) {
 					console.warn("Could not decode a frame to verify video dimensions:", e);
 				}
