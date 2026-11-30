@@ -153,6 +153,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   const videoBatchWorkspace = root.getElementById("video-batch-workspace") as HTMLElement;
   const previewVideo = root.getElementById("preview-video") as HTMLVideoElement;
   const trimMobileCanvas = root.getElementById("trim-mobile-canvas") as HTMLCanvasElement;
+  // iOS shows a blank box until the main player renders a frame or is played.
+  // The first decoded frame is kept as its poster image, once per loaded file.
+  let posterFrameSet = false;
 
   // Metadata Elements
   const metaName = root.getElementById("meta-name") as HTMLSpanElement;
@@ -583,6 +586,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     // Setup preview URL
     const fileUrl = URL.createObjectURL(file);
     previewVideo.src = fileUrl;
+    posterFrameSet = false;
+    previewVideo.removeAttribute("poster");
 
     // Render original static descriptors
     metaName.textContent = file.name;
@@ -776,7 +781,17 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     if (previewVideo.currentTime === 0) previewVideo.currentTime = 0.001;
     drawTrimMobileFrame();
   });
-  previewVideo.addEventListener("seeked", drawTrimMobileFrame);
+  previewVideo.addEventListener("seeked", () => {
+    drawTrimMobileFrame();
+    if (!posterFrameSet && trimMobileCanvas.width) {
+      posterFrameSet = true;
+      try {
+        previewVideo.poster = trimMobileCanvas.toDataURL("image/jpeg", 0.85);
+      } catch {
+        // Poster is cosmetic; ignore if the canvas can't be exported
+      }
+    }
+  });
   previewVideo.addEventListener("timeupdate", () => {
     if (previewVideo.paused) drawTrimMobileFrame();
   });
