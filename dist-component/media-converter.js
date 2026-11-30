@@ -9539,72 +9539,82 @@ function Ja(e) {
 	return n;
 }
 function Ya(e) {
-	let { media: t, enable: n, controlsGroup: r, startInput: i, endInput: a, startLabel: o, endLabel: s, selectionBar: c, onChange: l } = e, { sectionList: u, addSectionButton: d, totalLabel: f } = e, p = 0, m = !1, h = [{
+	let { media: t, enable: n, controlsGroup: r, startInput: i, endInput: a, startLabel: o, endLabel: s, selectionBar: c, onChange: l } = e, { sectionList: u, addSectionButton: d, totalLabel: f } = e, p = 0, m = !1, h = null, g = 0;
+	function _() {
+		if (h === null) return;
+		let e = h;
+		h = null, m && typeof t.fastSeek == "function" ? t.fastSeek(e) : t.currentTime = e;
+	}
+	function v(e) {
+		g = e, h = e, t.seeking || _();
+	}
+	t.addEventListener("seeked", _);
+	let y = [{
 		start: 0,
 		end: 0
-	}], g = h[0], _ = [], v = c.parentElement, y = () => [...h].sort((e, t) => e.start - t.start);
-	function b() {
-		if (_.forEach((e) => e.remove()), _.length = 0, p) for (let e of h) {
-			if (e === g) continue;
+	}], b = y[0], x = [], S = c.parentElement, C = () => [...y].sort((e, t) => e.start - t.start);
+	function w() {
+		if (x.forEach((e) => e.remove()), x.length = 0, p) for (let e of y) {
+			if (e === b) continue;
 			let t = document.createElement("div");
-			t.className = "trim-ghost", t.style.left = `${e.start / p * 100}%`, t.style.width = `${(e.end - e.start) / p * 100}%`, v.insertBefore(t, c), _.push(t);
+			t.className = "trim-ghost", t.style.left = `${e.start / p * 100}%`, t.style.width = `${(e.end - e.start) / p * 100}%`, S.insertBefore(t, c), x.push(t);
 		}
 	}
-	function x() {
-		if (u && (u.innerHTML = "", y().forEach((e, t) => {
+	function T() {
+		if (u && (u.innerHTML = "", C().forEach((e, t) => {
 			let n = document.createElement("li");
-			n.className = "trim-section-row" + (e === g ? " active" : "");
+			n.className = "trim-section-row" + (e === b ? " active" : "");
 			let r = document.createElement("button");
-			r.type = "button", r.className = "trim-section-pick", r.textContent = `${t + 1}. ${e.start.toFixed(2)}s – ${e.end.toFixed(2)}s (${(e.end - e.start).toFixed(2)}s)`, r.addEventListener("click", () => w(e));
+			r.type = "button", r.className = "trim-section-pick", r.textContent = `${t + 1}. ${e.start.toFixed(2)}s – ${e.end.toFixed(2)}s (${(e.end - e.start).toFixed(2)}s)`, r.addEventListener("click", () => O(e));
 			let i = document.createElement("button");
-			i.type = "button", i.className = "trim-section-remove", i.textContent = "✕", i.title = "Remove section", i.disabled = h.length <= 1, i.addEventListener("click", () => T(e)), n.append(r, i), u.append(n);
+			i.type = "button", i.className = "trim-section-remove", i.textContent = "✕", i.title = "Remove section", i.disabled = y.length <= 1, i.addEventListener("click", () => k(e)), n.append(r, i), u.append(n);
 		}), f)) {
-			let e = Ja(h).reduce((e, t) => e + (t.end - t.start), 0);
+			let e = Ja(y).reduce((e, t) => e + (t.end - t.start), 0);
 			f.textContent = `${e.toFixed(2)}s`;
 		}
 	}
-	function S(e, t) {
-		o.textContent = `${e.toFixed(2)}s`, s.textContent = `${t.toFixed(2)}s`, p && (c.style.left = `${e / p * 100}%`, c.style.width = `${(t - e) / p * 100}%`), g.start = e, g.end = t, b(), x(), l?.();
+	function E(e, t) {
+		o.textContent = `${e.toFixed(2)}s`, s.textContent = `${t.toFixed(2)}s`, p && (c.style.left = `${e / p * 100}%`, c.style.width = `${(t - e) / p * 100}%`), b.start = e, b.end = t, w(), T(), l?.();
 	}
-	function C() {
-		i.value = String(g.start), a.value = String(g.end), S(g.start, g.end);
+	function D() {
+		i.value = String(b.start), a.value = String(b.end), E(b.start, b.end);
 	}
-	function w(e) {
-		g = e, C(), t.pause(), t.currentTime = e.start;
+	function O(e) {
+		b = e, D(), t.pause(), t.currentTime = e.start;
 	}
-	function T(e) {
-		h.length <= 1 || (h = h.filter((t) => t !== e), g === e && (g = y()[0]), C());
+	function k(e) {
+		y.length <= 1 || (y = y.filter((t) => t !== e), b === e && (b = C()[0]), D());
 	}
 	return d?.addEventListener("click", () => {
 		if (!p) return;
 		let e = t.currentTime;
-		for (let t of y()) e >= t.start && e < t.end && (e = t.end);
+		for (let t of C()) e >= t.start && e < t.end && (e = t.end);
 		e > p - qa && (e = 0);
 		let n = Math.min(p, e + Math.max(1, p * .1)), r = {
 			start: e,
 			end: n
 		};
-		h.push(r), w(r);
+		y.push(r), O(r);
 	}), n.addEventListener("change", () => {
 		if (n.checked) {
 			r.style.display = "block", t.pause();
 			let e = parseFloat(i.value);
-			S(e, parseFloat(a.value)), t.currentTime = e;
+			E(e, parseFloat(a.value)), t.currentTime = e;
 		} else r.style.display = "none", l?.();
 	}), i.addEventListener("input", () => {
 		m = !0, t.pause();
 		let e = parseFloat(i.value), n = parseFloat(a.value);
-		e >= n && (e = Math.max(0, n - qa), i.value = String(e)), i.style.zIndex = "3", a.style.zIndex = "2", S(e, n), t.currentTime = e;
+		e >= n && (e = Math.max(0, n - qa), i.value = String(e)), i.style.zIndex = "3", a.style.zIndex = "2", E(e, n), v(e);
 	}), a.addEventListener("input", () => {
 		m = !0, t.pause();
 		let e = parseFloat(i.value), n = parseFloat(a.value);
-		n <= e && (n = Math.min(p, e + qa), a.value = String(n)), i.style.zIndex = "2", a.style.zIndex = "3", S(e, n), t.currentTime = n;
+		n <= e && (n = Math.min(p, e + qa), a.value = String(n)), i.style.zIndex = "2", a.style.zIndex = "3", E(e, n), v(n);
 	}), [i, a].forEach((e) => [
 		"change",
 		"mouseup",
 		"touchend"
-	].forEach((t) => e.addEventListener(t, () => {
-		m = !1;
+	].forEach((n) => e.addEventListener(n, () => {
+		m && (m = !1, h = null, t.currentTime = g);
 	}))), [i, a].forEach((t) => {
 		let n = null;
 		for (let e of ["touchstart", "touchmove"]) t.addEventListener(e, (e) => e.preventDefault(), { passive: !1 });
@@ -9632,27 +9642,27 @@ function Ya(e) {
 		t.addEventListener("pointerup", r), t.addEventListener("pointercancel", r);
 	}), t.addEventListener("timeupdate", () => {
 		if (!n.checked || m) return;
-		let e = Ja(h), r = t.currentTime;
+		let e = Ja(y), r = t.currentTime;
 		if (e.some((e) => r >= e.start && r < e.end)) return;
 		let i = e.find((e) => e.start > r);
 		i && !t.paused ? t.currentTime = i.start : (t.pause(), t.currentTime = e[0].start);
 	}), t.addEventListener("play", () => {
 		if (!n.checked) return;
-		let e = Ja(h), r = t.currentTime;
+		let e = Ja(y), r = t.currentTime;
 		e.some((e) => r >= e.start && r < e.end) || (t.currentTime = (e.find((e) => e.start > r) ?? e[0]).start);
 	}), {
 		setDuration(e) {
-			p = e, i.max = String(e), a.max = String(e), h = [{
+			p = e, i.max = String(e), a.max = String(e), y = [{
 				start: 0,
 				end: e
-			}], g = h[0], C();
+			}], b = y[0], D();
 		},
 		isEnabled: () => n.checked,
 		getRange: () => n.checked ? {
-			start: g.start,
-			end: g.end
+			start: b.start,
+			end: b.end
 		} : null,
-		getRanges: () => n.checked ? Ja(h) : null
+		getRanges: () => n.checked ? Ja(y) : null
 	};
 }
 // src/voiceEnhance.ts

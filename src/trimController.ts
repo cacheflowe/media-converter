@@ -60,6 +60,27 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
   let duration = 0;
   let isDragging = false;
 
+  // Scrubbing: iOS drops or cancels a seek when another arrives before it
+  // finishes, so a fast drag leaves the video frozen. Keep one seek in flight and
+  // always follow it with the latest requested time. While dragging, fastSeek
+  // (nearest keyframe) is far quicker where available; the drag's end does one
+  // exact seek.
+  let pendingScrub: number | null = null;
+  let lastScrub = 0;
+  function flushScrub() {
+    if (pendingScrub === null) return;
+    const t = pendingScrub;
+    pendingScrub = null;
+    if (isDragging && typeof media.fastSeek === "function") media.fastSeek(t);
+    else media.currentTime = t;
+  }
+  function scrubTo(t: number) {
+    lastScrub = t;
+    pendingScrub = t;
+    if (!media.seeking) flushScrub();
+  }
+  media.addEventListener("seeked", flushScrub);
+
   let sections: TrimRange[] = [{ start: 0, end: 0 }];
   let active = sections[0];
   const ghostBars: HTMLElement[] = [];
@@ -187,7 +208,7 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
     startInput.style.zIndex = "3";
     endInput.style.zIndex = "2";
     updateVisuals(startVal, endVal);
-    media.currentTime = startVal;
+    scrubTo(startVal);
   });
 
   endInput.addEventListener("input", () => {
@@ -202,13 +223,17 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
     startInput.style.zIndex = "2";
     endInput.style.zIndex = "3";
     updateVisuals(startVal, endVal);
-    media.currentTime = endVal;
+    scrubTo(endVal);
   });
 
   [startInput, endInput].forEach((el) =>
     ["change", "mouseup", "touchend"].forEach((ev) =>
       el.addEventListener(ev, () => {
+        if (!isDragging) return;
         isDragging = false;
+        // Land exactly on the final handle time (fast seeks only reach keyframes)
+        pendingScrub = null;
+        media.currentTime = lastScrub;
       }),
     ),
   );
