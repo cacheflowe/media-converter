@@ -241,9 +241,12 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
       const normal = duration / width;
       const fine = opts.fineSecondsPerPixel?.() ?? 0.01;
       // 0 = normal speed, 1 = fine speed; Shift forces fine, dragging down ramps to it
+      // Any non-mouse pointer (touch or pen) gets the drag-down ramp
       const dragFineness =
-        e.pointerType === "touch" ? Math.min(1, Math.max(0, (e.clientY - drag.startY) / FINE_DRAG_PX)) : 0;
+        e.pointerType !== "mouse" ? Math.min(1, Math.max(0, (e.clientY - drag.startY) / FINE_DRAG_PX)) : 0;
       const fineness = e.shiftKey ? 1 : dragFineness;
+      // Visible cue on the thumb while fine scrubbing is active
+      el.classList.toggle("is-fine", fineness > 0.5);
       const perPixel = normal + (fine - normal) * fineness;
       drag.value = Math.max(0, Math.min(duration, drag.value + (e.clientX - drag.lastX) * perPixel));
       drag.lastX = e.clientX;
@@ -258,6 +261,7 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
     const endDrag = (e: PointerEvent) => {
       if (!drag || e.pointerId !== drag.pointerId) return;
       drag = null;
+      el.classList.remove("is-fine");
       el.dispatchEvent(new Event("change", { bubbles: true }));
     };
     el.addEventListener("pointerup", endDrag);

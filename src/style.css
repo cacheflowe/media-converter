@@ -1060,6 +1060,15 @@ nav.brand-nav > ul:last-child {
   margin-top: 0;
 }
 
+/* Fine (slow) scrub is active: ring the thumb so the mode is visible */
+.range-slider-wrapper .range-slider-input.is-fine::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(255, 107, 129, 0.45);
+}
+
+.range-slider-wrapper .range-slider-input.is-fine::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgba(255, 107, 129, 0.45);
+}
+
 .range-slider-wrapper .range-slider-input::-webkit-slider-thumb:hover {
   transform: scale(1.22);
 }
