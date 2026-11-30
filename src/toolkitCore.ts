@@ -775,6 +775,24 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   trimMobileVideo.addEventListener("loadeddata", () => {
     trimMobileVideo.currentTime = frameTime(previewVideo.currentTime);
   });
+  // The mini player is inside the trim panel, which is hidden until trimming is
+  // enabled and may sit in a closed <details>. Phones don't load or decode hidden
+  // video, so the frame events fire too early. Re-run the frame paint whenever
+  // the panel is shown.
+  const refreshTrimMobileVideo = () => {
+    if (!trimMobileVideo.src) return;
+    if (trimMobileVideo.readyState < 1) {
+      trimMobileVideo.load(); // loadeddata seeks once data arrives
+      return;
+    }
+    trimMobileVideo.currentTime = frameTime(previewVideo.currentTime);
+  };
+  enableTrim.addEventListener("change", () => {
+    if (enableTrim.checked) refreshTrimMobileVideo();
+  });
+  (root.getElementById("panel-trim") as HTMLDetailsElement).addEventListener("toggle", (e) => {
+    if ((e.currentTarget as HTMLDetailsElement).open) refreshTrimMobileVideo();
+  });
   previewVideo.addEventListener("seeked", syncTrimMobileVideo);
   previewVideo.addEventListener("loadeddata", () => {
     // Paint the main player's first frame without waiting for Play

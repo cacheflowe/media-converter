@@ -11815,10 +11815,10 @@ function Os(e, { themeElement: t }) {
 				} catch (e) {
 					console.warn("Could not compute primary video packet stats for FPS metadata:", e), T.textContent = "Unknown";
 				}
-				Ct = r.length > 0, E.textContent = r.length > 0 ? `${r.length} track(s)` : "Muted / None", console.log(`Video details: ${t}x${n} coded dimensions, display size ${vt}x${yt}, natural rotation: ${a}°`), I.value = String(vt), L.value = String(yt), sn = {
+				Ct = r.length > 0, E.textContent = r.length > 0 ? `${r.length} track(s)` : "Muted / None", console.log(`Video details: ${t}x${n} coded dimensions, display size ${vt}x${yt}, natural rotation: ${a}°`), I.value = String(vt), L.value = String(yt), cn = {
 					w: vt,
 					h: yt
-				}, I.max = String(vt * 2), L.max = String(yt * 2), Ut.setDuration(xt), fn();
+				}, I.max = String(vt * 2), L.max = String(yt * 2), Ut.setDuration(xt), Q();
 			} else console.warn("No video track detected inside this clip! Options might behave differently."), S.textContent = "Audio Only", C.textContent = "-", w.textContent = "-";
 			try {
 				let e = await _t.getMetadataTags(), t = {};
@@ -11828,7 +11828,7 @@ function Os(e, { themeElement: t }) {
 			} catch {
 				D.textContent = "Unabled to parse metadata block tags.";
 			}
-			Pt(), Cn.onVideoLoaded(), se.checked || delete se.dataset.touched, en(), mn();
+			Pt(), wn.onVideoLoaded(), se.checked || delete se.dataset.touched, tn(), hn();
 		} catch (e) {
 			console.error("An error occurred during video analysis profiling: ", e), alert(`Could not process video metadata: ${e.message || e}`);
 		}
@@ -11846,7 +11846,7 @@ function Os(e, { themeElement: t }) {
 		addSectionButton: e.getElementById("trim-add-section"),
 		totalLabel: e.getElementById("trim-total"),
 		fineSecondsPerPixel: () => 1 / (St || 30),
-		onChange: () => mn()
+		onChange: () => hn()
 	}), Wt = (e) => e > 0 ? e : .001, Gt = () => {
 		if (!_.src || _.readyState < 1) return;
 		let e = Wt(g.currentTime);
@@ -11854,6 +11854,14 @@ function Os(e, { themeElement: t }) {
 	};
 	_.addEventListener("loadeddata", () => {
 		_.currentTime = Wt(g.currentTime);
+	});
+	let Kt = () => {
+		_.src && (_.readyState < 1 ? _.load() : _.currentTime = Wt(g.currentTime));
+	};
+	A.addEventListener("change", () => {
+		A.checked && Kt();
+	}), e.getElementById("panel-trim").addEventListener("toggle", (e) => {
+		e.currentTarget.open && Kt();
 	}), g.addEventListener("seeked", Gt), g.addEventListener("loadeddata", () => {
 		g.currentTime === 0 && (g.currentTime = .001), Gt();
 	}), g.addEventListener("timeupdate", () => {
@@ -11871,13 +11879,13 @@ function Os(e, { themeElement: t }) {
 			n.href = ut.href, n.download = t.name, n.click();
 		}));
 	});
-	function Kt() {
+	function qt() {
 		let e = Ve.checked;
 		He.style.display = e ? "block" : "none", K.disabled = e, q.style.opacity = e ? "0.4" : "", he.style.opacity = e ? "0.4" : "";
 	}
 	Ve.addEventListener("change", () => {
-		Kt(), mn();
-	}), Kt(), Ue.addEventListener("input", () => {
+		qt(), hn();
+	}), qt(), Ue.addEventListener("input", () => {
 		let e = parseInt(Ue.value);
 		if (!isNaN(e) && e > 0) {
 			let t = e / 1e6;
@@ -11886,7 +11894,7 @@ function Os(e, { themeElement: t }) {
 	}), ke.addEventListener("change", () => {
 		Ae.style.display = ke.checked ? "block" : "none";
 	});
-	function qt() {
+	function Jt() {
 		if (se.checked) {
 			let e = parseFloat(ue.value);
 			return e > 0 && e !== 1 ? e : null;
@@ -11895,90 +11903,90 @@ function Os(e, { themeElement: t }) {
 		let e = Ie.value === "custom" ? parseFloat(Y.value) : parseFloat(Ie.value);
 		return e > 0 && e !== 1 ? e : null;
 	}
-	function Jt() {
-		if (se.checked) return Qt();
+	function Yt() {
+		if (se.checked) return $t();
 		if (ke.checked) {
 			let e = parseInt(je.value);
 			if (e > 0) return e;
 		}
 		return Math.min(60, Math.round(St) || 30);
 	}
-	function Yt() {
-		Fe.style.display = Pe.checked ? "block" : "none", Le.style.display = Ie.value === "custom" ? "" : "none", Ne.style.display = qt() ? "none" : "";
+	function Xt() {
+		Fe.style.display = Pe.checked ? "block" : "none", Le.style.display = Ie.value === "custom" ? "" : "none", Ne.style.display = Jt() ? "none" : "";
 	}
 	[
 		Pe,
 		Ie,
 		Y
-	].forEach((e) => e.addEventListener(e === Y ? "input" : "change", Yt));
-	function Xt() {
+	].forEach((e) => e.addEventListener(e === Y ? "input" : "change", Xt));
+	function Zt() {
 		return se.checked ? H.value : ze.value;
 	}
-	let Zt = (e) => `${Math.abs(e - Math.round(e)) < .01 ? Math.round(e) : e.toFixed(2)} fps`;
-	function Qt() {
+	let Qt = (e) => `${Math.abs(e - Math.round(e)) < .01 ? Math.round(e) : e.toFixed(2)} fps`;
+	function $t() {
 		return de.value === "source" ? St || 30 : parseInt(de.value);
 	}
-	function $t(e) {
+	function en(e) {
 		let t = St || 30;
-		e === "smooth" ? (ue.value = "1", de.value = t < 50 ? "60" : "120") : (ue.value = "0.5", de.value = "source"), en(), mn();
+		e === "smooth" ? (ue.value = "1", de.value = t < 50 ? "60" : "120") : (ue.value = "0.5", de.value = "source"), tn(), hn();
 	}
-	function en() {
+	function tn() {
 		let e = se.checked && !_e.checked;
-		ce.style.display = se.checked ? "block" : "none", me.style.display = e || _e.checked ? "none" : "", Yt();
+		ce.style.display = se.checked ? "block" : "none", me.style.display = e || _e.checked ? "none" : "", Xt();
 		let t = St || 0;
-		le.textContent = t ? Zt(t) : "unknown (assuming 30 fps)";
+		le.textContent = t ? Qt(t) : "unknown (assuming 30 fps)";
 		let n = parseFloat(ue.value) || 1;
 		V.style.display = n === 1 ? "none" : "";
-		let r = Qt(), i = r / ((t || 30) * n), a = Math.round(i) - 1, o = `${Zt(t || 30)} source → ${n === 1 ? "same speed" : `${n}× speed`} at ${Zt(r)}: `;
+		let r = $t(), i = r / ((t || 30) * n), a = Math.round(i) - 1, o = `${Qt(t || 30)} source → ${n === 1 ? "same speed" : `${n}× speed`} at ${Qt(r)}: `;
 		i <= 1.01 ? (o += "no in-between frames are needed — RIFE won't add anything. Lower the speed or raise the frame rate.", fe.classList.add("warn")) : (o += Math.abs(i - Math.round(i)) < .05 ? `RIFE adds ${a} new frame${a === 1 ? "" : "s"} between each source pair (${Math.round(i)}× frames).` : `RIFE synthesizes ~${(i - 1).toFixed(1)} new frames per source frame (${i.toFixed(2)}× frames).`, fe.classList.remove("warn")), xt && n !== 1 && (o += ` Length ${ba(xt)} → ${ba(xt / n)}.`), fe.textContent = o;
 	}
 	se.addEventListener("change", () => {
-		se.checked && !se.dataset.touched && (se.dataset.touched = "1", $t((St || 30) >= 50 ? "slowmo" : "smooth")), en();
-	}), [ue, de].forEach((e) => e.addEventListener("change", en)), pe.addEventListener("click", () => $t("smooth")), U.addEventListener("click", () => $t("slowmo")), te.addEventListener("change", () => {
+		se.checked && !se.dataset.touched && (se.dataset.touched = "1", en((St || 30) >= 50 ? "slowmo" : "smooth")), tn();
+	}), [ue, de].forEach((e) => e.addEventListener("change", tn)), pe.addEventListener("click", () => en("smooth")), U.addEventListener("click", () => en("slowmo")), te.addEventListener("change", () => {
 		ne.style.display = te.checked ? "block" : "none";
 	});
-	function tn() {
+	function nn() {
 		let e = B.checked ? 2 : 1;
-		return J.checked && X.width && X.height ? {
-			w: X.width * e,
-			h: X.height * e
+		return J.checked && ln.width && ln.height ? {
+			w: ln.width * e,
+			h: ln.height * e
 		} : {
 			w: vt * e,
 			h: yt * e
 		};
 	}
-	async function nn() {
-		if (cn(), mn(), !B.checked) return;
+	async function rn() {
+		if (X(), hn(), !B.checked) return;
 		let e = await Ia();
 		ae.textContent = e === "webgpu" ? "Every frame is upscaled on your GPU, so expect well below real time. Applied after crop and before resize; the model downloads once and is cached." : "⚠️ WebGPU isn't available in this browser, so every frame would be upscaled on the CPU — extremely slow.";
 	}
-	B.addEventListener("change", nn);
-	let rn = (e) => Math.max(2, Math.round(e / 2) * 2);
-	function an(e) {
-		let { w: t, h: n } = tn();
-		return !t || !n ? e : rn(e / (t / n));
-	}
+	B.addEventListener("change", rn);
+	let an = (e) => Math.max(2, Math.round(e / 2) * 2);
 	function on(e) {
-		let { w: t, h: n } = tn();
-		return !t || !n ? e : rn(t / n * e);
+		let { w: t, h: n } = nn();
+		return !t || !n ? e : an(e / (t / n));
 	}
-	let sn = {
+	function sn(e) {
+		let { w: t, h: n } = nn();
+		return !t || !n ? e : an(t / n * e);
+	}
+	let cn = {
 		w: 0,
 		h: 0
 	};
-	function cn() {
-		let e = tn(), t = parseInt(I.value), n = parseInt(L.value);
-		!t || !n || t === sn.w && n === sn.h ? (I.value = String(e.w), L.value = String(e.h)) : R.checked && (L.value = String(an(t))), sn = e;
+	function X() {
+		let e = nn(), t = parseInt(I.value), n = parseInt(L.value);
+		!t || !n || t === cn.w && n === cn.h ? (I.value = String(e.w), L.value = String(e.h)) : R.checked && (L.value = String(on(t))), cn = e;
 	}
 	I.addEventListener("input", () => {
 		if (R.checked && I.value) {
 			let e = parseInt(I.value);
-			e > 0 && (L.value = String(an(e)));
+			e > 0 && (L.value = String(on(e)));
 		}
 	}), L.addEventListener("input", () => {
 		if (R.checked && L.value) {
 			let e = parseInt(L.value);
-			e > 0 && (I.value = String(on(e)));
+			e > 0 && (I.value = String(sn(e)));
 		}
 	}), re.addEventListener("change", () => {
 		let e = re.value;
@@ -11988,45 +11996,45 @@ function Os(e, { themeElement: t }) {
 			I.value = String(t), L.value = String(t), R.checked = !1;
 		} else {
 			let t = parseInt(e);
-			I.value = String(t), L.value = String(an(t)), R.checked = !0;
+			I.value = String(t), L.value = String(on(t)), R.checked = !0;
 		}
 	}), R.addEventListener("change", () => {
 		if (R.checked && I.value) {
 			let e = parseInt(I.value);
-			e > 0 && (L.value = String(an(e)));
+			e > 0 && (L.value = String(on(e)));
 		}
 	});
-	let X = {
+	let ln = {
 		x: 0,
 		y: 0,
 		width: 0,
 		height: 0
-	}, ln = (e) => Math.floor(e / 2) * 2;
-	function un(e) {
+	}, un = (e) => Math.floor(e / 2) * 2;
+	function Z(e) {
 		let t = vt, n = yt, r = Math.max(0, Math.min(Math.round(e.x), Math.max(0, t - 8))), i = Math.max(0, Math.min(Math.round(e.y), Math.max(0, n - 8)));
 		return {
 			x: r,
 			y: i,
-			width: ln(Math.max(8, Math.min(Math.round(e.width), t - r))),
-			height: ln(Math.max(8, Math.min(Math.round(e.height), n - i)))
+			width: un(Math.max(8, Math.min(Math.round(e.width), t - r))),
+			height: un(Math.max(8, Math.min(Math.round(e.height), n - i)))
 		};
 	}
-	let Z = ja({
+	let dn = ja({
 		container: g.parentElement,
 		getSourceSize: () => ({
 			width: vt,
 			height: yt
 		}),
-		getCrop: () => X,
-		setCrop: (e) => dn(e),
+		getCrop: () => ln,
+		setCrop: (e) => fn(e),
 		getLoupeSource: () => g.videoWidth ? g : null,
 		minSize: 8
 	});
-	function dn(e) {
-		X = un(e), be.value = String(X.x), xe.value = String(X.y), Se.value = String(X.width), Ce.value = String(X.height), Z.render(), cn(), mn();
+	function fn(e) {
+		ln = Z(e), be.value = String(ln.x), xe.value = String(ln.y), Se.value = String(ln.width), Ce.value = String(ln.height), dn.render(), X(), hn();
 	}
-	function fn() {
-		dn({
+	function Q() {
+		fn({
 			x: 0,
 			y: 0,
 			width: vt,
@@ -12035,7 +12043,7 @@ function Os(e, { themeElement: t }) {
 	}
 	J.addEventListener("change", () => {
 		let e = J.checked;
-		ye.style.display = e ? "block" : "none", !e || X.width && X.height || fn(), Z.setVisible(e), cn(), mn();
+		ye.style.display = e ? "block" : "none", !e || ln.width && ln.height || Q(), dn.setVisible(e), X(), hn();
 	}), [
 		be,
 		xe,
@@ -12043,16 +12051,16 @@ function Os(e, { themeElement: t }) {
 		Ce
 	].forEach((e) => {
 		e.addEventListener("input", () => {
-			dn({
+			fn({
 				x: parseInt(be.value) || 0,
 				y: parseInt(xe.value) || 0,
 				width: parseInt(Se.value) || 8,
 				height: parseInt(Ce.value) || 8
 			});
 		});
-	}), we.addEventListener("click", () => fn()), Te.addEventListener("click", () => {
+	}), we.addEventListener("click", () => Q()), Te.addEventListener("click", () => {
 		let e = Math.min(vt, yt);
-		dn({
+		fn({
 			x: Math.floor((vt - e) / 2),
 			y: Math.floor((yt - e) / 2),
 			width: e,
@@ -12061,37 +12069,37 @@ function Os(e, { themeElement: t }) {
 	}), W.addEventListener("change", () => {
 		Da(G, W.value);
 	});
-	function Q() {
+	function pn() {
 		let e = parseInt(K.value);
 		q.textContent = Sa[e] || "Medium", he && (he.textContent = wa[e] || ""), ge.textContent = Ca[e] || "";
 	}
-	K.addEventListener("input", Q), Q();
-	let pn = e.getElementById("size-estimate");
-	function mn() {
-		if (!pn) return;
+	K.addEventListener("input", pn), pn();
+	let mn = e.getElementById("size-estimate");
+	function hn() {
+		if (!mn) return;
 		if (_e.checked) {
-			pn.textContent = "≈ source size (stream copy, no re-encode)";
+			mn.textContent = "≈ source size (stream copy, no re-encode)";
 			return;
 		}
 		if (!xt) {
-			pn.textContent = "—";
+			mn.textContent = "—";
 			return;
 		}
 		let e = xt, t = Ut.getRanges();
 		t && (e = t.reduce((e, t) => e + (t.end - t.start), 0));
 		let n = vt, r = yt;
-		if (J.checked && X.width && X.height && (n = X.width, r = X.height), B.checked && (n *= 2, r *= 2), te.checked) {
+		if (J.checked && ln.width && ln.height && (n = ln.width, r = ln.height), B.checked && (n *= 2, r *= 2), te.checked) {
 			let e = parseInt(I.value), t = parseInt(L.value);
 			e > 0 && (n = e), t > 0 && (r = t);
 		}
 		let i = St || 30;
-		if (se.checked) i = Qt();
+		if (se.checked) i = $t();
 		else if (ke.checked) {
 			let e = parseInt(je.value);
 			e > 0 && (i = e);
 		}
-		let a = qt();
-		a && (e /= a, i = Jt()), Be.textContent = ba(e) + (a ? ` at ${a}×` : "");
+		let a = Jt();
+		a && (e /= a, i = Yt()), Be.textContent = ba(e) + (a ? ` at ${a}×` : "");
 		let o;
 		if (Ve.checked) o = parseInt(Ue.value) || 0;
 		else {
@@ -12101,16 +12109,16 @@ function Os(e, { themeElement: t }) {
 		let s = 0;
 		Ke.checked ? s = parseInt(Xe.value) || 0 : Ge.checked && Ct && (s = 128e3);
 		let c = (o + s) * e / 8;
-		pn.textContent = "≈ " + ya(c);
+		mn.textContent = "≈ " + ya(c);
 	}
-	k.addEventListener("input", mn), k.addEventListener("change", mn);
-	function hn() {
+	k.addEventListener("input", hn), k.addEventListener("change", hn);
+	function gn() {
 		let e = _e.checked;
 		ve.forEach((t) => {
 			t && (t.style.display = e ? "none" : "");
-		}), Ee && (Ee.style.display = e ? "none" : ""), $e.panel && ($e.panel.style.display = e ? "none" : ""), e && Ke.checked && (Ge.checked = !0, Je.style.display = "none"), en();
+		}), Ee && (Ee.style.display = e ? "none" : ""), $e.panel && ($e.panel.style.display = e ? "none" : ""), e && Ke.checked && (Ge.checked = !0, Je.style.display = "none"), tn();
 	}
-	_e.addEventListener("change", hn), hn(), Ge.addEventListener("change", () => Je.style.display = "none"), qe.addEventListener("change", () => Je.style.display = "none"), Ke.addEventListener("change", () => Je.style.display = "block"), k.addEventListener("submit", async (e) => {
+	_e.addEventListener("change", gn), gn(), Ge.addEventListener("change", () => Je.style.display = "none"), qe.addEventListener("change", () => Je.style.display = "none"), Ke.addEventListener("change", () => Je.style.display = "block"), k.addEventListener("submit", async (e) => {
 		if (e.preventDefault(), !gt || !_t) {
 			alert("Please load a source media file before executing transcription.");
 			return;
@@ -12132,31 +12140,31 @@ function Os(e, { themeElement: t }) {
 					a.bitrate = xa[e] || st, console.log(`Using video quality preset level: ${e} (${Sa[e] || "Medium"})`);
 				}
 				if (J.checked ? (a.crop = {
-					left: X.x,
-					top: X.y,
-					width: X.width,
-					height: X.height
-				}, console.log(`Cropping frame to ${X.width}x${X.height} at (${X.x}, ${X.y}).`)) : !te.checked && (bt || vt % 2 || yt % 2) && (a.crop = {
+					left: ln.x,
+					top: ln.y,
+					width: ln.width,
+					height: ln.height
+				}, console.log(`Cropping frame to ${ln.width}x${ln.height} at (${ln.x}, ${ln.y}).`)) : !te.checked && (bt || vt % 2 || yt % 2) && (a.crop = {
 					left: 0,
 					top: 0,
-					width: ln(vt),
-					height: ln(yt)
+					width: un(vt),
+					height: un(yt)
 				}, console.log(`Pinning output to ${a.crop.width}x${a.crop.height} (decoded ${vt}x${yt}).`)), te.checked && s) {
 					let e = parseInt(I.value), t = parseInt(L.value);
 					(e > 0 || t > 0) && (c = {
-						width: rn(e > 0 ? e : on(t)),
-						height: rn(t > 0 ? t : an(e)),
+						width: an(e > 0 ? e : sn(t)),
+						height: an(t > 0 ? t : on(e)),
 						fit: z.value
 					}, console.log(`Resizing upscaled frames to ${c.width}x${c.height} (${c.fit})`));
-				} else te.checked && (I.value && (a.width = rn(parseInt(I.value))), L.value && (a.height = rn(parseInt(L.value))), a.fit = z.value, console.log(`Setting resize dimensions: ${a.width}x${a.height} (${a.fit})`));
-				let e = qt();
+				} else te.checked && (I.value && (a.width = an(parseInt(I.value))), L.value && (a.height = an(parseInt(L.value))), a.fit = z.value, console.log(`Setting resize dimensions: ${a.width}x${a.height} (${a.fit})`));
+				let e = Jt();
 				if (se.checked) {
-					let t = Qt(), n = await Ss((e) => {
+					let t = $t(), n = await Ss((e) => {
 						rt.textContent = `✨ ${e}`;
 					});
-					a.process = Cs(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${Zt(St || 30)} source → ${e ?? 1}× speed at ${Zt(t)}.`);
+					a.process = Cs(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${Qt(St || 30)} source → ${e ?? 1}× speed at ${Qt(t)}.`);
 				} else if (e) {
-					let t = Jt(), n = Re.value;
+					let t = Yt(), n = Re.value;
 					a.process = Po(e, t, n), console.log(`Time-lapse: ${e}× speed at ${t} FPS (${n} frames).`);
 				} else if (ke.checked) {
 					let e = parseInt(je.value);
@@ -12194,7 +12202,7 @@ function Os(e, { themeElement: t }) {
 			l !== 0 && (a.rotate = l, a.forceTranscode = !0, console.log(`Applying manual rotation adjustment: ${l}° CW.`)), a.allowRotationMetadata = Oe.checked;
 			let u = {};
 			if (qe.checked) console.log("🔇 Mutex setting: Stripping entire audio stream from output."), u.discard = !0;
-			else if (!o && qt() && Xt() === "remove") console.log("🔇 Speed change is on with audio set to Remove: dropping the audio track."), u.discard = !0;
+			else if (!o && Jt() && Zt() === "remove") console.log("🔇 Speed change is on with audio set to Remove: dropping the audio track."), u.discard = !0;
 			else if (Ge.checked) console.log("⚡ Audio block: Direct pass-through copy selected."), u.forceTranscode = !1;
 			else if (Ke.checked) {
 				u.forceTranscode = !0, u.codec = Ye.value, u.bitrate = parseInt(Xe.value);
@@ -12212,9 +12220,9 @@ function Os(e, { themeElement: t }) {
 					return r === null ? null : (n.setTimestamp(r), t ? t(n) : n);
 				}, u.discard || (u.process = zo(e), Ge.checked && console.log("Audio will be re-encoded to join sections."));
 			}
-			let m = o ? null : qt();
+			let m = o ? null : Jt();
 			if (m && !u.discard) {
-				let e = Xt(), t = Lo(m, e), n = u.process;
+				let e = Zt(), t = Lo(m, e), n = u.process;
 				u.process = async (e) => {
 					if (!n) return t(e);
 					let r = await n(e);
@@ -12286,9 +12294,9 @@ function Os(e, { themeElement: t }) {
 	}), tt.addEventListener("click", async () => {
 		Tt = !0, wt && (console.log("Requesting cancellation of active codec processors..."), await wt.cancel());
 	});
-	let gn = e.getElementById("extract-format"), _n = e.getElementById("extract-bitrate"), vn = e.getElementById("extract-export-btn"), yn = e.getElementById("extract-edit-btn"), bn = e.getElementById("extract-status"), xn = null, $ = () => _n.disabled = !!Ga[gn.value]?.lossless;
-	gn.addEventListener("change", $), Ka(gn).then($);
-	async function Sn(e) {
+	let _n = e.getElementById("extract-format"), vn = e.getElementById("extract-bitrate"), yn = e.getElementById("extract-export-btn"), bn = e.getElementById("extract-edit-btn"), xn = e.getElementById("extract-status"), $ = null, Sn = () => vn.disabled = !!Ga[_n.value]?.lossless;
+	_n.addEventListener("change", Sn), Ka(_n).then(Sn);
+	async function Cn(e) {
 		if (!gt || !_t) {
 			alert("Please load a video first.");
 			return;
@@ -12297,14 +12305,14 @@ function Os(e, { themeElement: t }) {
 			alert("This video has no audio track.");
 			return;
 		}
-		let t = e === "edit" ? Ga.wav : Ga[gn.value] || Ga.mp3, n = e === "export" && !_e.checked ? $e.getOptions() : null, r = gt.name.lastIndexOf("."), i = `${r > 0 ? gt.name.slice(0, r) : gt.name}_audio`;
-		Tt = !1, vn.disabled = yn.disabled = et.disabled = !0, tt.style.display = "inline-block", nt.style.display = "block", mt.style.display = "none", rt.textContent = "🎵 Extracting audio...", it.textContent = "0%", at.value = 0, ot.textContent = "", ct.textContent = "", bn.textContent = "";
+		let t = e === "edit" ? Ga.wav : Ga[_n.value] || Ga.mp3, n = e === "export" && !_e.checked ? $e.getOptions() : null, r = gt.name.lastIndexOf("."), i = `${r > 0 ? gt.name.slice(0, r) : gt.name}_audio`;
+		Tt = !1, yn.disabled = bn.disabled = et.disabled = !0, tt.style.display = "inline-block", nt.style.display = "block", mt.style.display = "none", rt.textContent = "🎵 Extracting audio...", it.textContent = "0%", at.value = 0, ot.textContent = "", ct.textContent = "", xn.textContent = "";
 		try {
 			let r = await Bo({
 				input: _t,
 				baseName: i,
 				spec: t,
-				bitrate: parseInt(_n.value) || 192e3,
+				bitrate: parseInt(vn.value) || 192e3,
 				ranges: Ut.getRanges(),
 				enhance: n,
 				onStatus: (e) => rt.textContent = e,
@@ -12319,37 +12327,37 @@ function Os(e, { themeElement: t }) {
 				await Vt(r);
 				return;
 			}
-			xn && URL.revokeObjectURL(xn), xn = URL.createObjectURL(r);
+			$ && URL.revokeObjectURL($), $ = URL.createObjectURL(r);
 			let a = document.createElement("a");
-			a.href = xn, a.download = r.name, a.textContent = "Download again", bn.replaceChildren(`Saved ${r.name} (${ya(r.size)}). `, a), a.click();
+			a.href = $, a.download = r.name, a.textContent = "Download again", xn.replaceChildren(`Saved ${r.name} (${ya(r.size)}). `, a), a.click();
 		} catch (e) {
 			e.name === "ConversionCanceledError" || e.message?.includes("canceled") ? console.warn("Audio extraction canceled.") : (console.error("Audio extraction failed: ", e), alert(`Audio extraction failed: ${e.message || e}`));
 		} finally {
-			vn.disabled = yn.disabled = et.disabled = !1, tt.style.display = "none", nt.style.display = "none", lt.style.display === "none" && (mt.style.display = ""), wt = null;
+			yn.disabled = bn.disabled = et.disabled = !1, tt.style.display = "none", nt.style.display = "none", lt.style.display === "none" && (mt.style.display = ""), wt = null;
 		}
 	}
-	vn.addEventListener("click", () => void Sn("export")), yn.addEventListener("click", () => void Sn("edit"));
-	let Cn = es(e, {
+	yn.addEventListener("click", () => void Cn("export")), bn.addEventListener("click", () => void Cn("edit"));
+	let wn = es(e, {
 		getInput: () => _t,
 		getFileName: () => gt?.name ?? null,
 		getSourceDuration: () => xt,
-		getRegion: () => !_t || !vt ? null : J.checked && X.width && X.height ? { ...X } : {
+		getRegion: () => !_t || !vt ? null : J.checked && ln.width && ln.height ? { ...ln } : {
 			x: 0,
 			y: 0,
 			width: vt,
 			height: yt
 		},
 		getRanges: () => Ut.getRanges(),
-		getSpeed: () => qt()
-	}), wn = e.getElementById("home-link");
-	function Tn() {
-		Cn.dispose(), wt && wt.cancel(), Et?.setActive(!1), Dt?.setActive(!1), Et?.dispose(), Dt?.dispose(), Ot?.dispose(), kt?.dispose(), _t &&= (_t.dispose(), null), gt = null, g.pause(), g.src && URL.revokeObjectURL(g.src), g.removeAttribute("src"), _.pause(), _.removeAttribute("src"), pt.src && URL.revokeObjectURL(pt.src), pt.removeAttribute("src"), lt.style.display = "none", ht.style.display = "none", l.value = "", u.style.display = "none", t.scrollIntoView({
+		getSpeed: () => Jt()
+	}), Tn = e.getElementById("home-link");
+	function En() {
+		wn.dispose(), wt && wt.cancel(), Et?.setActive(!1), Dt?.setActive(!1), Et?.dispose(), Dt?.dispose(), Ot?.dispose(), kt?.dispose(), _t &&= (_t.dispose(), null), gt = null, g.pause(), g.src && URL.revokeObjectURL(g.src), g.removeAttribute("src"), _.pause(), _.removeAttribute("src"), pt.src && URL.revokeObjectURL(pt.src), pt.removeAttribute("src"), lt.style.display = "none", ht.style.display = "none", l.value = "", u.style.display = "none", t.scrollIntoView({
 			behavior: "smooth",
 			block: "start"
 		});
 	}
-	wn.addEventListener("click", (e) => {
-		e.preventDefault(), Tn();
+	Tn.addEventListener("click", (e) => {
+		e.preventDefault(), En();
 	});
 }
 // src/component.ts
