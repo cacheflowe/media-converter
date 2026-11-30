@@ -759,14 +759,26 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   // Keep the phone-only mini player on the same frame as the main player. It
   // follows seeks (handle drags, playback resets) and, while paused, the timeline.
+  // Mobile browsers only paint a paused video once it has decoded a frame, which
+  // happens after a seek. A time of exactly 0 can be a no-op, so use a tiny
+  // offset to force the first frame to decode.
+  const frameTime = (t: number) => (t > 0 ? t : 0.001);
   const syncTrimMobileVideo = () => {
-    if (!trimMobileVideo.src || !Number.isFinite(previewVideo.currentTime)) return;
-    if (Math.abs(trimMobileVideo.currentTime - previewVideo.currentTime) > 0.03) {
-      trimMobileVideo.currentTime = previewVideo.currentTime;
+    if (!trimMobileVideo.src || trimMobileVideo.readyState < 1) return;
+    const target = frameTime(previewVideo.currentTime);
+    if (Math.abs(trimMobileVideo.currentTime - target) > 0.03) {
+      trimMobileVideo.currentTime = target;
     }
   };
+  trimMobileVideo.addEventListener("loadedmetadata", () => {
+    trimMobileVideo.currentTime = frameTime(previewVideo.currentTime);
+  });
   previewVideo.addEventListener("seeked", syncTrimMobileVideo);
-  previewVideo.addEventListener("loadedmetadata", syncTrimMobileVideo);
+  previewVideo.addEventListener("loadedmetadata", () => {
+    // Paint the main player's first frame without waiting for Play
+    if (previewVideo.currentTime === 0) previewVideo.currentTime = 0.001;
+    syncTrimMobileVideo();
+  });
   previewVideo.addEventListener("timeupdate", () => {
     if (previewVideo.paused) syncTrimMobileVideo();
   });
