@@ -154,9 +154,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   const videoBatchWorkspace = root.getElementById("video-batch-workspace") as HTMLElement;
   const previewVideo = root.getElementById("preview-video") as HTMLVideoElement;
   const trimMobileCanvas = root.getElementById("trim-mobile-canvas") as HTMLCanvasElement;
-  // iOS shows a blank box until the main player renders a frame or is played.
-  // The first decoded frame is kept as its poster image, once per loaded file.
-  let posterFrameSet = false;
 
   // Metadata Elements
   const metaName = root.getElementById("meta-name") as HTMLSpanElement;
@@ -587,7 +584,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     // Setup preview URL
     const fileUrl = URL.createObjectURL(file);
     previewVideo.src = fileUrl;
-    posterFrameSet = false;
     previewVideo.removeAttribute("poster");
 
     // Render original static descriptors
@@ -659,10 +655,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
               posterCanvas.width = pw;
               posterCanvas.height = ph;
               firstSample.draw(posterCanvas.getContext("2d")!, 0, 0, pw, ph);
-              if (!posterFrameSet) {
-                posterFrameSet = true;
-                previewVideo.poster = posterCanvas.toDataURL("image/jpeg", 0.85);
-              }
+              previewVideo.poster = posterCanvas.toDataURL("image/jpeg", 0.85);
               const mw = Math.min(640, pw);
               const mh = Math.round((mw * ph) / pw);
               trimMobileCanvas.width = mw;
@@ -799,23 +792,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     }
     trimMobileCanvas.getContext("2d")?.drawImage(previewVideo, 0, 0, w, h);
   };
-  // A paused video only has a frame to draw after it decodes one, which happens
-  // after a seek. Time 0 can be a no-op, so nudge the first frame off zero.
-  previewVideo.addEventListener("loadeddata", () => {
-    if (previewVideo.currentTime === 0) previewVideo.currentTime = 0.001;
-    drawTrimMobileFrame();
-  });
-  previewVideo.addEventListener("seeked", () => {
-    drawTrimMobileFrame();
-    if (!posterFrameSet && trimMobileCanvas.width) {
-      posterFrameSet = true;
-      try {
-        previewVideo.poster = trimMobileCanvas.toDataURL("image/jpeg", 0.85);
-      } catch {
-        // Poster is cosmetic; ignore if the canvas can't be exported
-      }
-    }
-  });
+  // The first frame comes from the WebCodecs decode in the metadata step; the
+  // copy then follows the main player's seeks.
+  previewVideo.addEventListener("seeked", drawTrimMobileFrame);
   previewVideo.addEventListener("timeupdate", () => {
     if (previewVideo.paused) drawTrimMobileFrame();
   });

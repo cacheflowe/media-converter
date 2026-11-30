@@ -226,6 +226,13 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
   [startInput, endInput].forEach((el) => {
     let drag: { pointerId: number; lastX: number; startY: number; value: number } | null = null;
 
+    // iOS runs the native range-thumb drag from touch events, which pointerdown's
+    // preventDefault doesn't stop; it would keep snapping the value to the finger
+    // and cancel the slowed-down movement. Block it so only our drag math applies.
+    for (const type of ["touchstart", "touchmove"] as const) {
+      el.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+    }
+
     el.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
       e.preventDefault(); // suppress the native thumb drag
