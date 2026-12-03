@@ -248,6 +248,17 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
   // Reaching FINE_DRAG_PX gives the same one-frame-per-pixel rate as Shift.
   const FINE_DRAG_PX = 120;
 
+  /** Seconds per pixel for a drag across `width` px: Shift or dragging down slows it to fine control. */
+  function dragRate(e: PointerEvent, startY: number, width: number) {
+    const normal = duration / width;
+    const fine = opts.fineSecondsPerPixel?.() ?? 0.01;
+    // 0 = normal speed, 1 = fine speed; Shift forces fine, dragging down ramps to it
+    // Any non-mouse pointer (touch or pen) gets the drag-down ramp
+    const dragFineness = e.pointerType !== "mouse" ? Math.min(1, Math.max(0, (e.clientY - startY) / FINE_DRAG_PX)) : 0;
+    const fineness = e.shiftKey ? 1 : dragFineness;
+    return { perPixel: normal + (fine - normal) * fineness, isFine: fineness > 0.5 };
+  }
+
   [startInput, endInput].forEach((el) => {
     let drag: { pointerId: number; lastX: number; startY: number; value: number } | null = null;
 
@@ -270,16 +281,9 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
       if (!drag || e.pointerId !== drag.pointerId) return;
       const width = el.getBoundingClientRect().width;
       if (!width || !duration) return;
-      const normal = duration / width;
-      const fine = opts.fineSecondsPerPixel?.() ?? 0.01;
-      // 0 = normal speed, 1 = fine speed; Shift forces fine, dragging down ramps to it
-      // Any non-mouse pointer (touch or pen) gets the drag-down ramp
-      const dragFineness =
-        e.pointerType !== "mouse" ? Math.min(1, Math.max(0, (e.clientY - drag.startY) / FINE_DRAG_PX)) : 0;
-      const fineness = e.shiftKey ? 1 : dragFineness;
+      const { perPixel, isFine } = dragRate(e, drag.startY, width);
       // Visible cue on the thumb while fine scrubbing is active
-      el.classList.toggle("is-fine", fineness > 0.5);
-      const perPixel = normal + (fine - normal) * fineness;
+      el.classList.toggle("is-fine", isFine);
       drag.value = Math.max(0, Math.min(duration, drag.value + (e.clientX - drag.lastX) * perPixel));
       drag.lastX = e.clientX;
       el.value = String(drag.value);
@@ -300,15 +304,128 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
     el.addEventListener("pointercancel", endDrag);
   });
 
+  // --- Playhead + scrubbing from the trim bar ---
+  // A marker on the bar follows the player. Pressing the bar anywhere but a
+  // handle scrubs the player (the handles stay put), with the same fine control
+  // as the handles, so the frames around a cut are easy to reach.
+  const wrapper = visualizer.parentElement!;
+  const playhead = document.createElement("div");
+  playhead.className = "trim-playhead";
+  wrapper.append(playhead);
+
+  const playheadLabel = document.createElement("span");
+  playheadLabel.className = "time-val";
+  playheadLabel.title = "Player position";
+  const button = (text: string, title: string, onClick: () => void) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "secondary outline";
+    b.textContent = text;
+    b.title = title;
+    b.addEventListener("click", onClick);
+    return b;
+  };
+  const stepBy = (dir: number) => {
+    if (!duration) return;
+    media.pause();
+    const t = Math.max(0, Math.min(duration, media.currentTime + dir * (opts.fineSecondsPerPixel?.() ?? 0.01)));
+    media.currentTime = t;
+    renderPlayhead(t);
+  };
+  const scrubBar = document.createElement("div");
+  scrubBar.className = "trim-scrub-bar";
+  scrubBar.append(
+    button("⇤ Start here", "Move this section's start to the player position", () => setEdgeAtPlayhead("start")),
+    button("◀", "Back one frame", () => stepBy(-1)),
+    playheadLabel,
+    button("▶", "Forward one frame", () => stepBy(1)),
+    button("End here ⇥", "Move this section's end to the player position", () => setEdgeAtPlayhead("end")),
+  );
+  wrapper.after(scrubBar);
+
+  function setEdgeAtPlayhead(edge: "start" | "end") {
+    if (!duration) return;
+    media.pause();
+    const t = media.currentTime;
+    let { start, end } = active;
+    if (edge === "start") start = Math.max(0, Math.min(t, end - MIN_LEN));
+    else end = Math.min(duration, Math.max(t, start + MIN_LEN));
+    startInput.value = String(start);
+    endInput.value = String(end);
+    updateVisuals(start, end);
+  }
+
+  let scrubDrag: { pointerId: number; lastX: number; startY: number; value: number } | null = null;
+
+  function renderPlayhead(t = media.currentTime) {
+    playheadLabel.textContent = `${t.toFixed(2)}s`;
+    if (duration) playhead.style.left = `${Math.max(0, Math.min(1, t / duration)) * 100}%`;
+  }
+  // Smooth marker during playback; events cover seeks and pauses
+  let raf = 0;
+  const tick = () => {
+    if (!scrubDrag) renderPlayhead();
+    raf = media.paused ? 0 : requestAnimationFrame(tick);
+  };
+  media.addEventListener("play", () => {
+    if (!raf) raf = requestAnimationFrame(tick);
+  });
+  for (const ev of ["seeking", "seeked", "timeupdate", "pause", "loadedmetadata"]) {
+    media.addEventListener(ev, () => {
+      if (!scrubDrag) renderPlayhead();
+    });
+  }
+
+  wrapper.addEventListener("pointerdown", (e) => {
+    // The inputs only take pointer events on their thumbs, so those are handle grabs
+    if (e.button !== 0 || !duration || e.target instanceof HTMLInputElement) return;
+    e.preventDefault();
+    wrapper.setPointerCapture(e.pointerId);
+    const rect = wrapper.getBoundingClientRect();
+    const t = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * duration;
+    scrubDrag = { pointerId: e.pointerId, lastX: e.clientX, startY: e.clientY, value: t };
+    isDragging = true;
+    media.pause();
+    wrapper.classList.add("is-scrubbing");
+    renderPlayhead(t);
+    scrubTo(t);
+  });
+
+  wrapper.addEventListener("pointermove", (e) => {
+    if (!scrubDrag || e.pointerId !== scrubDrag.pointerId) return;
+    const width = wrapper.getBoundingClientRect().width;
+    if (!width) return;
+    const { perPixel, isFine } = dragRate(e, scrubDrag.startY, width);
+    wrapper.classList.toggle("is-fine", isFine);
+    scrubDrag.value = Math.max(0, Math.min(duration, scrubDrag.value + (e.clientX - scrubDrag.lastX) * perPixel));
+    scrubDrag.lastX = e.clientX;
+    renderPlayhead(scrubDrag.value);
+    scrubTo(scrubDrag.value);
+  });
+
+  const endScrub = (e: PointerEvent) => {
+    if (!scrubDrag || e.pointerId !== scrubDrag.pointerId) return;
+    scrubDrag = null;
+    isDragging = false;
+    wrapper.classList.remove("is-scrubbing", "is-fine");
+    // Land exactly on the final time (fast seeks only reach keyframes)
+    pendingScrub = null;
+    media.currentTime = lastScrub;
+  };
+  wrapper.addEventListener("pointerup", endScrub);
+  wrapper.addEventListener("pointercancel", endScrub);
+
   // Playback previews the edit: play each section in order, skipping the gaps,
   // then stop back at the first section.
+  // Only while playing: when paused the playhead may sit anywhere, so the frames
+  // just outside a section can be scrubbed to (with the player's own controls too).
   media.addEventListener("timeupdate", () => {
-    if (!enable.checked || isDragging) return;
+    if (!enable.checked || isDragging || media.paused) return;
     const ranges = mergeRanges(sections);
     const t = media.currentTime;
     if (ranges.some((r) => t >= r.start && t < r.end)) return;
     const next = ranges.find((r) => r.start > t);
-    if (next && !media.paused) {
+    if (next) {
       media.currentTime = next.start;
     } else {
       media.pause();
@@ -333,6 +450,7 @@ export function createTrimController(opts: TrimControllerOptions): TrimControlle
       sections = [{ start: 0, end: d }];
       active = sections[0];
       syncInputs();
+      renderPlayhead();
     },
     isEnabled: () => enable.checked,
     getRange: () => (enable.checked ? { start: active.start, end: active.end } : null),

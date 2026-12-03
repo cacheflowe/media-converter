@@ -23,13 +23,36 @@ export function createSectionMapper(ranges: TimeRange[]) {
   };
 }
 
-/** Audio is kept per sample (a few ms of granularity), judged by its midpoint. */
-export function createSectionAudioProcess(mapTime: (t: number) => number | null) {
-  return (sample: AudioSample): AudioSample | null => {
-    const t = mapTime(sample.timestamp + sample.duration / 2);
-    if (t === null) return null;
-    const out = sample.clone();
-    out.setTimestamp(Math.max(0, t - sample.duration / 2));
-    return out;
+/**
+ * Cuts each audio chunk at the section boundaries, frame-accurately, and moves
+ * the kept pieces to their place in the joined output. Chunks can be long (the
+ * resampler that runs before `process` hands over 5-second blocks), so a chunk
+ * may straddle a gap and yield more than one piece. Every returned sample is a
+ * new one the caller owns.
+ */
+export function createSectionAudioProcess(ranges: TimeRange[]) {
+  const base = ranges[0].start;
+  const sections: { start: number; end: number; offset: number }[] = [];
+  let acc = 0;
+  for (const r of ranges) {
+    sections.push({ start: r.start - base, end: r.end - base, offset: acc });
+    acc += r.end - r.start;
+  }
+
+  return (sample: AudioSample): AudioSample | AudioSample[] | null => {
+    const rate = sample.sampleRate;
+    const frames = sample.numberOfFrames;
+    const t0 = sample.timestamp;
+    const pieces: AudioSample[] = [];
+    for (const s of sections) {
+      const from = Math.max(0, Math.min(frames, Math.round((s.start - t0) * rate)));
+      const to = Math.max(0, Math.min(frames, Math.round((s.end - t0) * rate)));
+      if (to <= from) continue;
+      const piece = from === 0 && to === frames ? sample.clone() : sample.trim(from, to);
+      piece.setTimestamp(Math.max(0, s.offset + t0 + from / rate - s.start));
+      pieces.push(piece);
+    }
+    if (!pieces.length) return null;
+    return pieces.length === 1 ? pieces[0] : pieces;
   };
 }

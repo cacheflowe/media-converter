@@ -307,7 +307,10 @@ export async function prepareDenoisedAudio(
 ): Promise<DenoisedAudio | null> {
   onProgress("Decoding audio…");
   const sink = new AudioSampleSink(track);
-  const chunks: Float32Array[] = [];
+  // Each chunk is placed by its timestamp, not just appended: recordings often
+  // have small gaps between audio chunks, which the conversion keeps (as silence),
+  // so the denoised audio must keep them too or it drifts out of sync.
+  const chunks: { pos: number; data: Float32Array }[] = [];
   let total = 0;
   let sourceRate = DENOISER_SAMPLE_RATE;
   let firstTimestamp: number | null = null;
@@ -323,7 +326,9 @@ export async function prepareDenoisedAudio(
     if (span && sample.timestamp < span.start) startFrame = Math.round((span.start - sample.timestamp) * sample.sampleRate);
     if (span && sample.timestamp + sample.duration > span.end) endFrame = Math.round((span.end - sample.timestamp) * sample.sampleRate);
     if (startFrame < endFrame) {
-      firstTimestamp ??= Math.max(sample.timestamp, span?.start ?? 0);
+      const chunkTime = sample.timestamp + startFrame / sample.sampleRate;
+      firstTimestamp ??= chunkTime;
+      const pos = Math.max(0, Math.round((chunkTime - firstTimestamp) * sample.sampleRate));
       const frames = endFrame - startFrame;
       const mono = new Float32Array(frames);
       const plane = new Float32Array(sample.numberOfFrames);
@@ -331,19 +336,15 @@ export async function prepareDenoisedAudio(
         sample.copyTo(plane, { planeIndex: c, format: "f32-planar" });
         for (let i = 0; i < frames; i++) mono[i] += plane[startFrame + i] / sample.numberOfChannels;
       }
-      chunks.push(mono);
-      total += frames;
+      chunks.push({ pos, data: mono });
+      total = Math.max(total, pos + frames);
     }
     sample.close();
   }
   if (!total) return null;
 
   const raw = new Float32Array(total);
-  let offset = 0;
-  for (const c of chunks) {
-    raw.set(c, offset);
-    offset += c.length;
-  }
+  for (const c of chunks) raw.set(c.data, c.pos);
   chunks.length = 0;
 
   const pcm44 = await resampleMono(raw, sourceRate, DENOISER_SAMPLE_RATE);
@@ -358,9 +359,13 @@ export async function prepareDenoisedAudio(
  * The conversion must run at 44.1 kHz so chunks line up one-to-one.
  */
 export function createDenoiseSubstitute(denoised: DenoisedAudio, mix: number) {
-  let cursor = 0;
+  // Chunks are matched to the denoised audio by timestamp (relative to the first
+  // one), so a gap between chunks can't shift everything after it
+  let first: number | null = null;
   let warned = false;
   return (sample: AudioSample): AudioSample => {
+    first ??= sample.timestamp;
+    const cursor = Math.max(0, Math.round((sample.timestamp - first) * DENOISER_SAMPLE_RATE));
     const frames = sample.numberOfFrames;
     const channels = sample.numberOfChannels;
     if (sample.sampleRate !== DENOISER_SAMPLE_RATE) {
@@ -378,7 +383,6 @@ export function createDenoiseSubstitute(denoised: DenoisedAudio, mix: number) {
         data[base + i] = mix * wet + (1 - mix) * plane[i];
       }
     }
-    cursor += frames;
     return new AudioSample({
       data,
       format: "f32-planar",

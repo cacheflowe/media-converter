@@ -390,9 +390,10 @@ None detected</pre
                           font-size: 0.75rem;
                         "
                       >
-                        💡 Drag the left/right handles above to set your trimming window. Hold
-                        <kbd>Shift</kbd> while dragging for frame-by-frame precision. On a touch screen, drag down
-                        from a handle, then slide sideways for fine control.
+                        💡 Drag the left/right handles to set your trimming window; press anywhere else on the bar
+                        to scrub the video without moving them. Hold <kbd>Shift</kbd> while dragging for
+                        frame-by-frame precision (on a touch screen, drag down, then slide sideways). Use
+                        <b>Start here</b> / <b>End here</b> to snap a handle to the player position.
                       </small>
                     </div>
 

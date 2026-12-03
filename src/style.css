@@ -466,6 +466,54 @@ body {
   border-right: 1px solid rgba(255, 107, 129, 0.6);
 }
 
+/* Player position on the trim bar; press the bar (off the handles) to scrub */
+.range-slider-wrapper {
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.trim-playhead {
+  position: absolute;
+  top: 7px;
+  height: 26px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--pico-color);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.range-slider-wrapper.is-scrubbing .trim-playhead {
+  background: var(--pico-primary-background);
+}
+
+.range-slider-wrapper.is-fine .trim-playhead {
+  width: 4px;
+  margin-left: -2px;
+}
+
+.trim-scrub-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.trim-scrub-bar button {
+  width: auto;
+  margin: 0;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+.trim-scrub-bar .time-val {
+  min-width: 5.5em;
+  text-align: center;
+}
+
 .trim-sections-header {
   display: flex;
   justify-content: space-between;

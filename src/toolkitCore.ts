@@ -14,6 +14,7 @@ import {
   type Rotation,
   type AudioCodec,
   type VideoCodec,
+  type AudioSample,
 } from "mediabunny";
 import { createImageWorkflow } from "./imageWorkflow";
 import { createAudioWorkflow } from "./audioWorkflow";
@@ -1583,7 +1584,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         };
 
         if (!audioConfig.discard) {
-          audioConfig.process = createSectionAudioProcess(mapTime);
+          audioConfig.process = createSectionAudioProcess(ranges);
           if (audioModeCopy.checked) console.log("Audio will be re-encoded to join sections.");
         }
       }
@@ -1597,12 +1598,17 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         const sectionProcess = audioConfig.process;
         audioConfig.process = async (sample) => {
           if (!sectionProcess) return speedProcess(sample);
-          // The section filter hands back a clone we own (or null for a gap)
+          // The section filter hands back pieces we own (or null for a gap); a
+          // chunk straddling a gap comes back as several pieces, fed in order
           const kept = await sectionProcess(sample);
-          if (!kept || Array.isArray(kept)) return null;
-          const out = speedProcess(kept);
-          kept.close();
-          return out;
+          if (!kept) return null;
+          const out: AudioSample[] = [];
+          for (const piece of Array.isArray(kept) ? kept : [kept]) {
+            const stretched = speedProcess(piece);
+            piece.close();
+            if (stretched) out.push(stretched);
+          }
+          return out.length ? out : null;
         };
         console.log(`Audio ${mode === "stretch" ? "time-stretched (pitch kept)" : "resampled (pitch shifts)"} to ${audioSpeed}× speed.`);
       }

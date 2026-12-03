@@ -5,7 +5,7 @@
 
 import { BufferTarget, Conversion, Output, type ConversionAudioOptions, type Input } from "mediabunny";
 import type { AudioFormatSpec } from "./audioFormats";
-import { createSectionAudioProcess, createSectionMapper, type TimeRange } from "./sectionJoin";
+import { createSectionAudioProcess, type TimeRange } from "./sectionJoin";
 import { setupVoiceEnhance, type VoiceEnhanceOptions } from "./voiceEnhance";
 
 type ExtractOptions = {
@@ -37,7 +37,7 @@ export async function extractAudio(opts: ExtractOptions): Promise<File> {
 
   // The conversion covers the first section's start to the last section's end
   const span = ranges ? { start: ranges[0].start, end: ranges[ranges.length - 1].end } : null;
-  if (ranges && ranges.length > 1) audio.process = createSectionAudioProcess(createSectionMapper(ranges));
+  if (ranges && ranges.length > 1) audio.process = createSectionAudioProcess(ranges);
 
   if (enhance) {
     const setup = await setupVoiceEnhance({
