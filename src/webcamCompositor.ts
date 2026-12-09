@@ -68,6 +68,48 @@ function unthrottledInterval(callback: () => void, ms: number) {
   };
 }
 
+/**
+ * Draws the webcam picture-in-picture (rounded, shadowed, outlined) into a
+ * corner of the context's canvas. Shared by the recording and its preview, so
+ * the preview always matches what gets recorded.
+ */
+export function drawWebcamPip(
+  ctx: CanvasRenderingContext2D,
+  cam: CanvasImageSource,
+  camWidth: number,
+  camHeight: number,
+  corner: WebcamCorner,
+  size: number,
+) {
+  const { width: cw, height: ch } = ctx.canvas;
+  if (!camWidth || !camHeight) return;
+  const w = Math.round(cw * size);
+  const h = Math.round((w * camHeight) / camWidth);
+  const margin = Math.round(cw * 0.02);
+  const x = corner.endsWith("left") ? margin : cw - w - margin;
+  const y = corner.startsWith("top") ? margin : ch - h - margin;
+  const radius = Math.round(w * 0.06);
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+  ctx.shadowBlur = Math.round(w * 0.06);
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  ctx.fillStyle = "#000";
+  ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  ctx.clip();
+  ctx.drawImage(cam, x, y, w, h);
+  ctx.restore();
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  ctx.lineWidth = Math.max(2, Math.round(w * 0.012));
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+  ctx.stroke();
+}
+
 export function createWebcamCompositor(opts: CompositorOptions) {
   const { canvas, source, fps, corner, size, onError } = opts;
   const ctx = canvas.getContext("2d")!;
@@ -91,33 +133,7 @@ export function createWebcamCompositor(opts: CompositorOptions) {
     ctx.drawImage(screenFrame, (cw - sw * scale) / 2, (ch - sh * scale) / 2, sw * scale, sh * scale);
 
     const cam = webcam.latest;
-    if (cam) {
-      const w = Math.round(cw * size);
-      const h = Math.round((w * cam.displayHeight) / cam.displayWidth);
-      const margin = Math.round(cw * 0.02);
-      const x = corner.endsWith("left") ? margin : cw - w - margin;
-      const y = corner.startsWith("top") ? margin : ch - h - margin;
-      const radius = Math.round(w * 0.06);
-      ctx.save();
-      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-      ctx.shadowBlur = Math.round(w * 0.06);
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, radius);
-      ctx.fillStyle = "#000";
-      ctx.fill();
-      ctx.restore();
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, radius);
-      ctx.clip();
-      ctx.drawImage(cam, x, y, w, h);
-      ctx.restore();
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, radius);
-      ctx.lineWidth = Math.max(2, Math.round(w * 0.012));
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
-      ctx.stroke();
-    }
+    if (cam) drawWebcamPip(ctx, cam, cam.displayWidth, cam.displayHeight, corner, size);
     return true;
   }
 
@@ -138,6 +154,8 @@ export function createWebcamCompositor(opts: CompositorOptions) {
   }
 
   return {
+    /** The canvas each recorded frame is drawn to (e.g. for a live preview). */
+    canvas,
     start() {
       startedAt = performance.now();
       stopTimer = unthrottledInterval(tick, Math.max(4, Math.floor(500 / fps)));

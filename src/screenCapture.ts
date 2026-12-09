@@ -35,7 +35,7 @@ const QUALITY_PRESETS: Record<string, Quality> = {
 };
 import { formatBytes, formatDuration } from "./shared";
 import { createDevicePicker, deviceConstraint, startLevelMeter } from "./capturePreview";
-import { createWebcamCompositor, WEBCAM_SIZES } from "./webcamCompositor";
+import { createWebcamCompositor, drawWebcamPip, WEBCAM_SIZES } from "./webcamCompositor";
 import type { WebcamCorner } from "./webcamCompositor";
 
 /**
@@ -169,6 +169,114 @@ const VOICE_AUDIO = {
   voiceIsolation: true,
 } as MediaTrackConstraints;
 
+/**
+ * Live mock of a webcam recording's layout: a stand-in screen (or the last
+ * screen frame seen, from a screenshot or recording) with the webcam drawn on
+ * it exactly as the recording will draw it. The browser only reveals which
+ * screen gets shared once recording starts, hence the stand-in.
+ */
+function createLayoutPreview(
+  canvas: HTMLCanvasElement,
+  cam: HTMLVideoElement,
+  getLayout: () => { corner: WebcamCorner; size: number },
+) {
+  const ctx = canvas.getContext("2d")!;
+  let screen: HTMLCanvasElement | null = null;
+  let raf = 0;
+
+  function drawPlaceholder() {
+    const { width: w, height: h } = canvas;
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#3a3f4b");
+    bg.addColorStop(1, "#23262d");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+    // A suggestion of a window, so the PiP's size reads against something
+    const pad = w * 0.06;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.07)";
+    ctx.beginPath();
+    ctx.roundRect(pad, pad, w - pad * 2, h - pad * 2, w * 0.012);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.1)";
+    ctx.fillRect(pad, pad, w - pad * 2, h * 0.07);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+    ctx.font = `${Math.round(h * 0.06)}px system-ui, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Your screen", w / 2, h / 2);
+  }
+
+  function draw() {
+    if (screen) ctx.drawImage(screen, 0, 0, canvas.width, canvas.height);
+    else drawPlaceholder();
+    if (cam.readyState >= 2) {
+      const { corner, size } = getLayout();
+      drawWebcamPip(ctx, cam, cam.videoWidth, cam.videoHeight, corner, size);
+    }
+  }
+
+  const tick = () => {
+    draw();
+    raf = requestAnimationFrame(tick);
+  };
+
+  return {
+    setRunning(on: boolean) {
+      cancelAnimationFrame(raf);
+      raf = on ? requestAnimationFrame(tick) : 0;
+    },
+    /** Use a real screen frame as the preview's background (scaled down, aspect kept). */
+    setScreen(frame: HTMLCanvasElement) {
+      if (!frame.width || !frame.height) return;
+      const w = 640;
+      const h = Math.max(2, Math.round((w * frame.height) / frame.width));
+      const copy = document.createElement("canvas");
+      copy.width = w;
+      copy.height = h;
+      copy.getContext("2d")!.drawImage(frame, 0, 0, w, h);
+      screen = copy;
+      canvas.width = w;
+      canvas.height = h;
+      draw();
+    },
+  };
+}
+
+/**
+ * A small live copy of the frames being recorded (webcam recordings only, as
+ * those are drawn to a canvas we can copy from). Throttled so it can't compete
+ * with the encoder, and driven by requestAnimationFrame, which stops entirely
+ * while this tab is in the background, so it's free while you're looking at the
+ * screen being recorded.
+ */
+function createLivePreview(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext("2d")!;
+  const INTERVAL_MS = 100; // ~10 fps
+  let raf = 0;
+  let last = 0;
+
+  return {
+    start(source: HTMLCanvasElement) {
+      canvas.width = 640;
+      canvas.height = Math.max(2, Math.round((640 * source.height) / source.width));
+      canvas.style.display = "";
+      const tick = (now: number) => {
+        if (now - last >= INTERVAL_MS) {
+          last = now;
+          ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    },
+    stop() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      canvas.style.display = "none";
+    },
+  };
+}
+
 const timestamp = () => new Date().toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-");
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -216,8 +324,14 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
 
   const even = (n: number) => Math.max(2, Math.floor(n / 2) * 2);
 
+  const livePreview = createLivePreview(get<HTMLCanvasElement>("capture-live-preview"));
+
   // Device pickers: choose the mic / webcam and preview them before recording
   const camPreview = get<HTMLVideoElement>("capture-cam-preview");
+  const layoutPreview = createLayoutPreview(get<HTMLCanvasElement>("capture-layout-preview"), camPreview, () => ({
+    corner: camCorner.value as WebcamCorner,
+    size: WEBCAM_SIZES[camSize.value] ?? WEBCAM_SIZES.medium,
+  }));
   const micLevel = get<HTMLElement>("capture-mic-level");
   let stopMeter: (() => void) | null = null;
   const micPicker = createDevicePicker({
@@ -242,6 +356,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
     onStream: (stream) => {
       camPreview.srcObject = stream;
       if (stream) void camPreview.play().catch(() => {});
+      layoutPreview.setRunning(!!stream);
     },
     onError: (message) => (status.textContent = message),
     storageKey: "media-converter.cam-device",
@@ -297,6 +412,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       // Let the browser's share picker finish fading out of the first frames
       if (!delay) await wait(300);
       const canvas = await grabFrame(track);
+      layoutPreview.setScreen(canvas);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("Could not encode the screenshot.");
       const file = new File([blob], `screenshot_${timestamp()}.png`, { type: "image/png" });
@@ -366,6 +482,11 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       }
 
       const videoTrack = display.getVideoTracks()[0];
+      // Remember a frame of this screen for the webcam layout preview (after the
+      // share picker has faded out of it)
+      setTimeout(() => {
+        if (videoTrack.readyState === "live") void grabFrame(videoTrack).then(layoutPreview.setScreen, () => {});
+      }, 1000);
       const { width = 1920, height = 1080 } = videoTrack.getSettings();
       const w = even(width);
       const h = even(height);
@@ -460,6 +581,9 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
         }, 250),
       };
       compositor?.start();
+      // Live copy of the recording, unless a browser tab is being shared: that may
+      // be this tab, and the preview would then appear inside its own recording
+      if (compositor && videoTrack.getSettings().displaySurface !== "browser") livePreview.start(compositor.canvas);
       status.textContent = "● Recording 0:00";
       setRecordingUI(true);
       indicator.start(startedAt);
@@ -471,6 +595,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       videoTrack.addEventListener("ended", () => void stop());
     } catch (err: any) {
       streams.forEach((s) => s.getTracks().forEach((t) => t.stop()));
+      livePreview.stop();
       resumePreviews();
       if (err?.name === "NotAllowedError") {
         status.textContent = "Screen capture was cancelled.";
@@ -567,6 +692,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
     const s = session;
     clearInterval(s.timer);
     indicator.stop();
+    livePreview.stop();
     status.textContent = "Finishing recording…";
     try {
       await s.compositor?.stop();

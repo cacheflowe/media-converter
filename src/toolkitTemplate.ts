@@ -200,13 +200,23 @@ export const TOOLKIT_MARKUP = /*html*/ `
             <div id="capture-cam-row" class="capture-device-row">
               <span class="capture-device-label">📷</span>
               <select id="capture-cam-device" aria-label="Webcam"></select>
-              <video id="capture-cam-preview" class="capture-cam-preview" muted playsinline></video>
+              <!-- The camera feed plays in the (hidden) video; the canvas shows the recording's layout with it -->
+              <video id="capture-cam-preview" class="capture-cam-source" muted playsinline></video>
+              <canvas
+                id="capture-layout-preview"
+                class="capture-layout-preview"
+                width="640"
+                height="360"
+                title="Layout preview: where the webcam will sit in the recording. Take a screenshot to preview it over your real screen."
+              ></canvas>
             </div>
           </div>
         </div>
         <button type="button" id="capture-start" class="secondary">🎥 Start Recording</button>
         <button type="button" id="capture-audio" class="secondary outline" title="Record tab/system audio (and mic if checked) to the audio editor">🎧 Record Audio</button>
         <button type="button" id="capture-stop" class="contrast" style="display: none">⏹ Stop Recording</button>
+        <!-- While recording with the webcam: a small copy of the frames being recorded -->
+        <canvas id="capture-live-preview" class="capture-layout-preview" style="display: none" title="What's being recorded"></canvas>
         <div id="capture-shot" class="capture-shot">
           <button type="button" id="capture-screenshot" class="secondary outline">📸 Screenshot</button>
           <select id="capture-shot-delay" aria-label="Screenshot delay" title="Wait before grabbing, e.g. to open a menu">

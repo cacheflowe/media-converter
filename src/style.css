@@ -210,12 +210,23 @@ body {
   background: #30a46c;
 }
 
-.capture-cam-preview {
-  width: 112px;
-  aspect-ratio: 16 / 9;
+/* The camera feed only supplies frames to the layout preview canvas. Kept
+   rendered (not display: none) so browsers keep decoding it. */
+.capture-cam-source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mock of the recording: screen (placeholder or last screenshot) + webcam PiP */
+.capture-layout-preview {
+  width: 260px;
+  height: auto;
   border-radius: 6px;
   background: #000;
-  object-fit: cover;
+  border: 1px solid var(--pico-muted-border-color);
 }
 
 .capture-options select,
