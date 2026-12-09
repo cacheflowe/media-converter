@@ -16,8 +16,10 @@ Features:
   resampling (repeat or blend), audio transcode/copy/strip, **Enhance Voice**
   (same pass as in the Audio workspace), **Extract Audio** (export just the audio
   track, or open it in the audio editor), and fast-copy (no
-  re-encode) trims, and **Export as GIF** (small, palette-optimized animated GIFs,
-  including presets for tiny LED panels — see below).
+  re-encode) trims, **Export as GIF** (small, palette-optimized animated GIFs,
+  including presets for tiny LED panels — see below), and **Captions** (Whisper
+  speech-to-text in the browser, .srt / .vtt download, and burned-in captions with
+  the spoken word highlighted).
 - **AI for video**: 2x upscaling (Real-ESRGAN) and **RIFE** frame interpolation for
   smoother frame rates or slow motion — see below.
 - **Image**: crop (drag handles + loupe), resize/scale presets, redaction brush
@@ -73,6 +75,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/onnxRuntime.ts` | Shared ML runtime: lazy onnxruntime-web, WebGPU detection, model download + Cache API, session reuse. |
 | `src/upscaler.ts`, `src/videoUpscale.ts` | Real-ESRGAN tiling upscaler, and its video process hook. |
 | `src/frameInterpolation.ts` | RIFE interpolator and its video process hook. |
+| `src/captionPanel.ts`, `src/transcribe.ts`, `src/captions.ts` | Captions: panel UI + player preview; Whisper word-timestamp transcription ([transformers.js](https://github.com/huggingface/transformers.js), lazy-loaded); caption grouping, highlight-style drawing, .srt / .vtt, and the burn-in video process hook. |
 | `src/shared.ts` | Formatters, quality maps, codec/format helpers, image decoding (incl. HEIC). |
 | `src/style.css` | Styles (imports Pico CSS). |
 | `src/main.ts` | **Standalone entry** — injects the markup into the page, mounts on `document`. |

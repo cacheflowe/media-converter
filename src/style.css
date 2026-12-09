@@ -1288,3 +1288,75 @@ nav.brand-nav > ul:last-child {
 .image-canvas-stage.is-paint-mode {
   cursor: crosshair;
 }
+
+/* Captions panel (src/captionPanel.ts): preview drawn over the source player.
+   Ignores the pointer so the player's controls and the crop overlay still work. */
+.caption-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.caption-style-grid {
+  margin-bottom: 0.25rem;
+}
+
+.caption-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+}
+
+.caption-results-header button {
+  width: auto;
+  margin: 0 0 0 0.25rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+.caption-list {
+  max-height: 14rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 6px;
+}
+
+.caption-list li {
+  list-style: none;
+  margin: 0;
+}
+
+.caption-list button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pico-color);
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.caption-list button:hover {
+  background: rgba(255, 107, 129, 0.08);
+}
+
+.caption-list li.active button {
+  background: rgba(255, 107, 129, 0.18);
+}
+
+.caption-list .caption-time {
+  font-family: monospace;
+  color: var(--pico-muted-color);
+  margin-right: 0.4rem;
+}

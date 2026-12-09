@@ -1,4 +1,4 @@
-import { t as e } from "./rolldown-runtime-DfEuXgQw.js";
+import { t as e } from "./rolldown-runtime-CwxnZyOB.js";
 // node_modules/gifenc/dist/gifenc.js
 var t = /* @__PURE__ */ e(((e) => {
 	var t = Object.defineProperty;

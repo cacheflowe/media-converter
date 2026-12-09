@@ -1,31 +1,42 @@
-import { n as e } from "./rolldown-runtime-DfEuXgQw.js";
+import { n as e, r as t } from "./rolldown-runtime-CwxnZyOB.js";
 // node_modules/onnxruntime-web/dist/ort.webgpu.min.mjs
-var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.prototype.hasOwnProperty, a = ((t) => typeof e < "u" ? e : typeof Proxy < "u" ? new Proxy(t, { get: (t, n) => (typeof e < "u" ? e : t)[n] }) : t)(function(t) {
-	if (typeof e < "u") return e.apply(this, arguments);
-	throw Error("Dynamic require of \"" + t + "\" is not supported");
-}), o = (e, t, n) => () => {
+var n = /* @__PURE__ */ e({
+	InferenceSession: () => Se,
+	TRACE: () => A,
+	TRACE_EVENT_BEGIN: () => N,
+	TRACE_EVENT_END: () => P,
+	TRACE_FUNC_BEGIN: () => j,
+	TRACE_FUNC_END: () => M,
+	Tensor: () => k,
+	default: () => An,
+	env: () => w,
+	registerBackend: () => m
+}), r = Object.defineProperty, i = Object.getOwnPropertyDescriptor, a = Object.getOwnPropertyNames, o = Object.prototype.hasOwnProperty, s = ((e) => typeof t < "u" ? t : typeof Proxy < "u" ? new Proxy(e, { get: (e, n) => (typeof t < "u" ? t : e)[n] }) : e)(function(e) {
+	if (typeof t < "u") return t.apply(this, arguments);
+	throw Error("Dynamic require of \"" + e + "\" is not supported");
+}), c = (e, t, n) => () => {
 	if (n) throw n[0];
 	try {
 		return e && (t = e(e = 0)), t;
 	} catch (e) {
 		throw n = [e], e;
 	}
-}, s = (e, n) => {
-	for (var r in n) t(e, r, {
-		get: n[r],
+}, l = (e, t) => {
+	for (var n in t) r(e, n, {
+		get: t[n],
 		enumerable: !0
 	});
-}, c = (e, a, o, s) => {
-	if (a && typeof a == "object" || typeof a == "function") for (let c of r(a)) !i.call(e, c) && c !== o && t(e, c, {
-		get: () => a[c],
-		enumerable: !(s = n(a, c)) || s.enumerable
+}, u = (e, t, n, s) => {
+	if (t && typeof t == "object" || typeof t == "function") for (let c of a(t)) !o.call(e, c) && c !== n && r(e, c, {
+		get: () => t[c],
+		enumerable: !(s = i(t, c)) || s.enumerable
 	});
 	return e;
-}, l = (e) => c(t({}, "__esModule", { value: !0 }), e), u, d, f, p, m, h = o(() => {
-	u = /* @__PURE__ */ new Map(), d = [], f = (e, t, n) => {
+}, d = (e) => u(r({}, "__esModule", { value: !0 }), e), f, p, m, h, g, _ = c(() => {
+	f = /* @__PURE__ */ new Map(), p = [], m = (e, t, n) => {
 		if (t && typeof t.init == "function" && typeof t.createInferenceSessionHandler == "function") {
-			let r = u.get(e);
-			if (r === void 0) u.set(e, {
+			let r = f.get(e);
+			if (r === void 0) f.set(e, {
 				backend: t,
 				priority: n
 			});
@@ -34,17 +45,17 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 				if (r.priority === n && r.backend !== t) throw Error(`cannot register backend "${e}" using priority ${n}`);
 			}
 			if (n >= 0) {
-				let t = d.indexOf(e);
-				t !== -1 && d.splice(t, 1);
-				for (let t = 0; t < d.length; t++) if (u.get(d[t]).priority <= n) {
-					d.splice(t, 0, e);
+				let t = p.indexOf(e);
+				t !== -1 && p.splice(t, 1);
+				for (let t = 0; t < p.length; t++) if (f.get(p[t]).priority <= n) {
+					p.splice(t, 0, e);
 					return;
 				}
-				d.push(e);
+				p.push(e);
 			}
 		} else throw TypeError("not a valid backend");
-	}, p = async (e) => {
-		let t = u.get(e);
+	}, h = async (e) => {
+		let t = f.get(e);
 		if (!t) return "backend not found.";
 		if (t.initialized) return t.backend;
 		if (t.aborted) return t.error;
@@ -58,10 +69,10 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 				delete t.initPromise;
 			}
 		}
-	}, m = async (e) => {
-		let t = e.executionProviders || [], n = t.map((e) => typeof e == "string" ? e : e.name), r = n.length === 0 ? d : n, i, a = [], o = /* @__PURE__ */ new Set();
+	}, g = async (e) => {
+		let t = e.executionProviders || [], n = t.map((e) => typeof e == "string" ? e : e.name), r = n.length === 0 ? p : n, i, a = [], o = /* @__PURE__ */ new Set();
 		for (let e of r) {
-			let t = await p(e);
+			let t = await h(e);
 			typeof t == "string" ? a.push({
 				name: e,
 				err: t
@@ -72,16 +83,16 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 		let s = t.filter((e) => o.has(typeof e == "string" ? e : e.name));
 		return [i, new Proxy(e, { get: (e, t) => t === "executionProviders" ? s : Reflect.get(e, t) })];
 	};
-}), g = o(() => {
-	h();
-}), _, v = o(() => {
-	_ = "1.30.0";
-}), y, b, x = o(() => {
-	v(), y = "warning", b = {
+}), v = c(() => {
+	_();
+}), y, b = c(() => {
+	y = "1.30.0";
+}), x, S, C = c(() => {
+	b(), x = "warning", S = {
 		wasm: {},
 		webgl: {},
 		webgpu: {},
-		versions: { common: _ },
+		versions: { common: y },
 		set logLevel(e) {
 			if (e !== void 0) {
 				if (typeof e != "string" || [
@@ -91,17 +102,17 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 					"error",
 					"fatal"
 				].indexOf(e) === -1) throw Error(`Unsupported logging level: ${e}`);
-				y = e;
+				x = e;
 			}
 		},
 		get logLevel() {
-			return y;
+			return x;
 		}
-	}, Object.defineProperty(b, "logLevel", { enumerable: !0 });
-}), S, C = o(() => {
-	x(), S = b;
-}), ee, te, w = o(() => {
-	ee = (e, t) => {
+	}, Object.defineProperty(S, "logLevel", { enumerable: !0 });
+}), w, ee = c(() => {
+	C(), w = S;
+}), T, te, ne = c(() => {
+	T = (e, t) => {
 		let n = typeof document < "u" ? document.createElement("canvas") : new OffscreenCanvas(1, 1);
 		n.width = e.dims[3], n.height = e.dims[2];
 		let r = n.getContext("2d");
@@ -195,8 +206,8 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 		} else throw Error("Can not access image data");
 		return r;
 	};
-}), T, ne, re, ie, ae, oe, se = o(() => {
-	he(), T = (e, t) => {
+}), re, ie, ae, oe, se, ce, le = c(() => {
+	ge(), re = (e, t) => {
 		if (e === void 0) throw Error("Image buffer must be defined");
 		if (t.height === void 0 || t.width === void 0) throw Error("Image height and width must be defined");
 		if (t.tensorLayout === "NHWC") throw Error("NHWC Tensor layout is not supported yet");
@@ -228,18 +239,18 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 		let s = t.format === void 0 ? "RGBA" : t.format, c = t.tensorFormat !== void 0 && t.tensorFormat !== void 0 ? t.tensorFormat : "RGB", l = n * r, u = c === "RGBA" ? new Float32Array(l * 4) : new Float32Array(l * 3), d = 4, f = 0, p = 1, m = 2, h = 3, g = 0, _ = l, v = l * 2, y = -1;
 		s === "RGB" && (d = 3, f = 0, p = 1, m = 2, h = -1), c === "RGBA" ? y = l * 3 : c === "RBG" ? (g = 0, v = l, _ = l * 2) : c === "BGR" && (v = 0, _ = l, g = l * 2);
 		for (let t = 0; t < l; t++, f += d, m += d, p += d, h += d) u[g++] = (e[f] + o[0]) / a[0], u[_++] = (e[p] + o[1]) / a[1], u[v++] = (e[m] + o[2]) / a[2], y !== -1 && h !== -1 && (u[y++] = (e[h] + o[3]) / a[3]);
-		return c === "RGBA" ? new D("float32", u, [
+		return c === "RGBA" ? new O("float32", u, [
 			1,
 			4,
 			n,
 			r
-		]) : new D("float32", u, [
+		]) : new O("float32", u, [
 			1,
 			3,
 			n,
 			r
 		]);
-	}, ne = async (e, t) => {
+	}, ie = async (e, t) => {
 		let n = typeof HTMLImageElement < "u" && e instanceof HTMLImageElement, r = typeof ImageData < "u" && e instanceof ImageData, i = typeof ImageBitmap < "u" && e instanceof ImageBitmap, a = typeof e == "string", o, s = t ?? {}, c = () => {
 			if (typeof document < "u") return document.createElement("canvas");
 			if (typeof OffscreenCanvas < "u") return new OffscreenCanvas(1, 1);
@@ -273,7 +284,7 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 			let r = l(n);
 			if (r != null) {
 				let t = e.height, n = e.width;
-				return r.drawImage(e, 0, 0, n, t), o = r.getImageData(0, 0, n, t).data, s.height = t, s.width = n, T(o, s);
+				return r.drawImage(e, 0, 0, n, t), o = r.getImageData(0, 0, n, t).data, s.height = t, s.width = n, re(o, s);
 			}
 			throw Error("Can not access image data");
 		} else {
@@ -284,16 +295,16 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 				a.crossOrigin = "Anonymous", a.src = e, a.onload = () => {
 					r.width = a.width, r.height = a.height, i.drawImage(a, 0, 0, r.width, r.height);
 					let e = i.getImageData(0, 0, r.width, r.height);
-					s.height = r.height, s.width = r.width, t(T(e.data, s));
+					s.height = r.height, s.width = r.width, t(re(e.data, s));
 				};
 			});
 			throw Error("Input data provided is not supported - aborted tensor creation");
 		}
-		if (o !== void 0) return T(o, s);
+		if (o !== void 0) return re(o, s);
 		throw Error("Input data provided is not supported - aborted tensor creation");
-	}, re = (e, t) => {
+	}, ae = (e, t) => {
 		let { width: n, height: r, download: i, dispose: a } = t;
-		return new D({
+		return new O({
 			location: "texture",
 			type: "float32",
 			texture: e,
@@ -306,9 +317,9 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 			download: i,
 			dispose: a
 		});
-	}, ie = (e, t) => {
+	}, oe = (e, t) => {
 		let { dataType: n, dims: r, download: i, dispose: a } = t;
-		return new D({
+		return new O({
 			location: "gpu-buffer",
 			type: n ?? "float32",
 			gpuBuffer: e,
@@ -316,9 +327,9 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 			download: i,
 			dispose: a
 		});
-	}, ae = (e, t) => {
+	}, se = (e, t) => {
 		let { dataType: n, dims: r, download: i, dispose: a } = t;
-		return new D({
+		return new O({
 			location: "ml-tensor",
 			type: n ?? "float32",
 			mlTensor: e,
@@ -326,13 +337,13 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 			download: i,
 			dispose: a
 		});
-	}, oe = (e, t, n) => new D({
+	}, ce = (e, t, n) => new O({
 		location: "cpu-pinned",
 		type: e,
 		data: t,
 		dims: n ?? [t.length]
 	});
-}), E, ce, le, ue, de = o(() => {
+}), E, D, ue, de, fe = c(() => {
 	E = /* @__PURE__ */ new Map([
 		["float32", Float32Array],
 		["uint8", Uint8Array],
@@ -345,7 +356,7 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 		["uint32", Uint32Array],
 		["int4", Uint8Array],
 		["uint4", Uint8Array]
-	]), ce = /* @__PURE__ */ new Map([
+	]), D = /* @__PURE__ */ new Map([
 		[Float32Array, "float32"],
 		[Uint8Array, "uint8"],
 		[Int8Array, "int8"],
@@ -354,15 +365,15 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 		[Int32Array, "int32"],
 		[Float64Array, "float64"],
 		[Uint32Array, "uint32"]
-	]), le = !1, ue = () => {
-		if (!le) {
-			le = !0;
+	]), ue = !1, de = () => {
+		if (!ue) {
+			ue = !0;
 			let e = typeof BigInt64Array < "u" && BigInt64Array.from, t = typeof BigUint64Array < "u" && BigUint64Array.from, n = globalThis.Float16Array, r = typeof n < "u" && n.from;
-			e && (E.set("int64", BigInt64Array), ce.set(BigInt64Array, "int64")), t && (E.set("uint64", BigUint64Array), ce.set(BigUint64Array, "uint64")), r ? (E.set("float16", n), ce.set(n, "float16")) : E.set("float16", Uint16Array);
+			e && (E.set("int64", BigInt64Array), D.set(BigInt64Array, "int64")), t && (E.set("uint64", BigUint64Array), D.set(BigUint64Array, "uint64")), r ? (E.set("float16", n), D.set(n, "float16")) : E.set("float16", Uint16Array);
 		}
 	};
-}), fe, pe, me = o(() => {
-	he(), fe = (e) => {
+}), pe, me, he = c(() => {
+	ge(), pe = (e) => {
 		let t = 1;
 		for (let n = 0; n < e.length; n++) {
 			let r = e[n];
@@ -371,28 +382,28 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 			t *= r;
 		}
 		return t;
-	}, pe = (e, t) => {
+	}, me = (e, t) => {
 		switch (e.location) {
-			case "cpu": return new D(e.type, e.data, t);
-			case "cpu-pinned": return new D({
+			case "cpu": return new O(e.type, e.data, t);
+			case "cpu-pinned": return new O({
 				location: "cpu-pinned",
 				data: e.data,
 				type: e.type,
 				dims: t
 			});
-			case "texture": return new D({
+			case "texture": return new O({
 				location: "texture",
 				texture: e.texture,
 				type: e.type,
 				dims: t
 			});
-			case "gpu-buffer": return new D({
+			case "gpu-buffer": return new O({
 				location: "gpu-buffer",
 				gpuBuffer: e.gpuBuffer,
 				type: e.type,
 				dims: t
 			});
-			case "ml-tensor": return new D({
+			case "ml-tensor": return new O({
 				location: "ml-tensor",
 				mlTensor: e.mlTensor,
 				type: e.type,
@@ -401,10 +412,10 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 			default: throw Error(`tensorReshape: tensor location ${e.location} is not supported`);
 		}
 	};
-}), D, he = o(() => {
-	w(), se(), de(), me(), D = class {
+}), O, ge = c(() => {
+	ne(), le(), fe(), he(), O = class {
 		constructor(e, t, n) {
-			ue();
+			de();
 			let r, i;
 			if (typeof e == "object" && "location" in e) switch (this.dataLocation = e.location, r = e.type, i = e.dims, e.location) {
 				case "cpu-pinned": {
@@ -455,7 +466,7 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 					else throw TypeError(`Invalid element type of data array: ${t}.`);
 				} else if (e instanceof Uint8ClampedArray) r = "uint8", a = Uint8Array.from(e);
 				else {
-					let t = ce.get(e.constructor);
+					let t = D.get(e.constructor);
 					if (t === void 0) throw TypeError(`Unsupported type for tensor data: ${e.constructor}.`);
 					r = t, a = e;
 				}
@@ -463,27 +474,27 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 				else if (!Array.isArray(o)) throw TypeError("A tensor's dims must be a number array");
 				i = o, this.cpuData = a, this.dataLocation = "cpu";
 			}
-			let a = fe(i);
+			let a = pe(i);
 			if (this.cpuData && a !== this.cpuData.length && (r !== "uint4" && r !== "int4" || Math.ceil(a / 2) !== this.cpuData.length)) throw Error(`Tensor's size(${a}) does not match data length(${this.cpuData.length}).`);
 			this.type = r, this.dims = i, this.size = a;
 		}
 		static async fromImage(e, t) {
-			return ne(e, t);
-		}
-		static fromTexture(e, t) {
-			return re(e, t);
-		}
-		static fromGpuBuffer(e, t) {
 			return ie(e, t);
 		}
-		static fromMLTensor(e, t) {
+		static fromTexture(e, t) {
 			return ae(e, t);
 		}
+		static fromGpuBuffer(e, t) {
+			return oe(e, t);
+		}
+		static fromMLTensor(e, t) {
+			return se(e, t);
+		}
 		static fromPinnedBuffer(e, t, n) {
-			return oe(e, t, n);
+			return ce(e, t, n);
 		}
 		toDataURL(e) {
-			return ee(this, e);
+			return T(this, e);
 		}
 		toImageData(e) {
 			return te(this, e);
@@ -535,46 +546,46 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 		}
 		reshape(e) {
 			if (this.ensureValid(), this.downloader || this.disposer) throw Error("Cannot reshape a tensor that owns GPU resource.");
-			return pe(this, e);
+			return me(this, e);
 		}
 	};
-}), O, ge = o(() => {
-	he(), O = D;
-}), _e, ve, k, A, j, M, ye = o(() => {
-	x(), _e = (e, t) => {
-		(typeof b.trace > "u" ? !b.wasm.trace : !b.trace) || console.timeStamp(`${e}::ORT::${t}`);
+}), k, _e = c(() => {
+	ge(), k = O;
+}), A, ve, j, M, N, P, ye = c(() => {
+	C(), A = (e, t) => {
+		(typeof S.trace > "u" ? !S.wasm.trace : !S.trace) || console.timeStamp(`${e}::ORT::${t}`);
 	}, ve = (e, t) => {
 		let n = (/* @__PURE__ */ Error()).stack?.split(/\r\n|\r|\n/g) || [], r = !1;
 		for (let i = 0; i < n.length; i++) {
 			if (r && !n[i].includes("TRACE_FUNC")) {
 				let r = `FUNC_${e}::${n[i].trim().split(" ")[1]}`;
-				t && (r += `::${t}`), _e("CPU", r);
+				t && (r += `::${t}`), A("CPU", r);
 				return;
 			}
 			n[i].includes("TRACE_FUNC") && (r = !0);
 		}
-	}, k = (e) => {
-		(typeof b.trace > "u" ? !b.wasm.trace : !b.trace) || ve("BEGIN", e);
-	}, A = (e) => {
-		(typeof b.trace > "u" ? !b.wasm.trace : !b.trace) || ve("END", e);
 	}, j = (e) => {
-		(typeof b.trace > "u" ? !b.wasm.trace : !b.trace) || console.time(`ORT::${e}`);
+		(typeof S.trace > "u" ? !S.wasm.trace : !S.trace) || ve("BEGIN", e);
 	}, M = (e) => {
-		(typeof b.trace > "u" ? !b.wasm.trace : !b.trace) || console.timeEnd(`ORT::${e}`);
+		(typeof S.trace > "u" ? !S.wasm.trace : !S.trace) || ve("END", e);
+	}, N = (e) => {
+		(typeof S.trace > "u" ? !S.wasm.trace : !S.trace) || console.time(`ORT::${e}`);
+	}, P = (e) => {
+		(typeof S.trace > "u" ? !S.wasm.trace : !S.trace) || console.timeEnd(`ORT::${e}`);
 	};
-}), be, xe = o(() => {
-	h(), ge(), ye(), be = class e {
+}), be, xe = c(() => {
+	_(), _e(), ye(), be = class e {
 		constructor(e) {
 			this.handler = e;
 		}
 		async run(e, t, n) {
-			k(), j("InferenceSession.run");
+			j(), N("InferenceSession.run");
 			let r = {}, i = {};
-			if (typeof e != "object" || !e || e instanceof O || Array.isArray(e)) throw TypeError("'feeds' must be an object that use input names as keys and OnnxValue as corresponding values.");
+			if (typeof e != "object" || !e || e instanceof k || Array.isArray(e)) throw TypeError("'feeds' must be an object that use input names as keys and OnnxValue as corresponding values.");
 			let a = !0;
 			if (typeof t == "object") {
 				if (t === null) throw TypeError("Unexpected argument[1]: cannot be null.");
-				if (t instanceof O) throw TypeError("'fetches' cannot be a Tensor");
+				if (t instanceof k) throw TypeError("'fetches' cannot be a Tensor");
 				if (Array.isArray(t)) {
 					if (t.length === 0) throw TypeError("'fetches' cannot be an empty array.");
 					a = !1;
@@ -589,7 +600,7 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 					let e = !1, o = Object.getOwnPropertyNames(t);
 					for (let n of this.outputNames) if (o.indexOf(n) !== -1) {
 						let i = t[n];
-						(i === null || i instanceof O) && (e = !0, a = !1, r[n] = i);
+						(i === null || i instanceof k) && (e = !0, a = !1, r[n] = i);
 					}
 					if (e) {
 						if (typeof n == "object" && n) i = n;
@@ -602,15 +613,15 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 			let o = await this.handler.run(e, r, i), s = {};
 			for (let e in o) if (Object.hasOwnProperty.call(o, e)) {
 				let t = o[e];
-				s[e] = t instanceof O ? t : new O(t.type, t.data, t.dims);
+				s[e] = t instanceof k ? t : new k(t.type, t.data, t.dims);
 			}
-			return M("InferenceSession.run"), A(), s;
+			return P("InferenceSession.run"), M(), s;
 		}
 		async release() {
 			return this.handler.dispose();
 		}
 		static async create(t, n, r, i) {
-			k(), j("InferenceSession.create");
+			j(), N("InferenceSession.create");
 			let a, o = {};
 			if (typeof t == "string") {
 				if (a = t, typeof n == "object" && n) o = n;
@@ -633,8 +644,8 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 				} else if (typeof n < "u") throw TypeError("'options' must be an object.");
 				a = new Uint8Array(e, s, c);
 			} else throw TypeError("Unexpected argument[0]: must be 'path' or 'buffer'.");
-			let [s, c] = await m(o), l = await s.createInferenceSessionHandler(a, c);
-			return M("InferenceSession.create"), A(), new e(l);
+			let [s, c] = await g(o), l = await s.createInferenceSessionHandler(a, c);
+			return P("InferenceSession.create"), M(), new e(l);
 		}
 		startProfiling() {
 			this.handler.startProfiling();
@@ -655,32 +666,32 @@ var t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.g
 			return this.handler.outputMetadata;
 		}
 	};
-}), Se, Ce = o(() => {
+}), Se, Ce = c(() => {
 	xe(), Se = be;
-}), we = o(() => {}), Te = o(() => {}), Ee = o(() => {}), De = o(() => {}), Oe = {};
-s(Oe, {
+}), we = c(() => {}), Te = c(() => {}), Ee = c(() => {}), De = c(() => {}), Oe = {};
+l(Oe, {
 	InferenceSession: () => Se,
-	TRACE: () => _e,
-	TRACE_EVENT_BEGIN: () => j,
-	TRACE_EVENT_END: () => M,
-	TRACE_FUNC_BEGIN: () => k,
-	TRACE_FUNC_END: () => A,
-	Tensor: () => O,
-	env: () => S,
-	registerBackend: () => f
+	TRACE: () => A,
+	TRACE_EVENT_BEGIN: () => N,
+	TRACE_EVENT_END: () => P,
+	TRACE_FUNC_BEGIN: () => j,
+	TRACE_FUNC_END: () => M,
+	Tensor: () => k,
+	env: () => w,
+	registerBackend: () => m
 });
-var N = o(() => {
-	g(), C(), Ce(), ge(), we(), Te(), ye(), Ee(), De();
-}), ke = o(() => {}), Ae = {};
-s(Ae, { default: () => Ne });
-var je, Me, Ne, Pe = o(() => {
-	nn(), L(), Je(), je = "ort-wasm-proxy-worker", Me = globalThis.self?.name === je, Me && (self.onmessage = (e) => {
+var F = c(() => {
+	v(), ee(), Ce(), _e(), we(), Te(), ye(), Ee(), De();
+}), ke = c(() => {}), Ae = {};
+l(Ae, { default: () => Ne });
+var je, Me, Ne, Pe = c(() => {
+	an(), z(), Je(), je = "ort-wasm-proxy-worker", Me = globalThis.self?.name === je, Me && (self.onmessage = (e) => {
 		let { type: t, in: n } = e.data;
 		try {
 			switch (t) {
 				case "init-wasm":
 					tt(n.wasm).then(() => {
-						Gt(n).then(() => {
+						qt(n).then(() => {
 							postMessage({ type: t });
 						}, (e) => {
 							postMessage({
@@ -697,7 +708,7 @@ var je, Me, Ne, Pe = o(() => {
 					break;
 				case "init-ep": {
 					let { epName: e, env: r } = n;
-					Kt(r, e).then(() => {
+					Jt(r, e).then(() => {
 						postMessage({ type: t });
 					}, (e) => {
 						postMessage({
@@ -708,7 +719,7 @@ var je, Me, Ne, Pe = o(() => {
 					break;
 				}
 				case "copy-from": {
-					let { buffer: e } = n, r = Yt(e);
+					let { buffer: e } = n, r = Zt(e);
 					postMessage({
 						type: t,
 						out: r
@@ -717,7 +728,7 @@ var je, Me, Ne, Pe = o(() => {
 				}
 				case "create": {
 					let { model: e, options: r } = n;
-					Xt(e, r).then((e) => {
+					Qt(e, r).then((e) => {
 						postMessage({
 							type: t,
 							out: e
@@ -731,18 +742,18 @@ var je, Me, Ne, Pe = o(() => {
 					break;
 				}
 				case "release":
-					Zt(n), postMessage({ type: t });
+					$t(n), postMessage({ type: t });
 					break;
 				case "run": {
 					let { sessionId: e, inputIndices: r, inputs: i, outputIndices: a, options: o } = n;
-					$t(e, r, i, a, Array(a.length).fill(null), o).then((e) => {
+					tn(e, r, i, a, Array(a.length).fill(null), o).then((e) => {
 						e.some((e) => e[3] !== "cpu") ? postMessage({
 							type: t,
 							err: "Proxy does not support non-cpu tensor location."
 						}) : postMessage({
 							type: t,
 							out: e
-						}, tn([...i, ...e]));
+						}, rn([...i, ...e]));
 					}, (e) => {
 						postMessage({
 							type: t,
@@ -751,7 +762,7 @@ var je, Me, Ne, Pe = o(() => {
 					});
 					break;
 				}
-				case "end-profiling": en(n), postMessage({ type: t });
+				case "end-profiling": nn(n), postMessage({ type: t });
 			}
 		} catch (e) {
 			postMessage({
@@ -759,22 +770,22 @@ var je, Me, Ne, Pe = o(() => {
 				err: e
 			});
 		}
-	}), Ne = Me ? null : (e) => new Worker(e ?? P, {
+	}), Ne = Me ? null : (e) => new Worker(e ?? I, {
 		type: "module",
 		name: je
 	});
-}), Fe, Ie, Le, P, Re, ze, Be, Ve, He, Ue, We, Ge, Ke, qe, Je = o(() => {
-	ke(), Fe = typeof location > "u" ? void 0 : location.origin, Ie = import.meta.url > "file:" && import.meta.url < "file;", Le = () => Ie ? new URL(new URL("ort.webgpu.min.mjs", import.meta.url).href, Fe).href : import.meta.url, P = Le(), Re = () => {
-		if (P && !P.startsWith("blob:")) return P.substring(0, P.lastIndexOf("/") + 1);
+}), Fe, Ie, Le, I, Re, ze, Be, Ve, He, Ue, We, Ge, Ke, qe, Je = c(() => {
+	ke(), Fe = typeof location > "u" ? void 0 : location.origin, Ie = import.meta.url > "file:" && import.meta.url < "file;", Le = () => Ie ? new URL(new URL("ort.webgpu.min.mjs", import.meta.url).href, Fe).href : import.meta.url, I = Le(), Re = () => {
+		if (I && !I.startsWith("blob:")) return I.substring(0, I.lastIndexOf("/") + 1);
 	}, ze = (e, t) => {
 		try {
-			let n = t ?? P;
+			let n = t ?? I;
 			return (n ? new URL(e, n) : new URL(e)).origin === Fe;
 		} catch {
 			return !1;
 		}
 	}, Be = (e, t) => {
-		let n = t ?? P;
+		let n = t ?? I;
 		try {
 			return (n ? new URL(e, n) : new URL(e)).href;
 		} catch {
@@ -787,15 +798,15 @@ var je, Me, Ne, Pe = o(() => {
 		/*webpackIgnore:true*/
 		/*@vite-ignore*/
 		e
-)).default, We = (Pe(), l(Ae)).default, Ge = async () => {
-		if (!P) throw Error("Failed to load proxy worker: cannot determine the script source URL.");
-		if (ze(P)) return [void 0, We()];
-		let e = await He(P);
+)).default, We = (Pe(), d(Ae)).default, Ge = async () => {
+		if (!I) throw Error("Failed to load proxy worker: cannot determine the script source URL.");
+		if (ze(I)) return [void 0, We()];
+		let e = await He(I);
 		return [e, We(e)];
 	}, Ke = void 0, qe = async (e, t, n, r) => {
 		let i = Ke && !(e || t);
 		if (i) {
-			if (P) i = ze(P) || r && !n;
+			if (I) i = ze(I) || r && !n;
 			else if (r && !n) i = !0;
 			else throw Error("cannot determine the script source URL.");
 		}
@@ -805,8 +816,8 @@ var je, Me, Ne, Pe = o(() => {
 			return [a ? o : void 0, await Ue(o)];
 		}
 	};
-}), Ye, Xe, F, Ze, Qe, $e, et, tt, I, L = o(() => {
-	Je(), Xe = !1, F = !1, Ze = !1, Qe = () => {
+}), Ye, Xe, L, Ze, Qe, $e, et, tt, R, z = c(() => {
+	Je(), Xe = !1, L = !1, Ze = !1, Qe = () => {
 		if (typeof SharedArrayBuffer > "u") return !1;
 		try {
 			return typeof MessageChannel < "u" && new MessageChannel().port1.postMessage(new SharedArrayBuffer(1)), WebAssembly.validate(new Uint8Array([
@@ -957,9 +968,9 @@ var je, Me, Ne, Pe = o(() => {
 		}
 	}, tt = async (e) => {
 		if (Xe) return Promise.resolve();
-		if (F) throw Error("multiple calls to 'initializeWebAssembly()' detected.");
+		if (L) throw Error("multiple calls to 'initializeWebAssembly()' detected.");
 		if (Ze) throw Error("previous call to 'initializeWebAssembly()' failed.");
-		F = !0;
+		L = !0;
 		let t = e.initTimeout, n = e.numThreads;
 		if (e.simd !== !1) {
 			if (e.simd === "relaxed") {
@@ -983,18 +994,18 @@ var je, Me, Ne, Pe = o(() => {
 				e && (r.locateFile = (t) => e + t);
 			}
 			f(r).then((t) => {
-				F = !1, Xe = !0, Ye = t, e(), d && URL.revokeObjectURL(d);
+				L = !1, Xe = !0, Ye = t, e(), d && URL.revokeObjectURL(d);
 			}, (e) => {
-				F = !1, Ze = !0, t(e);
+				L = !1, Ze = !0, t(e);
 			});
 		})), await Promise.race(m), p) throw Error(`WebAssembly backend initializing failed due to timeout: ${t}ms`);
-	}, I = () => {
+	}, R = () => {
 		if (Xe && Ye) return Ye;
 		throw Error("WebAssembly is not initialized yet.");
 	};
-}), R, nt, z, rt = o(() => {
-	L(), R = (e, t) => {
-		let n = I(), r = n.lengthBytesUTF8(e) + 1, i = n._malloc(r);
+}), B, nt, V, rt = c(() => {
+	z(), B = (e, t) => {
+		let n = R(), r = n.lengthBytesUTF8(e) + 1, i = n._malloc(r);
 		return n.stringToUTF8(e, i, r), t.push(i), i;
 	}, nt = (e, t, n, r) => {
 		if (typeof e == "object" && e) {
@@ -1008,8 +1019,8 @@ var je, Me, Ne, Pe = o(() => {
 			else if (typeof i == "boolean") r(a, i ? "1" : "0");
 			else throw Error(`Can't handle extra config type: ${typeof i}`);
 		});
-	}, z = (e) => {
-		let t = I(), n = t.stackSave();
+	}, V = (e) => {
+		let t = R(), n = t.stackSave();
 		try {
 			let n = t.PTR_SIZE, r = t.stackAlloc(2 * n);
 			t._OrtGetLastError(r, r + n);
@@ -1019,9 +1030,9 @@ var je, Me, Ne, Pe = o(() => {
 			t.stackRestore(n);
 		}
 	};
-}), it, at = o(() => {
-	L(), rt(), it = (e) => {
-		let t = I(), n = 0, r = [], i = e || {};
+}), it, at = c(() => {
+	z(), rt(), it = (e) => {
+		let t = R(), n = 0, r = [], i = e || {};
 		try {
 			if (e?.logSeverityLevel === void 0) i.logSeverityLevel = 2;
 			else if (typeof e.logSeverityLevel != "number" || !Number.isInteger(e.logSeverityLevel) || e.logSeverityLevel < 0 || e.logSeverityLevel > 4) throw Error(`log severity level is not valid: ${e.logSeverityLevel}`);
@@ -1029,16 +1040,16 @@ var je, Me, Ne, Pe = o(() => {
 			else if (typeof e.logVerbosityLevel != "number" || !Number.isInteger(e.logVerbosityLevel)) throw Error(`log verbosity level is not valid: ${e.logVerbosityLevel}`);
 			e?.terminate === void 0 && (i.terminate = !1);
 			let a = 0;
-			return e?.tag !== void 0 && (a = R(e.tag, r)), n = t._OrtCreateRunOptions(i.logSeverityLevel, i.logVerbosityLevel, !!i.terminate, a), n === 0 && z("Can't create run options."), e?.extra !== void 0 && nt(e.extra, "", /* @__PURE__ */ new WeakSet(), (e, i) => {
-				let a = R(e, r), o = R(i, r);
-				t._OrtAddRunConfigEntry(n, a, o) !== 0 && z(`Can't set a run config entry: ${e} - ${i}.`);
+			return e?.tag !== void 0 && (a = B(e.tag, r)), n = t._OrtCreateRunOptions(i.logSeverityLevel, i.logVerbosityLevel, !!i.terminate, a), n === 0 && V("Can't create run options."), e?.extra !== void 0 && nt(e.extra, "", /* @__PURE__ */ new WeakSet(), (e, i) => {
+				let a = B(e, r), o = B(i, r);
+				t._OrtAddRunConfigEntry(n, a, o) !== 0 && V(`Can't set a run config entry: ${e} - ${i}.`);
 			}), [n, r];
 		} catch (e) {
 			throw n !== 0 && t._OrtReleaseRunOptions(n), r.forEach((e) => t._free(e)), e;
 		}
 	};
-}), ot, st, ct, B, V, lt, ut, dt = o(() => {
-	L(), rt(), ot = (e) => {
+}), ot, st, ct, H, U, lt, ut, dt = c(() => {
+	z(), rt(), ot = (e) => {
 		switch (e) {
 			case "disabled": return 0;
 			case "basic": return 1;
@@ -1057,11 +1068,11 @@ var je, Me, Ne, Pe = o(() => {
 		e.extra ||= {}, e.extra.session || (e.extra.session = {});
 		let t = e.extra.session;
 		t.use_ort_model_bytes_directly ||= "1", e.executionProviders && e.executionProviders.some((e) => (typeof e == "string" ? e : e.name) === "webgpu") && (e.enableMemPattern = !1);
-	}, B = (e, t, n, r) => {
-		let i = R(t, r), a = R(n, r);
-		I()._OrtAddSessionConfigEntry(e, i, a) !== 0 && z(`Can't set a session config entry: ${t} - ${n}.`);
-	}, V = (e, t, n, r) => {
-		let i = R(t, r), a = R(n, r);
+	}, H = (e, t, n, r) => {
+		let i = B(t, r), a = B(n, r);
+		R()._OrtAddSessionConfigEntry(e, i, a) !== 0 && V(`Can't set a session config entry: ${t} - ${n}.`);
+	}, U = (e, t, n, r) => {
+		let i = B(t, r), a = B(n, r);
 		e.push([i, a]);
 	}, lt = async (e, t, n) => {
 		let r = t.executionProviders;
@@ -1069,9 +1080,9 @@ var je, Me, Ne, Pe = o(() => {
 			let r = typeof i == "string" ? i : i.name, a = [];
 			switch (r) {
 				case "webnn":
-					if (r = "WEBNN", B(e, "session.disable_quant_qdq", "1", n), B(e, "session.disable_qdq_constant_folding", "1", n), typeof i != "string") {
+					if (r = "WEBNN", H(e, "session.disable_quant_qdq", "1", n), H(e, "session.disable_qdq_constant_folding", "1", n), typeof i != "string") {
 						let t = i?.deviceType;
-						t && B(e, "deviceType", t, n);
+						t && H(e, "deviceType", t, n);
 					}
 					break;
 				case "webgpu":
@@ -1085,11 +1096,11 @@ var je, Me, Ne, Pe = o(() => {
 								else throw Error("Invalid GPU device set in WebGPU EP options.");
 							}
 							let { enableGraphCapture: o } = t;
-							if (typeof o == "boolean" && o && V(a, "enableGraphCapture", "1", n), typeof r.preferredLayout == "string" && V(a, "preferredLayout", r.preferredLayout, n), r.forceCpuNodeNames) {
+							if (typeof o == "boolean" && o && U(a, "enableGraphCapture", "1", n), typeof r.preferredLayout == "string" && U(a, "preferredLayout", r.preferredLayout, n), r.forceCpuNodeNames) {
 								let e = Array.isArray(r.forceCpuNodeNames) ? r.forceCpuNodeNames : [r.forceCpuNodeNames];
-								V(a, "forceCpuNodeNames", e.join("\n"), n);
+								U(a, "forceCpuNodeNames", e.join("\n"), n);
 							}
-							r.validationMode && V(a, "validationMode", r.validationMode, n);
+							r.validationMode && U(a, "validationMode", r.validationMode, n);
 							for (let e of [
 								"storageBufferCacheMode",
 								"uniformBufferCacheMode",
@@ -1099,14 +1110,14 @@ var je, Me, Ne, Pe = o(() => {
 								let t = r[e];
 								if (t) {
 									if (t !== "disabled" && t !== "lazyRelease" && t !== "simple" && t !== "bucket") throw Error(`${e} must be one of 'disabled', 'lazyRelease', 'simple' or 'bucket': ${t}`);
-									V(a, e, t, n);
+									U(a, e, t, n);
 								}
 							}
 						}
-						let o = I().webgpuRegisterDevice(e);
+						let o = R().webgpuRegisterDevice(e);
 						if (o) {
 							let [e, t, r] = o;
-							V(a, "deviceId", e.toString(), n), V(a, "webgpuInstance", t.toString(), n), V(a, "webgpuDevice", r.toString(), n);
+							U(a, "deviceId", e.toString(), n), U(a, "webgpuInstance", t.toString(), n), U(a, "webgpuDevice", r.toString(), n);
 						}
 					}
 					break;
@@ -1114,41 +1125,41 @@ var je, Me, Ne, Pe = o(() => {
 				case "cpu": continue;
 				default: throw Error(`not supported execution provider: ${r}`);
 			}
-			let o = R(r, n), s = a.length, c = 0, l = 0;
+			let o = B(r, n), s = a.length, c = 0, l = 0;
 			if (s > 0) {
-				c = I()._malloc(s * I().PTR_SIZE), n.push(c), l = I()._malloc(s * I().PTR_SIZE), n.push(l);
-				for (let e = 0; e < s; e++) I().setValue(c + e * I().PTR_SIZE, a[e][0], "*"), I().setValue(l + e * I().PTR_SIZE, a[e][1], "*");
+				c = R()._malloc(s * R().PTR_SIZE), n.push(c), l = R()._malloc(s * R().PTR_SIZE), n.push(l);
+				for (let e = 0; e < s; e++) R().setValue(c + e * R().PTR_SIZE, a[e][0], "*"), R().setValue(l + e * R().PTR_SIZE, a[e][1], "*");
 			}
-			await I()._OrtAppendExecutionProvider(e, o, c, l, s) !== 0 && z(`Can't append execution provider: ${r}.`);
+			await R()._OrtAppendExecutionProvider(e, o, c, l, s) !== 0 && V(`Can't append execution provider: ${r}.`);
 		}
 	}, ut = async (e) => {
-		let t = I(), n = 0, r = [], i = e || {};
+		let t = R(), n = 0, r = [], i = e || {};
 		ct(i);
 		try {
-			let e = ot(i.graphOptimizationLevel ?? "all"), a = st(i.executionMode ?? "sequential"), o = typeof i.logId == "string" ? R(i.logId, r) : 0, s = i.logSeverityLevel ?? 2;
+			let e = ot(i.graphOptimizationLevel ?? "all"), a = st(i.executionMode ?? "sequential"), o = typeof i.logId == "string" ? B(i.logId, r) : 0, s = i.logSeverityLevel ?? 2;
 			if (!Number.isInteger(s) || s < 0 || s > 4) throw Error(`log severity level is not valid: ${s}`);
 			let c = i.logVerbosityLevel ?? 0;
 			if (!Number.isInteger(c) || c < 0 || c > 4) throw Error(`log verbosity level is not valid: ${c}`);
-			let l = typeof i.optimizedModelFilePath == "string" ? R(i.optimizedModelFilePath, r) : 0;
-			if (n = t._OrtCreateSessionOptions(e, !!i.enableCpuMemArena, !!i.enableMemPattern, a, !!i.enableProfiling, 0, o, s, c, l), n === 0 && z("Can't create session options."), i.executionProviders && await lt(n, i, r), i.enableGraphCapture !== void 0) {
+			let l = typeof i.optimizedModelFilePath == "string" ? B(i.optimizedModelFilePath, r) : 0;
+			if (n = t._OrtCreateSessionOptions(e, !!i.enableCpuMemArena, !!i.enableMemPattern, a, !!i.enableProfiling, 0, o, s, c, l), n === 0 && V("Can't create session options."), i.executionProviders && await lt(n, i, r), i.enableGraphCapture !== void 0) {
 				if (typeof i.enableGraphCapture != "boolean") throw Error(`enableGraphCapture must be a boolean value: ${i.enableGraphCapture}`);
-				B(n, "enableGraphCapture", i.enableGraphCapture.toString(), r);
+				H(n, "enableGraphCapture", i.enableGraphCapture.toString(), r);
 			}
 			if (i.freeDimensionOverrides) for (let [e, a] of Object.entries(i.freeDimensionOverrides)) {
 				if (typeof e != "string") throw Error(`free dimension override name must be a string: ${e}`);
 				if (typeof a != "number" || !Number.isInteger(a) || a < 0) throw Error(`free dimension override value must be a non-negative integer: ${a}`);
-				let i = R(e, r);
-				t._OrtAddFreeDimensionOverride(n, i, a) !== 0 && z(`Can't set a free dimension override: ${e} - ${a}.`);
+				let i = B(e, r);
+				t._OrtAddFreeDimensionOverride(n, i, a) !== 0 && V(`Can't set a free dimension override: ${e} - ${a}.`);
 			}
 			return i.extra !== void 0 && nt(i.extra, "", /* @__PURE__ */ new WeakSet(), (e, t) => {
-				B(n, e, t, r);
+				H(n, e, t, r);
 			}), [n, r];
 		} catch (e) {
-			throw n !== 0 && t._OrtReleaseSessionOptions(n) !== 0 && z("Can't release session options."), r.forEach((e) => t._free(e)), e;
+			throw n !== 0 && t._OrtReleaseSessionOptions(n) !== 0 && V("Can't release session options."), r.forEach((e) => t._free(e)), e;
 		}
 	};
-}), H, ft, U, W, pt, mt, ht, gt, G = o(() => {
-	H = (e) => {
+}), W, ft, G, pt, mt, ht, gt, _t, K = c(() => {
+	W = (e) => {
 		switch (e) {
 			case "int8": return 3;
 			case "uint8": return 2;
@@ -1186,7 +1197,7 @@ var je, Me, Ne, Pe = o(() => {
 			case 21: return "uint4";
 			default: throw Error(`unsupported data type: ${e}`);
 		}
-	}, U = (e, t) => {
+	}, G = (e, t) => {
 		let n = [
 			-1,
 			4,
@@ -1213,7 +1224,7 @@ var je, Me, Ne, Pe = o(() => {
 			.5
 		][e], r = typeof t == "number" ? t : t.reduce((e, t) => e * t, 1);
 		return n > 0 ? Math.ceil(r * n) : void 0;
-	}, W = (e) => {
+	}, pt = (e) => {
 		switch (e) {
 			case "float16": return typeof Float16Array < "u" ? Float16Array : Uint16Array;
 			case "float32": return Float32Array;
@@ -1229,7 +1240,7 @@ var je, Me, Ne, Pe = o(() => {
 			case "uint64": return BigUint64Array;
 			default: throw Error(`unsupported type: ${e}`);
 		}
-	}, pt = (e) => {
+	}, mt = (e) => {
 		switch (e) {
 			case "verbose": return 0;
 			case "info": return 1;
@@ -1238,7 +1249,7 @@ var je, Me, Ne, Pe = o(() => {
 			case "fatal": return 4;
 			default: throw Error(`unsupported logging level: ${e}`);
 		}
-	}, mt = (e) => e === "float32" || e === "float16" || e === "int32" || e === "int64" || e === "uint32" || e === "uint8" || e === "bool" || e === "uint4" || e === "int4", ht = (e) => e === "float32" || e === "float16" || e === "int32" || e === "int64" || e === "uint32" || e === "uint64" || e === "int8" || e === "uint8" || e === "bool" || e === "uint4" || e === "int4", gt = (e) => {
+	}, ht = (e) => e === "float32" || e === "float16" || e === "int32" || e === "int64" || e === "uint32" || e === "uint8" || e === "bool" || e === "uint4" || e === "int4", gt = (e) => e === "float32" || e === "float16" || e === "int32" || e === "int64" || e === "uint32" || e === "uint64" || e === "int8" || e === "uint8" || e === "bool" || e === "uint4" || e === "int4", _t = (e) => {
 		switch (e) {
 			case "none": return 0;
 			case "cpu": return 1;
@@ -1249,8 +1260,8 @@ var je, Me, Ne, Pe = o(() => {
 			default: throw Error(`unsupported data location: ${e}`);
 		}
 	};
-}), _t, vt = o(() => {
-	ke(), _t = async (e) => {
+}), vt, yt = c(() => {
+	ke(), vt = async (e) => {
 		if (typeof e == "string") {
 			let t = await fetch(e);
 			if (!t.ok) throw Error(`failed to load external data file: ${e}`);
@@ -1282,27 +1293,27 @@ var je, Me, Ne, Pe = o(() => {
 		}
 		return e instanceof Blob ? new Uint8Array(await e.arrayBuffer()) : e instanceof Uint8Array ? e : new Uint8Array(e);
 	};
-}), yt, bt = o(() => {
-	G(), yt = (e, t) => new (W(t))(e);
-}), xt, St, Ct, wt, Tt, Et, K, Dt = o(() => {
-	G(), xt = [
+}), bt, xt = c(() => {
+	K(), bt = (e, t) => new (pt(t))(e);
+}), St, Ct, wt, Tt, Et, Dt, q, Ot = c(() => {
+	K(), St = [
 		"V",
 		"I",
 		"W",
 		"E",
 		"F"
-	], St = (e, t) => {
-		console.log(`[${xt[e]},${(/* @__PURE__ */ new Date()).toISOString()}]${t}`);
-	}, Tt = (e, t) => {
-		Ct = e, wt = t;
+	], Ct = (e, t) => {
+		console.log(`[${St[e]},${(/* @__PURE__ */ new Date()).toISOString()}]${t}`);
 	}, Et = (e, t) => {
-		let n = pt(e);
-		n >= pt(Ct) && St(n, typeof t == "function" ? t() : t);
-	}, K = (...e) => {
-		wt && Et(...e);
+		wt = e, Tt = t;
+	}, Dt = (e, t) => {
+		let n = mt(e);
+		n >= mt(wt) && Ct(n, typeof t == "function" ? t() : t);
+	}, q = (...e) => {
+		Tt && Dt(...e);
 	};
-}), Ot, kt, At, jt, Mt, Nt, Pt, Ft, It, Lt, Rt, zt = o(() => {
-	G(), Dt(), Ot = /* @__PURE__ */ new Map([
+}), kt, At, jt, Mt, Nt, Pt, Ft, It, Lt, Rt, zt, Bt = c(() => {
+	K(), Ot(), kt = /* @__PURE__ */ new Map([
 		["float32", 32],
 		["float16", 16],
 		["int32", 32],
@@ -1313,13 +1324,13 @@ var je, Me, Ne, Pe = o(() => {
 		["uint8", 8],
 		["int4", 4],
 		["uint4", 4]
-	]), kt = (e, t) => {
+	]), At = (e, t) => {
 		if (t === "int32") return e;
-		let n = Ot.get(t);
+		let n = kt.get(t);
 		if (!n) throw Error(`WebNN backend does not support data type: ${t}`);
 		let r = n / 8;
 		if (e.byteLength % r !== 0) throw Error(`Invalid Uint8Array length - must be a multiple of ${r}.`);
-		let i = e.byteLength / r, a = new (W(t))(e.buffer, e.byteOffset, i);
+		let i = e.byteLength / r, a = new (pt(t))(e.buffer, e.byteOffset, i);
 		switch (t) {
 			case "int64":
 			case "uint64": {
@@ -1340,7 +1351,7 @@ var je, Me, Ne, Pe = o(() => {
 			}
 			default: throw Error(`Unsupported data conversion from ${t} to 'int32'`);
 		}
-	}, At = (e, t) => {
+	}, jt = (e, t) => {
 		if (t === "int32") return e;
 		if (e.byteLength % 4 != 0) throw Error("Invalid Uint8Array length - must be a multiple of 4 (int32).");
 		let n = e.byteLength / 4, r = new Int32Array(e.buffer, e.byteOffset, n);
@@ -1369,16 +1380,16 @@ var je, Me, Ne, Pe = o(() => {
 			}
 			default: throw Error(`Unsupported data conversion from 'int32' to ${t}`);
 		}
-	}, jt = 1, Mt = () => jt++, Nt = /* @__PURE__ */ new Map([
+	}, Mt = 1, Nt = () => Mt++, Pt = /* @__PURE__ */ new Map([
 		["int8", "int32"],
 		["uint8", "int32"],
 		["uint32", "int32"],
 		["int64", "int32"]
-	]), Pt = (e, t) => {
-		let n = Ot.get(e);
+	]), Ft = (e, t) => {
+		let n = kt.get(e);
 		if (!n) throw Error(`WebNN backend does not support data type: ${e}`);
 		return t.length > 0 ? Math.ceil(t.reduce((e, t) => e * t) * n / 8) : 0;
-	}, Ft = class {
+	}, It = class {
 		constructor(e) {
 			this.isDataConverted = !1;
 			let { sessionId: t, context: n, tensor: r, dataType: i, shape: a, fallbackDataType: o } = e;
@@ -1397,17 +1408,17 @@ var je, Me, Ne, Pe = o(() => {
 			return this.tensorShape;
 		}
 		get byteLength() {
-			return Pt(this.dataType, this.tensorShape);
+			return Ft(this.dataType, this.tensorShape);
 		}
 		destroy() {
-			K("verbose", () => "[WebNN] TensorWrapper.destroy"), this.mlTensor.destroy();
+			q("verbose", () => "[WebNN] TensorWrapper.destroy"), this.mlTensor.destroy();
 		}
 		write(e) {
 			this.mlContext.writeTensor(this.mlTensor, e);
 		}
 		async read(e) {
 			if (this.fallbackDataType) {
-				let t = await this.mlContext.readTensor(this.mlTensor), n = At(new Uint8Array(t), this.dataType);
+				let t = await this.mlContext.readTensor(this.mlTensor), n = jt(new Uint8Array(t), this.dataType);
 				if (e) {
 					(e instanceof ArrayBuffer ? new Uint8Array(e) : new Uint8Array(e.buffer, e.byteOffset, e.byteLength)).set(n);
 					return;
@@ -1422,7 +1433,7 @@ var je, Me, Ne, Pe = o(() => {
 		setIsDataConverted(e) {
 			this.isDataConverted = e;
 		}
-	}, It = class {
+	}, Lt = class {
 		constructor(e, t) {
 			this.tensorManager = e, this.wrapper = t;
 		}
@@ -1435,13 +1446,13 @@ var je, Me, Ne, Pe = o(() => {
 		async ensureTensor(e, t, n, r) {
 			let i = this.tensorManager.getMLContext(e), a = this.tensorManager.getMLOpSupportLimits(e), o;
 			if (!a?.input.dataTypes.includes(t)) {
-				if (o = Nt.get(t), !o || !a?.input.dataTypes.includes(o)) throw Error(`WebNN backend does not support data type: ${t}`);
-				K("verbose", () => `[WebNN] TensorIdTracker.ensureTensor: fallback dataType from ${t} to ${o}`);
+				if (o = Pt.get(t), !o || !a?.input.dataTypes.includes(o)) throw Error(`WebNN backend does not support data type: ${t}`);
+				q("verbose", () => `[WebNN] TensorIdTracker.ensureTensor: fallback dataType from ${t} to ${o}`);
 			}
 			if (this.wrapper) {
 				if (this.wrapper.canReuseTensor(i, t, n)) return this.wrapper.tensor;
 				if (r) {
-					if (this.wrapper.byteLength !== Pt(t, n)) throw Error("Unable to copy data to tensor with different size.");
+					if (this.wrapper.byteLength !== Ft(t, n)) throw Error("Unable to copy data to tensor with different size.");
 					this.activeUpload = new Uint8Array(await this.wrapper.read());
 				}
 				this.tensorManager.releaseTensor(this.wrapper);
@@ -1453,20 +1464,20 @@ var je, Me, Ne, Pe = o(() => {
 			let t = e;
 			if (this.wrapper) {
 				if (this.wrapper.fallbackType) {
-					if (this.wrapper.fallbackType === "int32") t = kt(e, this.wrapper.type), this.wrapper.setIsDataConverted(!0);
+					if (this.wrapper.fallbackType === "int32") t = At(e, this.wrapper.type), this.wrapper.setIsDataConverted(!0);
 					else throw Error(`Unsupported fallback data type: ${this.wrapper.fallbackType}`);
 				}
 				if (e.byteLength === this.wrapper.byteLength) {
 					this.wrapper.write(t);
 					return;
 				}
-				K("verbose", () => "Data size does not match tensor size. Releasing tensor."), this.releaseTensor();
+				q("verbose", () => "Data size does not match tensor size. Releasing tensor."), this.releaseTensor();
 			}
 			this.activeUpload ? this.activeUpload.set(t) : this.activeUpload = new Uint8Array(t);
 		}
 		async download(e) {
 			if (this.activeUpload) {
-				let t = this.wrapper?.isDataConverted ? At(this.activeUpload, this.wrapper?.type) : this.activeUpload;
+				let t = this.wrapper?.isDataConverted ? jt(this.activeUpload, this.wrapper?.type) : this.activeUpload;
 				if (e) {
 					e instanceof ArrayBuffer ? new Uint8Array(e).set(t) : new Uint8Array(e.buffer, e.byteOffset, e.byteLength).set(t);
 					return;
@@ -1476,7 +1487,7 @@ var je, Me, Ne, Pe = o(() => {
 			if (!this.wrapper) throw Error("Tensor has not been created.");
 			return e ? this.wrapper.read(e) : this.wrapper.read();
 		}
-	}, Lt = class {
+	}, Rt = class {
 		constructor(e) {
 			this.backend = e, this.tensorTrackersById = /* @__PURE__ */ new Map(), this.freeTensors = [], this.externalTensors = /* @__PURE__ */ new Set();
 		}
@@ -1489,15 +1500,15 @@ var je, Me, Ne, Pe = o(() => {
 			return this.backend.getMLOpSupportLimits(e);
 		}
 		reserveTensorId() {
-			let e = Mt();
-			return this.tensorTrackersById.set(e, new It(this)), e;
+			let e = Nt();
+			return this.tensorTrackersById.set(e, new Lt(this)), e;
 		}
 		releaseTensorId(e) {
 			let t = this.tensorTrackersById.get(e);
 			t && (this.tensorTrackersById.delete(e), t.tensorWrapper && this.releaseTensor(t.tensorWrapper));
 		}
 		async ensureTensor(e, t, n, r, i) {
-			K("verbose", () => `[WebNN] TensorManager.ensureTensor {tensorId: ${t}, dataType: ${n}, shape: ${r}, copyOld: ${i}}`);
+			q("verbose", () => `[WebNN] TensorManager.ensureTensor {tensorId: ${t}, dataType: ${n}, shape: ${r}, copyOld: ${i}}`);
 			let a = this.tensorTrackersById.get(t);
 			if (!a) throw Error("Tensor not found.");
 			return a.ensureTensor(e, n, r, i);
@@ -1508,7 +1519,7 @@ var je, Me, Ne, Pe = o(() => {
 			n.upload(t);
 		}
 		async download(e, t) {
-			K("verbose", () => `[WebNN] TensorManager.download {tensorId: ${e}, dstBuffer: ${t?.byteLength}}`);
+			q("verbose", () => `[WebNN] TensorManager.download {tensorId: ${e}, dstBuffer: ${t?.byteLength}}`);
 			let n = this.tensorTrackersById.get(e);
 			if (!n) throw Error("Tensor not found.");
 			return n.download(t);
@@ -1518,23 +1529,23 @@ var je, Me, Ne, Pe = o(() => {
 			this.freeTensors = this.freeTensors.filter((t) => t.sessionId !== e);
 		}
 		registerTensor(e, t, n, r) {
-			let i = this.getMLContext(e), a = Mt(), o = new Ft({
+			let i = this.getMLContext(e), a = Nt(), o = new It({
 				sessionId: e,
 				context: i,
 				tensor: t,
 				dataType: n,
 				shape: r
 			});
-			return this.tensorTrackersById.set(a, new It(this, o)), this.externalTensors.add(o), a;
+			return this.tensorTrackersById.set(a, new Lt(this, o)), this.externalTensors.add(o), a;
 		}
 		async getCachedTensor(e, t, n, r, i, a, o) {
 			let s = this.getMLContext(e);
 			for (let [r, i] of this.freeTensors.entries()) if (i.canReuseTensor(s, t, n)) {
-				K("verbose", () => `[WebNN] Reusing tensor {dataType: ${t}, ${o ? `fallbackDataType: ${o},` : ""} shape: ${n}`);
+				q("verbose", () => `[WebNN] Reusing tensor {dataType: ${t}, ${o ? `fallbackDataType: ${o},` : ""} shape: ${n}`);
 				let i = this.freeTensors.splice(r, 1)[0];
 				return i.sessionId = e, i;
 			}
-			K("verbose", () => `[WebNN] MLContext.createTensor {dataType: ${t}, ${o ? `fallbackDataType: ${o},` : ""} shape: ${n}}`);
+			q("verbose", () => `[WebNN] MLContext.createTensor {dataType: ${t}, ${o ? `fallbackDataType: ${o},` : ""} shape: ${n}}`);
 			let c = await s.createTensor({
 				dataType: o ?? t,
 				shape: n,
@@ -1543,7 +1554,7 @@ var je, Me, Ne, Pe = o(() => {
 				writable: i,
 				readable: a
 			});
-			return new Ft({
+			return new It({
 				sessionId: e,
 				context: s,
 				tensor: c,
@@ -1555,11 +1566,11 @@ var je, Me, Ne, Pe = o(() => {
 		releaseTensor(e) {
 			this.externalTensors.has(e) && this.externalTensors.delete(e), this.freeTensors.push(e);
 		}
-	}, Rt = (...e) => new Lt(...e);
-}), Bt = {};
-s(Bt, { WebNNBackend: () => Ht });
-var q, Vt, Ht, Ut = o(() => {
-	G(), L(), bt(), zt(), Dt(), q = /* @__PURE__ */ new Map([
+	}, zt = (...e) => new Rt(...e);
+}), Vt = {};
+l(Vt, { WebNNBackend: () => Wt });
+var Ht, Ut, Wt, Gt = c(() => {
+	K(), z(), xt(), Bt(), Ot(), Ht = /* @__PURE__ */ new Map([
 		[1, "float32"],
 		[10, "float16"],
 		[6, "int32"],
@@ -1571,27 +1582,27 @@ var q, Vt, Ht, Ut = o(() => {
 		[3, "int8"],
 		[2, "uint8"],
 		[9, "uint8"]
-	]), Vt = (e, t) => {
+	]), Ut = (e, t) => {
 		if (e === t) return !0;
 		if (e === void 0 || t === void 0) return !1;
 		let n = Object.keys(e).sort(), r = Object.keys(t).sort();
 		return n.length === r.length && n.every((n, i) => n === r[i] && e[n] === t[n]);
-	}, Ht = class {
+	}, Wt = class {
 		constructor(e) {
-			this.tensorManager = Rt(this), this.mlContextBySessionId = /* @__PURE__ */ new Map(), this.sessionIdsByMLContext = /* @__PURE__ */ new Map(), this.mlContextCache = [], this.sessionGraphInputs = /* @__PURE__ */ new Map(), this.sessionGraphOutputs = /* @__PURE__ */ new Map(), this.temporaryGraphInputs = [], this.temporaryGraphOutputs = [], this.temporarySessionTensorIds = /* @__PURE__ */ new Map(), this.mlOpSupportLimitsBySessionId = /* @__PURE__ */ new Map(), Tt(e.logLevel, !!e.debug);
+			this.tensorManager = zt(this), this.mlContextBySessionId = /* @__PURE__ */ new Map(), this.sessionIdsByMLContext = /* @__PURE__ */ new Map(), this.mlContextCache = [], this.sessionGraphInputs = /* @__PURE__ */ new Map(), this.sessionGraphOutputs = /* @__PURE__ */ new Map(), this.temporaryGraphInputs = [], this.temporaryGraphOutputs = [], this.temporarySessionTensorIds = /* @__PURE__ */ new Map(), this.mlOpSupportLimitsBySessionId = /* @__PURE__ */ new Map(), Et(e.logLevel, !!e.debug);
 		}
 		get currentSessionId() {
 			if (this.activeSessionId === void 0) throw Error("No active session");
 			return this.activeSessionId;
 		}
 		onRunStart(e) {
-			K("verbose", () => `[WebNN] onRunStart {sessionId: ${e}}`), this.activeSessionId = e;
+			q("verbose", () => `[WebNN] onRunStart {sessionId: ${e}}`), this.activeSessionId = e;
 		}
 		onRunEnd(e) {
-			K("verbose", () => `[WebNN] onRunEnd {sessionId: ${e}}`);
+			q("verbose", () => `[WebNN] onRunEnd {sessionId: ${e}}`);
 			let t = this.temporarySessionTensorIds.get(e);
 			if (t) {
-				for (let e of t) K("verbose", () => `[WebNN] releasing temporary tensor {tensorId: ${e}}`), this.tensorManager.releaseTensorId(e);
+				for (let e of t) q("verbose", () => `[WebNN] releasing temporary tensor {tensorId: ${e}}`), this.tensorManager.releaseTensorId(e);
 				this.temporarySessionTensorIds.delete(e), this.activeSessionId = void 0;
 			}
 		}
@@ -1615,7 +1626,7 @@ var q, Vt, Ht, Ut = o(() => {
 					return this.mlContextCache.push({ mlContext: e }), e;
 				}
 			}
-			let t = this.mlContextCache.findIndex((t) => Vt(t.options, e));
+			let t = this.mlContextCache.findIndex((t) => Ut(t.options, e));
 			if (t !== -1) return this.mlContextCache[t].mlContext;
 			{
 				let t = await navigator.ml.createContext(e);
@@ -1652,16 +1663,16 @@ var q, Vt, Ht, Ut = o(() => {
 			return this.tensorManager.reserveTensorId();
 		}
 		releaseTensorId(e) {
-			K("verbose", () => `[WebNN] releaseTensorId {tensorId: ${e}}`), this.tensorManager.releaseTensorId(e);
+			q("verbose", () => `[WebNN] releaseTensorId {tensorId: ${e}}`), this.tensorManager.releaseTensorId(e);
 		}
 		async ensureTensor(e, t, n, r, i) {
-			let a = q.get(n);
+			let a = Ht.get(n);
 			if (!a) throw Error(`Unsupported ONNX data type: ${n}`);
 			return this.tensorManager.ensureTensor(e ?? this.currentSessionId, t, a, r, i);
 		}
 		async createTemporaryTensor(e, t, n) {
-			K("verbose", () => `[WebNN] createTemporaryTensor {onnxDataType: ${t}, shape: ${n}}`);
-			let r = q.get(t);
+			q("verbose", () => `[WebNN] createTemporaryTensor {onnxDataType: ${t}, shape: ${n}}`);
+			let r = Ht.get(t);
 			if (!r) throw Error(`Unsupported ONNX data type: ${t}`);
 			let i = this.tensorManager.reserveTensorId();
 			await this.tensorManager.ensureTensor(e, i, r, n, !1);
@@ -1669,8 +1680,8 @@ var q, Vt, Ht, Ut = o(() => {
 			return a ? a.push(i) : this.temporarySessionTensorIds.set(e, [i]), i;
 		}
 		uploadTensor(e, t) {
-			if (!I().shouldTransferToMLTensor) throw Error("Trying to upload to a MLTensor while shouldTransferToMLTensor is false");
-			K("verbose", () => `[WebNN] uploadTensor {tensorId: ${e}, data: ${t.byteLength}}`), this.tensorManager.upload(e, t);
+			if (!R().shouldTransferToMLTensor) throw Error("Trying to upload to a MLTensor while shouldTransferToMLTensor is false");
+			q("verbose", () => `[WebNN] uploadTensor {tensorId: ${e}, data: ${t.byteLength}}`), this.tensorManager.upload(e, t);
 		}
 		async downloadTensor(e, t) {
 			return this.tensorManager.download(e, t);
@@ -1678,14 +1689,14 @@ var q, Vt, Ht, Ut = o(() => {
 		createMLTensorDownloader(e, t) {
 			return async () => {
 				let n = await this.tensorManager.download(e);
-				return yt(n, t);
+				return bt(n, t);
 			};
 		}
 		registerMLTensor(e, t, n, r) {
-			let i = q.get(n);
+			let i = Ht.get(n);
 			if (!i) throw Error(`Unsupported ONNX data type: ${n}`);
 			let a = this.tensorManager.registerTensor(e, t, i, r);
-			return K("verbose", () => `[WebNN] registerMLTensor {tensor: ${t}, dataType: ${i}, dimensions: ${r}} -> {tensorId: ${a}}`), a;
+			return q("verbose", () => `[WebNN] registerMLTensor {tensor: ${t}, dataType: ${i}, dimensions: ${r}} -> {tensorId: ${a}}`), a;
 		}
 		registerGraphInput(e) {
 			this.temporaryGraphInputs.push(e);
@@ -1702,18 +1713,18 @@ var q, Vt, Ht, Ut = o(() => {
 			return n ? n.includes(t) : !1;
 		}
 		isGraphInputOutputTypeSupported(e, t, n = !0) {
-			let r = q.get(H(t)), i = this.mlOpSupportLimitsBySessionId.get(e);
+			let r = Ht.get(W(t)), i = this.mlOpSupportLimitsBySessionId.get(e);
 			return typeof r > "u" ? !1 : n ? !!i?.input.dataTypes.includes(r) : !!i?.output.dataTypes.includes(r);
 		}
 		flush() {}
 	};
-}), Wt, Gt, Kt, J, qt, Jt, Yt, Xt, Zt, Qt, $t, en, tn, nn = o(() => {
-	N(), at(), dt(), G(), L(), rt(), vt(), Wt = (e, t) => {
-		I()._OrtInit(e, t) !== 0 && z("Can't initialize onnxruntime.");
-	}, Gt = async (e) => {
-		Wt(e.wasm.numThreads, pt(e.logLevel));
-	}, Kt = async (e, t) => {
-		I().asyncInit?.();
+}), Kt, qt, Jt, J, Yt, Xt, Zt, Qt, $t, en, tn, nn, rn, an = c(() => {
+	F(), at(), dt(), K(), z(), rt(), yt(), Kt = (e, t) => {
+		R()._OrtInit(e, t) !== 0 && V("Can't initialize onnxruntime.");
+	}, qt = async (e) => {
+		Kt(e.wasm.numThreads, mt(e.logLevel));
+	}, Jt = async (e, t) => {
+		R().asyncInit?.();
 		let n = e.webgpu.adapter;
 		if (t === "webgpu") {
 			if (typeof navigator > "u" || !navigator.gpu) throw Error("WebGPU is not supported in current environment");
@@ -1731,11 +1742,11 @@ var q, Vt, Ht, Ut = o(() => {
 			}
 		}
 		if (t === "webnn" && (typeof navigator > "u" || !navigator.ml)) throw Error("WebNN is not supported in current environment");
-		if (t === "webgpu" && I().webgpuInit((t) => {
+		if (t === "webgpu" && R().webgpuInit((t) => {
 			e.webgpu.device = t;
 		}), t === "webnn") {
-			let t = new (Ut(), l(Bt)).WebNNBackend(e);
-			I().webnnInit([
+			let t = new (Gt(), d(Vt)).WebNNBackend(e);
+			R().webnnInit([
 				t,
 				() => t.reserveTensorId(),
 				(e) => t.releaseTensorId(e),
@@ -1748,21 +1759,21 @@ var q, Vt, Ht, Ut = o(() => {
 				!!e.trace
 			]);
 		}
-	}, J = /* @__PURE__ */ new Map(), qt = (e) => {
-		let t = I(), n = t.stackSave();
+	}, J = /* @__PURE__ */ new Map(), Yt = (e) => {
+		let t = R(), n = t.stackSave();
 		try {
 			let n = t.PTR_SIZE, r = t.stackAlloc(2 * n);
-			t._OrtGetInputOutputCount(e, r, r + n) !== 0 && z("Can't get session input/output count.");
+			t._OrtGetInputOutputCount(e, r, r + n) !== 0 && V("Can't get session input/output count.");
 			let i = n === 4 ? "i32" : "i64";
 			return [Number(t.getValue(r, i)), Number(t.getValue(r + n, i))];
 		} finally {
 			t.stackRestore(n);
 		}
-	}, Jt = (e, t) => {
-		let n = I(), r = n.stackSave(), i = 0;
+	}, Xt = (e, t) => {
+		let n = R(), r = n.stackSave(), i = 0;
 		try {
 			let r = n.PTR_SIZE, a = n.stackAlloc(2 * r);
-			n._OrtGetInputOutputMetadata(e, t, a, a + r) !== 0 && z("Can't get session input/output metadata.");
+			n._OrtGetInputOutputMetadata(e, t, a, a + r) !== 0 && V("Can't get session input/output metadata.");
 			let o = Number(n.getValue(a, "*"));
 			i = Number(n.getValue(a + r, "*"));
 			let s = n.HEAP32[i / 4];
@@ -1780,20 +1791,20 @@ var q, Vt, Ht, Ut = o(() => {
 		} finally {
 			n.stackRestore(r), i !== 0 && n._OrtFree(i);
 		}
-	}, Yt = (e) => {
-		let t = I(), n = t._malloc(e.byteLength);
+	}, Zt = (e) => {
+		let t = R(), n = t._malloc(e.byteLength);
 		if (n === 0) throw Error(`Can't create a session. failed to allocate a buffer of size ${e.byteLength}.`);
 		return t.HEAPU8.set(e, n), [n, e.byteLength];
-	}, Xt = async (e, t) => {
-		let n, r, i = I();
-		Array.isArray(e) ? [n, r] = e : e.buffer === i.HEAPU8.buffer ? [n, r] = [e.byteOffset, e.byteLength] : [n, r] = Yt(e);
+	}, Qt = async (e, t) => {
+		let n, r, i = R();
+		Array.isArray(e) ? [n, r] = e : e.buffer === i.HEAPU8.buffer ? [n, r] = [e.byteOffset, e.byteLength] : [n, r] = Zt(e);
 		let a = 0, o = 0, s = 0, c = [], l = [], u = [];
 		try {
 			if ([o, c] = await ut(t), t?.externalData && i.mountExternalData) {
 				let e = [];
 				for (let n of t.externalData) {
 					let t = typeof n == "string" ? n : n.path, r = typeof n == "string" ? n : n.data;
-					e.push(_t(r).then((e) => {
+					e.push(vt(r).then((e) => {
 						i.mountExternalData(t, e);
 					}));
 				}
@@ -1809,11 +1820,11 @@ var q, Vt, Ht, Ut = o(() => {
 				} else i.currentContext = await i.webnnCreateMLContext();
 				break;
 			}
-			a = await i._OrtCreateSession(n, r, o), i.webgpuOnCreateSession?.(a), a === 0 && z("Can't create a session."), i.jsepOnCreateSession?.(), i.currentContext && (i.webnnRegisterMLContext(a, i.currentContext), i.currentContext = void 0, i.shouldTransferToMLTensor = !0);
-			let [e, d] = qt(a), f = !!t?.enableGraphCapture, p = [], m = [], h = [], g = [], _ = [];
+			a = await i._OrtCreateSession(n, r, o), i.webgpuOnCreateSession?.(a), a === 0 && V("Can't create a session."), i.jsepOnCreateSession?.(), i.currentContext && (i.webnnRegisterMLContext(a, i.currentContext), i.currentContext = void 0, i.shouldTransferToMLTensor = !0);
+			let [e, d] = Yt(a), f = !!t?.enableGraphCapture, p = [], m = [], h = [], g = [], _ = [];
 			for (let t = 0; t < e; t++) {
-				let [e, n, r] = Jt(a, t);
-				e === 0 && z("Can't get an input name."), l.push(e);
+				let [e, n, r] = Xt(a, t);
+				e === 0 && V("Can't get an input name."), l.push(e);
 				let o = i.UTF8ToString(e);
 				p.push(o), h.push(n === 0 ? {
 					name: o,
@@ -1826,8 +1837,8 @@ var q, Vt, Ht, Ut = o(() => {
 				});
 			}
 			for (let n = 0; n < d; n++) {
-				let [r, o, s] = Jt(a, n + e);
-				r === 0 && z("Can't get an output name."), u.push(r);
+				let [r, o, s] = Xt(a, n + e);
+				r === 0 && V("Can't get an output name."), u.push(r);
 				let c = i.UTF8ToString(r);
 				m.push(c), g.push(o === 0 ? {
 					name: c,
@@ -1854,10 +1865,10 @@ var q, Vt, Ht, Ut = o(() => {
 				}
 			}
 			let v = null;
-			return _.some((e) => e === "gpu-buffer" || e === "ml-tensor" || e === "ml-tensor-cpu-output") && (s = i._OrtCreateBinding(a), s === 0 && z("Can't create IO binding."), v = {
+			return _.some((e) => e === "gpu-buffer" || e === "ml-tensor" || e === "ml-tensor-cpu-output") && (s = i._OrtCreateBinding(a), s === 0 && V("Can't create IO binding."), v = {
 				handle: s,
 				outputPreferredLocations: _,
-				outputPreferredLocationsEncoded: _.map((e) => e === "ml-tensor-cpu-output" ? "ml-tensor" : e).map((e) => gt(e))
+				outputPreferredLocationsEncoded: _.map((e) => e === "ml-tensor-cpu-output" ? "ml-tensor" : e).map((e) => _t(e))
 			}), J.set(a, [
 				a,
 				l,
@@ -1873,26 +1884,26 @@ var q, Vt, Ht, Ut = o(() => {
 				g
 			];
 		} catch (e) {
-			throw l.forEach((e) => i._OrtFree(e)), u.forEach((e) => i._OrtFree(e)), s !== 0 && i._OrtReleaseBinding(s) !== 0 && z("Can't release IO binding."), a !== 0 && i._OrtReleaseSession(a) !== 0 && z("Can't release session."), e;
+			throw l.forEach((e) => i._OrtFree(e)), u.forEach((e) => i._OrtFree(e)), s !== 0 && i._OrtReleaseBinding(s) !== 0 && V("Can't release IO binding."), a !== 0 && i._OrtReleaseSession(a) !== 0 && V("Can't release session."), e;
 		} finally {
-			i._free(n), o !== 0 && i._OrtReleaseSessionOptions(o) !== 0 && z("Can't release session options."), c.forEach((e) => i._free(e)), i.unmountExternalData?.();
+			i._free(n), o !== 0 && i._OrtReleaseSessionOptions(o) !== 0 && V("Can't release session options."), c.forEach((e) => i._free(e)), i.unmountExternalData?.();
 		}
-	}, Zt = (e) => {
-		let t = I(), n = J.get(e);
+	}, $t = (e) => {
+		let t = R(), n = J.get(e);
 		if (!n) throw Error(`cannot release session. invalid session id: ${e}`);
 		let [r, i, a, o, s] = n;
-		o && (s && t._OrtClearBoundOutputs(o.handle) !== 0 && z("Can't clear bound outputs."), t._OrtReleaseBinding(o.handle) !== 0 && z("Can't release IO binding.")), t.jsepOnReleaseSession?.(e), t.webnnOnReleaseSession?.(e), t.webgpuOnReleaseSession?.(e), i.forEach((e) => t._OrtFree(e)), a.forEach((e) => t._OrtFree(e)), t._OrtReleaseSession(r) !== 0 && z("Can't release session."), J.delete(e);
-	}, Qt = async (e, t, n, r, i, a, o = !1) => {
+		o && (s && t._OrtClearBoundOutputs(o.handle) !== 0 && V("Can't clear bound outputs."), t._OrtReleaseBinding(o.handle) !== 0 && V("Can't release IO binding.")), t.jsepOnReleaseSession?.(e), t.webnnOnReleaseSession?.(e), t.webgpuOnReleaseSession?.(e), i.forEach((e) => t._OrtFree(e)), a.forEach((e) => t._OrtFree(e)), t._OrtReleaseSession(r) !== 0 && V("Can't release session."), J.delete(e);
+	}, en = async (e, t, n, r, i, a, o = !1) => {
 		if (!e) {
 			t.push(0);
 			return;
 		}
-		let s = I(), c = s.PTR_SIZE, l = e[0], u = e[1], d = e[3], f = d, p, m;
+		let s = R(), c = s.PTR_SIZE, l = e[0], u = e[1], d = e[3], f = d, p, m;
 		if (l === "string" && (d === "gpu-buffer" || d === "ml-tensor")) throw Error("String tensor is not supported on GPU.");
 		if (o && d !== "gpu-buffer") throw Error(`External buffer must be provided for input/output index ${a} when enableGraphCapture is true.`);
 		if (d === "gpu-buffer") {
 			let t = e[2].gpuBuffer;
-			m = U(H(l), u);
+			m = G(W(l), u);
 			{
 				let e = s.webgpuRegisterBuffer;
 				if (!e) throw Error("Tensor location \"gpu-buffer\" is not supported without using WebGPU.");
@@ -1900,25 +1911,25 @@ var q, Vt, Ht, Ut = o(() => {
 			}
 		} else if (d === "ml-tensor") {
 			let t = e[2].mlTensor;
-			m = U(H(l), u);
+			m = G(W(l), u);
 			let n = s.webnnRegisterMLTensor;
 			if (!n) throw Error("Tensor location \"ml-tensor\" is not supported without using WebNN.");
-			p = n(r, t, H(l), u);
+			p = n(r, t, W(l), u);
 		} else {
 			let t = e[2];
 			if (Array.isArray(t)) {
 				m = c * t.length, p = s._malloc(m), n.push(p);
 				for (let e = 0; e < t.length; e++) {
 					if (typeof t[e] != "string") throw TypeError(`tensor data at index ${e} is not a string`);
-					s.setValue(p + e * c, R(t[e], n), "*");
+					s.setValue(p + e * c, B(t[e], n), "*");
 				}
 			} else {
 				let e = s.webnnIsGraphInput, a = s.webnnIsGraphOutput;
 				if (l !== "string" && e && a) {
 					let o = s.UTF8ToString(i);
 					if (e(r, o) || a(r, o)) {
-						let e = H(l);
-						m = U(e, u), f = "ml-tensor";
+						let e = W(l);
+						m = G(e, u), f = "ml-tensor";
 						let n = s.webnnCreateTemporaryTensor, i = s.webnnUploadTensor;
 						if (!n || !i) throw Error("Tensor location \"ml-tensor\" is not supported without using WebNN.");
 						let a = await n(r, e, u);
@@ -1930,35 +1941,35 @@ var q, Vt, Ht, Ut = o(() => {
 		let h = s.stackSave(), g = s.stackAlloc(4 * u.length);
 		try {
 			u.forEach((e, t) => s.setValue(g + t * c, e, c === 4 ? "i32" : "i64"));
-			let e = s._OrtCreateTensor(H(l), p, m, g, u.length, gt(f));
-			e === 0 && z(`Can't create tensor for input/output. session=${r}, index=${a}.`), t.push(e);
+			let e = s._OrtCreateTensor(W(l), p, m, g, u.length, _t(f));
+			e === 0 && V(`Can't create tensor for input/output. session=${r}, index=${a}.`), t.push(e);
 		} finally {
 			s.stackRestore(h);
 		}
-	}, $t = async (e, t, n, r, i, a) => {
-		let o = I(), s = o.PTR_SIZE, c = J.get(e);
+	}, tn = async (e, t, n, r, i, a) => {
+		let o = R(), s = o.PTR_SIZE, c = J.get(e);
 		if (!c) throw Error(`cannot run inference. invalid session id: ${e}`);
-		let l = c[0], u = c[1], d = c[2], f = c[3], p = c[4], m = c[5], h = t.length, g = r.length, _ = 0, v = [], y = [], b = [], x = [], S = [], C = o.stackSave(), ee = o.stackAlloc(h * s), te = o.stackAlloc(h * s), w = o.stackAlloc(g * s), T = o.stackAlloc(g * s);
+		let l = c[0], u = c[1], d = c[2], f = c[3], p = c[4], m = c[5], h = t.length, g = r.length, _ = 0, v = [], y = [], b = [], x = [], S = [], C = o.stackSave(), w = o.stackAlloc(h * s), ee = o.stackAlloc(h * s), T = o.stackAlloc(g * s), te = o.stackAlloc(g * s);
 		try {
-			[_, v] = it(a), j("wasm prepareInputOutputTensor");
-			for (let r = 0; r < h; r++) await Qt(n[r], y, x, e, u[t[r]], t[r], p);
-			for (let t = 0; t < g; t++) await Qt(i[t], b, x, e, d[r[t]], h + r[t], p);
-			M("wasm prepareInputOutputTensor");
-			for (let e = 0; e < h; e++) o.setValue(ee + e * s, y[e], "*"), o.setValue(te + e * s, u[t[e]], "*");
-			for (let e = 0; e < g; e++) o.setValue(w + e * s, b[e], "*"), o.setValue(T + e * s, d[r[e]], "*");
+			[_, v] = it(a), N("wasm prepareInputOutputTensor");
+			for (let r = 0; r < h; r++) await en(n[r], y, x, e, u[t[r]], t[r], p);
+			for (let t = 0; t < g; t++) await en(i[t], b, x, e, d[r[t]], h + r[t], p);
+			P("wasm prepareInputOutputTensor");
+			for (let e = 0; e < h; e++) o.setValue(w + e * s, y[e], "*"), o.setValue(ee + e * s, u[t[e]], "*");
+			for (let e = 0; e < g; e++) o.setValue(T + e * s, b[e], "*"), o.setValue(te + e * s, d[r[e]], "*");
 			if (f && !m) {
 				let { handle: n, outputPreferredLocations: a, outputPreferredLocationsEncoded: s } = f;
 				if (u.length !== h) throw Error(`input count from feeds (${h}) is expected to be always equal to model's input count (${u.length}).`);
-				j("wasm bindInputsOutputs");
+				N("wasm bindInputsOutputs");
 				for (let r = 0; r < h; r++) {
 					let i = t[r];
-					await o._OrtBindInput(n, u[i], y[r]) !== 0 && z(`Can't bind input[${r}] for session=${e}.`);
+					await o._OrtBindInput(n, u[i], y[r]) !== 0 && V(`Can't bind input[${r}] for session=${e}.`);
 				}
 				for (let t = 0; t < g; t++) {
 					let c = r[t];
-					i[t]?.[3] ? (S.push(b[t]), o._OrtBindOutput(n, d[c], b[t], 0) !== 0 && z(`Can't bind pre-allocated output[${t}] for session=${e}.`)) : o._OrtBindOutput(n, d[c], 0, s[c]) !== 0 && z(`Can't bind output[${t}] to ${a[t]} for session=${e}.`);
+					i[t]?.[3] ? (S.push(b[t]), o._OrtBindOutput(n, d[c], b[t], 0) !== 0 && V(`Can't bind pre-allocated output[${t}] for session=${e}.`)) : o._OrtBindOutput(n, d[c], 0, s[c]) !== 0 && V(`Can't bind output[${t}] to ${a[t]} for session=${e}.`);
 				}
-				M("wasm bindInputsOutputs"), J.set(e, [
+				P("wasm bindInputsOutputs"), J.set(e, [
 					l,
 					u,
 					d,
@@ -1969,23 +1980,23 @@ var q, Vt, Ht, Ut = o(() => {
 			}
 			o.jsepOnRunStart?.(l), o.webnnOnRunStart?.(l);
 			let c;
-			c = f ? await o._OrtRunWithBinding(l, f.handle, g, w, _) : await o._OrtRun(l, te, ee, h, T, g, w, _), c !== 0 && z("failed to call OrtRun().");
+			c = f ? await o._OrtRunWithBinding(l, f.handle, g, T, _) : await o._OrtRun(l, ee, w, h, te, g, T, _), c !== 0 && V("failed to call OrtRun().");
 			let C = [], ne = [];
-			j("wasm ProcessOutputTensor");
+			N("wasm ProcessOutputTensor");
 			for (let t = 0; t < g; t++) {
-				let n = Number(o.getValue(w + t * s, "*"));
+				let n = Number(o.getValue(T + t * s, "*"));
 				if (n === b[t] || S.includes(b[t])) {
-					C.push(i[t]), n !== b[t] && o._OrtReleaseTensor(n) !== 0 && z("Can't release tensor.");
+					C.push(i[t]), n !== b[t] && o._OrtReleaseTensor(n) !== 0 && V("Can't release tensor.");
 					continue;
 				}
 				let a = o.stackSave(), c = o.stackAlloc(4 * s), l = !1, u, d = 0;
 				try {
-					o._OrtGetTensorData(n, c, c + s, c + 2 * s, c + 3 * s) !== 0 && z(`Can't access output tensor data on index ${t}.`);
+					o._OrtGetTensorData(n, c, c + s, c + 2 * s, c + 3 * s) !== 0 && V(`Can't access output tensor data on index ${t}.`);
 					let i = s === 4 ? "i32" : "i64", a = Number(o.getValue(c, i));
 					d = o.getValue(c + s, "*");
 					let p = o.getValue(c + s * 2, "*"), m = Number(o.getValue(c + s * 3, i)), h = [];
 					for (let e = 0; e < m; e++) h.push(Number(o.getValue(p + e * s, i)));
-					o._OrtFree(p) !== 0 && z("Can't free memory for tensor dims.");
+					o._OrtFree(p) !== 0 && V("Can't free memory for tensor dims.");
 					let g = h.reduce((e, t) => e * t, 1);
 					u = ft(a);
 					let _ = f?.outputPreferredLocations[r[t]];
@@ -2005,8 +2016,8 @@ var q, Vt, Ht, Ut = o(() => {
 					} else if (_ === "gpu-buffer" && g > 0) {
 						let t = o.webgpuGetBuffer;
 						if (!t) throw Error("preferredLocation \"gpu-buffer\" is not supported without using WebGPU.");
-						let r = t(d), i = U(a, g);
-						if (i === void 0 || !mt(u)) throw Error(`Unsupported data type: ${u}`);
+						let r = t(d), i = G(a, g);
+						if (i === void 0 || !ht(u)) throw Error(`Unsupported data type: ${u}`);
 						l = !0;
 						{
 							o.webgpuRegisterBuffer(r, e, d);
@@ -2018,10 +2029,10 @@ var q, Vt, Ht, Ut = o(() => {
 									gpuBuffer: r,
 									download: async () => {
 										let e = await t();
-										return new (W(u))(e);
+										return new (pt(u))(e);
 									},
 									dispose: () => {
-										o._OrtReleaseTensor(n) !== 0 && z("Can't release tensor.");
+										o._OrtReleaseTensor(n) !== 0 && V("Can't release tensor.");
 									}
 								},
 								"gpu-buffer"
@@ -2030,7 +2041,7 @@ var q, Vt, Ht, Ut = o(() => {
 					} else if (_ === "ml-tensor" && g > 0) {
 						let t = o.webnnEnsureTensor, r = o.webnnIsGraphInputOutputTypeSupported;
 						if (!t || !r) throw Error("preferredLocation \"ml-tensor\" is not supported without using WebNN.");
-						if (U(a, g) === void 0 || !ht(u)) throw Error(`Unsupported data type: ${u}`);
+						if (G(a, g) === void 0 || !gt(u)) throw Error(`Unsupported data type: ${u}`);
 						if (!r(e, u, !1)) throw Error(`preferredLocation "ml-tensor" for ${u} output is not supported by current WebNN Context.`);
 						let i = await t(e, d, a, h, !1);
 						l = !0, C.push([
@@ -2057,7 +2068,7 @@ var q, Vt, Ht, Ut = o(() => {
 							"cpu"
 						]);
 					} else {
-						let e = new (W(u))(g);
+						let e = new (pt(u))(g);
 						new Uint8Array(e.buffer, e.byteOffset, e.byteLength).set(o.HEAPU8.subarray(d, d + e.byteLength)), C.push([
 							u,
 							h,
@@ -2069,7 +2080,7 @@ var q, Vt, Ht, Ut = o(() => {
 					o.stackRestore(a), u === "string" && d && o._free(d), l || o._OrtReleaseTensor(n);
 				}
 			}
-			f && !p && (o._OrtClearBoundOutputs(f.handle) !== 0 && z("Can't clear bound outputs."), J.set(e, [
+			f && !p && (o._OrtClearBoundOutputs(f.handle) !== 0 && V("Can't clear bound outputs."), J.set(e, [
 				l,
 				u,
 				d,
@@ -2078,7 +2089,7 @@ var q, Vt, Ht, Ut = o(() => {
 				!1
 			]));
 			for (let [e, t] of await Promise.all(ne)) C[e][2] = t;
-			return M("wasm ProcessOutputTensor"), C;
+			return P("wasm ProcessOutputTensor"), C;
 		} finally {
 			o.webnnOnRunEnd?.(l), o.stackRestore(C), n.forEach((e) => {
 				e && e[3] === "gpu-buffer" && o.webgpuUnregisterBuffer(e[2].gpuBuffer);
@@ -2086,12 +2097,12 @@ var q, Vt, Ht, Ut = o(() => {
 				e && e[3] === "gpu-buffer" && o.webgpuUnregisterBuffer(e[2].gpuBuffer);
 			}), y.forEach((e) => o._OrtReleaseTensor(e)), b.forEach((e) => o._OrtReleaseTensor(e)), x.forEach((e) => o._free(e)), _ !== 0 && o._OrtReleaseRunOptions(_), v.forEach((e) => o._free(e));
 		}
-	}, en = (e) => {
-		let t = I(), n = J.get(e);
+	}, nn = (e) => {
+		let t = R(), n = J.get(e);
 		if (!n) throw Error("invalid session id");
 		let r = n[0], i = t._OrtEndProfiling(r);
-		i === 0 && z("Can't get an profile file name."), t._OrtFree(i);
-	}, tn = (e) => {
+		i === 0 && V("Can't get an profile file name."), t._OrtFree(i);
+	}, rn = (e) => {
 		let t = [];
 		for (let n of e) {
 			let e = n[2];
@@ -2099,16 +2110,16 @@ var q, Vt, Ht, Ut = o(() => {
 		}
 		return t;
 	};
-}), Y, X, Z, rn, an, on, sn, cn, Q, $, ln, un, dn, fn, pn, mn, hn, gn, _n = o(() => {
-	N(), nn(), L(), Je(), Y = () => !!S.wasm.proxy && typeof document < "u", Z = !1, rn = !1, an = !1, cn = /* @__PURE__ */ new Map(), Q = (e, t) => {
-		let n = cn.get(e);
-		n ? n.push(t) : cn.set(e, [t]);
+}), Y, X, Z, on, sn, cn, ln, un, Q, $, dn, fn, pn, mn, hn, gn, _n, vn, yn = c(() => {
+	F(), an(), z(), Je(), Y = () => !!w.wasm.proxy && typeof document < "u", Z = !1, on = !1, sn = !1, un = /* @__PURE__ */ new Map(), Q = (e, t) => {
+		let n = un.get(e);
+		n ? n.push(t) : un.set(e, [t]);
 	}, $ = () => {
-		if (Z || !rn || an || !X) throw Error("worker not ready");
-	}, ln = (e) => {
+		if (Z || !on || sn || !X) throw Error("worker not ready");
+	}, dn = (e) => {
 		switch (e.data.type) {
 			case "init-wasm":
-				Z = !1, e.data.err ? (an = !0, sn[1](e.data.err)) : (rn = !0, sn[0]()), on &&= (URL.revokeObjectURL(on), void 0);
+				Z = !1, e.data.err ? (sn = !0, ln[1](e.data.err)) : (on = !0, ln[0]()), cn &&= (URL.revokeObjectURL(cn), void 0);
 				break;
 			case "init-ep":
 			case "copy-from":
@@ -2116,62 +2127,62 @@ var q, Vt, Ht, Ut = o(() => {
 			case "release":
 			case "run":
 			case "end-profiling": {
-				let t = cn.get(e.data.type);
+				let t = un.get(e.data.type);
 				e.data.err ? t.shift()[1](e.data.err) : t.shift()[0](e.data.out);
 				break;
 			}
 		}
-	}, un = async () => {
-		if (!rn) {
+	}, fn = async () => {
+		if (!on) {
 			if (Z) throw Error("multiple calls to 'initWasm()' detected.");
-			if (an) throw Error("previous call to 'initWasm()' failed.");
+			if (sn) throw Error("previous call to 'initWasm()' failed.");
 			if (Z = !0, Y()) return new Promise((e, t) => {
 				X?.terminate(), Ge().then(([n, r]) => {
 					try {
-						X = r, X.onerror = (e) => t(e), X.onmessage = ln, sn = [e, t];
+						X = r, X.onerror = (e) => t(e), X.onmessage = dn, ln = [e, t];
 						let i = {
 							type: "init-wasm",
-							in: S
+							in: w
 						};
 						if (!i.in.wasm.wasmPaths && n) {
 							let e = Re();
 							e && (i.in.wasm.wasmPaths = e);
 						}
-						X.postMessage(i), on = n;
+						X.postMessage(i), cn = n;
 					} catch (e) {
 						t(e);
 					}
 				}, t);
 			});
 			try {
-				await tt(S.wasm), await Gt(S), rn = !0;
+				await tt(w.wasm), await qt(w), on = !0;
 			} catch (e) {
-				throw an = !0, e;
+				throw sn = !0, e;
 			} finally {
 				Z = !1;
 			}
 		}
-	}, dn = async (e) => {
+	}, pn = async (e) => {
 		if (Y()) return $(), new Promise((t, n) => {
 			Q("init-ep", [t, n]);
 			let r = {
 				type: "init-ep",
 				in: {
 					epName: e,
-					env: S
+					env: w
 				}
 			};
 			X.postMessage(r);
 		});
-		await Kt(S, e);
-	}, fn = async (e) => Y() ? ($(), new Promise((t, n) => {
+		await Jt(w, e);
+	}, mn = async (e) => Y() ? ($(), new Promise((t, n) => {
 		Q("copy-from", [t, n]);
 		let r = {
 			type: "copy-from",
 			in: { buffer: e }
 		};
 		X.postMessage(r, [e.buffer]);
-	})) : Yt(e), pn = async (e, t) => {
+	})) : Zt(e), hn = async (e, t) => {
 		if (Y()) {
 			if (t?.preferredOutputLocation) throw Error("session option \"preferredOutputLocation\" is not supported for proxy.");
 			return $(), new Promise((n, r) => {
@@ -2186,8 +2197,8 @@ var q, Vt, Ht, Ut = o(() => {
 				e instanceof Uint8Array && a.push(e.buffer), X.postMessage(i, a);
 			});
 		}
-		return Xt(e, t);
-	}, mn = async (e) => {
+		return Qt(e, t);
+	}, gn = async (e) => {
 		if (Y()) return $(), new Promise((t, n) => {
 			Q("release", [t, n]);
 			let r = {
@@ -2196,8 +2207,8 @@ var q, Vt, Ht, Ut = o(() => {
 			};
 			X.postMessage(r);
 		});
-		Zt(e);
-	}, hn = async (e, t, n, r, i, a) => {
+		$t(e);
+	}, _n = async (e, t, n, r, i, a) => {
 		if (Y()) {
 			if (n.some((e) => e[3] !== "cpu")) throw Error("input tensor on GPU is not supported for proxy.");
 			if (i.some((e) => e)) throw Error("pre-allocated output tensor is not supported for proxy.");
@@ -2213,11 +2224,11 @@ var q, Vt, Ht, Ut = o(() => {
 						options: a
 					}
 				};
-				X.postMessage(c, tn(s));
+				X.postMessage(c, rn(s));
 			});
 		}
-		return $t(e, t, n, r, i, a);
-	}, gn = async (e) => {
+		return tn(e, t, n, r, i, a);
+	}, vn = async (e) => {
 		if (Y()) return $(), new Promise((t, n) => {
 			Q("end-profiling", [t, n]);
 			let r = {
@@ -2226,10 +2237,10 @@ var q, Vt, Ht, Ut = o(() => {
 			};
 			X.postMessage(r);
 		});
-		en(e);
+		nn(e);
 	};
-}), vn, yn, bn, xn = o(() => {
-	N(), _n(), G(), ke(), vt(), vn = (e, t) => {
+}), bn, xn, Sn, Cn = c(() => {
+	F(), yn(), K(), ke(), yt(), bn = (e, t) => {
 		switch (e.location) {
 			case "cpu": return [
 				e.type,
@@ -2251,14 +2262,14 @@ var q, Vt, Ht, Ut = o(() => {
 			];
 			default: throw Error(`invalid data location: ${e.location} for ${t()}`);
 		}
-	}, yn = (e) => {
+	}, xn = (e) => {
 		switch (e[3]) {
-			case "cpu": return new O(e[0], e[2], e[1]);
+			case "cpu": return new k(e[0], e[2], e[1]);
 			case "gpu-buffer": {
 				let t = e[0];
-				if (!mt(t)) throw Error(`not supported data type: ${t} for deserializing GPU tensor`);
+				if (!ht(t)) throw Error(`not supported data type: ${t} for deserializing GPU tensor`);
 				let { gpuBuffer: n, download: r, dispose: i } = e[2];
-				return O.fromGpuBuffer(n, {
+				return k.fromGpuBuffer(n, {
 					dataType: t,
 					dims: e[1],
 					download: r,
@@ -2267,9 +2278,9 @@ var q, Vt, Ht, Ut = o(() => {
 			}
 			case "ml-tensor": {
 				let t = e[0];
-				if (!ht(t)) throw Error(`not supported data type: ${t} for deserializing MLTensor tensor`);
+				if (!gt(t)) throw Error(`not supported data type: ${t} for deserializing MLTensor tensor`);
 				let { mlTensor: n, download: r, dispose: i } = e[2];
-				return O.fromMLTensor(n, {
+				return k.fromMLTensor(n, {
 					dataType: t,
 					dims: e[1],
 					download: r,
@@ -2278,20 +2289,20 @@ var q, Vt, Ht, Ut = o(() => {
 			}
 			default: throw Error(`invalid data location: ${e[3]}`);
 		}
-	}, bn = class {
+	}, Sn = class {
 		async fetchModelAndCopyToWasmMemory(e) {
-			return fn(await _t(e));
+			return mn(await vt(e));
 		}
 		async loadModel(e, t) {
-			k();
+			j();
 			let n;
-			n = typeof e == "string" ? await this.fetchModelAndCopyToWasmMemory(e) : e, [this.sessionId, this.inputNames, this.outputNames, this.inputMetadata, this.outputMetadata] = await pn(n, t), A();
+			n = typeof e == "string" ? await this.fetchModelAndCopyToWasmMemory(e) : e, [this.sessionId, this.inputNames, this.outputNames, this.inputMetadata, this.outputMetadata] = await hn(n, t), M();
 		}
 		async dispose() {
-			return mn(this.sessionId);
+			return gn(this.sessionId);
 		}
 		async run(e, t, n) {
-			k();
+			j();
 			let r = [], i = [];
 			Object.entries(e).forEach((e) => {
 				let t = e[0], n = e[1], a = this.inputNames.indexOf(t);
@@ -2304,50 +2315,50 @@ var q, Vt, Ht, Ut = o(() => {
 				if (r === -1) throw Error(`invalid output '${t}'`);
 				a.push(n), o.push(r);
 			});
-			let s = r.map((e, t) => vn(e, () => `input "${this.inputNames[i[t]]}"`)), c = a.map((e, t) => e ? vn(e, () => `output "${this.outputNames[o[t]]}"`) : null), l = await hn(this.sessionId, i, s, o, c, n), u = {};
-			for (let e = 0; e < l.length; e++) u[this.outputNames[o[e]]] = a[e] ?? yn(l[e]);
-			return A(), u;
+			let s = r.map((e, t) => bn(e, () => `input "${this.inputNames[i[t]]}"`)), c = a.map((e, t) => e ? bn(e, () => `output "${this.outputNames[o[t]]}"`) : null), l = await _n(this.sessionId, i, s, o, c, n), u = {};
+			for (let e = 0; e < l.length; e++) u[this.outputNames[o[e]]] = a[e] ?? xn(l[e]);
+			return M(), u;
 		}
 		startProfiling() {}
 		endProfiling() {
-			gn(this.sessionId);
+			vn(this.sessionId);
 		}
 	};
-}), Sn = {};
-s(Sn, {
-	OnnxruntimeWebAssemblyBackend: () => wn,
-	initializeFlags: () => Cn,
-	wasmBackend: () => Tn
+}), wn = {};
+l(wn, {
+	OnnxruntimeWebAssemblyBackend: () => En,
+	initializeFlags: () => Tn,
+	wasmBackend: () => Dn
 });
-var Cn, wn, Tn, En = o(() => {
-	N(), _n(), xn(), Cn = () => {
-		(typeof S.wasm.initTimeout != "number" || S.wasm.initTimeout < 0) && (S.wasm.initTimeout = 0);
-		let e = S.wasm.simd;
-		if (typeof e != "boolean" && e !== void 0 && e !== "fixed" && e !== "relaxed" && (console.warn(`Property "env.wasm.simd" is set to unknown value "${e}". Reset it to \`false\` and ignore SIMD feature checking.`), S.wasm.simd = !1), typeof S.wasm.proxy != "boolean" && (S.wasm.proxy = !1), typeof S.wasm.trace != "boolean" && (S.wasm.trace = !1), typeof S.wasm.numThreads != "number" || !Number.isInteger(S.wasm.numThreads) || S.wasm.numThreads <= 0) {
-			if (typeof self < "u" && !self.crossOriginIsolated) S.wasm.numThreads = 1;
+var Tn, En, Dn, On = c(() => {
+	F(), yn(), Cn(), Tn = () => {
+		(typeof w.wasm.initTimeout != "number" || w.wasm.initTimeout < 0) && (w.wasm.initTimeout = 0);
+		let e = w.wasm.simd;
+		if (typeof e != "boolean" && e !== void 0 && e !== "fixed" && e !== "relaxed" && (console.warn(`Property "env.wasm.simd" is set to unknown value "${e}". Reset it to \`false\` and ignore SIMD feature checking.`), w.wasm.simd = !1), typeof w.wasm.proxy != "boolean" && (w.wasm.proxy = !1), typeof w.wasm.trace != "boolean" && (w.wasm.trace = !1), typeof w.wasm.numThreads != "number" || !Number.isInteger(w.wasm.numThreads) || w.wasm.numThreads <= 0) {
+			if (typeof self < "u" && !self.crossOriginIsolated) w.wasm.numThreads = 1;
 			else {
-				let e = typeof navigator > "u" ? a("node:os").cpus().length : navigator.hardwareConcurrency;
-				S.wasm.numThreads = Math.min(4, Math.ceil((e || 1) / 2));
+				let e = typeof navigator > "u" ? s("node:os").cpus().length : navigator.hardwareConcurrency;
+				w.wasm.numThreads = Math.min(4, Math.ceil((e || 1) / 2));
 			}
 		}
-	}, wn = class {
+	}, En = class {
 		async init(e) {
-			Cn(), await un(), await dn(e);
+			Tn(), await fn(), await pn(e);
 		}
 		async createInferenceSessionHandler(e, t) {
-			let n = new bn();
+			let n = new Sn();
 			return await n.loadModel(e, t), n;
 		}
-	}, Tn = new wn();
+	}, Dn = new En();
 });
-N(), N(), N();
-var Dn = "1.30.0", On = Oe;
+F(), F(), F();
+var kn = "1.30.0", An = Oe;
 {
-	let e = (En(), l(Sn)).wasmBackend;
-	f("webgpu", e, 5), f("webnn", e, 5), f("cpu", e, 10), f("wasm", e, 10);
+	let e = (On(), d(wn)).wasmBackend;
+	m("webgpu", e, 5), m("webnn", e, 5), m("cpu", e, 10), m("wasm", e, 10);
 }
-Object.defineProperty(S.versions, "web", {
-	value: Dn,
+Object.defineProperty(w.versions, "web", {
+	value: kn,
 	enumerable: !0
 });
-export { Se as InferenceSession, _e as TRACE, j as TRACE_EVENT_BEGIN, M as TRACE_EVENT_END, k as TRACE_FUNC_BEGIN, A as TRACE_FUNC_END, O as Tensor, On as default, S as env, f as registerBackend };
+export { Se as InferenceSession, A as TRACE, N as TRACE_EVENT_BEGIN, P as TRACE_EVENT_END, j as TRACE_FUNC_BEGIN, M as TRACE_FUNC_END, k as Tensor, An as default, w as env, m as registerBackend, n as t };

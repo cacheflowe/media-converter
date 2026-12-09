@@ -12,6 +12,7 @@
     "update-libs": "npx npm-check-updates -u && npm install"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
     "@picocss/pico": "^2.1.1",
     "gifenc": "^1.0.3",
     "heic-to": "^1.6.7",

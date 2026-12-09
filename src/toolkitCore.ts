@@ -29,6 +29,8 @@ import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
 import { createSectionAudioProcess, createSectionMapper } from "./sectionJoin";
 import { extractAudio } from "./audioExtract";
 import { createGifPanel } from "./gifPanel";
+import { createCaptionPanel } from "./captionPanel";
+import { createCaptionProcess } from "./captions";
 import { AUDIO_FORMATS, markSupportedAudioFormats } from "./audioFormats";
 import { createScreenCapture } from "./screenCapture";
 import { createFrameUpscaler, getUpscaleBackend, OUTPUT_SCALE, type UpscaleModelId } from "./upscaler";
@@ -751,6 +753,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       // Reveal controls block
       revealLoadedSection();
       gifPanel.onVideoLoaded();
+      captionPanel.onVideoLoaded();
       // A new source rate may suit a different RIFE preset the next time it's enabled
       if (!enableRife.checked) delete enableRife.dataset.touched;
       updateRifeUI();
@@ -1664,6 +1667,19 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         );
       }
 
+      // Burned-in captions: drawn on each frame right after the crop (below), before
+      // sections / speed retime it, so the frame's time maps straight back to
+      // source time. The conversion starts its timestamps at the trim start, or at
+      // the file's first timestamp without a trim.
+      const captionBurn = captionPanel.getBurnIn();
+      if (captionBurn && wantsFastCopy) {
+        console.log("💬 Captions not burned in: Fast Copy doesn't re-encode the video.");
+      } else if (captionBurn) {
+        const base = trimConfig.start ?? Math.max(0, await currentSourceInput.getFirstTimestamp());
+        videoConfig.process = createCaptionProcess(captionBurn.cues, captionBurn.style, (t) => t + base, videoConfig.process);
+        console.log(`💬 Burning in ${captionBurn.cues.length} captions.`);
+      }
+
       // Phone crop runs first in the frame chain (outermost hook). With AI upscale
       // on, the upscale step already set the processed size from the cropped frame.
       if (mobileCrop) {
@@ -1878,11 +1894,30 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     getSpeed: () => getSpeed(),
   });
 
+  // --- Captions: transcribe, export subtitles, burn in (reads the crop for its preview) ---
+  const captionPanel = createCaptionPanel(root, {
+    getInput: () => currentSourceInput,
+    getFileName: () => currentFile?.name ?? null,
+    video: previewVideo,
+    getFrame: () =>
+      !currentSourceInput || !sourceVideoWidth
+        ? null
+        : {
+            region:
+              enableCropVideo.checked && videoCrop.width && videoCrop.height
+                ? { ...videoCrop }
+                : { x: 0, y: 0, width: sourceVideoWidth, height: sourceVideoHeight },
+            width: sourceVideoWidth,
+            height: sourceVideoHeight,
+          },
+  });
+
   // --- Home: clicking the title unloads everything and returns to the entry screen ---
   const homeLink = root.getElementById("home-link") as HTMLAnchorElement;
 
   function goHome() {
     gifPanel.dispose();
+    captionPanel.dispose();
     if (currentActiveConversion) void currentActiveConversion.cancel();
     imageWorkflow?.setActive(false);
     audioWorkflow?.setActive(false);

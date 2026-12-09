@@ -1,4 +1,4 @@
-import { j as e, t, vt as n } from "./onnxRuntime-DBehIc4z.js";
+import { j as e, t, vt as n } from "./onnxRuntime-Ct9TWc6m.js";
 // src/neuralDenoise.ts
 var r = 44100, i = {
 	label: "Resemble denoiser",
@@ -151,50 +151,55 @@ async function v(t, n, i, a) {
 		l = e.sampleRate;
 		let t = 0, r = e.numberOfFrames;
 		if (n && e.timestamp < n.start && (t = Math.round((n.start - e.timestamp) * e.sampleRate)), n && e.timestamp + e.duration > n.end && (r = Math.round((n.end - e.timestamp) * e.sampleRate)), t < r) {
-			u ??= Math.max(e.timestamp, n?.start ?? 0);
-			let i = r - t, a = new Float32Array(i), o = new Float32Array(e.numberOfFrames);
+			let n = e.timestamp + t / e.sampleRate;
+			u ??= n;
+			let i = Math.max(0, Math.round((n - u) * e.sampleRate)), a = r - t, o = new Float32Array(a), l = new Float32Array(e.numberOfFrames);
 			for (let n = 0; n < e.numberOfChannels; n++) {
-				e.copyTo(o, {
+				e.copyTo(l, {
 					planeIndex: n,
 					format: "f32-planar"
 				});
-				for (let n = 0; n < i; n++) a[n] += o[t + n] / e.numberOfChannels;
+				for (let n = 0; n < a; n++) o[n] += l[t + n] / e.numberOfChannels;
 			}
-			s.push(a), c += i;
+			s.push({
+				pos: i,
+				data: o
+			}), c = Math.max(c, i + a);
 		}
 		e.close();
 	}
 	if (!c) return null;
-	let d = new Float32Array(c), f = 0;
-	for (let e of s) d.set(e, f), f += e.length;
+	let d = new Float32Array(c);
+	for (let e of s) d.set(e.data, e.pos);
 	s.length = 0;
-	let p = await g(await _(d, l, r), i, a);
+	let f = await g(await _(d, l, r), i, a);
 	return a() ? null : {
-		pcm: p,
+		pcm: f,
 		start: u ?? 0
 	};
 }
 function y(e, t) {
-	let i = 0, a = !1;
+	let i = null, a = !1;
 	return (o) => {
-		let s = o.numberOfFrames, c = o.numberOfChannels;
+		i ??= o.timestamp;
+		let s = Math.max(0, Math.round((o.timestamp - i) * r)), c = o.numberOfFrames, l = o.numberOfChannels;
 		if (o.sampleRate !== 44100) return a || console.warn(`AI denoise skipped: audio is ${o.sampleRate} Hz, expected ${r} Hz.`), a = !0, o.clone();
-		let l = new Float32Array(s * c), u = new Float32Array(s);
-		for (let n = 0; n < c; n++) {
-			o.copyTo(u, {
+		let u = new Float32Array(c * l), d = new Float32Array(c);
+		for (let n = 0; n < l; n++) {
+			o.copyTo(d, {
 				planeIndex: n,
 				format: "f32-planar"
 			});
-			let r = n * s;
-			for (let n = 0; n < s; n++) {
-				let a = e.pcm[i + n] ?? 0;
-				l[r + n] = t * a + (1 - t) * u[n];
+			let r = n * c;
+			for (let n = 0; n < c; n++) {
+				let i = e.pcm[s + n] ?? 0;
+				u[r + n] = t * i + (1 - t) * d[n];
 			}
 		}
-		return i += s, new n({
-			data: l,
+		return new n({
+			data: u,
 			format: "f32-planar",
-			numberOfChannels: c,
+			numberOfChannels: l,
 			sampleRate: o.sampleRate,
 			timestamp: o.timestamp
 		});

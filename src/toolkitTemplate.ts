@@ -886,6 +886,102 @@ None detected</pre
 
                 ${enhanceVoiceCard("video")}
 
+                <!-- Speech-to-text captions (src/captionPanel.ts): transcribe, export subtitles, burn in -->
+                <details class="config-card" id="panel-captions">
+                  <summary class="card-header">💬 Captions</summary>
+                  <div class="config-card-body">
+                    <small style="color: var(--pico-muted-color); display: block; margin-bottom: 0.75rem">
+                      Transcribes the speech with Whisper, in your browser. The whole video is transcribed, so you can
+                      still change the trim afterwards.
+                    </small>
+                    <div class="grid" style="margin-bottom: 0.25rem">
+                      <div>
+                        <label for="caption-model">Model</label>
+                        <select id="caption-model">
+                          <option value="base" selected>Fast (Whisper base)</option>
+                          <option value="small">Accurate (Whisper small)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="caption-language">Language</label>
+                        <select id="caption-language">
+                          <option value="" selected>Detect</option>
+                          <option value="english">English</option>
+                          <option value="spanish">Spanish</option>
+                          <option value="french">French</option>
+                          <option value="german">German</option>
+                          <option value="italian">Italian</option>
+                          <option value="portuguese">Portuguese</option>
+                          <option value="dutch">Dutch</option>
+                          <option value="japanese">Japanese</option>
+                          <option value="korean">Korean</option>
+                          <option value="chinese">Chinese</option>
+                        </select>
+                      </div>
+                    </div>
+                    <small style="color: var(--pico-muted-color); display: block; margin-bottom: 0.75rem">
+                      Downloads the model on first use, then it's cached: base is about 80 MB (200 MB with a GPU), small
+                      about 250 MB (600 MB with a GPU). Fast with a GPU (WebGPU); much slower without.
+                    </small>
+                    <div class="grid" style="margin-bottom: 0.25rem">
+                      <button type="button" id="caption-transcribe" class="secondary">📝 Transcribe</button>
+                      <button type="button" id="caption-cancel" class="secondary outline" style="display: none">Cancel</button>
+                    </div>
+                    <progress id="caption-progress" style="display: none"></progress>
+                    <small id="caption-status" style="color: var(--pico-muted-color)"></small>
+
+                    <div id="caption-results" style="display: none; margin-top: 0.75rem">
+                      <fieldset>
+                        <label for="caption-burn">
+                          <input type="checkbox" id="caption-burn" checked />
+                          Burn captions into the video (shown on the player)
+                        </label>
+                      </fieldset>
+                      <div class="grid caption-style-grid">
+                        <div>
+                          <label for="caption-position">Position</label>
+                          <select id="caption-position">
+                            <option value="bottom" selected>Bottom</option>
+                            <option value="middle">Middle</option>
+                            <option value="top">Top</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label for="caption-size">Size</label>
+                          <select id="caption-size">
+                            <option value="small">Small</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label for="caption-color">Highlight</label>
+                          <select id="caption-color">
+                            <option value="yellow" selected>Yellow</option>
+                            <option value="green">Green</option>
+                            <option value="pink">Pink</option>
+                            <option value="cyan">Cyan</option>
+                            <option value="none">None</option>
+                          </select>
+                        </div>
+                      </div>
+                      <fieldset>
+                        <label for="caption-uppercase">
+                          <input type="checkbox" id="caption-uppercase" checked /> UPPERCASE
+                        </label>
+                      </fieldset>
+                      <div class="caption-results-header">
+                        <span id="caption-summary"></span>
+                        <span>
+                          <button type="button" id="caption-download-srt" class="secondary outline">⬇️ .srt</button>
+                          <button type="button" id="caption-download-vtt" class="secondary outline">⬇️ .vtt</button>
+                        </span>
+                      </div>
+                      <ol id="caption-list" class="caption-list"></ol>
+                    </div>
+                  </div>
+                </details>
+
                 <!-- Extract just the audio track, as a download or straight into the audio editor -->
                 <details class="config-card" id="panel-extract-audio">
                   <summary class="card-header">🎵 Extract Audio</summary>
