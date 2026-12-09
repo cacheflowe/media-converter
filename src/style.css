@@ -1321,7 +1321,7 @@ nav.brand-nav > ul:last-child {
 }
 
 .caption-list {
-  max-height: 14rem;
+  max-height: 22rem;
   overflow-y: auto;
   margin: 0;
   padding: 0;
@@ -1334,7 +1334,7 @@ nav.brand-nav > ul:last-child {
   margin: 0;
 }
 
-.caption-list button {
+.caption-list .caption-row {
   display: block;
   width: 100%;
   margin: 0;
@@ -1347,11 +1347,11 @@ nav.brand-nav > ul:last-child {
   text-align: left;
 }
 
-.caption-list button:hover {
+.caption-list .caption-row:hover {
   background: rgba(255, 107, 129, 0.08);
 }
 
-.caption-list li.active button {
+.caption-list li.active .caption-row {
   background: rgba(255, 107, 129, 0.18);
 }
 
@@ -1359,4 +1359,130 @@ nav.brand-nav > ul:last-child {
   font-family: monospace;
   color: var(--pico-muted-color);
   margin-right: 0.4rem;
+}
+
+.caption-list li.selected .caption-row {
+  font-weight: 600;
+}
+
+/* Caption editor (src/captionPanel.ts): opens under the selected caption */
+.caption-edit-toolbar {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.caption-edit-toolbar button,
+.caption-editor button {
+  width: auto;
+  margin: 0;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  border-radius: 4px;
+}
+
+/* Small filled buttons in Pico's secondary (gray) color rather than the bright primary */
+.caption-editor button {
+  background: var(--pico-secondary-background);
+  border: 1px solid var(--pico-secondary-border);
+  color: var(--pico-secondary-inverse);
+  box-shadow: none;
+}
+
+.caption-editor button:hover:not(:disabled) {
+  background: var(--pico-secondary-hover-background);
+  border-color: var(--pico-secondary-hover-border);
+}
+
+.caption-editor {
+  padding: 0.5rem 0.6rem 0.6rem;
+  background: rgba(255, 107, 129, 0.06);
+  border-top: 1px solid var(--pico-muted-border-color);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.caption-editor .caption-edit-text {
+  margin-bottom: 0.4rem;
+  padding: 0.35rem 0.5rem;
+  height: auto;
+  font-size: 0.9rem;
+}
+
+.caption-edit-times,
+.caption-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.8rem;
+}
+
+.caption-edit-times {
+  margin-bottom: 0.4rem;
+}
+
+.caption-edit-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.caption-edit-time button {
+  min-width: 1.4rem;
+}
+
+.caption-edit-value {
+  font-family: monospace;
+  min-width: 3.2rem;
+  text-align: center;
+}
+
+.caption-edit-actions {
+  gap: 0.35rem;
+}
+
+/* Captions panel preview (src/captionPanel.ts): a copy of the player above the
+   caption list. It sticks to the top of the screen while you scroll through
+   the panel, so the frame stays visible while editing. Cards clip with
+   overflow: hidden, which stops sticky; overflow: clip clips the same without
+   that (browsers without it keep hidden and the preview simply scrolls). */
+details.config-card#panel-captions {
+  overflow: clip;
+}
+
+.caption-preview {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  background: #000;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.caption-preview canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 35vh;
+  border-radius: 6px;
+}
+
+.caption-preview-state {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.6rem;
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0.2rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 1.1rem;
+  pointer-events: none;
 }

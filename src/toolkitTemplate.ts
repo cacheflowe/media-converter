@@ -977,7 +977,20 @@ None detected</pre
                           <button type="button" id="caption-download-vtt" class="secondary outline">⬇️ .vtt</button>
                         </span>
                       </div>
+                      <!-- Copy of the player (crop area + captions), so the frame stays in view while editing -->
+                      <div class="caption-preview">
+                        <canvas id="caption-preview-canvas" aria-label="Preview with captions. Click to play or pause."></canvas>
+                        <span id="caption-preview-state" class="caption-preview-state">▶</span>
+                      </div>
+                      <div class="caption-edit-toolbar">
+                        <button type="button" id="caption-add" class="secondary outline" title="Add a caption at the playhead">➕ Add at playhead</button>
+                        <button type="button" id="caption-undo" class="secondary outline" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
+                        <button type="button" id="caption-reset" class="secondary outline" title="Discard edits and regroup the transcript" disabled>Reset</button>
+                      </div>
                       <ol id="caption-list" class="caption-list"></ol>
+                      <small style="color: var(--pico-muted-color); display: block; margin-top: 0.35rem">
+                        Click a caption to jump there and edit it. Edits keep the word timing, so the highlight stays in sync.
+                      </small>
                     </div>
                   </div>
                 </details>
