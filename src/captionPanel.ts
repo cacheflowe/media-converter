@@ -28,11 +28,22 @@ import {
   tokenize,
 } from "./captionEdit";
 import type { ToolkitRoot } from "./toolkitCore";
-import { transcribeTrack, type CaptionWord, type WhisperModelId } from "./transcribe";
+import { sourceTimeToMixTime } from "./audioMix";
+import {
+  captionsForOutput,
+  captionTimeToSourceTime,
+  sourceTimeToCaptionTime,
+  type AddedCaptionAudio,
+  type CaptionTimeline,
+} from "./captionTiming";
+import { transcribeAudioBuffer, transcribeTrack, type CaptionWord, type WhisperModelId } from "./transcribe";
 
 export interface CaptionPanelDeps {
   getInput(): Input | null;
   getFileName(): string | null;
+  getTimeline(): CaptionTimeline | null;
+  getAddedAudio(): AddedCaptionAudio | null;
+  isAddedAudioBusy(): boolean;
   /** The source player; the caption preview is drawn over it. */
   video: HTMLVideoElement;
   /**
@@ -44,13 +55,20 @@ export interface CaptionPanelDeps {
 
 const formatTime = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
 
-export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
+export function createCaptionPanel(
+  root: ToolkitRoot,
+  deps: CaptionPanelDeps,
+  transcription = { track: transcribeTrack, buffer: transcribeAudioBuffer },
+) {
   const get = <T extends HTMLElement>(id: string) => {
     const el = root.getElementById(id);
     if (!el) throw new Error(`DOM element not found: #${id}`);
     return el as T;
   };
   const modelSelect = get<HTMLSelectElement>("caption-model");
+  const sourceSelect = get<HTMLSelectElement>("caption-source");
+  const sourceHint = get<HTMLElement>("caption-source-hint");
+  const addedOption = sourceSelect.querySelector<HTMLOptionElement>('option[value="added"]')!;
   const languageSelect = get<HTMLSelectElement>("caption-language");
   const transcribeBtn = get<HTMLButtonElement>("caption-transcribe");
   const cancelBtn = get<HTMLButtonElement>("caption-cancel");
@@ -85,6 +103,44 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
   let cancelRequested = false;
   // Bumped when a new video loads, so a transcription of the old one is dropped
   let generation = 0;
+  let knownAddedBuffer = deps.getAddedAudio()?.buffer ?? null;
+  let projectedFrom: CaptionCue[] | null = null;
+  let projectionKey = "";
+  let projected: CaptionCue[] = [];
+
+  const usesAdded = () => sourceSelect.value === "added";
+  const addedAudio = () => usesAdded() ? deps.getAddedAudio() : null;
+  const errorMessage = (error: unknown) => error instanceof Error ? error.message : String(error);
+
+  function outputCues(): CaptionCue[] {
+    const timeline = deps.getTimeline();
+    const added = addedAudio();
+    if (!timeline || (usesAdded() && !added)) return [];
+    const key = JSON.stringify([sourceSelect.value, timeline.ranges, timeline.speed, timeline.duration, added?.settings]);
+    if (projectedFrom !== cues || projectionKey !== key) {
+      projected = captionsForOutput(cues, timeline, added);
+      projectedFrom = cues;
+      projectionKey = key;
+    }
+    return projected;
+  }
+
+  function editorPlayhead() {
+    const timeline = deps.getTimeline();
+    if (!timeline || (usesAdded() && !addedAudio())) return null;
+    return sourceTimeToCaptionTime(video.currentTime, timeline, addedAudio());
+  }
+
+  function seekCaption(time: number) {
+    const timeline = deps.getTimeline();
+    const target = timeline ? captionTimeToSourceTime(time, timeline, addedAudio()) : null;
+    if (target === null) {
+      status.textContent = "This caption is outside the added audio's current trim or the edited video.";
+      return;
+    }
+    video.pause();
+    video.currentTime = target;
+  }
 
   function getStyle(): CaptionStyle {
     return {
@@ -118,10 +174,18 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
       overlay.height = h;
     }
     overlayCtx.clearRect(0, 0, w, h);
-    const t = video.currentTime;
-    const cue = cues.length ? findCue(cues, t) : null;
+    const timeline = deps.getTimeline();
+    const t = timeline ? sourceTimeToMixTime(video.currentTime, timeline) : null;
+    let cue: CaptionCue | null = null;
+    try {
+      cue = t !== null && cues.length ? findCue(outputCues(), t) : null;
+    } catch (error) {
+      status.textContent = `Fix audio settings to preview captions: ${errorMessage(error)}`;
+    }
+    const editorTime = editorPlayhead();
+    const originalCue = editorTime === null ? null : findCue(cues, editorTime);
 
-    const row = cue ? (list.children[cues.indexOf(cue)] as HTMLElement | undefined) ?? null : null;
+    const row = cue && originalCue ? (list.children[cues.indexOf(originalCue)] as HTMLElement | undefined) ?? null : null;
     if (row !== activeRow) {
       activeRow?.classList.remove("active");
       row?.classList.add("active");
@@ -129,8 +193,8 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
     }
 
     const frame = deps.getFrame();
-    if (frame) renderPreview(frame, cue, t);
-    if (!cue || !burn.checked || !frame || !w) return;
+    if (frame) renderPreview(frame, cue, t ?? 0);
+    if (!cue || t === null || !burn.checked || !frame || !w) return;
     const scale = w / frame.width;
     const { region } = frame;
     drawCaption(
@@ -265,9 +329,10 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
         (button.firstElementChild as HTMLElement).textContent = formatTime(cue.start);
         (button.lastElementChild as HTMLElement).textContent = cueLabel(cue);
         button.addEventListener("click", () => {
-          video.pause();
           // Just inside the caption, so it shows even if it starts between frames
-          video.currentTime = cue.start + 0.01;
+          const start = Math.max(cue.start, addedAudio()?.settings.trimStart ?? 0);
+          if (start >= cue.end) status.textContent = "This caption is outside the added audio's current trim.";
+          else seekCaption(start + Math.min(0.01, (cue.end - start) / 2));
           if (selected !== i) {
             selected = i;
             renderList();
@@ -329,7 +394,11 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
       const button = (e.target as HTMLElement).closest("button");
       const cue = cues[selected];
       if (!button || !cue) return;
-      const value = button.hasAttribute("data-playhead") ? video.currentTime : cue[edge] + Number(button.dataset.nudge);
+      const value = button.hasAttribute("data-playhead") ? editorPlayhead() : cue[edge] + Number(button.dataset.nudge);
+      if (value === null) {
+        status.textContent = "Place the playhead within the added audio before setting caption timing.";
+        return;
+      }
       const next =
         edge === "start" ? retimeCue(cues, selected, value, cue.end) : retimeCue(cues, selected, cue.start, value);
       if (next === cues) {
@@ -342,8 +411,7 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
       commit(next);
       // Show the edge that moved
       const moved = cues[selected];
-      video.pause();
-      video.currentTime = edge === "start" ? moved.start + 0.01 : Math.max(moved.start, moved.end - 0.05);
+      seekCaption(edge === "start" ? moved.start + 0.01 : Math.max(moved.start, moved.end - 0.05));
     });
   });
 
@@ -369,7 +437,12 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
 
   undoBtn.addEventListener("click", undo);
   addBtn.addEventListener("click", () => {
-    const added = insertCue(cues, video.currentTime, "New caption");
+    const playhead = editorPlayhead();
+    if (playhead === null) {
+      status.textContent = "Place the playhead within the added audio before adding a caption.";
+      return;
+    }
+    const added = insertCue(cues, playhead, "New caption");
     if (!added) {
       status.textContent = "There's already a caption at the playhead, or no room before the next one.";
       return;
@@ -429,13 +502,26 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  srtBtn.addEventListener("click", () => download(toSrt(cues), "srt", "application/x-subrip"));
-  vttBtn.addEventListener("click", () => download(toVtt(cues), "vtt", "text/vtt"));
+  function downloadSubtitles(ext: "srt" | "vtt") {
+    try {
+      const output = outputCues();
+      if (!output.length) {
+        status.textContent = "No captions fall within the edited video and audio trim.";
+        return;
+      }
+      download(ext === "srt" ? toSrt(output) : toVtt(output), ext, ext === "srt" ? "application/x-subrip" : "text/vtt");
+    } catch (error) {
+      console.error("Subtitle export failed:", error);
+      status.textContent = `Subtitle export failed: ${errorMessage(error)}`;
+    }
+  }
+  srtBtn.addEventListener("click", () => downloadSubtitles("srt"));
+  vttBtn.addEventListener("click", () => downloadSubtitles("vtt"));
 
   // --- Transcription ---
   function setRunning(on: boolean) {
     running = on;
-    transcribeBtn.disabled = on;
+    transcribeBtn.disabled = on || (usesAdded() && (!deps.getAddedAudio() || deps.isAddedAudioBusy()));
     cancelBtn.style.display = on ? "" : "none";
     progress.style.display = on ? "" : "none";
     modelSelect.disabled = languageSelect.disabled = on;
@@ -451,28 +537,34 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
     progress.removeAttribute("value"); // indeterminate until there's a fraction
     const started = performance.now();
     try {
-      const track = await input.getPrimaryAudioTrack();
-      if (!track) {
-        status.textContent = "This video has no audio to transcribe.";
-        return;
-      }
-      if (!(await track.canDecode())) {
-        status.textContent = "This browser can't decode this video's audio.";
-        return;
-      }
-      const result = await transcribeTrack(track, {
+      const options = {
         model: modelSelect.value as WhisperModelId,
         language: languageSelect.value || null,
         isCancelled,
-        onProgress: (message, fraction) => {
+        onProgress: (message: string, fraction?: number) => {
           if (isCancelled()) return;
           status.textContent = message;
           if (fraction !== undefined) progress.value = fraction;
           else progress.removeAttribute("value");
         },
-      });
+      };
+      let result: CaptionWord[] | null;
+      if (usesAdded()) {
+        const added = deps.getAddedAudio();
+        const timeline = deps.getTimeline();
+        if (!added || !timeline || deps.isAddedAudioBusy()) throw new Error("Finish adding audio or recording narration first.");
+        captionsForOutput([], timeline, added);
+        result = await transcription.buffer(added.buffer, options);
+      } else {
+        const track = await input.getPrimaryAudioTrack();
+        if (isCancelled()) return;
+        if (!track) throw new Error("This video has no audio to transcribe. Add audio or record narration, then select that source.");
+        if (!(await track.canDecode())) throw new Error("This browser can't decode this video's audio.");
+        if (isCancelled()) return;
+        result = await transcription.track(track, options);
+      }
       if (myGeneration !== generation) return;
-      if (!result) {
+      if (!result || cancelRequested) {
         status.textContent = "Transcription cancelled.";
         return;
       }
@@ -481,9 +573,9 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
       const seconds = ((performance.now() - started) / 1000).toFixed(1);
       status.textContent = words.length ? `Transcribed in ${seconds}s.` : "No speech found.";
       console.log(`💬 Transcribed ${words.length} words into ${cues.length} captions in ${seconds}s.`);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Transcription failed:", err);
-      if (myGeneration === generation) status.textContent = `Transcription failed: ${err?.message || err}`;
+      if (myGeneration === generation) status.textContent = `Transcription failed: ${errorMessage(err)}`;
     } finally {
       if (myGeneration === generation) setRunning(false);
     }
@@ -509,12 +601,53 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
     render();
   }
 
+  function updateSourceControls() {
+    const audio = deps.getAddedAudio();
+    addedOption.disabled = !audio || deps.isAddedAudioBusy();
+    addedOption.textContent = audio ? "Added audio / narration" : "Added audio / narration (add audio first)";
+    sourceHint.textContent = usesAdded()
+      ? "Editor times refer to the added audio file. Preview and exports apply its trim and offset on the edited video. Use Prepare mix preview in Add Audio to hear the mix."
+      : "Editor times refer to the original video. Preview, subtitle downloads, and burn-in follow the edited video.";
+    setRunning(running);
+  }
+
+  sourceSelect.addEventListener("change", () => {
+    reset();
+    updateSourceControls();
+    status.textContent = "Caption source changed. Transcribe the selected source to create its captions.";
+  });
+  updateSourceControls();
+
   return {
     /** Captions and style for the export, or null when there's nothing to burn in. */
-    getBurnIn(): { cues: CaptionCue[]; style: CaptionStyle } | null {
-      return burn.checked && cues.length ? { cues, style: getStyle() } : null;
+    getBurnIn() {
+      const timeline = deps.getTimeline();
+      if (!burn.checked || !cues.length || !timeline) return null;
+      const output = outputCues();
+      return output.length ? {
+        cues: output,
+        style: getStyle(),
+        toCaptionTime: (sourceTime: number) => sourceTimeToMixTime(sourceTime, timeline),
+      } : null;
     },
-    onVideoLoaded: reset,
+    onAudioChanged() {
+      const buffer = deps.getAddedAudio()?.buffer ?? null;
+      if (buffer !== knownAddedBuffer && usesAdded()) {
+        reset();
+        status.textContent = buffer
+          ? "Added audio changed. Transcribe it to create new captions."
+          : "Added audio was removed or disabled. Choose a caption source and transcribe again.";
+      }
+      knownAddedBuffer = buffer;
+      updateSourceControls();
+      if (status.textContent?.startsWith("Fix audio settings to preview captions:")) status.textContent = "";
+      render();
+    },
+    onVideoLoaded() {
+      sourceSelect.value = "original";
+      reset();
+      updateSourceControls();
+    },
     dispose: reset,
   };
 }

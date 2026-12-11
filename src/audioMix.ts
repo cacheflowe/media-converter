@@ -171,7 +171,10 @@ export async function renderAudioMix(
   return { buffer, clipped };
 }
 
-export function sourceTimeToMixTime(time: number, timeline: VideoAudioTimeline): number | null {
+export function sourceTimeToMixTime(
+  time: number,
+  timeline: Pick<VideoAudioTimeline, "ranges" | "speed">,
+): number | null {
   if (!timeline.ranges) return time / timeline.speed;
   let offset = 0;
   for (const range of timeline.ranges) {

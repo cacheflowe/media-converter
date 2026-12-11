@@ -214,6 +214,7 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
   return {
     isEnabled: () => !!added && enabled.checked,
     isLoading: () => !!loadAbort || narration.isBusy(),
+    getCaptionAudio: () => added && enabled.checked ? { buffer: added, settings: settings() } : null,
     prepare,
     reset,
     invalidatePreview,

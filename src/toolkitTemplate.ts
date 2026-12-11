@@ -947,7 +947,7 @@ None detected</pre
                         <p class="audio-mix-hint">
                           When enabled, this replaces the audio output and Enhance Voice settings:
                           stereo 48 kHz, 128 kbps AAC (MP4) or Opus (WebM).
-                          Captions and Extract Audio still use the original video's audio.
+                          Choose the caption source in Captions below. Extract Audio still uses the original video's audio.
                         </p>
                         <div class="audio-mix-actions">
                           <button type="button" id="video-audio-preview-button" class="outline">Prepare mix preview</button>
@@ -1067,8 +1067,16 @@ None detected</pre
                   <summary class="card-header">💬 Captions</summary>
                   <div class="config-card-body">
                     <small style="color: var(--pico-muted-color); display: block; margin-bottom: 0.75rem">
-                      Transcribes the speech with Whisper, in your browser. The whole video is transcribed, so you can
-                      still change the trim afterwards.
+                      Transcribes the selected audio with Whisper, in your browser. The whole source is transcribed,
+                      so you can adjust trims and placement afterwards without transcribing again.
+                    </small>
+                    <label for="caption-source">Caption source</label>
+                    <select id="caption-source">
+                      <option value="original">Original soundtrack</option>
+                      <option value="added" disabled>Added audio / narration (add audio first)</option>
+                    </select>
+                    <small id="caption-source-hint" class="help-text">
+                      Editor times refer to the original video. Preview, subtitle downloads, and burn-in follow the edited video.
                     </small>
                     <div class="grid" style="margin-bottom: 0.25rem">
                       <div>

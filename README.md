@@ -27,7 +27,7 @@ Features:
   never changes video length. Prepare a synchronized video/audio preview before
   exporting. Mixing uses stereo 48 kHz audio, encoded as 128 kbps AAC for MP4 or
   Opus for WebM, and overrides the normal audio output/Enhance Voice settings.
-  Captions and Extract Audio still use the original soundtrack. Audio preparation
+  Captions can use the original soundtrack or added audio; Extract Audio still uses the original soundtrack. Audio preparation
   runs in memory, so long recordings may need substantial RAM.
 - **Record narration**: in Add Audio, record a microphone take while a muted video
   preview plays from the current playhead, following kept trim sections and the
@@ -36,8 +36,19 @@ Features:
   same trim, offset, volume, fades, mixing, and preview controls as imported audio.
   Recording stops at the clip end or when the tab is hidden; discarding, changing
   video settings, navigating home, or loading another file releases the microphone.
-  Microphone access requires HTTPS or localhost. Captions still use the original
-  soundtrack, not narration.
+  Microphone access requires HTTPS or localhost. Choose **Added audio / narration**
+  in Captions to transcribe a kept take.
+- **Caption sources and timing**: select the original soundtrack or enabled added
+  audio/narration, including on silent videos. The whole selected source is
+  transcribed, so audio trim/offset and video trim/sections/speed can change
+  without retranscribing or losing caption edits. Editor times refer to the
+  selected source audio; caption clicks and playhead edits map to the video.
+  Preview, .srt/.vtt downloads, and burn-in share the edited timeline, excluding
+  trimmed words and clipping at the video end. Added speech keeps its own speed,
+  just like the audio mix. Replacing, removing, or disabling added audio clears
+  its captions and cancels pending transcription. Changing caption sources also
+  clears the previous source's captions. The source player still plays its original
+  soundtrack; use **Prepare mix preview** in Add Audio to hear added audio.
 - **AI for video**: 2x upscaling (Real-ESRGAN) and **RIFE** frame interpolation for
   smoother frame rates or slow motion — see below.
 - **Image**: crop (drag handles + loupe), resize/scale presets, redaction brush
@@ -100,6 +111,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/audioFormats.ts`, `src/audioExtract.ts`, `src/sectionJoin.ts` | Shared audio output formats; extracting a video's audio track; joining trim sections. |
 | `src/videoAudioPanel.ts`, `src/audioMix.ts` | Imported video audio controls, synchronized mix preview, and shared PCM mixing for preview/export. |
 | `src/videoNarration.ts` | Microphone narration recording with edited-video playback, device preview, placement, and capture cleanup. |
+| `src/captionTiming.ts` | Caption source-to-edited-timeline mapping shared by preview, subtitle downloads, and burn-in. |
 | `src/voiceEnhance.ts` | Streaming voice-mastering chain (EQ, compressor, gate, loudness) used by the audio and video workspaces. |
 | `src/neuralDenoise.ts` | AI noise reduction: Resemble denoiser (ONNX) with a JS STFT/ISTFT, run as a pre-pass. |
 | `src/imageBatchWorkflow.ts`, `src/videoBatchWorkflow.ts`, `src/batchShared.ts` | Batch modes on a shared queue / thumbnail / ZIP engine (`src/zip.ts`). |
@@ -145,6 +157,10 @@ These tests use generated PCM audio and do not request microphone access.
 Open `/tests/narration.html` and click **Run narration tests** to check recording,
 edited playback timing, microphone cleanup, cancellation, and permission errors.
 It substitutes synthetic microphone audio and never requests real device access.
+Open `/tests/captionSources.html` to check caption source routing, trim/offset and
+section/speed timing, subtitle files, burn-in, editing, and stale-result cancellation.
+It uses deterministic transcripts instead of downloading Whisper models, plus real
+PCM resampling and frame drawing.
 
 ## Build
 

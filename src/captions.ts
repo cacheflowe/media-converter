@@ -4,8 +4,8 @@
 // hook that burns them in. The same draw function renders the player preview
 // and the export, so what you preview is what gets encoded.
 //
-// Times are source times (seconds into the original file), so captions stay on
-// the right words when the trim / sections change afterwards.
+// The panel edits source-audio times; captionTiming.ts maps them to the edited
+// video timeline for previews, subtitle files and burn-in.
 
 import { VideoSample, type ConversionVideoOptions } from "mediabunny";
 import type { CaptionWord } from "./transcribe";
@@ -204,21 +204,22 @@ type VideoProcess = NonNullable<ConversionVideoOptions["process"]>;
 
 /**
  * Draws captions onto each frame, then hands it to `inner`. Place it before any
- * step that retimes frames (sections, speed), so `toSourceTime` only has to undo
- * the conversion's trim offset. Frames without a caption pass through untouched.
+ * step that retimes frames (sections, speed), so `toCaptionTime` only has to undo
+ * the conversion's trim offset and map to the caption timeline. Frames without
+ * a caption pass through untouched.
  */
 export function createCaptionProcess(
   cues: CaptionCue[],
   style: CaptionStyle,
-  toSourceTime: (timestamp: number) => number,
+  toCaptionTime: (timestamp: number) => number | null,
   inner: VideoProcess | undefined,
 ): VideoProcess {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d")!;
   return async (sample: VideoSample) => {
-    const t = toSourceTime(sample.timestamp);
-    const cue = findCue(cues, t);
-    if (!cue) return inner ? inner(sample) : sample;
+    const t = toCaptionTime(sample.timestamp);
+    const cue = t === null ? null : findCue(cues, t);
+    if (!cue || t === null) return inner ? inner(sample) : sample;
     if (canvas.width !== sample.displayWidth || canvas.height !== sample.displayHeight) {
       canvas.width = sample.displayWidth;
       canvas.height = sample.displayHeight;

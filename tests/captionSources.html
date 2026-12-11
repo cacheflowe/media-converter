@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Caption source regression tests</title></head>
+  <body>
+    <h1>Caption source regression tests</h1>
+    <p>Generated audio and deterministic transcripts; no microphone access or model downloads.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { VideoSample } from "mediabunny";
+      import { captionsForOutput, captionTimeToSourceTime, sourceTimeToCaptionTime } from "../src/captionTiming.ts";
+      import { sourceTimeToMixTime } from "../src/audioMix.ts";
+      import { createCaptionProcess, findCue, toSrt, toVtt } from "../src/captions.ts";
+      import { audioBufferToMono16k, transcribeAudioBuffer } from "../src/transcribe.ts";
+      import { createCaptionPanel } from "../src/captionPanel.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const near = (a, b, message) => assert(Math.abs(a - b) < 0.0001, `${message}: ${a} != ${b}`);
+      const pause = () => new Promise(resolve => setTimeout(resolve, 10));
+      async function until(predicate, message) {
+        const deadline = performance.now() + 5000;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await pause();
+        }
+      }
+      const word = (text, start, end) => ({ text, start, end });
+      const cue = (...words) => ({ start: words[0].start, end: words.at(-1).end, words });
+      const timeline = { ranges: [{ start: 2, end: 4 }, { start: 6, end: 10 }], speed: 2, duration: 3 };
+      const buffer = new AudioBuffer({ numberOfChannels: 2, length: 48000 * 8, sampleRate: 48000 });
+      buffer.getChannelData(0).fill(0.2);
+      buffer.getChannelData(1).fill(0.6);
+      let added = {
+        buffer,
+        settings: { mode: "mix", originalVolume: 1, addedVolume: 1,
+          trimStart: 1, trimEnd: 7, offset: 0.5, fadeIn: 0, fadeOut: 0 },
+      };
+      let panel = null;
+      let host = null;
+      const nativeClick = HTMLAnchorElement.prototype.click;
+      try {
+        const original = [cue(word("Before", 1, 1.5), word("Cut", 1.8, 2.2),
+          word("First", 2.5, 3.5), word("Removed", 4.5, 5), word("Last", 6.5, 7.5))];
+        const mapped = captionsForOutput(original, timeline, null);
+        assert(mapped.length === 2, "A caption crossing a video cut was not split");
+        near(mapped[0].start, 0, "Original trim start");
+        near(mapped[0].words[0].end, 0.1, "Boundary word clipping");
+        near(mapped[1].words[0].start, 1.25, "Original section joining and speed");
+        assert(!toSrt(mapped).includes("Removed") && !toVtt(mapped).includes("Before"), "Trimmed speech leaked into subtitles");
+        assert(original[0].words.length === 5 && original[0].start === 1, "Timing projection mutated editor data");
+        passed.push("Original captions split at cuts, drop trimmed words and follow video speed");
+
+        const addedCues = [cue(word("Before", 0.2, 0.5), word("Edge", 0.8, 1.2),
+          word("Voice", 1.5, 2), word("End", 3.2, 4), word("After", 5, 6))];
+        const placed = captionsForOutput(addedCues, timeline, added);
+        near(placed[0].start, 0.5, "Added trim and offset");
+        near(placed[0].words[1].start, 1, "Added speech was incorrectly sped up");
+        near(placed[0].end, 3, "Added caption exceeds video duration");
+        assert(placed[0].words.map(w => w.text).join(" ") === "Edge Voice End", "Added audio trim did not filter words");
+        assert(toSrt(placed).includes("00:00:00,500 --> 00:00:03,000"), "SRT placement is wrong");
+        assert(toVtt(placed).includes("00:00:00.500 --> 00:00:03.000"), "VTT placement is wrong");
+        passed.push("Added captions keep their own speed, apply audio trim/offset and stop at video end");
+
+        near(captionTimeToSourceTime(1.5, timeline, added), 6, "Caption at cut should seek to next kept section");
+        near(sourceTimeToCaptionTime(6, timeline, added), 1.5, "Playhead should map to added-audio time");
+        for (const time of [1, 1.5, 2.25, 3.49]) {
+          const source = captionTimeToSourceTime(time, timeline, added);
+          near(sourceTimeToCaptionTime(source, timeline, added), time, "Caption/playhead round trip");
+        }
+        assert(sourceTimeToCaptionTime(5, timeline, added) === null, "Removed source section has caption time");
+        assert(sourceTimeToCaptionTime(2, timeline, added) === null, "Caption before added-audio offset");
+        assert(captionTimeToSourceTime(0.9, timeline, added) === null, "Trimmed added caption is seekable");
+        assert(captionTimeToSourceTime(3.5, timeline, added) === null, "Caption at video end is seekable");
+        const slow = { ...timeline, speed: 0.5, duration: 12 };
+        near(captionsForOutput(addedCues, slow, added)[0].words[1].start, 1, "Slow motion moved added speech");
+        passed.push("Caption clicks and playhead edits map both directions across cuts and speed changes");
+
+        const mono = await audioBufferToMono16k(buffer);
+        assert(mono.length === 16000 * 8, "Whisper input length/sample rate is wrong");
+        near(mono[16000], 0.4, "Stereo downmix is wrong");
+        const canceled = await transcribeAudioBuffer(buffer, {
+          model: "base", language: null, onProgress: () => {}, isCancelled: () => true,
+        });
+        assert(canceled === null, "Canceled buffer transcription continued to model loading");
+        passed.push("Real PCM downmix/resampling feeds 16 kHz mono; early cancellation skips model loading");
+
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 128;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "black";
+        ctx.fillRect(0, 0, 128, 128);
+        const style = { position: "middle", size: "large", highlight: "#ffe600", uppercase: true };
+        const process = createCaptionProcess(placed, style, t => sourceTimeToMixTime(t + 2, timeline), sample => {
+          const time = sourceTimeToMixTime(sample.timestamp + 2, timeline);
+          if (time === null) return null;
+          sample.setTimestamp(time);
+          return sample;
+        });
+        const frame = new VideoSample(canvas, { timestamp: 4.2, duration: 0.1 });
+        const burned = await process(frame);
+        assert(burned && burned !== frame, "Active added caption was not burned into the frame");
+        near(burned.timestamp, 1.1, "Burn-in changed section/speed retiming");
+        burned.draw(ctx, 0, 0);
+        assert(ctx.getImageData(0, 0, 128, 128).data.some((value, i) => i % 4 !== 3 && value > 100),
+          "Caption drawing produced no visible pixels");
+        burned.close();
+        frame.close();
+        const gapFrame = new VideoSample(canvas, { timestamp: 3, duration: 0.1 });
+        assert(await process(gapFrame) === null, "Removed video frame was not passed through to section filtering");
+        gapFrame.close();
+        passed.push("Real frame burn-in uses the same placed captions before section/speed processing");
+
+        host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        const template = document.createElement("template");
+        template.innerHTML = TOOLKIT_MARKUP;
+        const video = document.createElement("video");
+        root.append(video, template.content.querySelector("#panel-captions"));
+        document.body.append(host);
+        const get = id => root.getElementById(id);
+        const calls = [];
+        let currentAdded = null;
+        let busy = false;
+        let track = { canDecode: async () => true };
+        let pending = null;
+        let defer = false;
+        const transcript = [word("Hello.", 1.5, 1.8)];
+        const source = get("caption-source");
+        const button = get("caption-transcribe");
+        const select = value => { source.value = value; source.dispatchEvent(new Event("change")); };
+        const run = async () => {
+          button.click();
+          await until(() => !button.disabled, "Transcription did not finish");
+        };
+        panel = createCaptionPanel(root, {
+          getInput: () => ({ getPrimaryAudioTrack: async () => track }),
+          getFileName: () => "clip.mp4",
+          getTimeline: () => timeline,
+          getAddedAudio: () => currentAdded,
+          isAddedAudioBusy: () => busy,
+          video,
+          getFrame: () => null,
+        }, {
+          track: async value => {
+            calls.push(["original", value]);
+            return [word("Original.", 2.2, 2.6)];
+          },
+          buffer: async value => {
+            calls.push(["added", value]);
+            if (defer) return new Promise(resolve => { pending = resolve; });
+            return transcript;
+          },
+        });
+        assert(source.value === "original" && source.options[1].disabled, "Caption source defaults or availability are wrong");
+        await run();
+        near(panel.getBurnIn().cues[0].start, 0.1, "Original soundtrack path regressed");
+        currentAdded = added;
+        panel.onAudioChanged();
+        assert(panel.getBurnIn() && !source.options[1].disabled, "Adding audio erased original captions");
+        select("added");
+        assert(!panel.getBurnIn(), "Source switch retained old captions");
+        track = null;
+        await run();
+        assert(calls.at(-1)[0] === "added" && calls.at(-1)[1] === buffer, "Silent-video captions did not use added PCM");
+        near(panel.getBurnIn().cues[0].start, 1, "Added panel caption placement");
+        get("caption-list").querySelector("button").click();
+        near(video.currentTime, 6.02, "Added caption row seeks to wrong source frame");
+        const text = root.querySelector(".caption-edit-text");
+        text.value = "Edited.";
+        text.dispatchEvent(new Event("input"));
+        text.dispatchEvent(new Event("change"));
+        currentAdded = { ...added, settings: { ...added.settings, trimStart: 1.25, offset: 0.75 } };
+        panel.onAudioChanged();
+        const edited = panel.getBurnIn();
+        near(edited.cues[0].start, 1, "Caption did not follow changed trim/offset");
+        assert(edited.cues[0].words[0].text === "Edited.", "Placement change lost caption edits");
+        near(edited.toCaptionTime(6.4), 1.2, "Burn-in does not use source-to-edited clock");
+        video.currentTime = 6.4;
+        video.dispatchEvent(new Event("timeupdate"));
+        assert(get("caption-list").querySelector("li.active"), "Preview highlights the wrong caption clock");
+        video.currentTime = 5;
+        video.dispatchEvent(new Event("timeupdate"));
+        assert(!get("caption-list").querySelector("li.active"), "Preview shows captions inside a removed video section");
+        video.currentTime = 7.5;
+        get("caption-add").click();
+        near(panel.getBurnIn().cues.at(-1).start, 1.75, "Add at playhead uses source-video time instead of added-audio time");
+        get("caption-undo").click();
+        currentAdded.settings.trimStart = 1.6;
+        panel.onAudioChanged();
+        get("caption-list").querySelector("button").click();
+        near(video.currentTime, 3.52, "Partially trimmed caption does not seek to its audible start");
+        currentAdded.settings.trimStart = 1.25;
+        panel.onAudioChanged();
+        const downloads = [];
+        HTMLAnchorElement.prototype.click = function () { downloads.push(this.href); };
+        get("caption-download-srt").click();
+        get("caption-download-vtt").click();
+        const subtitles = await Promise.all(downloads.map(async url => (await fetch(url)).text()));
+        assert(subtitles[0].includes("00:00:01,000 -->") && subtitles[0].includes("Edited."), "Panel SRT ignores placed edits");
+        assert(subtitles[1].startsWith("WEBVTT") && subtitles[1].includes("00:00:01.000 -->"), "Panel VTT ignores placement");
+        busy = true;
+        panel.onAudioChanged();
+        assert(button.disabled, "Transcription can start while narration is recording");
+        busy = false;
+        panel.onAudioChanged();
+        currentAdded.settings.offset = -1;
+        panel.onAudioChanged();
+        assert(get("caption-status").textContent.includes("Fix audio settings"), "Invalid placement is not reported");
+        let invalidRejected = false;
+        try { panel.getBurnIn(); } catch { invalidRejected = true; }
+        assert(invalidRejected, "Invalid placement was accepted for export");
+        currentAdded.settings.offset = 0.75;
+        panel.onAudioChanged();
+        passed.push("Panel routes original/added sources, works on silent video and preserves edits when placement changes");
+
+        defer = true;
+        button.click();
+        await until(() => pending, "Deferred transcription did not start");
+        get("caption-cancel").click();
+        pending([word("Canceled.", 2, 2.2)]);
+        pending = null;
+        await until(() => !button.disabled, "Canceled transcription stayed busy");
+        assert(panel.getBurnIn().cues[0].words[0].text === "Edited.", "Canceled result replaced existing captions");
+        button.click();
+        await until(() => pending, "Source-change test did not start");
+        select("original");
+        pending([word("Wrong source.", 2, 2.2)]);
+        pending = null;
+        await pause();
+        assert(!panel.getBurnIn() && !button.disabled, "Source switch accepted stale captions or retained busy state");
+        select("added");
+        button.click();
+        await until(() => pending, "New-video test did not start");
+        panel.onVideoLoaded();
+        pending([word("Old video.", 2, 2.2)]);
+        pending = null;
+        await pause();
+        assert(source.value === "original" && !panel.getBurnIn(), "New video accepted a stale transcription");
+        select("added");
+        button.click();
+        await until(() => pending, "Replacement test did not start");
+        currentAdded = { ...added, buffer: new AudioBuffer({ numberOfChannels: 1, length: 48000 * 8, sampleRate: 48000 }) };
+        panel.onAudioChanged();
+        pending([word("Stale.", 2, 2.2)]);
+        pending = null;
+        await pause();
+        assert(!panel.getBurnIn(), "Replacing audio accepted a stale transcription");
+        currentAdded = null;
+        panel.onAudioChanged();
+        assert(button.disabled && source.options[1].disabled, "Removing added audio left transcription available");
+        select("original");
+        track = { canDecode: async () => true };
+        defer = false;
+        await run();
+        assert(panel.getBurnIn(), "Original transcription cannot recover after removing added audio");
+        panel.onVideoLoaded();
+        assert(source.value === "original" && !panel.getBurnIn(), "New video retained previous captions");
+        passed.push("Cancel, replacement, removal, source switches and new videos reject stale captions and permit retry");
+        document.body.dataset.result = "passed";
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+        console.error(error);
+      } finally {
+        HTMLAnchorElement.prototype.click = nativeClick;
+        panel?.dispose();
+        host?.remove();
+      }
+    </script>
+  </body>
+</html>

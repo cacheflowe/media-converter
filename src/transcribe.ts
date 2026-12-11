@@ -19,6 +19,13 @@ export type CaptionWord = { text: string; start: number; end: number };
 
 export type WhisperModelId = "base" | "small";
 
+export interface TranscriptionOptions {
+  model: WhisperModelId;
+  language: string | null;
+  onProgress: ModelProgress;
+  isCancelled: () => boolean;
+}
+
 /** Multilingual, word-timestamp exports of Whisper, pinned to a commit. */
 export const WHISPER_MODELS: Record<WhisperModelId, { repo: string; revision: string; label: string }> = {
   base: {
@@ -208,14 +215,36 @@ function toWords(chunks: { text: string; timestamp: [number, number | null] }[],
  */
 export async function transcribeTrack(
   track: InputAudioTrack,
-  opts: { model: WhisperModelId; language: string | null; onProgress: ModelProgress; isCancelled: () => boolean },
+  opts: TranscriptionOptions,
+): Promise<CaptionWord[] | null> {
+  return transcribeAudio(() => decodeMono16k(track, opts.isCancelled), opts);
+}
+
+export async function audioBufferToMono16k(buffer: AudioBuffer): Promise<Float32Array> {
+  const context = new OfflineAudioContext(1, Math.ceil(buffer.duration * SAMPLE_RATE), SAMPLE_RATE);
+  const source = context.createBufferSource();
+  source.buffer = buffer;
+  source.connect(context.destination);
+  source.start();
+  const rendered = await context.startRendering();
+  return rendered.getChannelData(0);
+}
+
+export async function transcribeAudioBuffer(buffer: AudioBuffer, opts: TranscriptionOptions) {
+  return transcribeAudio(() => audioBufferToMono16k(buffer), opts);
+}
+
+async function transcribeAudio(
+  decode: () => Promise<Float32Array | null>,
+  opts: TranscriptionOptions,
 ): Promise<CaptionWord[] | null> {
   const { model, language, onProgress, isCancelled } = opts;
+  if (isCancelled()) return null;
   const transcriber = await loadTranscriber(model, onProgress);
   if (isCancelled()) return null;
 
   onProgress("Decoding audio…");
-  const pcm = await decodeMono16k(track, isCancelled);
+  const pcm = await decode();
   if (!pcm || isCancelled()) return null;
 
   const segments = segmentBounds(pcm);
@@ -230,6 +259,7 @@ export async function transcribeTrack(
       task: "transcribe",
       ...(language ? { language } : {}),
     });
+    if (isCancelled()) return null;
     words.push(...toWords(result.chunks ?? [], from / SAMPLE_RATE, to / SAMPLE_RATE));
   }
   onProgress("Transcribing… 100%", 1);

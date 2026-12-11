@@ -1800,14 +1800,16 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
       // Burned-in captions: drawn on each frame right after the crop (below), before
       // sections / speed retime it, so the frame's time maps straight back to
-      // source time. The conversion starts its timestamps at the trim start, or at
-      // the file's first timestamp without a trim.
+      // source time, then to the edited caption timeline. The conversion starts
+      // its timestamps at the trim start, or at the file's first timestamp without a trim.
       const captionBurn = captionPanel.getBurnIn();
       if (captionBurn && wantsFastCopy) {
         console.log("💬 Captions not burned in: Fast Copy doesn't re-encode the video.");
       } else if (captionBurn) {
         const base = trimConfig.start ?? Math.max(0, await currentSourceInput.getFirstTimestamp());
-        videoConfig.process = createCaptionProcess(captionBurn.cues, captionBurn.style, (t) => t + base, videoConfig.process);
+        videoConfig.process = createCaptionProcess(
+          captionBurn.cues, captionBurn.style, (t) => captionBurn.toCaptionTime(t + base), videoConfig.process,
+        );
         console.log(`💬 Burning in ${captionBurn.cues.length} captions.`);
       }
 
@@ -2059,10 +2061,23 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     getSpeed: () => getSpeed(),
   });
 
+  function getVideoAudioTimeline() {
+    if (!currentSourceInput) throw new Error("Load a video before adding audio.");
+    const ranges = videoTrim.getRanges();
+    const speed = fastCopyTag.checked ? 1 : getSpeed() ?? 1;
+    const duration = (ranges
+      ? ranges.reduce((sum, range) => sum + range.end - range.start, 0)
+      : sourceVideoDuration) / speed;
+    return { input: currentSourceInput, ranges, speed, speedAudio: getSpeedAudioMode(), duration };
+  }
+
   // --- Captions: transcribe, export subtitles, burn in (reads the crop for its preview) ---
   const captionPanel = createCaptionPanel(root, {
     getInput: () => currentSourceInput,
     getFileName: () => currentFile?.name ?? null,
+    getTimeline: () => currentSourceInput ? getVideoAudioTimeline() : null,
+    getAddedAudio: () => addedAudioPanel?.getCaptionAudio() ?? null,
+    isAddedAudioBusy: () => addedAudioPanel?.isLoading() ?? false,
     video: previewVideo,
     getFrame: () =>
       !currentSourceInput || !sourceVideoWidth
@@ -2079,18 +2094,11 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   addedAudioPanel = createVideoAudioPanel(root, {
     video: previewVideo,
-    getTimeline: () => {
-      if (!currentSourceInput) throw new Error("Load a video before adding audio.");
-      const ranges = videoTrim.getRanges();
-      const speed = fastCopyTag.checked ? 1 : getSpeed() ?? 1;
-      const duration = (ranges
-        ? ranges.reduce((sum, range) => sum + range.end - range.start, 0)
-        : sourceVideoDuration) / speed;
-      return { input: currentSourceInput, ranges, speed, speedAudio: getSpeedAudioMode(), duration };
-    },
+    getTimeline: getVideoAudioTimeline,
     onChange: () => {
       updateProcessingModeUI();
       updateSizeEstimate();
+      captionPanel.onAudioChanged();
     },
   });
 
