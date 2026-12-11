@@ -228,6 +228,62 @@ export const TOOLKIT_MARKUP = /*html*/ `
         </div>
         <div id="capture-status" class="capture-status" aria-live="polite"></div>
       </div>
+
+      <!-- Camera recording (src/cameraCapture.ts): just you and the camera, no screen. Also works on phones. -->
+      <div id="camera-capture-bar" class="capture-card">
+        <div class="capture-intro">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"
+            />
+          </svg>
+          <div>
+            <h3>Or record your camera</h3>
+            <p class="capture-subtitle">Talk to the camera (no screen), in its own framing or cropped to portrait, then edit it below</p>
+          </div>
+        </div>
+        <button type="button" id="camera-open" class="secondary">📷 Open Camera</button>
+        <div id="camera-panel" class="camera-panel" style="display: none">
+          <!-- The live camera, cropped by CSS to the framing the recording will use -->
+          <div id="camera-stage" class="camera-stage">
+            <video id="camera-preview" muted playsinline autoplay aria-label="Camera preview"></video>
+            <span id="camera-rec-badge" class="camera-rec-badge" style="display: none">● REC</span>
+          </div>
+          <div id="camera-options" class="capture-options">
+            <span class="capture-device-row">
+              <span class="capture-device-label">📷</span>
+              <select id="camera-device" aria-label="Camera"></select>
+            </span>
+            <select id="camera-framing" aria-label="Framing" title="Crop the recording">
+              <option value="original" selected>Camera's framing</option>
+              <option value="portrait">Portrait 9:16</option>
+              <option value="square">Square 1:1</option>
+            </select>
+            <label><input type="checkbox" id="camera-mic" checked /> Microphone</label>
+            <span id="camera-mic-row" class="capture-device-row">
+              <span class="capture-device-label">🎤</span>
+              <select id="camera-mic-device" aria-label="Microphone"></select>
+              <span class="capture-meter" title="Microphone level"><span id="camera-mic-level"></span></span>
+            </span>
+          </div>
+          <div class="capture-actions">
+            <button type="button" id="camera-start" class="secondary">⏺ Start Recording</button>
+            <button type="button" id="camera-stop" class="contrast" style="display: none">⏹ Stop Recording</button>
+            <button type="button" id="camera-close" class="secondary outline">Close Camera</button>
+          </div>
+        </div>
+        <div id="camera-status" class="capture-status" aria-live="polite"></div>
+      </div>
       </div>
 
       <!-- Loaded media: 3-column workflow (info | settings | output) -->
@@ -898,8 +954,8 @@ None detected</pre
                       <div>
                         <label for="caption-model">Model</label>
                         <select id="caption-model">
-                          <option value="base" selected>Fast (Whisper base)</option>
-                          <option value="small">Accurate (Whisper small)</option>
+                          <option value="small" selected>Accurate (Whisper small)</option>
+                          <option value="base">Fast (Whisper base)</option>
                         </select>
                       </div>
                       <div>
@@ -986,6 +1042,12 @@ None detected</pre
                         <button type="button" id="caption-add" class="secondary outline" title="Add a caption at the playhead">➕ Add at playhead</button>
                         <button type="button" id="caption-undo" class="secondary outline" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
                         <button type="button" id="caption-reset" class="secondary outline" title="Discard edits and regroup the transcript" disabled>Reset</button>
+                        <span class="caption-shift" title="Move every caption earlier or later, if they lead or lag the speech">
+                          Shift all
+                          <button type="button" id="caption-shift-earlier" class="secondary outline" title="All captions 0.05 s earlier">◀</button>
+                          <span id="caption-shift-value">0.00 s</span>
+                          <button type="button" id="caption-shift-later" class="secondary outline" title="All captions 0.05 s later">▶</button>
+                        </span>
                       </div>
                       <ol id="caption-list" class="caption-list"></ol>
                       <small style="color: var(--pico-muted-color); display: block; margin-top: 0.35rem">

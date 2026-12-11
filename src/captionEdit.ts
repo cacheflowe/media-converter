@@ -173,3 +173,19 @@ export function insertCue(cues: CaptionCue[], t: number, text: string): { cues: 
   const cue = { start: t, end, words: spread(tokenize(text), t, end) };
   return { cues: [...cues.slice(0, at), cue, ...cues.slice(at)], index: at };
 }
+
+/**
+ * Moves every caption (and its words) by delta seconds: negative is earlier.
+ * Clamped so the first caption doesn't start before 0. Fixes captions that
+ * consistently lead or lag the speech.
+ */
+export function shiftAll(cues: CaptionCue[], delta: number): CaptionCue[] {
+  if (!cues.length) return cues;
+  const d = Math.max(delta, -cues[0].start);
+  if (Math.abs(d) < 1e-6) return cues;
+  return cues.map((c) => ({
+    start: c.start + d,
+    end: c.end + d,
+    words: c.words.map((w) => ({ ...w, start: w.start + d, end: w.end + d })),
+  }));
+}

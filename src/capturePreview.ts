@@ -34,6 +34,19 @@ const write = (key: string, value: string) => {
   }
 };
 
+/**
+ * Mic constraints: explicitly request every voice-cleanup feature (browsers
+ * default to these, but being explicit guards against a remembered/disabled
+ * state). `voiceIsolation` is a newer, Chrome-only constraint that's ignored
+ * where unsupported. (Shared tab/system audio gets the opposite: all off.)
+ */
+export const VOICE_AUDIO = {
+  echoCancellation: true,
+  noiseSuppression: true,
+  autoGainControl: true,
+  voiceIsolation: true,
+} as MediaTrackConstraints;
+
 /** `ideal` rather than `exact`, so an unplugged remembered device falls back to the default. */
 export const deviceConstraint = (deviceId: string | undefined): ConstrainDOMString | undefined =>
   deviceId ? { ideal: deviceId } : undefined;

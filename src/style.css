@@ -260,6 +260,61 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Camera recording card (src/cameraCapture.ts). The stage is the shape of the
+   recording (--camera-aspect), and the video covers it, centered: the same
+   crop the recording applies. Capped by height so a portrait frame stays on
+   screen on a phone. */
+.camera-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.camera-stage {
+  --camera-aspect: 1.7778;
+  position: relative;
+  width: min(100%, calc(55vh * var(--camera-aspect)));
+  aspect-ratio: var(--camera-aspect);
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+}
+
+.camera-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Selfie-style preview for a front / desktop camera; the recording isn't mirrored */
+.camera-stage.is-mirrored video {
+  transform: scaleX(-1);
+}
+
+.camera-rec-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(229, 72, 77, 0.9);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.capture-card.is-recording .camera-stage {
+  box-shadow: 0 0 0 2px #e5484d;
+}
+
+.camera-panel .capture-options.is-locked {
+  opacity: 0.6;
+}
+
 /* Hide standard file input but keep it accessible */
 #video-file-input {
   display: none;
@@ -1485,4 +1540,25 @@ details.config-card#panel-captions {
   color: #fff;
   font-size: 1.1rem;
   pointer-events: none;
+}
+
+/* "Shift all" captions control, at the end of the caption toolbar */
+.caption-edit-toolbar {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.caption-shift {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--pico-muted-color);
+}
+
+#caption-shift-value {
+  min-width: 3.4rem;
+  text-align: center;
+  font-family: monospace;
 }

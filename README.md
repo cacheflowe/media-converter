@@ -39,6 +39,9 @@ Features:
   delay) as a PNG that opens straight in the image workspace, or **record
   audio only** (tab/system audio and/or mic) to a WAV that opens in the audio
   editor.
+- **Camera recording**: record just yourself (no screen) with a webcam or phone
+  camera, in the camera's own framing or cropped to **portrait 9:16** or
+  **square**; pick the camera and mic first. Works on phones.
 - **Input**: drag & drop, file picker, or paste an image from the clipboard.
 - Live output-size estimate, original/output comparison, a diagnostics console,
   and a light/dark theme. Click the `<media-converter>` title to return to the
@@ -69,6 +72,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/neuralDenoise.ts` | AI noise reduction: Resemble denoiser (ONNX) with a JS STFT/ISTFT, run as a pre-pass. |
 | `src/imageBatchWorkflow.ts`, `src/videoBatchWorkflow.ts`, `src/batchShared.ts` | Batch modes on a shared queue / thumbnail / ZIP engine (`src/zip.ts`). |
 | `src/screenCapture.ts` | Screen recording (Mediabunny MediaStream sources → MP4) and screenshots. |
+| `src/cameraCapture.ts` | Camera-only recording: one camera + mic stream for the preview and the recording, CSS-cropped preview, Mediabunny crop transform for portrait / square. |
 | `src/gifPanel.ts`, `src/gifExport.ts`, `src/gifEncode.ts` | Video → GIF: panel UI + presets + URL params; frame pulling (trim / crop / speed) and box downsampling; palette, frame differencing and GIF writing ([gifenc](https://github.com/mattdesl/gifenc), lazy-loaded). |
 | `src/trimController.ts`, `src/cropEditor.ts` | Trim and crop editors shared by the video, audio, and image workspaces. |
 | `src/timelapse.ts`, `src/audioStretch.ts` | Speed change / time-lapse video process hook and pitch-preserving audio stretch. |
@@ -284,7 +288,8 @@ the collapsible diagnostics console).
 - **WebGPU** powers AI upscale and RIFE. Without it they fall back to the CPU and
   are very slow (the UI warns about this).
 - **Screen capture** needs `getDisplayMedia` (desktop browsers); the panel hides
-  itself where it's unavailable.
+  itself where it's unavailable. **Camera recording** only needs `getUserMedia`,
+  so it's the way to record on a phone.
 - **Network**: your media never leaves the browser. The only requests beyond the
   page itself are on-demand downloads — the onnxruntime-web WASM runtime from
   jsDelivr and the AI models from Hugging Face (both pinned, and models are

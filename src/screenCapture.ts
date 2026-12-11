@@ -34,7 +34,7 @@ const QUALITY_PRESETS: Record<string, Quality> = {
   "very-high": QUALITY_VERY_HIGH,
 };
 import { formatBytes, formatDuration } from "./shared";
-import { createDevicePicker, deviceConstraint, startLevelMeter } from "./capturePreview";
+import { createDevicePicker, deviceConstraint, startLevelMeter, VOICE_AUDIO } from "./capturePreview";
 import { createWebcamCompositor, drawWebcamPip, WEBCAM_SIZES } from "./webcamCompositor";
 import type { WebcamCorner } from "./webcamCompositor";
 
@@ -44,7 +44,7 @@ import type { WebcamCorner } from "./webcamCompositor";
  * favicons consistently, so frames are drawn to a canvas and swapped in.
  * Background tabs throttle timers to ~1/s, which just slows the pulse.
  */
-function createRecordingIndicator() {
+export function createRecordingIndicator() {
   const size = 64;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
@@ -155,19 +155,6 @@ const RAW_AUDIO: MediaTrackConstraints = {
   noiseSuppression: false,
   autoGainControl: false,
 };
-
-/**
- * The mic gets the opposite treatment: explicitly request every voice-cleanup
- * feature (browsers default to these, but being explicit guards against a
- * remembered/disabled state). `voiceIsolation` is a newer, Chrome-only
- * constraint that's ignored where unsupported.
- */
-const VOICE_AUDIO = {
-  echoCancellation: true,
-  noiseSuppression: true,
-  autoGainControl: true,
-  voiceIsolation: true,
-} as MediaTrackConstraints;
 
 /**
  * Live mock of a webcam recording's layout: a stand-in screen (or the last

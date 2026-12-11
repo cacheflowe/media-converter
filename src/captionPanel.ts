@@ -23,6 +23,7 @@ import {
   mergeWithNext,
   retimeCue,
   setCueText,
+  shiftAll,
   splitCue,
   tokenize,
 } from "./captionEdit";
@@ -68,6 +69,9 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
   const undoBtn = get<HTMLButtonElement>("caption-undo");
   const addBtn = get<HTMLButtonElement>("caption-add");
   const resetBtn = get<HTMLButtonElement>("caption-reset");
+  const shiftEarlierBtn = get<HTMLButtonElement>("caption-shift-earlier");
+  const shiftLaterBtn = get<HTMLButtonElement>("caption-shift-later");
+  const shiftValue = get<HTMLElement>("caption-shift-value");
   const { video } = deps;
 
   // The transcript as Whisper returned it, and the captions as edited
@@ -219,6 +223,7 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
     if (next === cues) return;
     history.push(cues);
     if (history.length > 200) history.shift();
+    if (!shiftOf.has(next)) shiftOf.set(next, getShift(cues));
     cues = next;
     selected = select < cues.length ? select : -1;
     renderList();
@@ -248,6 +253,7 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
     summary.textContent = `${cues.length} caption${cues.length === 1 ? "" : "s"}`;
     undoBtn.disabled = !history.length;
     resetBtn.disabled = !history.length;
+    updateShiftLabel();
     list.replaceChildren(
       ...cues.map((cue, i) => {
         const li = document.createElement("li");
@@ -288,6 +294,7 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
     }
     if (!tokenize(textInput.value).length) return; // deleted when you leave the field
     cues = setCueText(textBase, selected, textInput.value);
+    shiftOf.set(cues, getShift(textBase));
     const row = list.children[selected]?.querySelector(".caption-text");
     if (row) row.textContent = cueLabel(cues[selected]);
     undoBtn.disabled = resetBtn.disabled = false;
@@ -298,6 +305,7 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
     textBase = null;
     if (base && selected >= 0 && !tokenize(textInput.value).length) {
       cues = deleteCue(base, selected);
+      shiftOf.set(cues, getShift(base));
       selected = -1;
       renderList();
     }
@@ -371,8 +379,29 @@ export function createCaptionPanel(root: ToolkitRoot, deps: CaptionPanelDeps) {
     textInput.focus();
     textInput.select();
   });
+  // Shift all: how far the captions have been moved from the transcript's
+  // timing. Stored per caption list, so undo and reset show the right value.
+  const SHIFT_STEP = 0.05;
+  const shiftOf = new WeakMap<CaptionCue[], number>();
+  const getShift = (list: CaptionCue[]) => shiftOf.get(list) ?? 0;
+  function updateShiftLabel() {
+    const shift = getShift(cues);
+    shiftValue.textContent = `${shift > 0.0005 ? "+" : ""}${shift.toFixed(2)} s`;
+  }
+  function shiftBy(delta: number) {
+    const next = shiftAll(cues, delta);
+    if (next === cues) return;
+    // The move can be clamped at 0, so measure what actually moved
+    shiftOf.set(next, getShift(cues) + (next[0].start - cues[0].start));
+    commit(next);
+  }
+  shiftEarlierBtn.addEventListener("click", () => shiftBy(-SHIFT_STEP));
+  shiftLaterBtn.addEventListener("click", () => shiftBy(SHIFT_STEP));
+
   resetBtn.addEventListener("click", () => {
-    commit(groupCaptions(words), -1);
+    const fresh = groupCaptions(words);
+    shiftOf.set(fresh, 0);
+    commit(fresh, -1);
     status.textContent = "Captions reset to the transcript.";
   });
   // Ctrl/Cmd+Z in the panel (outside the text field, which has its own undo)

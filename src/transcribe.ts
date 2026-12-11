@@ -153,13 +153,20 @@ function segmentBounds(pcm: Float32Array): [number, number][] {
 }
 
 /** Turns Whisper's word chunks into trimmed words with absolute times. */
+/**
+ * Whisper's word timestamps (from its attention weights) tend to land a little
+ * after the word is heard, so captions read as lagging. Shift them this much
+ * earlier; the caption editor's "Shift all" fine-tunes it per video.
+ */
+const WORD_LEAD_SECONDS = 0.15;
+
 function toWords(chunks: { text: string; timestamp: [number, number | null] }[], offset: number, segmentEnd: number): CaptionWord[] {
   const words: CaptionWord[] = [];
   for (const chunk of chunks) {
     const text = chunk.text.trim();
     if (!text) continue;
-    const start = offset + chunk.timestamp[0];
-    const end = Math.min(segmentEnd, offset + (chunk.timestamp[1] ?? chunk.timestamp[0] + 0.3));
+    const start = Math.max(0, offset + chunk.timestamp[0] - WORD_LEAD_SECONDS);
+    const end = Math.min(segmentEnd, offset + (chunk.timestamp[1] ?? chunk.timestamp[0] + 0.3) - WORD_LEAD_SECONDS);
     words.push({ text, start, end: Math.max(end, start + 0.05) });
   }
   return words;

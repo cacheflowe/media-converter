@@ -33,6 +33,7 @@ import { createCaptionPanel } from "./captionPanel";
 import { createCaptionProcess } from "./captions";
 import { AUDIO_FORMATS, markSupportedAudioFormats } from "./audioFormats";
 import { createScreenCapture } from "./screenCapture";
+import { createCameraCapture } from "./cameraCapture";
 import { createFrameUpscaler, getUpscaleBackend, OUTPUT_SCALE, type UpscaleModelId } from "./upscaler";
 import { createUpscaleProcess, type UpscaleResizeTarget } from "./videoUpscale";
 import { createFrameInterpolator, createInterpolationProcess } from "./frameInterpolation";
@@ -398,6 +399,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   // Screen recordings (video) and screenshots (PNG) load like a dropped file
   // (bypasses the isLoading guard so a finished capture is never dropped)
   createScreenCapture({ root, onCaptured: (file) => withLoadingIndicator([file], () => handleFileLoad(file)) });
+  const cameraCapture = createCameraCapture({
+    root,
+    onCaptured: (file) => withLoadingIndicator([file], () => handleFileLoad(file)),
+  });
 
   // --- Loading indicator ---
   // Parsing a large file can take a while (duration/packet scans), so show
@@ -405,6 +410,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   let isLoading = false;
 
   async function withLoadingIndicator(files: File[], load: () => Promise<void>) {
+    // Opening a file leaves the start screen, so turn off the camera if it's on
+    cameraCapture.close();
     isLoading = true;
     dropzoneStatus.textContent =
       files.length > 1 ? `Loading ${files.length} files…` : `Loading ${files[0].name} (${formatBytes(files[0].size)})…`;
