@@ -977,7 +977,7 @@ None detected</pre
                     </div>
                     <small style="color: var(--pico-muted-color); display: block; margin-bottom: 0.75rem">
                       Downloads the model on first use, then it's cached: base is about 80 MB (200 MB with a GPU), small
-                      about 250 MB (600 MB with a GPU). Fast with a GPU (WebGPU); much slower without.
+                      about 250 MB (600 MB with a GPU). Fast with a GPU (WebGPU); much slower without. Phones use the CPU, where Fast is the better pick.
                     </small>
                     <div class="grid" style="margin-bottom: 0.25rem">
                       <button type="button" id="caption-transcribe" class="secondary">📝 Transcribe</button>

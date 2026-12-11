@@ -43,26 +43,56 @@ type Transcriber = (audio: Float32Array, options: Record<string, unknown>) => Pr
 
 const pipelines = new Map<WhisperModelId, Promise<Transcriber>>();
 
+/**
+ * Phones get the CPU (WASM) backend even when they offer WebGPU: building the
+ * WebGPU session (fp32 encoder + 4-bit decoder) on a phone GPU can hang or
+ * run out of memory without an error, which left the panel stuck at "100%".
+ * The 8-bit CPU weights are smaller and load dependably there.
+ */
+async function pickDevice(): Promise<"webgpu" | "wasm"> {
+  if (window.matchMedia?.("(pointer: coarse)").matches) return "wasm";
+  return getOrtBackend();
+}
+
+async function createPipeline(model: WhisperModelId, device: "webgpu" | "wasm", onProgress: ModelProgress) {
+  const { pipeline } = await import("@huggingface/transformers");
+  const spec = WHISPER_MODELS[model];
+  let downloaded = false;
+  const started = performance.now();
+  const asr = await pipeline("automatic-speech-recognition", spec.repo, {
+    revision: spec.revision,
+    device,
+    // fp32 encoder + 4-bit decoder is the recommended WebGPU mix for Whisper;
+    // the CPU uses the smaller 8-bit weights for both
+    dtype: device === "webgpu" ? { encoder_model: "fp32", decoder_model_merged: "q4" } : "q8",
+    progress_callback: (info: any) => {
+      if (info.status !== "progress_total" || !info.total || downloaded) return;
+      if (info.progress >= 100) {
+        // Downloaded (or read from the cache); building the model can take a while
+        downloaded = true;
+        onProgress(`Preparing ${spec.label} (${device === "webgpu" ? "GPU" : "CPU"})… this can take a minute the first time`);
+      } else {
+        onProgress(`Downloading ${spec.label}… ${Math.round(info.progress)}%`, info.progress / 100);
+      }
+    },
+  });
+  console.log(`💬 ${spec.label} ready on ${device} in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
+  return asr as unknown as Transcriber;
+}
+
 async function loadTranscriber(model: WhisperModelId, onProgress: ModelProgress): Promise<Transcriber> {
   let promise = pipelines.get(model);
   if (!promise) {
     promise = (async () => {
-      const { pipeline } = await import("@huggingface/transformers");
-      const device = await getOrtBackend();
-      const spec = WHISPER_MODELS[model];
-      const asr = await pipeline("automatic-speech-recognition", spec.repo, {
-        revision: spec.revision,
-        device,
-        // fp32 encoder + 4-bit decoder is the recommended WebGPU mix for Whisper;
-        // the CPU fallback uses the smaller 8-bit weights for both
-        dtype: device === "webgpu" ? { encoder_model: "fp32", decoder_model_merged: "q4" } : "q8",
-        progress_callback: (info: any) => {
-          if (info.status === "progress_total" && info.total) {
-            onProgress(`Downloading ${spec.label}… ${Math.round(info.progress)}%`, info.progress / 100);
-          }
-        },
-      });
-      return asr as unknown as Transcriber;
+      const device = await pickDevice();
+      try {
+        return await createPipeline(model, device, onProgress);
+      } catch (err) {
+        if (device !== "webgpu") throw err;
+        // Some GPUs can't run the model; the CPU always can (slower)
+        console.warn("💬 Whisper failed on WebGPU, retrying on the CPU:", err);
+        return createPipeline(model, "wasm", onProgress);
+      }
     })();
     pipelines.set(model, promise);
     // A failed load (e.g. offline) shouldn't stick

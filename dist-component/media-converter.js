@@ -974,7 +974,7 @@ None detected</pre
                     </div>
                     <small style="color: var(--pico-muted-color); display: block; margin-bottom: 0.75rem">
                       Downloads the model on first use, then it's cached: base is about 80 MB (200 MB with a GPU), small
-                      about 250 MB (600 MB with a GPU). Fast with a GPU (WebGPU); much slower without.
+                      about 250 MB (600 MB with a GPU). Fast with a GPU (WebGPU); much slower without. Phones use the CPU, where Fast is the better pick.
                     </small>
                     <div class="grid" style="margin-bottom: 0.25rem">
                       <button type="button" id="caption-transcribe" class="secondary">📝 Transcribe</button>
@@ -11594,24 +11594,36 @@ var zs = {
 		label: "Whisper small"
 	}
 }, Bs = 16e3, Vs = 28, Hs = 18, Us = .3, Ws = .003, Gs = /* @__PURE__ */ new Map();
-async function Ks(e, t) {
+async function Ks() {
+	return window.matchMedia?.("(pointer: coarse)").matches ? "wasm" : dt();
+}
+async function qs(e, t, n) {
+	let { pipeline: r } = await import("./transformers.web-nL7WiGal.js"), i = zs[e], a = !1, o = performance.now(), s = await r("automatic-speech-recognition", i.repo, {
+		revision: i.revision,
+		device: t,
+		dtype: t === "webgpu" ? {
+			encoder_model: "fp32",
+			decoder_model_merged: "q4"
+		} : "q8",
+		progress_callback: (e) => {
+			e.status === "progress_total" && e.total && !a && (e.progress >= 100 ? (a = !0, n(`Preparing ${i.label} (${t === "webgpu" ? "GPU" : "CPU"})… this can take a minute the first time`)) : n(`Downloading ${i.label}… ${Math.round(e.progress)}%`, e.progress / 100));
+		}
+	});
+	return console.log(`💬 ${i.label} ready on ${t} in ${((performance.now() - o) / 1e3).toFixed(1)}s.`), s;
+}
+async function Js(e, t) {
 	let n = Gs.get(e);
 	return n || (n = (async () => {
-		let { pipeline: n } = await import("./transformers.web-nL7WiGal.js"), r = await dt(), i = zs[e];
-		return await n("automatic-speech-recognition", i.repo, {
-			revision: i.revision,
-			device: r,
-			dtype: r === "webgpu" ? {
-				encoder_model: "fp32",
-				decoder_model_merged: "q4"
-			} : "q8",
-			progress_callback: (e) => {
-				e.status === "progress_total" && e.total && t(`Downloading ${i.label}… ${Math.round(e.progress)}%`, e.progress / 100);
-			}
-		});
+		let n = await Ks();
+		try {
+			return await qs(e, n, t);
+		} catch (r) {
+			if (n !== "webgpu") throw r;
+			return console.warn("💬 Whisper failed on WebGPU, retrying on the CPU:", r), qs(e, "wasm", t);
+		}
 	})(), Gs.set(e, n), n.catch(() => Gs.delete(e))), n;
 }
-async function qs(e, t) {
+async function Ys(e, t) {
 	let n = await e.computeDuration(), r = new Float32Array(Math.ceil(n * Bs) + Bs), i = 0, a = new $e(e);
 	for await (let e of a.samples()) {
 		if (t()) return e.close(), null;
@@ -11637,12 +11649,12 @@ async function qs(e, t) {
 	}
 	return r.subarray(0, i);
 }
-function Js(e, t, n) {
+function Xs(e, t, n) {
 	let r = 0;
 	for (let i = t; i < n; i++) r += e[i] * e[i];
 	return Math.sqrt(r / Math.max(1, n - t));
 }
-function Ys(e) {
+function Zs(e) {
 	let t = [], n = Vs * Bs, r = Hs * Bs, i = Math.round(Us * Bs), a = Math.round(i / 3), o = 0;
 	for (; o < e.length;) {
 		if (e.length - o <= n) {
@@ -11651,20 +11663,20 @@ function Ys(e) {
 		}
 		let s = o + n, c = Infinity;
 		for (let t = o + r; t + i <= o + n; t += a) {
-			let n = Js(e, t, t + i);
+			let n = Xs(e, t, t + i);
 			n < c && (c = n, s = t + Math.round(i / 2));
 		}
 		t.push([o, s]), o = s;
 	}
 	return t;
 }
-var Xs = .15;
-function Zs(e, t, n) {
+var Qs = .15;
+function $s(e, t, n) {
 	let r = [];
 	for (let i of e) {
 		let e = i.text.trim();
 		if (!e) continue;
-		let a = Math.max(0, t + i.timestamp[0] - Xs), o = Math.min(n, t + (i.timestamp[1] ?? i.timestamp[0] + .3) - Xs);
+		let a = Math.max(0, t + i.timestamp[0] - Qs), o = Math.min(n, t + (i.timestamp[1] ?? i.timestamp[0] + .3) - Qs);
 		r.push({
 			text: e,
 			start: a,
@@ -11673,30 +11685,30 @@ function Zs(e, t, n) {
 	}
 	return r;
 }
-async function Qs(e, t) {
-	let { model: n, language: r, onProgress: i, isCancelled: a } = t, o = await Ks(n, i);
+async function ec(e, t) {
+	let { model: n, language: r, onProgress: i, isCancelled: a } = t, o = await Js(n, i);
 	if (a()) return null;
 	i("Decoding audio…");
-	let s = await qs(e, a);
+	let s = await Ys(e, a);
 	if (!s || a()) return null;
-	let c = Ys(s), l = [];
+	let c = Zs(s), l = [];
 	for (let e = 0; e < c.length; e++) {
 		if (a()) return null;
 		i(`Transcribing… ${Math.round(e / c.length * 100)}%`, e / c.length);
 		let [t, n] = c[e];
-		if (Js(s, t, n) < Ws) continue;
+		if (Xs(s, t, n) < Ws) continue;
 		let u = await o(s.slice(t, n), {
 			return_timestamps: "word",
 			task: "transcribe",
 			...r ? { language: r } : {}
 		});
-		l.push(...Zs(u.chunks ?? [], t / Bs, n / Bs));
+		l.push(...$s(u.chunks ?? [], t / Bs, n / Bs));
 	}
 	return i("Transcribing… 100%", 1), l;
 }
 // src/captionPanel.ts
-var $s = (e) => `${Math.floor(e / 60)}:${(e % 60).toFixed(1).padStart(4, "0")}`;
-function ec(e, t) {
+var tc = (e) => `${Math.floor(e / 60)}:${(e % 60).toFixed(1).padStart(4, "0")}`;
+function nc(e, t) {
 	let n = (t) => {
 		let n = e.getElementById(t);
 		if (!n) throw Error(`DOM element not found: #${t}`);
@@ -11793,14 +11805,14 @@ function ec(e, t) {
 		if (!t) return;
 		e.activeElement !== ie && (ie.value = oe(t));
 		let [n, r] = V.querySelectorAll(".caption-edit-value");
-		n.textContent = $s(t.start), r.textContent = $s(t.end), ae.disabled = k >= D.length - 1;
+		n.textContent = tc(t.start), r.textContent = tc(t.end), ae.disabled = k >= D.length - 1;
 	}
 	function ue() {
 		l.style.display = E.length || D.length ? "" : "none", h.textContent = `${D.length} caption${D.length === 1 ? "" : "s"}`, y.disabled = !O.length, x.disabled = !O.length, fe(), v.replaceChildren(...D.map((e, t) => {
 			let n = document.createElement("li");
 			n.classList.toggle("selected", t === k);
 			let r = document.createElement("button");
-			return r.type = "button", r.className = "caption-row", r.innerHTML = "<span class=\"caption-time\"></span> <span class=\"caption-text\"></span>", r.firstElementChild.textContent = $s(e.start), r.lastElementChild.textContent = oe(e), r.addEventListener("click", () => {
+			return r.type = "button", r.className = "caption-row", r.innerHTML = "<span class=\"caption-time\"></span> <span class=\"caption-text\"></span>", r.firstElementChild.textContent = tc(e.start), r.lastElementChild.textContent = oe(e), r.addEventListener("click", () => {
 				T.pause(), T.currentTime = e.start + .01, k !== t && (k = t, ue());
 			}), n.append(r), t === k && n.append(V), n;
 		})), le(), F = null, L();
@@ -11823,8 +11835,8 @@ function ec(e, t) {
 			if (!n || !r) return;
 			let i = n.hasAttribute("data-playhead") ? T.currentTime : r[t] + Number(n.dataset.nudge), a = t === "start" ? Is(D, k, i, r.end) : Is(D, k, r.start, i);
 			if (a === D) {
-				let { min: e, max: t } = Fs(D, k), n = Number.isFinite(t) ? $s(t) : "the end";
-				c.textContent = `No room: this caption has to stay between ${$s(e)} and ${n}.`;
+				let { min: e, max: t } = Fs(D, k), n = Number.isFinite(t) ? tc(t) : "the end";
+				c.textContent = `No room: this caption has to stay between ${tc(e)} and ${n}.`;
 				return;
 			}
 			c.textContent = "", se(a);
@@ -11887,7 +11899,7 @@ function ec(e, t) {
 				c.textContent = "This browser can't decode this video's audio.";
 				return;
 			}
-			let l = await Qs(t, {
+			let l = await ec(t, {
 				model: r.value,
 				language: i.value || null,
 				isCancelled: a,
@@ -11927,24 +11939,24 @@ function ec(e, t) {
 	};
 }
 // src/capturePreview.ts
-var tc = (e) => {
+var rc = (e) => {
 	try {
 		return localStorage.getItem(e) || void 0;
 	} catch {
 		return;
 	}
-}, nc = (e, t) => {
+}, ic = (e, t) => {
 	try {
 		localStorage.setItem(e, t);
 	} catch {}
-}, rc = {
+}, ac = {
 	echoCancellation: !0,
 	noiseSuppression: !0,
 	autoGainControl: !0,
 	voiceIsolation: !0
-}, ic = (e) => e ? { ideal: e } : void 0;
-function ac(e) {
-	let { kind: t, checkbox: n, select: r, wrap: i, constraints: a, onStream: o, onError: s, storageKey: c } = e, l = null, u = 0, d = tc(c);
+}, oc = (e) => e ? { ideal: e } : void 0;
+function sc(e) {
+	let { kind: t, checkbox: n, select: r, wrap: i, constraints: a, onStream: o, onError: s, storageKey: c } = e, l = null, u = 0, d = rc(c);
 	async function f(e) {
 		let n = (await navigator.mediaDevices.enumerateDevices()).filter((e) => e.kind === t && e.deviceId !== "communications");
 		r.replaceChildren(...n.map((e, n) => {
@@ -11961,7 +11973,7 @@ function ac(e) {
 		p();
 		let e = u;
 		try {
-			let t = await navigator.mediaDevices.getUserMedia(a(ic(r.value || d)));
+			let t = await navigator.mediaDevices.getUserMedia(a(oc(r.value || d)));
 			if (e !== u || !n.checked) {
 				t.getTracks().forEach((e) => e.stop());
 				return;
@@ -11975,7 +11987,7 @@ function ac(e) {
 	return n.addEventListener("change", () => {
 		i.style.display = n.checked ? "" : "none", n.checked ? m() : p();
 	}), r.addEventListener("change", () => {
-		d = r.value, nc(c, d), m();
+		d = r.value, ic(c, d), m();
 	}), navigator.mediaDevices.addEventListener?.("devicechange", () => {
 		n.checked && l && f(r.value);
 	}), i.style.display = "none", {
@@ -11986,7 +11998,7 @@ function ac(e) {
 		}
 	};
 }
-function oc(e, t) {
+function cc(e, t) {
 	let n = new AudioContext(), r = n.createAnalyser();
 	r.fftSize = 1024, n.createMediaStreamSource(e).connect(r);
 	let i = new Float32Array(r.fftSize), a = window.setInterval(() => {
@@ -12001,12 +12013,12 @@ function oc(e, t) {
 	};
 }
 // src/webcamCompositor.ts
-var sc = {
+var lc = {
 	small: .16,
 	medium: .22,
 	large: .3
 };
-function cc(e) {
+function uc(e) {
 	let t = window.MediaStreamTrackProcessor;
 	if (!t) throw Error("This browser can't composite a webcam into the recording.");
 	let n = new t({ track: e }).readable.getReader(), r = null, i = !1;
@@ -12029,20 +12041,20 @@ function cc(e) {
 		}
 	};
 }
-function lc(e, t) {
+function dc(e, t) {
 	let n = URL.createObjectURL(new Blob([`setInterval(() => postMessage(0), ${t})`], { type: "text/javascript" })), r = new Worker(n);
 	return r.onmessage = e, () => {
 		r.terminate(), URL.revokeObjectURL(n);
 	};
 }
-function uc(e, t, n, r, i, a) {
+function fc(e, t, n, r, i, a) {
 	let { width: o, height: s } = e.canvas;
 	if (!n || !r) return;
 	let c = Math.round(o * a), l = Math.round(c * r / n), u = Math.round(o * .02), d = i.endsWith("left") ? u : o - c - u, f = i.startsWith("top") ? u : s - l - u, p = Math.round(c * .06);
 	e.save(), e.shadowColor = "rgba(0, 0, 0, 0.45)", e.shadowBlur = Math.round(c * .06), e.beginPath(), e.roundRect(d, f, c, l, p), e.fillStyle = "#000", e.fill(), e.restore(), e.save(), e.beginPath(), e.roundRect(d, f, c, l, p), e.clip(), e.drawImage(t, d, f, c, l), e.restore(), e.beginPath(), e.roundRect(d, f, c, l, p), e.lineWidth = Math.max(2, Math.round(c * .012)), e.strokeStyle = "rgba(255, 255, 255, 0.85)", e.stroke();
 }
-function dc(e) {
-	let { canvas: t, source: n, fps: r, corner: i, size: a, onError: o } = e, s = t.getContext("2d"), c = cc(e.screenTrack), l = cc(e.webcamTrack), u = null, d = 0, f = 0, p = null;
+function pc(e) {
+	let { canvas: t, source: n, fps: r, corner: i, size: a, onError: o } = e, s = t.getContext("2d"), c = uc(e.screenTrack), l = uc(e.webcamTrack), u = null, d = 0, f = 0, p = null;
 	function m() {
 		let e = c.latest;
 		if (!e) return !1;
@@ -12051,7 +12063,7 @@ function dc(e) {
 		let o = e.displayWidth, u = e.displayHeight, d = Math.min(n / o, r / u);
 		s.drawImage(e, (n - o * d) / 2, (r - u * d) / 2, o * d, u * d);
 		let f = l.latest;
-		return f && uc(s, f, f.displayWidth, f.displayHeight, i, a), !0;
+		return f && fc(s, f, f.displayWidth, f.displayHeight, i, a), !0;
 	}
 	function h() {
 		if (p) return;
@@ -12063,7 +12075,7 @@ function dc(e) {
 	return {
 		canvas: t,
 		start() {
-			d = performance.now(), u = lc(h, Math.max(4, Math.floor(500 / r)));
+			d = performance.now(), u = dc(h, Math.max(4, Math.floor(500 / r)));
 		},
 		async stop() {
 			u?.(), u = null, await p, c.close(), l.close();
@@ -12071,13 +12083,13 @@ function dc(e) {
 	};
 }
 // src/screenCapture.ts
-var fc = {
+var mc = {
 	low: Ie,
 	medium: st,
 	high: Dt,
 	"very-high": Nt
 };
-function pc() {
+function hc() {
 	let e = document.createElement("canvas");
 	e.width = e.height = 64;
 	let t = e.getContext("2d"), n = null, r = [], i = "", a = 0;
@@ -12102,7 +12114,7 @@ function pc() {
 		}
 	};
 }
-async function mc(e) {
+async function gc(e) {
 	let t = document.createElement("canvas"), n = t.getContext("2d"), r = window.ImageCapture;
 	if (r) try {
 		let i = await new r(e).grabFrame();
@@ -12111,12 +12123,12 @@ async function mc(e) {
 	let i = document.createElement("video");
 	return i.muted = !0, i.playsInline = !0, i.srcObject = new MediaStream([e]), await i.play(), "requestVideoFrameCallback" in i && await new Promise((e) => i.requestVideoFrameCallback(e)), t.width = i.videoWidth, t.height = i.videoHeight, n.drawImage(i, 0, 0), i.pause(), i.srcObject = null, t;
 }
-var hc = {
+var _c = {
 	echoCancellation: !1,
 	noiseSuppression: !1,
 	autoGainControl: !1
 };
-function gc(e, t, n) {
+function vc(e, t, n) {
 	let r = e.getContext("2d"), i = null, a = 0;
 	function o() {
 		let { width: t, height: n } = e, i = r.createLinearGradient(0, 0, t, n);
@@ -12127,7 +12139,7 @@ function gc(e, t, n) {
 	function s() {
 		if (i ? r.drawImage(i, 0, 0, e.width, e.height) : o(), t.readyState >= 2) {
 			let { corner: e, size: i } = n();
-			uc(r, t, t.videoWidth, t.videoHeight, e, i);
+			fc(r, t, t.videoWidth, t.videoHeight, e, i);
 		}
 	}
 	let c = () => {
@@ -12144,7 +12156,7 @@ function gc(e, t, n) {
 		}
 	};
 }
-function _c(e) {
+function yc(e) {
 	let t = e.getContext("2d"), n = 0, r = 0;
 	return {
 		start(i) {
@@ -12159,31 +12171,31 @@ function _c(e) {
 		}
 	};
 }
-var vc = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-"), yc = (e) => new Promise((t) => setTimeout(t, e));
-function bc({ root: e, onCaptured: t }) {
+var bc = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-"), xc = (e) => new Promise((t) => setTimeout(t, e));
+function Sc({ root: e, onCaptured: t }) {
 	let n = (t) => e.getElementById(t), r = n("screen-capture-bar"), i = n("capture-start"), a = n("capture-audio"), o = n("capture-stop"), s = n("capture-system-audio"), c = n("capture-mic"), l = n("capture-cam"), u = n("capture-cam-corner"), f = n("capture-cam-size"), p = n("capture-fps"), m = n("capture-quality"), h = n("capture-options"), g = n("capture-status"), _ = n("capture-shot"), v = n("capture-screenshot"), y = n("capture-shot-delay"), b = n("capture-options").querySelector(".capture-devices");
 	if (!navigator.mediaDevices?.getDisplayMedia) {
 		r.style.display = "none";
 		return;
 	}
-	let x = null, S = !1, C = null, w = pc(), T = (e) => Math.max(2, Math.floor(e / 2) * 2), E = _c(n("capture-live-preview")), D = n("capture-cam-preview"), O = gc(n("capture-layout-preview"), D, () => ({
+	let x = null, S = !1, C = null, w = hc(), T = (e) => Math.max(2, Math.floor(e / 2) * 2), E = yc(n("capture-live-preview")), D = n("capture-cam-preview"), O = vc(n("capture-layout-preview"), D, () => ({
 		corner: u.value,
-		size: sc[f.value] ?? sc.medium
-	})), k = n("capture-mic-level"), A = null, j = ac({
+		size: lc[f.value] ?? lc.medium
+	})), k = n("capture-mic-level"), A = null, j = sc({
 		kind: "audioinput",
 		checkbox: c,
 		select: n("capture-mic-device"),
 		wrap: n("capture-mic-row"),
 		constraints: (e) => ({ audio: {
-			...rc,
+			...ac,
 			deviceId: e
 		} }),
 		onStream: (e) => {
-			A?.(), A = e ? oc(e, k) : null;
+			A?.(), A = e ? cc(e, k) : null;
 		},
 		onError: (e) => g.textContent = e,
 		storageKey: "media-converter.mic-device"
-	}), M = ac({
+	}), M = sc({
 		kind: "videoinput",
 		checkbox: l,
 		select: n("capture-cam-device"),
@@ -12226,13 +12238,13 @@ function bc({ root: e, onCaptured: t }) {
 				audio: !1
 			});
 			let r = n.getVideoTracks()[0];
-			for (let t = e; t > 0; t--) g.textContent = `📸 Capturing in ${t}…`, await yc(1e3);
-			e || await yc(300);
-			let i = await mc(r);
+			for (let t = e; t > 0; t--) g.textContent = `📸 Capturing in ${t}…`, await xc(1e3);
+			e || await xc(300);
+			let i = await gc(r);
 			O.setScreen(i);
 			let a = await new Promise((e) => i.toBlob(e, "image/png"));
 			if (!a) throw Error("Could not encode the screenshot.");
-			let o = new File([a], `screenshot_${vc()}.png`, { type: "image/png" });
+			let o = new File([a], `screenshot_${bc()}.png`, { type: "image/png" });
 			te(o, `Screenshot ${i.width}×${i.height} (${ya(o.size)}) — loaded below for editing. `), console.log(`Screenshot captured: ${o.name}, ${i.width}x${i.height}, ${ya(o.size)}.`), n.getTracks().forEach((e) => e.stop()), n = null, await t(o);
 		} catch (e) {
 			e?.name === "NotAllowedError" ? g.textContent = "Screenshot was cancelled." : (console.error("Screenshot failed:", e), g.textContent = `Screenshot failed: ${e?.message || e}`);
@@ -12261,7 +12273,7 @@ function bc({ root: e, onCaptured: t }) {
 			if (l.checked) try {
 				let r = await navigator.mediaDevices.getUserMedia({
 					video: {
-						deviceId: ic(M.deviceId()),
+						deviceId: oc(M.deviceId()),
 						width: { ideal: 1280 },
 						height: { ideal: 720 },
 						frameRate: { ideal: e }
@@ -12274,19 +12286,19 @@ function bc({ root: e, onCaptured: t }) {
 			}
 			let r = await navigator.mediaDevices.getDisplayMedia({
 				video: { frameRate: { ideal: e } },
-				audio: s.checked && hc
+				audio: s.checked && _c
 			});
 			if (t.push(r), c.checked) try {
 				t.push(await navigator.mediaDevices.getUserMedia({ audio: {
-					...rc,
-					deviceId: ic(j.deviceId())
+					...ac,
+					deviceId: oc(j.deviceId())
 				} }));
 			} catch (e) {
 				console.warn("Microphone unavailable; recording without it:", e);
 			}
 			let i = r.getVideoTracks()[0];
 			setTimeout(() => {
-				i.readyState === "live" && mc(i).then(O.setScreen, () => {});
+				i.readyState === "live" && gc(i).then(O.setScreen, () => {});
 			}, 1e3);
 			let { width: a = 1920, height: o = 1080 } = i.getSettings(), p = T(a), h = T(o), _ = await Ke([
 				"avc",
@@ -12301,7 +12313,7 @@ function bc({ root: e, onCaptured: t }) {
 			let v = _ === "avc" || _ === "av1", y = v ? new Ei({ fastStart: "in-memory" }) : new Ai(), b = new ni(), S = new Hi({
 				format: y,
 				target: b
-			}), C = fc[m.value] ?? (parseFloat(m.value) || 5) * 1e6, D = [], k;
+			}), C = mc[m.value] ?? (parseFloat(m.value) || 5) * 1e6, D = [], k;
 			if (n) {
 				let t = document.createElement("canvas");
 				t.width = p, t.height = h;
@@ -12310,14 +12322,14 @@ function bc({ root: e, onCaptured: t }) {
 					bitrate: C,
 					contentHint: "detail"
 				});
-				S.addVideoTrack(r, { frameRate: e }), k = dc({
+				S.addVideoTrack(r, { frameRate: e }), k = pc({
 					canvas: t,
 					source: r,
 					screenTrack: i,
 					webcamTrack: n,
 					fps: e,
 					corner: u.value,
-					size: sc[f.value] ?? sc.medium,
+					size: lc[f.value] ?? lc.medium,
 					onError: (e) => {
 						console.error("Screen capture error:", e), g.textContent = `Recording error: ${e?.message || e}`, z();
 					}
@@ -12376,13 +12388,13 @@ function bc({ root: e, onCaptured: t }) {
 		try {
 			let t = await navigator.mediaDevices.getDisplayMedia({
 				video: !0,
-				audio: hc
+				audio: _c
 			});
 			if (e.push(t), !t.getAudioTracks().length && !c.checked) throw Error("No audio was shared. In the picker, choose a tab or entire screen and enable \"Share audio\".");
 			if (c.checked) try {
 				e.push(await navigator.mediaDevices.getUserMedia({ audio: {
-					...rc,
-					deviceId: ic(j.deviceId())
+					...ac,
+					deviceId: oc(j.deviceId())
 				} }));
 			} catch (e) {
 				console.warn("Microphone unavailable; recording without it:", e);
@@ -12438,7 +12450,7 @@ function bc({ root: e, onCaptured: t }) {
 			g.textContent = "Recording was empty.";
 			return;
 		}
-		let r = new File([n], `${e.prefix}_${vc()}.${e.ext}`, { type: e.mime });
+		let r = new File([n], `${e.prefix}_${bc()}.${e.ext}`, { type: e.mime });
 		te(r, `Recorded ${ya(r.size)} — loaded below for editing. `), console.log(`Screen capture finished: ${r.name}, ${ya(r.size)}.`), await t(r);
 	}
 	i.addEventListener("click", () => void L()), l.addEventListener("change", () => {
@@ -12446,13 +12458,13 @@ function bc({ root: e, onCaptured: t }) {
 	}), a.addEventListener("click", () => void R()), o.addEventListener("click", () => void z()), v.addEventListener("click", () => void I());
 }
 // src/cameraCapture.ts
-var xc = {
+var Cc = {
 	portrait: 9 / 16,
 	square: 1
-}, Sc = 30, Cc = "media-converter.camera-only-device", wc = "media-converter.mic-device", Tc = "media-converter.camera-framing", Ec = (e) => Math.max(2, Math.floor(e / 2) * 2);
-function Dc(e, t, n) {
+}, wc = 30, Tc = "media-converter.camera-only-device", Ec = "media-converter.mic-device", Dc = "media-converter.camera-framing", Oc = (e) => Math.max(2, Math.floor(e / 2) * 2);
+function kc(e, t, n) {
 	if (n === "original" || !e || !t) return null;
-	let r = xc[n], i = e / t > r, a = Ec(i ? t : Math.min(t, e / r)), o = Ec(i ? Math.min(e, t * r) : e);
+	let r = Cc[n], i = e / t > r, a = Oc(i ? t : Math.min(t, e / r)), o = Oc(i ? Math.min(e, t * r) : e);
 	return o >= e - 1 && a >= t - 1 ? null : {
 		left: Math.floor((e - o) / 2),
 		top: Math.floor((t - a) / 2),
@@ -12460,12 +12472,12 @@ function Dc(e, t, n) {
 		height: a
 	};
 }
-function Oc(e, t, n, r, i) {
+function Ac(e, t, n, r, i) {
 	let a = t.getContext("2d"), o = 0, s = 0, c = 0, l = null;
 	function u() {
 		let n = e.videoWidth, i = e.videoHeight;
 		if (!n || !i || e.readyState < 2) return !1;
-		let o = Dc(n, i, r) ?? {
+		let o = kc(n, i, r) ?? {
 			left: 0,
 			top: 0,
 			width: n,
@@ -12475,43 +12487,43 @@ function Oc(e, t, n, r, i) {
 	}
 	function d() {
 		if (l) return;
-		let e = Math.floor((performance.now() - o) / 1e3 * Sc);
-		s > e || (e - s > 1 && (s = e), u() && (l = n.add(s / Sc, 1 / Sc).catch(i).finally(() => {
+		let e = Math.floor((performance.now() - o) / 1e3 * wc);
+		s > e || (e - s > 1 && (s = e), u() && (l = n.add(s / wc, 1 / wc).catch(i).finally(() => {
 			l = null;
 		}), s++));
 	}
 	return {
 		start() {
-			o = performance.now(), c = window.setInterval(d, Math.floor(500 / Sc));
+			o = performance.now(), c = window.setInterval(d, Math.floor(500 / wc));
 		},
 		async stop() {
 			clearInterval(c), await l;
 		}
 	};
 }
-var kc = (e) => {
+var jc = (e) => {
 	try {
 		return localStorage.getItem(e) || void 0;
 	} catch {
 		return;
 	}
-}, Ac = (e, t) => {
+}, Mc = (e, t) => {
 	try {
 		localStorage.setItem(e, t);
 	} catch {}
-}, jc = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-");
-function Mc({ root: e, onCaptured: t }) {
+}, Nc = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-");
+function Pc({ root: e, onCaptured: t }) {
 	let n = (t) => {
 		let n = e.getElementById(t);
 		if (!n) throw Error(`DOM element not found: #${t}`);
 		return n;
 	}, r = n("camera-capture-bar"), i = n("camera-open"), a = n("camera-panel"), o = n("camera-stage"), s = n("camera-preview"), c = n("camera-rec-badge"), l = n("camera-options"), u = n("camera-device"), f = n("camera-framing"), p = n("camera-mic"), m = n("camera-mic-row"), h = n("camera-mic-device"), g = n("camera-mic-level"), _ = n("camera-start"), v = n("camera-stop"), y = n("camera-close"), b = n("camera-status");
 	if (!navigator.mediaDevices?.getUserMedia) return r.style.display = "none", { close: () => {} };
-	let x = kc(Tc);
+	let x = jc(Dc);
 	x && [...f.options].some((e) => e.value === x) && (f.value = x);
-	let S = null, C = null, w = 0, T = null, E = !1, D = null, O = pc(), k = () => f.value;
+	let S = null, C = null, w = 0, T = null, E = !1, D = null, O = hc(), k = () => f.value;
 	function A() {
-		let { videoWidth: e, videoHeight: t } = s, n = k(), r = n === "original" ? e && t ? e / t : 16 / 9 : xc[n];
+		let { videoWidth: e, videoHeight: t } = s, n = k(), r = n === "original" ? e && t ? e / t : 16 / 9 : Cc[n];
 		o.style.setProperty("--camera-aspect", String(r));
 	}
 	async function j(e, t, n) {
@@ -12531,14 +12543,14 @@ function Mc({ root: e, onCaptured: t }) {
 		try {
 			let t = await navigator.mediaDevices.getUserMedia({
 				video: {
-					deviceId: ic(u.value || kc(Cc)),
+					deviceId: oc(u.value || jc(Tc)),
 					width: { ideal: 1920 },
 					height: { ideal: 1080 },
-					frameRate: { ideal: Sc }
+					frameRate: { ideal: wc }
 				},
 				audio: p.checked ? {
-					...rc,
-					deviceId: ic(h.value || kc(wc))
+					...ac,
+					deviceId: oc(h.value || jc(Ec))
 				} : !1
 			});
 			if (e !== w) {
@@ -12550,7 +12562,7 @@ function Mc({ root: e, onCaptured: t }) {
 			if (await j("videoinput", u, n?.getSettings().deviceId), r && await j("audioinput", h, r.getSettings().deviceId), e !== w) return;
 			o.classList.toggle("is-mirrored", n?.getSettings().facingMode !== "environment");
 			let c = s.cloneNode(!1);
-			c.muted = !0, c.playsInline = !0, c.addEventListener("resize", A), c.addEventListener("loadedmetadata", A), s.replaceWith(c), s = c, s.srcObject = t, s.play().catch(() => {}), C = r ? oc(new MediaStream([r]), g) : null, a.style.display = "", i.style.display = "none", m.style.display = r ? "" : "none", _.disabled = !1, b.textContent = "";
+			c.muted = !0, c.playsInline = !0, c.addEventListener("resize", A), c.addEventListener("loadedmetadata", A), s.replaceWith(c), s = c, s.srcObject = t, s.play().catch(() => {}), C = r ? cc(new MediaStream([r]), g) : null, a.style.display = "", i.style.display = "none", m.style.display = r ? "" : "none", _.disabled = !1, b.textContent = "";
 		} catch (t) {
 			if (e !== w) return;
 			b.textContent = t?.name === "NotAllowedError" ? "Camera access was blocked. Allow it in the browser's site settings, then try again." : `Camera unavailable: ${t?.message || t}`, S || (a.style.display = "none", i.style.display = "");
@@ -12567,7 +12579,7 @@ function Mc({ root: e, onCaptured: t }) {
 		let e = S.getVideoTracks()[0], t = S.getAudioTracks()[0];
 		if (!e || e.readyState !== "live") b.textContent = "The camera stopped. Close it and open it again.";
 		else try {
-			let n = e.getSettings(), r = s.videoWidth || n.width || 1280, i = s.videoHeight || n.height || 720, a = Dc(r, i, k()), o = a ? a.width : Ec(r), l = a ? a.height : Ec(i), u = await Ke([
+			let n = e.getSettings(), r = s.videoWidth || n.width || 1280, i = s.videoHeight || n.height || 720, a = kc(r, i, k()), o = a ? a.width : Oc(r), l = a ? a.height : Oc(i), u = await Ke([
 				"avc",
 				"vp9",
 				"av1",
@@ -12593,8 +12605,8 @@ function Mc({ root: e, onCaptured: t }) {
 						width: o,
 						height: l
 					} } : {}
-				}, { frameRate: Sc });
-				m.addVideoTrack(t, { frameRate: Sc }), h.push(t.errorPromise);
+				}, { frameRate: wc });
+				m.addVideoTrack(t, { frameRate: wc }), h.push(t.errorPromise);
 			} else {
 				let e = document.createElement("canvas");
 				e.width = o, e.height = l;
@@ -12603,7 +12615,7 @@ function Mc({ root: e, onCaptured: t }) {
 					bitrate: Dt,
 					contentHint: "motion"
 				});
-				m.addVideoTrack(t, { frameRate: Sc }), g = Oc(s, e, t, k(), _);
+				m.addVideoTrack(t, { frameRate: wc }), g = Ac(s, e, t, k(), _);
 			}
 			if (t) {
 				let e = await Ye(f ? ["aac", "opus"] : ["opus"]);
@@ -12627,7 +12639,7 @@ function Mc({ root: e, onCaptured: t }) {
 				mime: f ? "video/mp4" : "video/webm",
 				timer: window.setInterval(y, 250),
 				pump: g
-			}, g?.start(), y(), ee(!0), O.start(v), console.log(`Camera recording started: ${o}x${l}${a ? ` (${k()} crop of ${r}x${i})` : ""} @ ${Sc} fps, ${u}${g ? " via canvas" : ""}${t ? " + mic" : ", no audio"}.`), e.addEventListener("ended", () => void te(), { once: !0 });
+			}, g?.start(), y(), ee(!0), O.start(v), console.log(`Camera recording started: ${o}x${l}${a ? ` (${k()} crop of ${r}x${i})` : ""} @ ${wc} fps, ${u}${g ? " via canvas" : ""}${t ? " + mic" : ", no audio"}.`), e.addEventListener("ended", () => void te(), { once: !0 });
 		} catch (e) {
 			console.error("Camera recording failed:", e), b.textContent = `Recording failed: ${e?.message || e}`;
 		}
@@ -12651,21 +12663,21 @@ function Mc({ root: e, onCaptured: t }) {
 			return;
 		}
 		P();
-		let r = new File([n], `camera_${jc()}.${e.ext}`, { type: e.mime });
+		let r = new File([n], `camera_${Nc()}.${e.ext}`, { type: e.mime });
 		D && URL.revokeObjectURL(D), D = URL.createObjectURL(r);
 		let i = document.createElement("a");
 		i.href = D, i.download = r.name, i.textContent = "Download recording", b.replaceChildren(`Recorded ${ya(r.size)} — loaded below for editing. `, i), console.log(`Camera recording finished: ${r.name}, ${ya(r.size)}.`), await t(r);
 	}
 	return i.addEventListener("click", () => void N()), y.addEventListener("click", P), _.addEventListener("click", () => void F()), v.addEventListener("click", () => void te()), u.addEventListener("change", () => {
-		Ac(Cc, u.value), N();
+		Mc(Tc, u.value), N();
 	}), h.addEventListener("change", () => {
-		Ac(wc, h.value), N();
+		Mc(Ec, h.value), N();
 	}), p.addEventListener("change", () => void N()), f.addEventListener("change", () => {
-		Ac(Tc, f.value), A();
+		Mc(Dc, f.value), A();
 	}), s.addEventListener("resize", A), s.addEventListener("loadedmetadata", A), A(), { close: P };
 }
 // src/videoUpscale.ts
-function Nc(e, t, n) {
+function Fc(e, t, n) {
 	let r = document.createElement("canvas"), i = r.getContext("2d");
 	n && (r.width = n.width, r.height = n.height);
 	function a(e, t) {
@@ -12695,22 +12707,22 @@ function Nc(e, t, n) {
 	};
 }
 // src/frameInterpolation.ts
-var Pc = {
+var Ic = {
 	label: "RIFE 4.9",
 	url: "https://huggingface.co/yuvraj108c/rife-onnx/resolve/64de7265b6a06637c2f2c6a92ecd1972326499fe/rife49_ensemble_True_scale_1_sim.onnx",
 	bytes: 21458882
-}, Fc = 64, Ic = .2;
-async function Lc(e = () => {}) {
-	let { ort: t, session: n } = await Ot(Pc, e), r = document.createElement("canvas"), i = r.getContext("2d", { willReadFrequently: !0 }), a = document.createElement("canvas"), o = a.getContext("2d"), s = 0, c = 0, l = null, u = null;
+}, Lc = 64, Rc = .2;
+async function zc(e = () => {}) {
+	let { ort: t, session: n } = await Ot(Ic, e), r = document.createElement("canvas"), i = r.getContext("2d", { willReadFrequently: !0 }), a = document.createElement("canvas"), o = a.getContext("2d"), s = 0, c = 0, l = null, u = null;
 	function d(e, t, n) {
-		let a = Math.ceil(t / Fc) * Fc, o = Math.ceil(n / Fc) * Fc;
+		let a = Math.ceil(t / Lc) * Lc, o = Math.ceil(n / Lc) * Lc;
 		(r.width !== a || r.height !== o) && (r.width = a, r.height = o), i.drawImage(e, 0, 0, t, n), a > t && i.drawImage(r, t - 1, 0, 1, n, t, 0, a - t, n), o > n && i.drawImage(r, 0, n - 1, a, 1, 0, n, a, o - n);
 		let s = i.getImageData(0, 0, a, o).data, c = a * o, l = new Float32Array(3 * c);
 		for (let e = 0, t = 0; e < c; e++, t += 4) l[e] = s[t] / 255, l[c + e] = s[t + 1] / 255, l[2 * c + e] = s[t + 2] / 255;
 		return l;
 	}
 	return {
-		label: Pc.label,
+		label: Ic.label,
 		push(e, t, n) {
 			(t !== s || n !== c) && (s = t, c = n, u = null), l = u, u = d(e, t, n);
 		},
@@ -12718,7 +12730,7 @@ async function Lc(e = () => {}) {
 			if (!l || !u) return !1;
 			let e = 0, t = 0;
 			for (let n = 0; n < u.length; n += 97, t++) e += Math.abs(u[n] - l[n]);
-			return e / t > Ic;
+			return e / t > Rc;
 		},
 		async interpolate(e) {
 			if (!l || !u) throw Error("Interpolation needs two frames.");
@@ -12737,7 +12749,7 @@ async function Lc(e = () => {}) {
 		}
 	};
 }
-function Rc(e, t, n = 1) {
+function Bc(e, t, n = 1) {
 	let r = 1 / t, i = r * .001, a = null, o = 0, s = 0, c = 0, l = (e, t) => {
 		let n = e.clone();
 		return n.setTimestamp(t), n.setDuration(r), n;
@@ -12759,8 +12771,8 @@ function Rc(e, t, n = 1) {
 	};
 }
 // src/toolkitCore.ts
-var zc = [], Bc = !1;
-function Vc(e) {
+var Vc = [], Hc = !1;
+function Uc(e) {
 	if (typeof e != "object" || !e) return String(e);
 	try {
 		return JSON.stringify(e);
@@ -12768,19 +12780,19 @@ function Vc(e) {
 		return String(e);
 	}
 }
-function Hc() {
-	if (Bc) return;
-	Bc = !0;
+function Wc() {
+	if (Hc) return;
+	Hc = !0;
 	let e = console.log, t = console.warn, n = console.error, r = (e, t, n) => {
-		if (n.apply(console, t), zc.length === 0) return;
-		let r = (/* @__PURE__ */ new Date()).toLocaleTimeString(), i = t.map(Vc).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;"), a = "#a6e22e";
+		if (n.apply(console, t), Vc.length === 0) return;
+		let r = (/* @__PURE__ */ new Date()).toLocaleTimeString(), i = t.map(Uc).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;"), a = "#a6e22e";
 		e === "warn" && (a = "#fd971f"), e === "error" && (a = "#f92672");
-		for (let e of zc) e.innerHTML += `<div style="color: ${a}">[${r}] ${i}</div>`, e.scrollTop = e.scrollHeight;
+		for (let e of Vc) e.innerHTML += `<div style="color: ${a}">[${r}] ${i}</div>`, e.scrollTop = e.scrollHeight;
 	};
 	console.log = (...t) => r("log", t, e), console.warn = (...e) => r("warn", e, t), console.error = (...e) => r("error", e, n);
 }
-function Uc(e, { themeElement: t }) {
-	Hc();
+function Gc(e, { themeElement: t }) {
+	Wc();
 	let n = [
 		e.getElementById("log-console"),
 		e.getElementById("log-console-img"),
@@ -12788,7 +12800,7 @@ function Uc(e, { themeElement: t }) {
 		e.getElementById("log-console-batch"),
 		e.getElementById("log-console-vbatch")
 	].filter((e) => e != null);
-	n.forEach((e) => zc.push(e)), [
+	n.forEach((e) => Vc.push(e)), [
 		e.getElementById("clear-console-btn"),
 		e.getElementById("clear-console-btn-img"),
 		e.getElementById("clear-console-btn-audio"),
@@ -12851,11 +12863,11 @@ function Uc(e, { themeElement: t }) {
 		root: e,
 		formatBytes: ya,
 		revealLoadedSection: Pt
-	}), Ot = jo({ root: e }), kt = No({ root: e }), bc({
+	}), Ot = jo({ root: e }), kt = No({ root: e }), Sc({
 		root: e,
 		onCaptured: (e) => Lt([e], () => Ht(e))
 	});
-	let Ft = Mc({
+	let Ft = Pc({
 		root: e,
 		onCaptured: (e) => Lt([e], () => Ht(e))
 	}), It = !1;
@@ -13327,10 +13339,10 @@ function Uc(e, { themeElement: t }) {
 				} else te.checked && (L.value && (a.width = rn(parseInt(L.value))), R.value && (a.height = rn(parseInt(R.value))), a.fit = B.value, console.log(`Setting resize dimensions: ${a.width}x${a.height} (${a.fit})`));
 				let e = qt();
 				if (oe.checked) {
-					let t = Qt(), n = await Lc((e) => {
+					let t = Qt(), n = await zc((e) => {
 						rt.textContent = `✨ ${e}`;
 					});
-					a.process = Rc(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${Zt(St || 30)} source → ${e ?? 1}× speed at ${Zt(t)}.`);
+					a.process = Bc(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${Zt(St || 30)} source → ${e ?? 1}× speed at ${Zt(t)}.`);
 				} else if (e) {
 					let t = Jt(), n = Re.value;
 					a.process = Fo(e, t, n), console.log(`Time-lapse: ${e}× speed at ${t} FPS (${n} frames).`);
@@ -13426,7 +13438,7 @@ function Uc(e, { themeElement: t }) {
 				let e = re.value, t = await La(e, (e) => {
 					rt.textContent = `✨ ${e}`;
 				});
-				a.process = Nc(t, a.process, l);
+				a.process = Fc(t, a.process, l);
 				let n = a.crop ?? o, r = n?.width ?? vt, i = n?.height ?? yt;
 				n || u !== 90 && u !== 270 || ([r, i] = [i, r]), a.processedWidth = l?.width ?? r * 2, a.processedHeight = l?.height ?? i * 2, console.log(`✨ AI upscale (${t.label}): ${r}x${i} → ${r * 2}x${i * 2}` + (l ? `, then resized to ${l.width}x${l.height}` : ""));
 			}
@@ -13527,7 +13539,7 @@ function Uc(e, { themeElement: t }) {
 		},
 		getRanges: () => Wt.getRanges(),
 		getSpeed: () => qt()
-	}), wn = ec(e, {
+	}), wn = nc(e, {
 		getInput: () => _t,
 		getFileName: () => gt?.name ?? null,
 		video: g,
@@ -13553,14 +13565,14 @@ function Uc(e, { themeElement: t }) {
 	});
 }
 // src/component.ts
-var Wc = Yt.replace(/:root\b/g, ":host"), Gc = "\n:host { display: block; }\n.mb-app {\n  font-family: var(--pico-font-family, system-ui, sans-serif);\n  line-height: var(--pico-line-height, 1.5);\n  color: var(--pico-color);\n  background-color: var(--pico-background-color);\n  -webkit-font-smoothing: antialiased;\n  padding: 0.5rem 1.5rem 2rem;\n}\n", Kc = class extends HTMLElement {
+var Kc = Yt.replace(/:root\b/g, ":host"), qc = "\n:host { display: block; }\n.mb-app {\n  font-family: var(--pico-font-family, system-ui, sans-serif);\n  line-height: var(--pico-line-height, 1.5);\n  color: var(--pico-color);\n  background-color: var(--pico-background-color);\n  -webkit-font-smoothing: antialiased;\n  padding: 0.5rem 1.5rem 2rem;\n}\n", Jc = class extends HTMLElement {
 	connectedCallback() {
 		if (this.shadowRoot) return;
 		let e = this.attachShadow({ mode: "open" }), t = document.createElement("style");
-		t.textContent = Wc + Gc, e.appendChild(t);
+		t.textContent = Kc + qc, e.appendChild(t);
 		let n = document.createElement("div");
-		n.className = "mb-app", n.setAttribute("data-theme", this.getAttribute("theme") || "dark"), n.innerHTML = Zt, e.appendChild(n), Uc(e, { themeElement: n });
+		n.className = "mb-app", n.setAttribute("data-theme", this.getAttribute("theme") || "dark"), n.innerHTML = Zt, e.appendChild(n), Gc(e, { themeElement: n });
 	}
 };
-customElements.get("media-converter") || customElements.define("media-converter", Kc), customElements.get("mediabunny-toolkit") || customElements.define("mediabunny-toolkit", class extends Kc {});
-export { Kc as MediaConverter };
+customElements.get("media-converter") || customElements.define("media-converter", Jc), customElements.get("mediabunny-toolkit") || customElements.define("mediabunny-toolkit", class extends Jc {});
+export { Jc as MediaConverter };
