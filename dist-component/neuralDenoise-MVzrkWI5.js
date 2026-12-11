@@ -1,4 +1,4 @@
-import { j as e, t, vt as n } from "./onnxRuntime-Ct9TWc6m.js";
+import { M as e, t, yt as n } from "./onnxRuntime-CH2V_fWe.js";
 // src/neuralDenoise.ts
 var r = 44100, i = {
 	label: "Resemble denoiser",

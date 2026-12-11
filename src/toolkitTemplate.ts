@@ -777,9 +777,9 @@ None detected</pre
                   </fieldset>
                   <div id="rife-controls-group" style="display: none">
                     <p class="rife-source">Source frame rate: <strong id="rife-source-fps">-</strong></p>
-                    <div class="rife-presets">
-                      <button type="button" class="outline secondary" id="rife-preset-smooth" title="Same speed, higher frame rate">Smoother</button>
-                      <button type="button" class="outline secondary" id="rife-preset-slowmo" title="Same frame rate, slowed down">Slow motion</button>
+                    <div class="rife-presets" role="group" aria-label="Frame interpolation presets">
+                      <button type="button" class="outline secondary" id="rife-preset-smooth" aria-pressed="false" title="Same speed, higher frame rate">Smoother</button>
+                      <button type="button" class="outline secondary" id="rife-preset-slowmo" aria-pressed="false" title="Same frame rate, slowed down">Slow motion</button>
                     </div>
                     <div class="rife-grid">
                       <div>
@@ -906,6 +906,67 @@ None detected</pre
                         on higher frame rates.
                       </small>
                     </div>
+                  </div>
+                </details>
+
+                <details class="config-card" id="panel-video-audio">
+                  <summary class="card-header">🎵 Add Audio</summary>
+                  <div class="config-card-body">
+                    <fieldset id="video-audio-fields">
+                      <label for="video-audio-file">Import an audio file</label>
+                      <input type="file" id="video-audio-file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.opus,.aac,.weba" />
+                      <p id="video-audio-name" class="audio-mix-hint"></p>
+                      <div id="video-audio-controls" hidden>
+                        <label><input type="checkbox" id="video-audio-enable" /> Use added audio</label>
+                        <label for="video-audio-mode">Combine with video audio</label>
+                        <select id="video-audio-mode">
+                          <option value="replace">Replace original audio</option>
+                          <option value="mix">Mix with original audio</option>
+                        </select>
+                        <label id="video-audio-original-row" for="video-audio-original-volume" hidden>
+                          Original volume <output id="video-audio-original-value" for="video-audio-original-volume">100%</output>
+                          <input type="range" id="video-audio-original-volume" min="0" max="100" value="100" />
+                        </label>
+                        <label for="video-audio-added-volume">
+                          Added audio volume <output id="video-audio-added-value" for="video-audio-added-volume">100%</output>
+                          <input type="range" id="video-audio-added-volume" min="0" max="100" value="100" />
+                        </label>
+                        <div class="audio-mix-grid">
+                          <label for="video-audio-trim-start">Audio trim start (s)
+                            <input type="number" id="video-audio-trim-start" min="0" step="any" value="0" />
+                          </label>
+                          <label for="video-audio-trim-end">Audio trim end (s)
+                            <input type="number" id="video-audio-trim-end" min="0" step="any" />
+                          </label>
+                          <label for="video-audio-offset">Start in edited video (s)
+                            <input type="number" id="video-audio-offset" min="0" step="any" value="0" />
+                          </label>
+                          <label for="video-audio-fade-in">Fade in (s)
+                            <input type="number" id="video-audio-fade-in" min="0" step="any" value="0" />
+                          </label>
+                          <label for="video-audio-fade-out">Fade out (s)
+                            <input type="number" id="video-audio-fade-out" min="0" step="any" value="0" />
+                          </label>
+                        </div>
+                        <p class="audio-mix-hint">
+                          Placement is on the final timeline, after video trims and speed changes. Video length stays
+                          unchanged; excess audio is cut off, and the added audio plays at its original speed.
+                          Fades apply to its audible portion. Lower the levels if mixing causes clipping.
+                        </p>
+                        <p class="audio-mix-hint">
+                          When enabled, this replaces the audio output and Enhance Voice settings:
+                          stereo 48 kHz, 128 kbps AAC (MP4) or Opus (WebM).
+                          Captions and Extract Audio still use the original video's audio.
+                        </p>
+                        <div class="audio-mix-actions">
+                          <button type="button" id="video-audio-preview-button" class="outline">Prepare mix preview</button>
+                          <button type="button" id="video-audio-remove" class="outline secondary">Remove audio</button>
+                        </div>
+                      </div>
+                    </fieldset>
+                    <button type="button" id="video-audio-cancel" class="outline secondary" hidden>Cancel audio preparation</button>
+                    <p id="video-audio-status" class="audio-mix-hint" role="status" aria-live="polite"></p>
+                    <div id="video-audio-preview" class="audio-mix-preview"></div>
                   </div>
                 </details>
 
@@ -1266,8 +1327,6 @@ None detected</pre
               </div>
             </div>
 
-            <div id="video-extra-exports" class="export-stack settings-stack"></div>
-
             <div id="output-placeholder" class="output-shell">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -1349,6 +1408,8 @@ None detected</pre
           </div>
         </ins>
       </section>
+
+            <div id="video-extra-exports" class="export-stack settings-stack"></div>
 
             <details class="config-card log-section">
               <summary class="card-header">🔍 System Console & Transcoding logs (verbose)</summary>

@@ -20,6 +20,15 @@ Features:
   including presets for tiny LED panels — see below), and **Captions** (Whisper
   speech-to-text in the browser, .srt / .vtt download, and burned-in captions with
   the spoken word highlighted, plus an editor to fix words, split / merge and retime captions).
+- **Add audio to video**: import an audio file to replace or mix with the original
+  soundtrack, with independent volumes, audio trim, start offset, and fades.
+  Placement follows the edited video's timeline (after trims/section joins and
+  speed changes); added audio keeps its own speed, is cut at the video end, and
+  never changes video length. Prepare a synchronized video/audio preview before
+  exporting. Mixing uses stereo 48 kHz audio, encoded as 128 kbps AAC for MP4 or
+  Opus for WebM, and overrides the normal audio output/Enhance Voice settings.
+  Captions and Extract Audio still use the original soundtrack. Audio preparation
+  runs in memory, so long recordings may need substantial RAM.
 - **AI for video**: 2x upscaling (Real-ESRGAN) and **RIFE** frame interpolation for
   smoother frame rates or slow motion — see below.
 - **Image**: crop (drag handles + loupe), resize/scale presets, redaction brush
@@ -49,6 +58,14 @@ Features:
   and a light/dark theme. Click the `<media-converter>` title to return to the
   start screen.
 
+The video workspace groups trim/crop under **Editing**, resize/rotation/speed and
+encoding preferences under **Video output**, soundtrack preferences under
+**Audio output**, upscaling/interpolation/voice cleanup under **Enhancements**, and
+imported audio/captions under **Additions**. The audio workspace also separates
+**Editing**, **Audio output**, and **Enhancements** (Enhance Voice).
+The conversion button and processed video preview stay together above
+**Additional exports** (Extract Audio and GIF).
+
 ## Three ways to ship it
 
 The exact same UI and logic build into **three targets** from one shared codebase:
@@ -70,6 +87,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/imageWorkflow.ts` | Image crop / redact / AI upscale / export workflow (also root-scoped). |
 | `src/audioWorkflow.ts` | Audio workspace: waveform, trim, transcode. |
 | `src/audioFormats.ts`, `src/audioExtract.ts`, `src/sectionJoin.ts` | Shared audio output formats; extracting a video's audio track; joining trim sections. |
+| `src/videoAudioPanel.ts`, `src/audioMix.ts` | Imported video audio controls, synchronized mix preview, and shared PCM mixing for preview/export. |
 | `src/voiceEnhance.ts` | Streaming voice-mastering chain (EQ, compressor, gate, loudness) used by the audio and video workspaces. |
 | `src/neuralDenoise.ts` | AI noise reduction: Resemble denoiser (ONNX) with a JS STFT/ISTFT, run as a pre-pass. |
 | `src/imageBatchWorkflow.ts`, `src/videoBatchWorkflow.ts`, `src/batchShared.ts` | Batch modes on a shared queue / thumbnail / ZIP engine (`src/zip.ts`). |
@@ -108,6 +126,10 @@ and does not shrink checkboxes, radios, file inputs, or range sliders.
 npm install
 npm run dev        # Vite dev server for the standalone site
 ```
+
+With the dev server running, open `/tests/audioMix.html` to run the browser
+regression tests for mixing, trim/offset/fades, section/speed timing, and validation.
+These tests use generated PCM audio and do not request microphone access.
 
 ## Build
 

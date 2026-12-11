@@ -7,6 +7,7 @@ import {
   Mp4OutputFormat,
   WebMOutputFormat,
   BufferTarget,
+  AudioBufferSource,
   Conversion,
   QUALITY_MEDIUM,
   type ConversionVideoOptions,
@@ -14,7 +15,6 @@ import {
   type Rotation,
   type AudioCodec,
   type VideoCodec,
-  type AudioSample,
 } from "mediabunny";
 import { createImageWorkflow } from "./imageWorkflow";
 import { createAudioWorkflow } from "./audioWorkflow";
@@ -24,9 +24,10 @@ import { createTrimController } from "./trimController";
 import { createCropEditor } from "./cropEditor";
 import { createCropProcess, type CropFrameRect } from "./cropProcess";
 import { createTimelapseProcess, type TimelapseFrameMode } from "./timelapse";
-import { createAudioSpeedProcess, type AudioSpeedMode } from "./audioStretch";
+import { createEditedAudioProcess, type AudioSpeedMode } from "./audioStretch";
 import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
-import { createSectionAudioProcess, createSectionMapper } from "./sectionJoin";
+import { createSectionMapper } from "./sectionJoin";
+import { createVideoAudioPanel } from "./videoAudioPanel";
 import { extractAudio } from "./audioExtract";
 import { createGifPanel } from "./gifPanel";
 import { createCaptionPanel } from "./captionPanel";
@@ -164,24 +165,30 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   organizePanels(root, "conversion-form", [
     {
       title: "Editing",
-      panelIds: [
-        "panel-trim",
-        "panel-crop",
-        "panel-upscale",
-        "panel-resize",
-        "panel-rotation",
-        "panel-rife",
-        "panel-resample",
-        "panel-captions",
-      ],
+      panelIds: ["panel-trim", "panel-crop"],
     },
     {
       title: "Video output",
-      panelIds: ["panel-processing", "panel-codec", "panel-compression"],
+      panelIds: [
+        "panel-processing",
+        "panel-resize",
+        "panel-rotation",
+        "panel-resample",
+        "panel-codec",
+        "panel-compression",
+      ],
     },
     {
       title: "Audio output",
-      panelIds: ["panel-audio", "panel-video-enhance"],
+      panelIds: ["panel-audio"],
+    },
+    {
+      title: "Enhancements",
+      panelIds: ["panel-upscale", "panel-rife", "panel-video-enhance"],
+    },
+    {
+      title: "Additions",
+      panelIds: ["panel-video-audio", "panel-captions"],
     },
   ]);
   moveExportPanels(root, "video-extra-exports", "Additional exports", ["panel-extract-audio", "panel-gif"]);
@@ -201,11 +208,15 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   organizePanels(root, "audio-form", [
     {
       title: "Editing",
-      panelIds: ["panel-audio-trim", "panel-audio-enhance"],
+      panelIds: ["panel-audio-trim"],
     },
     {
       title: "Audio output",
       panelIds: ["panel-audio-output"],
+    },
+    {
+      title: "Enhancements",
+      panelIds: ["panel-audio-enhance"],
     },
   ]);
 
@@ -402,6 +413,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   let sourceHasAudio: boolean = false;
   let currentActiveConversion: Conversion | null = null;
   let voiceCancelRequested = false;
+  let addedAudioPanel: ReturnType<typeof createVideoAudioPanel> | null = null;
+  let audioMixAbort: AbortController | null = null;
 
   type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch";
   let imageWorkflow: ReturnType<typeof createImageWorkflow> | null = null;
@@ -635,6 +648,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   }
 
   function setWorkspaceMode(kind: MediaKind) {
+    if (kind !== "video") {
+      audioMixAbort?.abort();
+      addedAudioPanel?.reset();
+    }
     videoWorkspace.style.display = kind === "video" ? "grid" : "none";
     imageWorkspace.style.display = kind === "image" ? "grid" : "none";
     audioWorkspace.style.display = kind === "audio" ? "grid" : "none";
@@ -675,6 +692,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   // --- Loaded Video Processing & Attributes Checking ---
   async function handleVideoLoad(file: File) {
+    audioMixAbort?.abort();
+    addedAudioPanel?.reset();
     currentFile = file;
     setWorkspaceMode("video");
     console.log(`Loading video file: "${file.name}" (${formatBytes(file.size)})`);
@@ -881,7 +900,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     totalLabel: root.getElementById("trim-total") as HTMLElement,
     // Shift-drag moves a handle one frame per pixel
     fineSecondsPerPixel: () => 1 / (sourceFps || 30),
-    onChange: () => updateSizeEstimate(),
+    onChange: () => {
+      addedAudioPanel?.invalidatePreview();
+      updateSizeEstimate();
+    },
   });
 
   // Phone-only frame copy: draw the main player's current frame into a canvas.
@@ -1007,6 +1029,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   /** Pick the Smoother/Slow-motion defaults that make sense for this source. */
   function applyRifePreset(kind: "smooth" | "slowmo") {
+    addedAudioPanel?.invalidatePreview();
     const src = sourceFps || 30;
     if (kind === "smooth") {
       rifeSpeed.value = "1";
@@ -1029,6 +1052,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     const src = sourceFps || 0;
     rifeSourceFps.textContent = src ? formatFps(src) : "unknown (assuming 30 fps)";
     const speed = parseFloat(rifeSpeed.value) || 1;
+    rifePresetSmooth.setAttribute("aria-pressed", String(
+      speed === 1 && rifeFps.value === ((src || 30) < 50 ? "60" : "120"),
+    ));
+    rifePresetSlowmo.setAttribute("aria-pressed", String(speed === 0.5 && rifeFps.value === "source"));
     rifeAudioWrap.style.display = speed !== 1 ? "" : "none";
 
     const outFps = rifeOutputFps();
@@ -1337,7 +1364,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
     // Audio bitrate (bps)
     let audioBps = 0;
-    if (audioModeTranscode.checked) audioBps = parseInt(audioBitrate.value) || 0;
+    if (addedAudioPanel?.isEnabled()) audioBps = 128_000;
+    else if (audioModeTranscode.checked) audioBps = parseInt(audioBitrate.value) || 0;
     else if (audioModeCopy.checked && sourceHasAudio) audioBps = 128_000; // copy: assume ~128 kbps
 
     const bytes = ((videoBps + audioBps) * duration) / 8;
@@ -1347,6 +1375,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   // Any control change in the form re-estimates (all inputs live inside it).
   conversionForm.addEventListener("input", updateSizeEstimate);
   conversionForm.addEventListener("change", updateSizeEstimate);
+  ["input", "change"].forEach((event) => conversionForm.addEventListener(event, (e) => {
+    if (!(e.target instanceof Element) || !e.target.closest("#panel-video-audio")) addedAudioPanel?.invalidatePreview();
+  }));
 
   // Fast Copy (no re-encode) hides the resize / encoding panels, since those
   // can't apply to a stream copy. Audio stays available for keep/drop, but the
@@ -1359,7 +1390,13 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
     if (audioTranscodeOption) audioTranscodeOption.style.display = on ? "none" : "";
     // Enhancing the voice re-encodes the audio, so it's unavailable for a stream copy
-    if (voiceEnhance.panel) voiceEnhance.panel.style.display = on ? "none" : "";
+    const hasAddedAudio = addedAudioPanel?.isEnabled() ?? false;
+    if (voiceEnhance.panel) voiceEnhance.panel.style.display = on || hasAddedAudio ? "none" : "";
+    root.getElementById("panel-audio")!.style.display = hasAddedAudio ? "none" : "";
+    conversionForm.querySelectorAll<HTMLElement>(".settings-group").forEach((group) => {
+      const panels = Array.from(group.querySelectorAll<HTMLElement>(":scope > details"));
+      group.style.display = panels.every((panel) => panel.style.display === "none") ? "none" : "";
+    });
     if (on && audioModeTranscode.checked) {
       audioModeCopy.checked = true;
       audioTranscodeControls.style.display = "none";
@@ -1382,6 +1419,15 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       alert("Please load a source media file before executing transcription.");
       return;
     }
+    if (addedAudioPanel?.isLoading()) {
+      alert("Wait for the imported audio to finish loading.");
+      return;
+    }
+    const hasAddedAudio = addedAudioPanel?.isEnabled() ?? false;
+    audioMixAbort = new AbortController();
+    const mixSignal = audioMixAbort.signal;
+    let composedOutput: Output | null = null;
+    addedAudioPanel?.setExporting(true);
 
     // Reset custom interpolation state variables
     resetInterpolationState();
@@ -1632,7 +1678,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       // 3. Setup Audio Settings
       const audioConfig: ConversionAudioOptions = {};
 
-      if (audioModeMute.checked) {
+      if (hasAddedAudio) {
+        audioConfig.discard = true;
+      } else if (audioModeMute.checked) {
         console.log("🔇 Mutex setting: Stripping entire audio stream from output.");
         audioConfig.discard = true;
       } else if (!wantsFastCopy && getSpeed() && getSpeedAudioMode() === "remove") {
@@ -1688,34 +1736,16 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
           return innerVideoProcess ? innerVideoProcess(sample) : sample;
         };
 
-        if (!audioConfig.discard) {
-          audioConfig.process = createSectionAudioProcess(ranges);
-          if (audioModeCopy.checked) console.log("Audio will be re-encoded to join sections.");
-        }
+        if (!audioConfig.discard && audioModeCopy.checked) console.log("Audio will be re-encoded to join sections.");
       }
 
       // Speed change: retime the audio to match the video (after any section
       // joining), either time-stretched (pitch kept) or resampled (pitch shifts).
       const audioSpeed = wantsFastCopy ? null : getSpeed();
-      if (audioSpeed && !audioConfig.discard) {
+      if (!audioConfig.discard) {
         const mode = getSpeedAudioMode() as AudioSpeedMode;
-        const speedProcess = createAudioSpeedProcess(audioSpeed, mode);
-        const sectionProcess = audioConfig.process;
-        audioConfig.process = async (sample) => {
-          if (!sectionProcess) return speedProcess(sample);
-          // The section filter hands back pieces we own (or null for a gap); a
-          // chunk straddling a gap comes back as several pieces, fed in order
-          const kept = await sectionProcess(sample);
-          if (!kept) return null;
-          const out: AudioSample[] = [];
-          for (const piece of Array.isArray(kept) ? kept : [kept]) {
-            const stretched = speedProcess(piece);
-            piece.close();
-            if (stretched) out.push(stretched);
-          }
-          return out.length ? out : null;
-        };
-        console.log(`Audio ${mode === "stretch" ? "time-stretched (pitch kept)" : "resampled (pitch shifts)"} to ${audioSpeed}× speed.`);
+        audioConfig.process = createEditedAudioProcess(ranges, audioSpeed, mode);
+        if (audioSpeed) console.log(`Audio ${mode === "stretch" ? "time-stretched (pitch kept)" : "resampled (pitch shifts)"} to ${audioSpeed}× speed.`);
       }
 
       // Voice enhancement runs last on the audio, after section joining and speed
@@ -1792,6 +1822,19 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         }
       }
 
+      let mixedAudio: { buffer: AudioBuffer; clipped: boolean } | null = null;
+      let mixSource: AudioBufferSource | null = null;
+      if (hasAddedAudio && addedAudioPanel) {
+        mixedAudio = await addedAudioPanel.prepare(mixSignal, (text) => (progressTitle.textContent = text));
+        mixSignal.throwIfAborted();
+        composedOutput = output;
+        mixSource = new AudioBufferSource({ codec: isMp4 ? "aac" : "opus", bitrate: 128_000 });
+        output.addAudioTrack(mixSource);
+        const { creationTime: _creationTime, ...tags } = await currentSourceInput.getMetadataTags();
+        output.setMetadataTags(tags);
+        if (mixedAudio.clipped) console.warn("The audio mix clips. Lower the original or added audio volume.");
+      }
+
       // Initialize the Conversion engine thread
       currentActiveConversion = await Conversion.init({
         input: currentSourceInput,
@@ -1799,6 +1842,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         video: videoConfig,
         audio: audioConfig,
         trim: enableTrim.checked ? trimConfig : undefined,
+        composable: hasAddedAudio,
       });
 
       if (!currentActiveConversion.isValid) {
@@ -1832,7 +1876,20 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       };
 
       console.log("🚀 Launching conversion backend. Please wait...");
-      await currentActiveConversion.execute();
+      mixSignal.throwIfAborted();
+      if (mixSource && mixedAudio) {
+        await output.start();
+        const source = mixSource;
+        await Promise.all([
+          currentActiveConversion.execute(),
+          source.add(mixedAudio.buffer).then(() => source.close()),
+        ]);
+        mixSignal.throwIfAborted();
+        await output.finalize();
+        mixSignal.throwIfAborted();
+      } else {
+        await currentActiveConversion.execute();
+      }
 
       // 5. Package output buffer and reveal details
       const finalBuffer = outputTarget.buffer;
@@ -1863,13 +1920,19 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       resultSection.style.display = "block";
       resultSection.scrollIntoView({ behavior: "smooth" });
     } catch (error: any) {
-      if (error.name === "ConversionCanceledError" || error.message?.includes("canceled")) {
+      if (mixSignal.aborted || error.name === "AbortError" || error.name === "ConversionCanceledError" || error.message?.includes("canceled")) {
         console.warn("Transcoding canceled by the operator.");
       } else {
         console.error("Transcoder failure: ", error);
         alert(`Conversion failure: ${error.message || error}`);
       }
     } finally {
+      if (composedOutput && composedOutput.state !== "finalized" && composedOutput.state !== "canceled") {
+        if (currentActiveConversion) await currentActiveConversion.cancel();
+        await composedOutput.cancel();
+      }
+      audioMixAbort = null;
+      addedAudioPanel?.setExporting(false);
       // Clear custom interpolation state reference buffers to avoid memory leaks
       resetInterpolationState();
 
@@ -1886,6 +1949,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   // Cancellation hookup
   cancelBtn.addEventListener("click", async () => {
     voiceCancelRequested = true;
+    audioMixAbort?.abort();
     if (currentActiveConversion) {
       console.log("Requesting cancellation of active codec processors...");
       await currentActiveConversion.cancel();
@@ -2014,10 +2078,29 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
           },
   });
 
+  addedAudioPanel = createVideoAudioPanel(root, {
+    video: previewVideo,
+    getTimeline: () => {
+      if (!currentSourceInput) throw new Error("Load a video before adding audio.");
+      const ranges = videoTrim.getRanges();
+      const speed = fastCopyTag.checked ? 1 : getSpeed() ?? 1;
+      const duration = (ranges
+        ? ranges.reduce((sum, range) => sum + range.end - range.start, 0)
+        : sourceVideoDuration) / speed;
+      return { input: currentSourceInput, ranges, speed, speedAudio: getSpeedAudioMode(), duration };
+    },
+    onChange: () => {
+      updateProcessingModeUI();
+      updateSizeEstimate();
+    },
+  });
+
   // --- Home: clicking the title unloads everything and returns to the entry screen ---
   const homeLink = root.getElementById("home-link") as HTMLAnchorElement;
 
   function goHome() {
+    audioMixAbort?.abort();
+    addedAudioPanel?.reset();
     gifPanel.dispose();
     captionPanel.dispose();
     if (currentActiveConversion) void currentActiveConversion.cancel();

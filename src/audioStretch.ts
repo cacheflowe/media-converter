@@ -12,9 +12,36 @@
 // emit output as soon as it's final. Output timestamps run contiguously from
 // the first input timestamp divided by the speed, matching the video retiming.
 
-import { AudioSample } from "mediabunny";
+import { AudioSample, type ConversionAudioOptions } from "mediabunny";
+import { createSectionAudioProcess, type TimeRange } from "./sectionJoin";
 
 export type AudioSpeedMode = "stretch" | "pitch";
+
+/** Apply section joining before speed changes, sharing the same timing for previews and exports. */
+export function createEditedAudioProcess(
+  ranges: TimeRange[] | null,
+  speed: number | null,
+  mode: AudioSpeedMode,
+): ConversionAudioOptions["process"] {
+  const sections = ranges && ranges.length > 1 ? createSectionAudioProcess(ranges) : undefined;
+  if (!speed) return sections;
+  const stretch = createAudioSpeedProcess(speed, mode);
+  return (sample) => {
+    if (!sections) return stretch(sample);
+    const kept = sections(sample);
+    if (!kept) return null;
+    const out: AudioSample[] = [];
+    for (const piece of Array.isArray(kept) ? kept : [kept]) {
+      try {
+        const result = stretch(piece);
+        if (result) out.push(result);
+      } finally {
+        piece.close();
+      }
+    }
+    return out.length ? out : null;
+  };
+}
 
 const FRAME_SECONDS = 0.04; // WSOLA frame length
 const TOLERANCE_SECONDS = 0.012; // how far a frame may shift to find the best match

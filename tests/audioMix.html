@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Audio mix regression tests</title></head>
+  <body>
+    <h1>Audio mix regression tests</h1>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { ALL_FORMATS, AudioBufferSource, BlobSource, BufferTarget, CanvasSource, Input, Mp4OutputFormat, Output, WavOutputFormat } from "mediabunny";
+      import { decodeMixAudio, MIX_SAMPLE_RATE, renderAudioMix, sourceTimeToMixTime, validateAudioMix } from "../src/audioMix.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { createVideoAudioPanel } from "../src/videoAudioPanel.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const rate = MIX_SAMPLE_RATE;
+      const signal = () => new AbortController().signal;
+      const status = () => {};
+      function assert(condition, message) {
+        if (!condition) throw new Error(message);
+      }
+      function near(actual, expected, message, tolerance = 0.001) {
+        assert(Math.abs(actual - expected) < tolerance, `${message}: ${actual} != ${expected}`);
+      }
+      function constant(value, duration = 3) {
+        const buffer = new AudioBuffer({ numberOfChannels: 1, length: rate * duration, sampleRate: rate });
+        buffer.getChannelData(0).fill(value);
+        return buffer;
+      }
+      function sample(buffer, time, channel = 0) {
+        return buffer.getChannelData(channel)[Math.round(time * rate)];
+      }
+      async function wavBlob(buffer) {
+        const target = new BufferTarget();
+        const output = new Output({ format: new WavOutputFormat(), target });
+        const source = new AudioBufferSource({ codec: "pcm-f32" });
+        output.addAudioTrack(source);
+        await output.start();
+        await source.add(buffer);
+        source.close();
+        await output.finalize();
+        return new Blob([target.buffer], { type: "audio/wav" });
+      }
+      async function wavInput(buffer) {
+        return new Input({ formats: ALL_FORMATS, source: new BlobSource(await wavBlob(buffer)) });
+      }
+      const settings = {
+        mode: "replace", originalVolume: 1, addedVolume: 0.5,
+        trimStart: 0.5, trimEnd: 3, offset: 0.5, fadeIn: 0.25, fadeOut: 0.25,
+      };
+      const timeline = {
+        input: { getPrimaryAudioTrack: async () => null }, ranges: null,
+        speed: 1, speedAudio: "stretch", duration: 2,
+      };
+      try {
+        const host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        const template = document.createElement("template");
+        template.innerHTML = TOOLKIT_MARKUP;
+        const form = document.createElement("form");
+        form.append(template.content.querySelector("#panel-video-audio"));
+        root.append(form);
+        document.body.append(host);
+        let finishImport = null;
+        const panel = createVideoAudioPanel(root, {
+          video: document.createElement("video"),
+          getTimeline: () => timeline,
+          onChange: () => { if (!panel.isLoading()) finishImport?.(); },
+        });
+        try {
+          for (const frames of [rate + 7, rate + 1, rate]) {
+            const buffer = new AudioBuffer({ numberOfChannels: 1, length: frames, sampleRate: rate });
+            buffer.getChannelData(0).fill(0.25);
+            const files = new DataTransfer();
+            files.items.add(new File([await wavBlob(buffer)], "fractional-duration.wav", { type: "audio/wav" }));
+            const fileInput = root.querySelector("#video-audio-file");
+            await new Promise((resolve, reject) => {
+              const timeout = setTimeout(() => reject(new Error("Audio import timed out")), 5000);
+              finishImport = () => { clearTimeout(timeout); resolve(); };
+              fileInput.files = files.files;
+              fileInput.dispatchEvent(new Event("change"));
+            });
+            finishImport = null;
+            assert(panel.isEnabled(), root.querySelector("#video-audio-status").textContent);
+            const trimEnd = root.querySelector("#video-audio-trim-end");
+            assert(trimEnd.valueAsNumber === buffer.duration, "Default trim end rounded the imported duration");
+            assert(form.checkValidity(), "Default imported audio settings fail browser validation");
+            const mix = await panel.prepare(signal(), status);
+            near(mix.buffer.getChannelData(0)[frames - 1], 0.25, "Full imported audio is preserved");
+            trimEnd.value = String(buffer.duration + 1 / rate);
+            assert(!trimEnd.checkValidity(), "Trim end beyond the file duration was accepted");
+          }
+        } finally {
+          finishImport = null;
+          panel.reset();
+          host.remove();
+        }
+        passed.push("Imported trim defaults preserve exact duration and pass browser validation");
+
+        const added = constant(0.5);
+        const result = await renderAudioMix(added, settings, timeline, signal(), status);
+        assert(result.buffer.duration === 2, "Adding audio changed video duration");
+        near(sample(result.buffer, 0.25), 0, "Leading silence");
+        near(sample(result.buffer, 0.625), 0.125, "Fade in");
+        near(sample(result.buffer, 1, 1), 0.25, "Gain and mono-to-stereo");
+        near(sample(result.buffer, 1.875), 0.125, "Fade at the truncated video end");
+        near(result.buffer.getChannelData(0).at(-1), 0, "Fade reaches zero");
+        assert(!result.clipped, "False clipping warning");
+        passed.push("Replacement, offset, volume, stereo, truncation, and fades");
+
+        const ramp = constant(0);
+        const plane = ramp.getChannelData(0);
+        for (let i = rate; i < plane.length; i++) plane[i] = 0.4;
+        const trimmed = await renderAudioMix(ramp, {
+          ...settings, trimStart: 1, trimEnd: 1.5, offset: 0, fadeIn: 0, fadeOut: 0, addedVolume: 1,
+        }, timeline, signal(), status);
+        near(sample(trimmed.buffer, 0.1), 0.4, "Imported audio trim start");
+        near(sample(trimmed.buffer, 0.6), 0, "Imported audio trim end");
+        passed.push("Imported audio trim boundaries");
+
+        const original = await wavInput(constant(0.75));
+        try {
+          const mixed = await renderAudioMix(added, {
+            ...settings, mode: "mix", originalVolume: 0.5, addedVolume: 0.5, fadeIn: 0, fadeOut: 0,
+          }, { ...timeline, input: original }, signal(), status);
+          near(sample(mixed.buffer, 0.25), 0.375, "Original volume before overlay");
+          near(sample(mixed.buffer, 1), 0.625, "Summed audio");
+          const clipped = await renderAudioMix(added, {
+            ...settings, mode: "mix", originalVolume: 1, addedVolume: 1, fadeIn: 0, fadeOut: 0,
+          }, { ...timeline, input: original }, signal(), status);
+          assert(clipped.clipped, "Clipping was not reported");
+          near(sample(clipped.buffer, 1), 1, "Clipping bound");
+        } finally {
+          original.dispose();
+        }
+        passed.push("Original/added mix, independent levels, and clipping detection");
+
+        const joinedTimeline = {
+          ...timeline, ranges: [{ start: 0.5, end: 1 }, { start: 2, end: 3 }],
+          speed: 0.5, speedAudio: "pitch", duration: 3,
+        };
+        assert(sourceTimeToMixTime(0.75, joinedTimeline) === 0.5, "First section mapping");
+        assert(sourceTimeToMixTime(1.5, joinedTimeline) === null, "Removed section mapping");
+        assert(sourceTimeToMixTime(2.5, joinedTimeline) === 2, "Joined, slowed mapping");
+        const originalSections = constant(0.2);
+        originalSections.getChannelData(0).fill(0.7, rate * 2);
+        const sectionInput = await wavInput(originalSections);
+        try {
+          const decoded = await decodeMixAudio(sectionInput, signal(), { ...joinedTimeline, input: sectionInput });
+          near(sample(decoded, 0.25), 0.2, "First section audio");
+          near(sample(decoded, 1.5), 0.7, "Second section audio after speed change");
+          near(decoded.duration, 3, "Joined audio duration", 0.01);
+        } finally {
+          sectionInput.dispose();
+        }
+        passed.push("Section joining and speed agree with preview time mapping");
+
+        const delayedTarget = new BufferTarget();
+        const delayedOutput = new Output({ format: new Mp4OutputFormat(), target: delayedTarget });
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 32;
+        const picture = new CanvasSource(canvas, { codec: "avc", bitrate: 100_000 });
+        const delayedAudio = new AudioBufferSource({ codec: "pcm-f32" }, { startTimestamp: 0.5 });
+        delayedOutput.addVideoTrack(picture, { frameRate: 2 });
+        delayedOutput.addAudioTrack(delayedAudio);
+        await delayedOutput.start();
+        await Promise.all([
+          (async () => {
+            for (let frame = 0; frame < 4; frame++) await picture.add(frame / 2, 0.5);
+            picture.close();
+          })(),
+          (async () => { await delayedAudio.add(constant(0.6, 1)); delayedAudio.close(); })(),
+        ]);
+        await delayedOutput.finalize();
+        const delayedInput = new Input({
+          formats: ALL_FORMATS, source: new BlobSource(new Blob([delayedTarget.buffer])),
+        });
+        try {
+          const delayed = await renderAudioMix(added, {
+            ...settings, mode: "mix", addedVolume: 0, fadeIn: 0, fadeOut: 0,
+          }, { ...timeline, input: delayedInput }, signal(), status);
+          near(sample(delayed.buffer, 0.25), 0, "Original leading audio gap");
+          near(sample(delayed.buffer, 0.75), 0.6, "Original delayed audio placement");
+          near(sample(delayed.buffer, 1.75), 0, "Original trailing audio gap");
+        } finally {
+          delayedInput.dispose();
+        }
+        passed.push("Delayed original audio retains video synchronization");
+
+        let invalid = 0;
+        for (const overrides of [{ offset: 2 }, { trimStart: 3 }, { trimEnd: 4 }, { fadeIn: 2 }, { trimStart: NaN }]) {
+          try { validateAudioMix({ ...settings, ...overrides }, 3, 2); }
+          catch { invalid++; }
+        }
+        assert(invalid === 5, "Invalid settings were accepted");
+        const abort = new AbortController();
+        abort.abort();
+        let canceled = false;
+        try { await renderAudioMix(added, settings, timeline, abort.signal, status); }
+        catch (error) { canceled = error.name === "AbortError"; }
+        assert(canceled, "Canceled work completed successfully");
+        passed.push("Invalid values and cancellation");
+
+        document.body.dataset.result = "passed";
+        results.textContent = passed.map((name) => `PASS ${name}`).join("\n");
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map((name) => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>
