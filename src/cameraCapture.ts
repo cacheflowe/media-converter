@@ -9,9 +9,11 @@
 // instantly. The preview shows the framing with CSS (object-fit: cover in a box
 // of the chosen aspect ratio, which is exactly a centered crop), and the
 // recording applies the same crop with Mediabunny's transform, so there's no
-// per-frame canvas work. Mediabunny reads the camera with
-// MediaStreamTrackProcessor where available and falls back to a worker or a
-// hidden <video> elsewhere (e.g. Safari), so this also works on iOS.
+// per-frame canvas work where the browser can read camera frames directly
+// (MediaStreamTrackProcessor, e.g. Chrome). Elsewhere (Safari, iOS, Firefox)
+// frames are copied from the preview <video> onto a canvas instead: Mediabunny's
+// own fallback for Safari posts the track to a worker without transferring it,
+// which fails there with "The object cannot be cloned".
 
 import {
   Output,
@@ -20,6 +22,7 @@ import {
   WebMOutputFormat,
   MediaStreamVideoTrackSource,
   MediaStreamAudioTrackSource,
+  CanvasSource,
   getFirstEncodableVideoCodec,
   getFirstEncodableAudioCodec,
   QUALITY_HIGH,
@@ -57,6 +60,69 @@ export function cropFor(width: number, height: number, framing: Framing) {
   return { left: Math.floor((width - w) / 2), top: Math.floor((height - h) / 2), width: w, height: h };
 }
 
+/**
+ * Copies the playing preview video onto `canvas` at a fixed frame rate,
+ * cropped to the framing, and adds each frame to the encoder. If the frame
+ * changes shape (a phone turned mid-recording), it's fitted inside the canvas.
+ */
+function createFramePump(
+  video: HTMLVideoElement,
+  canvas: HTMLCanvasElement,
+  source: CanvasSource,
+  framing: Framing,
+  onError: (err: unknown) => void,
+) {
+  const ctx = canvas.getContext("2d")!;
+  let startedAt = 0;
+  let frameIndex = 0;
+  let timer = 0;
+  let pending: Promise<void> | null = null;
+
+  function draw() {
+    const sw = video.videoWidth;
+    const sh = video.videoHeight;
+    if (!sw || !sh || video.readyState < 2) return false;
+    const c = cropFor(sw, sh, framing) ?? { left: 0, top: 0, width: sw, height: sh };
+    const { width: cw, height: ch } = canvas;
+    const scale = Math.min(cw / c.width, ch / c.height);
+    const dw = c.width * scale;
+    const dh = c.height * scale;
+    if (dw < cw - 1 || dh < ch - 1) {
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, cw, ch);
+    }
+    ctx.drawImage(video, c.left, c.top, c.width, c.height, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    return true;
+  }
+
+  function tick() {
+    if (pending) return; // encoder backpressure: skip rather than queue up
+    const due = Math.floor(((performance.now() - startedAt) / 1000) * FPS);
+    if (frameIndex > due) return;
+    if (due - frameIndex > 1) frameIndex = due; // fell behind; don't burst-encode
+    if (!draw()) return;
+    pending = source
+      .add(frameIndex / FPS, 1 / FPS)
+      .catch(onError)
+      .finally(() => {
+        pending = null;
+      });
+    frameIndex++;
+  }
+
+  return {
+    start() {
+      startedAt = performance.now();
+      timer = window.setInterval(tick, Math.floor(500 / FPS));
+    },
+    /** Stops sampling and waits for the last frame to reach the encoder. */
+    async stop() {
+      clearInterval(timer);
+      await pending;
+    },
+  };
+}
+
 const read = (key: string) => {
   try {
     return localStorage.getItem(key) || undefined;
@@ -89,7 +155,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
   const openBtn = get<HTMLButtonElement>("camera-open");
   const panel = get<HTMLElement>("camera-panel");
   const stage = get<HTMLElement>("camera-stage");
-  const preview = get<HTMLVideoElement>("camera-preview");
+  let preview = get<HTMLVideoElement>("camera-preview");
   const recBadge = get<HTMLElement>("camera-rec-badge");
   const options = get<HTMLElement>("camera-options");
   const camSelect = get<HTMLSelectElement>("camera-device");
@@ -115,7 +181,14 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
   let stopMeter: (() => void) | null = null;
   // Bumped on every open/close, so a slow getUserMedia from an earlier request is dropped
   let seq = 0;
-  let session: { output: Output; target: BufferTarget; ext: string; mime: string; timer: number } | null = null;
+  let session: {
+    output: Output;
+    target: BufferTarget;
+    ext: string;
+    mime: string;
+    timer: number;
+    pump?: ReturnType<typeof createFramePump>;
+  } | null = null;
   let stopping = false;
   let lastUrl: string | null = null;
   const indicator = createRecordingIndicator();
@@ -183,6 +256,15 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
       if (mine !== seq) return;
       // Mirror the preview for a front / desktop camera, like a selfie view (the recording isn't mirrored)
       stage.classList.toggle("is-mirrored", videoTrack?.getSettings().facingMode !== "environment");
+      // A fresh <video> for each camera: reusing one across a switch can keep
+      // the old camera's size (iOS), drawing the new image inside a black border
+      const fresh = preview.cloneNode(false) as HTMLVideoElement;
+      fresh.muted = true;
+      fresh.playsInline = true;
+      fresh.addEventListener("resize", updateStage);
+      fresh.addEventListener("loadedmetadata", updateStage);
+      preview.replaceWith(fresh);
+      preview = fresh;
       preview.srcObject = s;
       void preview.play().catch(() => {});
       stopMeter = audioTrack ? startLevelMeter(new MediaStream([audioTrack]), micLevel) : null;
@@ -246,22 +328,40 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
       const target = new BufferTarget();
       const output = new Output({ format: isMp4 ? new Mp4OutputFormat({ fastStart: "in-memory" }) : new WebMOutputFormat(), target });
 
-      const needsResize = !crop && (outW !== width || outH !== height);
-      const videoSource = new MediaStreamVideoTrackSource(
-        videoTrack as MediaStreamVideoTrack,
-        {
-          codec: videoCodec,
-          bitrate: QUALITY_HIGH,
-          contentHint: "motion",
-          // If the phone is turned mid-recording the frames change shape; keep
-          // the first frame's size and fit the rest inside it
-          sizeChangeBehavior: "contain",
-          ...(crop ? { transform: { crop } } : needsResize ? { transform: { width: outW, height: outH } } : {}),
-        },
-        { frameRate: FPS },
-      );
-      output.addVideoTrack(videoSource, { frameRate: FPS });
-      const errorSources = [videoSource.errorPromise];
+      const errorSources: Promise<void>[] = [];
+      let pump: ReturnType<typeof createFramePump> | undefined;
+      const onError = (err: any) => {
+        console.error("Camera recording error:", err);
+        status.textContent = `Recording error: ${err?.message || err}`;
+        void stop();
+      };
+      if (typeof (window as any).MediaStreamTrackProcessor !== "undefined") {
+        // Read frames straight from the camera and let Mediabunny crop them
+        const needsResize = !crop && (outW !== width || outH !== height);
+        const videoSource = new MediaStreamVideoTrackSource(
+          videoTrack as MediaStreamVideoTrack,
+          {
+            codec: videoCodec,
+            bitrate: QUALITY_HIGH,
+            contentHint: "motion",
+            // If the phone is turned mid-recording the frames change shape; keep
+            // the first frame's size and fit the rest inside it
+            sizeChangeBehavior: "contain",
+            ...(crop ? { transform: { crop } } : needsResize ? { transform: { width: outW, height: outH } } : {}),
+          },
+          { frameRate: FPS },
+        );
+        output.addVideoTrack(videoSource, { frameRate: FPS });
+        errorSources.push(videoSource.errorPromise);
+      } else {
+        // Copy frames from the preview video, cropping as they're drawn
+        const canvas = document.createElement("canvas");
+        canvas.width = outW;
+        canvas.height = outH;
+        const canvasSource = new CanvasSource(canvas, { codec: videoCodec, bitrate: QUALITY_HIGH, contentHint: "motion" });
+        output.addVideoTrack(canvasSource, { frameRate: FPS });
+        pump = createFramePump(preview, canvas, canvasSource, framing(), onError);
+      }
 
       if (audioTrack) {
         const audioCodec = await getFirstEncodableAudioCodec(isMp4 ? ["aac", "opus"] : ["opus"]);
@@ -275,11 +375,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
         }
       }
 
-      Promise.race(errorSources).catch((err) => {
-        console.error("Camera recording error:", err);
-        status.textContent = `Recording error: ${err?.message || err}`;
-        void stop();
-      });
+      if (errorSources.length) Promise.race(errorSources).catch(onError);
 
       await output.start();
       const startedAt = performance.now();
@@ -294,12 +390,14 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
         ext: isMp4 ? "mp4" : "webm",
         mime: isMp4 ? "video/mp4" : "video/webm",
         timer: window.setInterval(showTime, 250),
+        pump,
       };
+      pump?.start();
       showTime();
       setRecordingUI(true);
       indicator.start(startedAt);
       console.log(
-        `Camera recording started: ${outW}x${outH}${crop ? ` (${framing()} crop of ${width}x${height})` : ""} @ ${FPS} fps, ${videoCodec}${audioTrack ? " + mic" : ", no audio"}.`,
+        `Camera recording started: ${outW}x${outH}${crop ? ` (${framing()} crop of ${width}x${height})` : ""} @ ${FPS} fps, ${videoCodec}${pump ? " via canvas" : ""}${audioTrack ? " + mic" : ", no audio"}.`,
       );
       // The camera can be taken away (unplugged, another app, permission revoked)
       videoTrack.addEventListener("ended", () => void stop(), { once: true });
@@ -317,6 +415,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
     indicator.stop();
     status.textContent = "Finishing recording…";
     try {
+      await s.pump?.stop();
       await s.output.finalize();
     } catch (err: any) {
       console.error("Camera recording failed to finish:", err);

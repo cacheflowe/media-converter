@@ -12460,25 +12460,54 @@ function Dc(e, t, n) {
 		height: a
 	};
 }
-var Oc = (e) => {
+function Oc(e, t, n, r, i) {
+	let a = t.getContext("2d"), o = 0, s = 0, c = 0, l = null;
+	function u() {
+		let n = e.videoWidth, i = e.videoHeight;
+		if (!n || !i || e.readyState < 2) return !1;
+		let o = Dc(n, i, r) ?? {
+			left: 0,
+			top: 0,
+			width: n,
+			height: i
+		}, { width: s, height: c } = t, l = Math.min(s / o.width, c / o.height), u = o.width * l, d = o.height * l;
+		return (u < s - 1 || d < c - 1) && (a.fillStyle = "#000", a.fillRect(0, 0, s, c)), a.drawImage(e, o.left, o.top, o.width, o.height, (s - u) / 2, (c - d) / 2, u, d), !0;
+	}
+	function d() {
+		if (l) return;
+		let e = Math.floor((performance.now() - o) / 1e3 * Sc);
+		s > e || (e - s > 1 && (s = e), u() && (l = n.add(s / Sc, 1 / Sc).catch(i).finally(() => {
+			l = null;
+		}), s++));
+	}
+	return {
+		start() {
+			o = performance.now(), c = window.setInterval(d, Math.floor(500 / Sc));
+		},
+		async stop() {
+			clearInterval(c), await l;
+		}
+	};
+}
+var kc = (e) => {
 	try {
 		return localStorage.getItem(e) || void 0;
 	} catch {
 		return;
 	}
-}, kc = (e, t) => {
+}, Ac = (e, t) => {
 	try {
 		localStorage.setItem(e, t);
 	} catch {}
-}, Ac = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-");
-function jc({ root: e, onCaptured: t }) {
+}, jc = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-");
+function Mc({ root: e, onCaptured: t }) {
 	let n = (t) => {
 		let n = e.getElementById(t);
 		if (!n) throw Error(`DOM element not found: #${t}`);
 		return n;
 	}, r = n("camera-capture-bar"), i = n("camera-open"), a = n("camera-panel"), o = n("camera-stage"), s = n("camera-preview"), c = n("camera-rec-badge"), l = n("camera-options"), u = n("camera-device"), f = n("camera-framing"), p = n("camera-mic"), m = n("camera-mic-row"), h = n("camera-mic-device"), g = n("camera-mic-level"), _ = n("camera-start"), v = n("camera-stop"), y = n("camera-close"), b = n("camera-status");
 	if (!navigator.mediaDevices?.getUserMedia) return r.style.display = "none", { close: () => {} };
-	let x = Oc(Tc);
+	let x = kc(Tc);
 	x && [...f.options].some((e) => e.value === x) && (f.value = x);
 	let S = null, C = null, w = 0, T = null, E = !1, D = null, O = pc(), k = () => f.value;
 	function A() {
@@ -12502,14 +12531,14 @@ function jc({ root: e, onCaptured: t }) {
 		try {
 			let t = await navigator.mediaDevices.getUserMedia({
 				video: {
-					deviceId: ic(u.value || Oc(Cc)),
+					deviceId: ic(u.value || kc(Cc)),
 					width: { ideal: 1920 },
 					height: { ideal: 1080 },
 					frameRate: { ideal: Sc }
 				},
 				audio: p.checked ? {
 					...rc,
-					deviceId: ic(h.value || Oc(wc))
+					deviceId: ic(h.value || kc(wc))
 				} : !1
 			});
 			if (e !== w) {
@@ -12519,7 +12548,9 @@ function jc({ root: e, onCaptured: t }) {
 			S = t;
 			let n = t.getVideoTracks()[0], r = t.getAudioTracks()[0];
 			if (await j("videoinput", u, n?.getSettings().deviceId), r && await j("audioinput", h, r.getSettings().deviceId), e !== w) return;
-			o.classList.toggle("is-mirrored", n?.getSettings().facingMode !== "environment"), s.srcObject = t, s.play().catch(() => {}), C = r ? oc(new MediaStream([r]), g) : null, a.style.display = "", i.style.display = "none", m.style.display = r ? "" : "none", _.disabled = !1, b.textContent = "";
+			o.classList.toggle("is-mirrored", n?.getSettings().facingMode !== "environment");
+			let c = s.cloneNode(!1);
+			c.muted = !0, c.playsInline = !0, c.addEventListener("resize", A), c.addEventListener("loadedmetadata", A), s.replaceWith(c), s = c, s.srcObject = t, s.play().catch(() => {}), C = r ? oc(new MediaStream([r]), g) : null, a.style.display = "", i.style.display = "none", m.style.display = r ? "" : "none", _.disabled = !1, b.textContent = "";
 		} catch (t) {
 			if (e !== w) return;
 			b.textContent = t?.name === "NotAllowedError" ? "Camera access was blocked. Allow it in the browser's site settings, then try again." : `Camera unavailable: ${t?.message || t}`, S || (a.style.display = "none", i.style.display = "");
@@ -12549,18 +12580,31 @@ function jc({ root: e, onCaptured: t }) {
 			let f = u === "avc" || u === "av1", p = new ni(), m = new Hi({
 				format: f ? new Ei({ fastStart: "in-memory" }) : new Ai(),
 				target: p
-			}), h = new Lt(e, {
-				codec: u,
-				bitrate: Dt,
-				contentHint: "motion",
-				sizeChangeBehavior: "contain",
-				...a ? { transform: { crop: a } } : !a && (o !== r || l !== i) ? { transform: {
-					width: o,
-					height: l
-				} } : {}
-			}, { frameRate: Sc });
-			m.addVideoTrack(h, { frameRate: Sc });
-			let g = [h.errorPromise];
+			}), h = [], g, _ = (e) => {
+				console.error("Camera recording error:", e), b.textContent = `Recording error: ${e?.message || e}`, te();
+			};
+			if (window.MediaStreamTrackProcessor !== void 0) {
+				let t = new Lt(e, {
+					codec: u,
+					bitrate: Dt,
+					contentHint: "motion",
+					sizeChangeBehavior: "contain",
+					...a ? { transform: { crop: a } } : !a && (o !== r || l !== i) ? { transform: {
+						width: o,
+						height: l
+					} } : {}
+				}, { frameRate: Sc });
+				m.addVideoTrack(t, { frameRate: Sc }), h.push(t.errorPromise);
+			} else {
+				let e = document.createElement("canvas");
+				e.width = o, e.height = l;
+				let t = new je(e, {
+					codec: u,
+					bitrate: Dt,
+					contentHint: "motion"
+				});
+				m.addVideoTrack(t, { frameRate: Sc }), g = Oc(s, e, t, k(), _);
+			}
 			if (t) {
 				let e = await Ye(f ? ["aac", "opus"] : ["opus"]);
 				if (e) {
@@ -12568,14 +12612,12 @@ function jc({ root: e, onCaptured: t }) {
 						codec: e,
 						bitrate: 16e4
 					});
-					m.addAudioTrack(n), g.push(n.errorPromise);
+					m.addAudioTrack(n), h.push(n.errorPromise);
 				}
 			}
-			Promise.race(g).catch((e) => {
-				console.error("Camera recording error:", e), b.textContent = `Recording error: ${e?.message || e}`, te();
-			}), await m.start();
-			let _ = performance.now(), v = () => {
-				let e = ba((performance.now() - _) / 1e3).replace(/\.\d+$/, "");
+			h.length && Promise.race(h).catch(_), await m.start();
+			let v = performance.now(), y = () => {
+				let e = ba((performance.now() - v) / 1e3).replace(/\.\d+$/, "");
 				c.textContent = `● REC ${e}`, b.textContent = `● Recording ${e}`;
 			};
 			T = {
@@ -12583,8 +12625,9 @@ function jc({ root: e, onCaptured: t }) {
 				target: p,
 				ext: f ? "mp4" : "webm",
 				mime: f ? "video/mp4" : "video/webm",
-				timer: window.setInterval(v, 250)
-			}, v(), ee(!0), O.start(_), console.log(`Camera recording started: ${o}x${l}${a ? ` (${k()} crop of ${r}x${i})` : ""} @ ${Sc} fps, ${u}${t ? " + mic" : ", no audio"}.`), e.addEventListener("ended", () => void te(), { once: !0 });
+				timer: window.setInterval(y, 250),
+				pump: g
+			}, g?.start(), y(), ee(!0), O.start(v), console.log(`Camera recording started: ${o}x${l}${a ? ` (${k()} crop of ${r}x${i})` : ""} @ ${Sc} fps, ${u}${g ? " via canvas" : ""}${t ? " + mic" : ", no audio"}.`), e.addEventListener("ended", () => void te(), { once: !0 });
 		} catch (e) {
 			console.error("Camera recording failed:", e), b.textContent = `Recording failed: ${e?.message || e}`;
 		}
@@ -12595,7 +12638,7 @@ function jc({ root: e, onCaptured: t }) {
 		let e = T;
 		clearInterval(e.timer), O.stop(), b.textContent = "Finishing recording…";
 		try {
-			await e.output.finalize();
+			await e.pump?.stop(), await e.output.finalize();
 		} catch (e) {
 			console.error("Camera recording failed to finish:", e), b.textContent = `Recording failed: ${e?.message || e}`;
 			return;
@@ -12608,21 +12651,21 @@ function jc({ root: e, onCaptured: t }) {
 			return;
 		}
 		P();
-		let r = new File([n], `camera_${Ac()}.${e.ext}`, { type: e.mime });
+		let r = new File([n], `camera_${jc()}.${e.ext}`, { type: e.mime });
 		D && URL.revokeObjectURL(D), D = URL.createObjectURL(r);
 		let i = document.createElement("a");
 		i.href = D, i.download = r.name, i.textContent = "Download recording", b.replaceChildren(`Recorded ${ya(r.size)} — loaded below for editing. `, i), console.log(`Camera recording finished: ${r.name}, ${ya(r.size)}.`), await t(r);
 	}
 	return i.addEventListener("click", () => void N()), y.addEventListener("click", P), _.addEventListener("click", () => void F()), v.addEventListener("click", () => void te()), u.addEventListener("change", () => {
-		kc(Cc, u.value), N();
+		Ac(Cc, u.value), N();
 	}), h.addEventListener("change", () => {
-		kc(wc, h.value), N();
+		Ac(wc, h.value), N();
 	}), p.addEventListener("change", () => void N()), f.addEventListener("change", () => {
-		kc(Tc, f.value), A();
+		Ac(Tc, f.value), A();
 	}), s.addEventListener("resize", A), s.addEventListener("loadedmetadata", A), A(), { close: P };
 }
 // src/videoUpscale.ts
-function Mc(e, t, n) {
+function Nc(e, t, n) {
 	let r = document.createElement("canvas"), i = r.getContext("2d");
 	n && (r.width = n.width, r.height = n.height);
 	function a(e, t) {
@@ -12652,22 +12695,22 @@ function Mc(e, t, n) {
 	};
 }
 // src/frameInterpolation.ts
-var Nc = {
+var Pc = {
 	label: "RIFE 4.9",
 	url: "https://huggingface.co/yuvraj108c/rife-onnx/resolve/64de7265b6a06637c2f2c6a92ecd1972326499fe/rife49_ensemble_True_scale_1_sim.onnx",
 	bytes: 21458882
-}, Pc = 64, Fc = .2;
-async function Ic(e = () => {}) {
-	let { ort: t, session: n } = await Ot(Nc, e), r = document.createElement("canvas"), i = r.getContext("2d", { willReadFrequently: !0 }), a = document.createElement("canvas"), o = a.getContext("2d"), s = 0, c = 0, l = null, u = null;
+}, Fc = 64, Ic = .2;
+async function Lc(e = () => {}) {
+	let { ort: t, session: n } = await Ot(Pc, e), r = document.createElement("canvas"), i = r.getContext("2d", { willReadFrequently: !0 }), a = document.createElement("canvas"), o = a.getContext("2d"), s = 0, c = 0, l = null, u = null;
 	function d(e, t, n) {
-		let a = Math.ceil(t / Pc) * Pc, o = Math.ceil(n / Pc) * Pc;
+		let a = Math.ceil(t / Fc) * Fc, o = Math.ceil(n / Fc) * Fc;
 		(r.width !== a || r.height !== o) && (r.width = a, r.height = o), i.drawImage(e, 0, 0, t, n), a > t && i.drawImage(r, t - 1, 0, 1, n, t, 0, a - t, n), o > n && i.drawImage(r, 0, n - 1, a, 1, 0, n, a, o - n);
 		let s = i.getImageData(0, 0, a, o).data, c = a * o, l = new Float32Array(3 * c);
 		for (let e = 0, t = 0; e < c; e++, t += 4) l[e] = s[t] / 255, l[c + e] = s[t + 1] / 255, l[2 * c + e] = s[t + 2] / 255;
 		return l;
 	}
 	return {
-		label: Nc.label,
+		label: Pc.label,
 		push(e, t, n) {
 			(t !== s || n !== c) && (s = t, c = n, u = null), l = u, u = d(e, t, n);
 		},
@@ -12675,7 +12718,7 @@ async function Ic(e = () => {}) {
 			if (!l || !u) return !1;
 			let e = 0, t = 0;
 			for (let n = 0; n < u.length; n += 97, t++) e += Math.abs(u[n] - l[n]);
-			return e / t > Fc;
+			return e / t > Ic;
 		},
 		async interpolate(e) {
 			if (!l || !u) throw Error("Interpolation needs two frames.");
@@ -12694,7 +12737,7 @@ async function Ic(e = () => {}) {
 		}
 	};
 }
-function Lc(e, t, n = 1) {
+function Rc(e, t, n = 1) {
 	let r = 1 / t, i = r * .001, a = null, o = 0, s = 0, c = 0, l = (e, t) => {
 		let n = e.clone();
 		return n.setTimestamp(t), n.setDuration(r), n;
@@ -12716,8 +12759,8 @@ function Lc(e, t, n = 1) {
 	};
 }
 // src/toolkitCore.ts
-var Rc = [], zc = !1;
-function Bc(e) {
+var zc = [], Bc = !1;
+function Vc(e) {
 	if (typeof e != "object" || !e) return String(e);
 	try {
 		return JSON.stringify(e);
@@ -12725,19 +12768,19 @@ function Bc(e) {
 		return String(e);
 	}
 }
-function Vc() {
-	if (zc) return;
-	zc = !0;
+function Hc() {
+	if (Bc) return;
+	Bc = !0;
 	let e = console.log, t = console.warn, n = console.error, r = (e, t, n) => {
-		if (n.apply(console, t), Rc.length === 0) return;
-		let r = (/* @__PURE__ */ new Date()).toLocaleTimeString(), i = t.map(Bc).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;"), a = "#a6e22e";
+		if (n.apply(console, t), zc.length === 0) return;
+		let r = (/* @__PURE__ */ new Date()).toLocaleTimeString(), i = t.map(Vc).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;"), a = "#a6e22e";
 		e === "warn" && (a = "#fd971f"), e === "error" && (a = "#f92672");
-		for (let e of Rc) e.innerHTML += `<div style="color: ${a}">[${r}] ${i}</div>`, e.scrollTop = e.scrollHeight;
+		for (let e of zc) e.innerHTML += `<div style="color: ${a}">[${r}] ${i}</div>`, e.scrollTop = e.scrollHeight;
 	};
 	console.log = (...t) => r("log", t, e), console.warn = (...e) => r("warn", e, t), console.error = (...e) => r("error", e, n);
 }
-function Hc(e, { themeElement: t }) {
-	Vc();
+function Uc(e, { themeElement: t }) {
+	Hc();
 	let n = [
 		e.getElementById("log-console"),
 		e.getElementById("log-console-img"),
@@ -12745,7 +12788,7 @@ function Hc(e, { themeElement: t }) {
 		e.getElementById("log-console-batch"),
 		e.getElementById("log-console-vbatch")
 	].filter((e) => e != null);
-	n.forEach((e) => Rc.push(e)), [
+	n.forEach((e) => zc.push(e)), [
 		e.getElementById("clear-console-btn"),
 		e.getElementById("clear-console-btn-img"),
 		e.getElementById("clear-console-btn-audio"),
@@ -12812,7 +12855,7 @@ function Hc(e, { themeElement: t }) {
 		root: e,
 		onCaptured: (e) => Lt([e], () => Ht(e))
 	});
-	let Ft = jc({
+	let Ft = Mc({
 		root: e,
 		onCaptured: (e) => Lt([e], () => Ht(e))
 	}), It = !1;
@@ -13284,10 +13327,10 @@ function Hc(e, { themeElement: t }) {
 				} else te.checked && (L.value && (a.width = rn(parseInt(L.value))), R.value && (a.height = rn(parseInt(R.value))), a.fit = B.value, console.log(`Setting resize dimensions: ${a.width}x${a.height} (${a.fit})`));
 				let e = qt();
 				if (oe.checked) {
-					let t = Qt(), n = await Ic((e) => {
+					let t = Qt(), n = await Lc((e) => {
 						rt.textContent = `✨ ${e}`;
 					});
-					a.process = Lc(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${Zt(St || 30)} source → ${e ?? 1}× speed at ${Zt(t)}.`);
+					a.process = Rc(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${Zt(St || 30)} source → ${e ?? 1}× speed at ${Zt(t)}.`);
 				} else if (e) {
 					let t = Jt(), n = Re.value;
 					a.process = Fo(e, t, n), console.log(`Time-lapse: ${e}× speed at ${t} FPS (${n} frames).`);
@@ -13383,7 +13426,7 @@ function Hc(e, { themeElement: t }) {
 				let e = re.value, t = await La(e, (e) => {
 					rt.textContent = `✨ ${e}`;
 				});
-				a.process = Mc(t, a.process, l);
+				a.process = Nc(t, a.process, l);
 				let n = a.crop ?? o, r = n?.width ?? vt, i = n?.height ?? yt;
 				n || u !== 90 && u !== 270 || ([r, i] = [i, r]), a.processedWidth = l?.width ?? r * 2, a.processedHeight = l?.height ?? i * 2, console.log(`✨ AI upscale (${t.label}): ${r}x${i} → ${r * 2}x${i * 2}` + (l ? `, then resized to ${l.width}x${l.height}` : ""));
 			}
@@ -13510,14 +13553,14 @@ function Hc(e, { themeElement: t }) {
 	});
 }
 // src/component.ts
-var Uc = Yt.replace(/:root\b/g, ":host"), Wc = "\n:host { display: block; }\n.mb-app {\n  font-family: var(--pico-font-family, system-ui, sans-serif);\n  line-height: var(--pico-line-height, 1.5);\n  color: var(--pico-color);\n  background-color: var(--pico-background-color);\n  -webkit-font-smoothing: antialiased;\n  padding: 0.5rem 1.5rem 2rem;\n}\n", Gc = class extends HTMLElement {
+var Wc = Yt.replace(/:root\b/g, ":host"), Gc = "\n:host { display: block; }\n.mb-app {\n  font-family: var(--pico-font-family, system-ui, sans-serif);\n  line-height: var(--pico-line-height, 1.5);\n  color: var(--pico-color);\n  background-color: var(--pico-background-color);\n  -webkit-font-smoothing: antialiased;\n  padding: 0.5rem 1.5rem 2rem;\n}\n", Kc = class extends HTMLElement {
 	connectedCallback() {
 		if (this.shadowRoot) return;
 		let e = this.attachShadow({ mode: "open" }), t = document.createElement("style");
-		t.textContent = Uc + Wc, e.appendChild(t);
+		t.textContent = Wc + Gc, e.appendChild(t);
 		let n = document.createElement("div");
-		n.className = "mb-app", n.setAttribute("data-theme", this.getAttribute("theme") || "dark"), n.innerHTML = Zt, e.appendChild(n), Hc(e, { themeElement: n });
+		n.className = "mb-app", n.setAttribute("data-theme", this.getAttribute("theme") || "dark"), n.innerHTML = Zt, e.appendChild(n), Uc(e, { themeElement: n });
 	}
 };
-customElements.get("media-converter") || customElements.define("media-converter", Gc), customElements.get("mediabunny-toolkit") || customElements.define("mediabunny-toolkit", class extends Gc {});
-export { Gc as MediaConverter };
+customElements.get("media-converter") || customElements.define("media-converter", Kc), customElements.get("mediabunny-toolkit") || customElements.define("mediabunny-toolkit", class extends Kc {});
+export { Kc as MediaConverter };
