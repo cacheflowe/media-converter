@@ -170,11 +170,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     {
       title: "Video output",
       panelIds: [
-        "panel-processing",
+        "panel-codec",
         "panel-resize",
         "panel-rotation",
         "panel-resample",
-        "panel-codec",
         "panel-compression",
       ],
     },
@@ -327,7 +326,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     "panel-upscale",
     "panel-rife",
     "panel-resize",
-    "panel-codec",
+    "video-codec-controls",
     "panel-compression",
     "panel-rotation",
     "panel-resample",
@@ -901,7 +900,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     // Shift-drag moves a handle one frame per pixel
     fineSecondsPerPixel: () => 1 / (sourceFps || 30),
     onChange: () => {
-      addedAudioPanel?.invalidatePreview();
+      addedAudioPanel?.invalidateTimeline();
       updateSizeEstimate();
     },
   });
@@ -1029,7 +1028,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   /** Pick the Smoother/Slow-motion defaults that make sense for this source. */
   function applyRifePreset(kind: "smooth" | "slowmo") {
-    addedAudioPanel?.invalidatePreview();
+    addedAudioPanel?.invalidateTimeline();
     const src = sourceFps || 30;
     if (kind === "smooth") {
       rifeSpeed.value = "1";
@@ -1376,7 +1375,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   conversionForm.addEventListener("input", updateSizeEstimate);
   conversionForm.addEventListener("change", updateSizeEstimate);
   ["input", "change"].forEach((event) => conversionForm.addEventListener(event, (e) => {
-    if (!(e.target instanceof Element) || !e.target.closest("#panel-video-audio")) addedAudioPanel?.invalidatePreview();
+    if (!(e.target instanceof Element) || !e.target.closest("#panel-video-audio")) addedAudioPanel?.invalidateTimeline();
   }));
 
   // Fast Copy (no re-encode) hides the resize / encoding panels, since those
@@ -1420,7 +1419,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       return;
     }
     if (addedAudioPanel?.isLoading()) {
-      alert("Wait for the imported audio to finish loading.");
+      alert("Finish audio loading or narration recording before exporting.");
       return;
     }
     const hasAddedAudio = addedAudioPanel?.isEnabled() ?? false;

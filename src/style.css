@@ -1231,6 +1231,15 @@ nav.brand-nav > ul:last-child {
   background: #000;
 }
 
+.audio-narration {
+  border-top: 1px solid var(--pico-muted-border-color);
+  padding-top: 0.75rem;
+}
+
+.audio-narration h5 {
+  margin-bottom: 0.5rem;
+}
+
 /* Speed | fps side by side, audio on its own row */
 .rife-grid {
   display: grid;

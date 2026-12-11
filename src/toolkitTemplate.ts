@@ -414,24 +414,6 @@ None detected</pre
             <h3 class="column-heading"><span class="column-step">2</span>Edit & Configure</h3>
             <!-- Settings & Form Options Block -->
             <form id="conversion-form" class="settings-stack" style="margin-bottom: 0">
-                <details class="config-card" id="panel-processing">
-                  <summary class="card-header">⚡ Processing Mode</summary>
-                  <div class="config-card-body">
-                    <fieldset style="margin-bottom: 0">
-                      <label for="fast-copy-tag">
-                        <input type="checkbox" id="fast-copy-tag" name="fast-copy-tag" />
-                        ⚡ Fast Copy Mode (Only Trim, No Re-encoding)
-                      </label>
-                      <span
-                        class="help-text"
-                        style="font-size: 0.8rem; color: var(--pico-muted-color); display: block; margin-top: 0.25rem; margin-left: 1.5rem"
-                      >
-                        Copies streams without re-encoding — instant, lossless trims
-                      </span>
-                    </fieldset>
-                  </div>
-                </details>
-
                 <details class="config-card" id="panel-trim">
                   <summary class="card-header">✂️ Time Crop & Trim</summary>
                   <div class="config-card-body">
@@ -661,7 +643,16 @@ None detected</pre
                 <details class="config-card" id="panel-codec">
                   <summary class="card-header">💿 Output Format & Codec</summary>
                   <div class="config-card-body">
-                    <div class="grid" style="margin-bottom: 0">
+                    <fieldset>
+                      <label for="fast-copy-tag">
+                        <input type="checkbox" id="fast-copy-tag" name="fast-copy-tag" />
+                        Copy original video stream (no re-encoding)
+                      </label>
+                      <small class="help-text">
+                        Trim without quality loss. Video transforms and encoding settings are unavailable while copying.
+                      </small>
+                    </fieldset>
+                    <div id="video-codec-controls" class="grid" style="margin-bottom: 0">
                       <div>
                         <label for="out-format">Output Format / Container</label>
                         <select id="out-format" name="out-format">
@@ -964,6 +955,29 @@ None detected</pre
                         </div>
                       </div>
                     </fieldset>
+                    <div class="audio-narration">
+                      <h5>Record narration</h5>
+                      <p class="audio-mix-hint">
+                        Record from the current playhead while a muted preview follows the edited speed and kept
+                        sections. Recording stops at the end of the video. Keeping a take replaces any added audio;
+                        discarding it leaves your existing audio unchanged.
+                      </p>
+                      <label><input type="checkbox" id="video-narration-mic" /> Choose / test microphone</label>
+                      <div id="video-narration-device-row" class="screen-mic-device" style="display: none">
+                        <div class="capture-field">
+                          <label for="video-narration-device">Microphone device</label>
+                          <select id="video-narration-device"></select>
+                        </div>
+                        <div class="capture-meter" title="Narration microphone level"><span id="video-narration-level"></span></div>
+                      </div>
+                      <div class="audio-mix-actions">
+                        <button type="button" id="video-narration-record" class="outline">Record narration</button>
+                        <button type="button" id="video-narration-stop" hidden>Stop &amp; use narration</button>
+                        <button type="button" id="video-narration-discard" class="outline secondary" hidden>Discard take</button>
+                      </div>
+                      <p id="video-narration-status" class="audio-mix-hint" role="status" aria-live="polite"></p>
+                      <div id="video-narration-preview" class="audio-mix-preview"></div>
+                    </div>
                     <button type="button" id="video-audio-cancel" class="outline secondary" hidden>Cancel audio preparation</button>
                     <p id="video-audio-status" class="audio-mix-hint" role="status" aria-live="polite"></p>
                     <div id="video-audio-preview" class="audio-mix-preview"></div>

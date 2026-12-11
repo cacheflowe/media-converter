@@ -7,6 +7,7 @@ import {
   type VideoAudioTimeline,
 } from "./audioMix";
 import type { ToolkitRoot } from "./toolkitCore";
+import { createVideoNarration } from "./videoNarration";
 
 interface VideoAudioPanelOptions {
   video: HTMLVideoElement;
@@ -44,6 +45,21 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
   let previewAbort: AbortController | null = null;
   let exporting = false;
   let closePreview: (() => void) | null = null;
+  const narration = createVideoNarration(root, {
+    video: options.video,
+    getTimeline: options.getTimeline,
+    onRecorded: (buffer, placement) => {
+      invalidatePreview();
+      if (!added) mode.value = "mix";
+      setAddedAudio(buffer, "Recorded narration", placement);
+      message("Narration ready. Adjust the levels, then prepare a mix preview.");
+    },
+    onChange: () => {
+      if (narration.isBusy()) invalidatePreview();
+      sync();
+      options.onChange();
+    },
+  });
 
   function message(text: string, error = false) {
     status.textContent = text;
@@ -58,7 +74,7 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
 
   function sync() {
     controls.hidden = !added;
-    fieldset.disabled = exporting || !!loadAbort;
+    fieldset.disabled = exporting || !!loadAbort || narration.isBusy();
     previewButton.disabled = !added || !enabled.checked || !!previewAbort;
     cancelButton.hidden = !loadAbort && !previewAbort;
     originalRow.hidden = mode.value !== "mix";
@@ -81,6 +97,7 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
   }
 
   function reset() {
+    narration.reset();
     loadAbort?.abort();
     loadAbort = null;
     invalidatePreview();
@@ -110,9 +127,20 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
     };
   }
 
+  function setAddedAudio(buffer: AudioBuffer, name: string, placement = 0) {
+    added = buffer;
+    trimStart.value = fadeIn.value = fadeOut.value = "0";
+    offset.value = String(placement);
+    trimEnd.value = String(buffer.duration);
+    trimStart.max = trimEnd.max = String(buffer.duration);
+    enabled.checked = true;
+    fileLabel.textContent = `${name} - ${buffer.duration.toFixed(2)}s`;
+  }
+
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files?.[0];
     if (!file) return;
+    narration.cancel();
     invalidatePreview();
     added = null;
     enabled.checked = false;
@@ -120,6 +148,7 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
     const controller = new AbortController();
     loadAbort?.abort();
     loadAbort = controller;
+    narration.setDisabled(true);
     sync();
     options.onChange();
     message("Preparing imported audio...");
@@ -127,12 +156,7 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
     try {
       const buffer = await decodeMixAudio(input, controller.signal);
       controller.signal.throwIfAborted();
-      added = buffer;
-      trimStart.value = offset.value = fadeIn.value = fadeOut.value = "0";
-      trimEnd.value = String(buffer.duration);
-      trimStart.max = trimEnd.max = String(buffer.duration);
-      enabled.checked = true;
-      fileLabel.textContent = `${file.name} - ${buffer.duration.toFixed(2)}s`;
+      setAddedAudio(buffer, file.name);
       message("Audio ready. Adjust its placement, then prepare a mix preview.");
     } catch (error) {
       if (!controller.signal.aborted) report(error);
@@ -140,6 +164,7 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
     } finally {
       input.dispose();
       if (loadAbort === controller) loadAbort = null;
+      narration.setDisabled(exporting || !!loadAbort);
       sync();
       options.onChange();
     }
@@ -158,7 +183,7 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
   });
 
   async function prepare(signal: AbortSignal, onStatus: (text: string) => void) {
-    if (loadAbort) throw new Error("Wait for the imported audio to finish loading.");
+    if (loadAbort || narration.isBusy()) throw new Error("Finish audio loading or narration recording first.");
     if (!added || !enabled.checked) throw new Error("Import and enable an audio file first.");
     return renderAudioMix(added, settings(), options.getTimeline(), signal, onStatus);
   }
@@ -188,12 +213,17 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
 
   return {
     isEnabled: () => !!added && enabled.checked,
-    isLoading: () => !!loadAbort,
+    isLoading: () => !!loadAbort || narration.isBusy(),
     prepare,
     reset,
     invalidatePreview,
+    invalidateTimeline() {
+      narration.cancel("Narration discarded because the video settings changed. Existing added audio is unchanged.");
+      invalidatePreview();
+    },
     setExporting(value: boolean) {
       exporting = value;
+      narration.setDisabled(value || !!loadAbort);
       if (value) invalidatePreview();
       sync();
     },

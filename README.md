@@ -29,6 +29,15 @@ Features:
   Opus for WebM, and overrides the normal audio output/Enhance Voice settings.
   Captions and Extract Audio still use the original soundtrack. Audio preparation
   runs in memory, so long recordings may need substantial RAM.
+- **Record narration**: in Add Audio, record a microphone take while a muted video
+  preview plays from the current playhead, following kept trim sections and the
+  edited speed. Test/select a microphone with a live level meter. Stop and keep a
+  take, or discard it without replacing existing added audio. Narration uses the
+  same trim, offset, volume, fades, mixing, and preview controls as imported audio.
+  Recording stops at the clip end or when the tab is hidden; discarding, changing
+  video settings, navigating home, or loading another file releases the microphone.
+  Microphone access requires HTTPS or localhost. Captions still use the original
+  soundtrack, not narration.
 - **AI for video**: 2x upscaling (Real-ESRGAN) and **RIFE** frame interpolation for
   smoother frame rates or slow motion — see below.
 - **Image**: crop (drag handles + loupe), resize/scale presets, redaction brush
@@ -65,6 +74,8 @@ imported audio/captions under **Additions**. The audio workspace also separates
 **Editing**, **Audio output**, and **Enhancements** (Enhance Voice).
 The conversion button and processed video preview stay together above
 **Additional exports** (Extract Audio and GIF).
+The stream-copy toggle lives in **Output Format & Codec** and keeps its panel
+accessible while hiding settings that require video re-encoding.
 
 ## Three ways to ship it
 
@@ -88,6 +99,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/audioWorkflow.ts` | Audio workspace: waveform, trim, transcode. |
 | `src/audioFormats.ts`, `src/audioExtract.ts`, `src/sectionJoin.ts` | Shared audio output formats; extracting a video's audio track; joining trim sections. |
 | `src/videoAudioPanel.ts`, `src/audioMix.ts` | Imported video audio controls, synchronized mix preview, and shared PCM mixing for preview/export. |
+| `src/videoNarration.ts` | Microphone narration recording with edited-video playback, device preview, placement, and capture cleanup. |
 | `src/voiceEnhance.ts` | Streaming voice-mastering chain (EQ, compressor, gate, loudness) used by the audio and video workspaces. |
 | `src/neuralDenoise.ts` | AI noise reduction: Resemble denoiser (ONNX) with a JS STFT/ISTFT, run as a pre-pass. |
 | `src/imageBatchWorkflow.ts`, `src/videoBatchWorkflow.ts`, `src/batchShared.ts` | Batch modes on a shared queue / thumbnail / ZIP engine (`src/zip.ts`). |
@@ -130,6 +142,9 @@ npm run dev        # Vite dev server for the standalone site
 With the dev server running, open `/tests/audioMix.html` to run the browser
 regression tests for mixing, trim/offset/fades, section/speed timing, and validation.
 These tests use generated PCM audio and do not request microphone access.
+Open `/tests/narration.html` and click **Run narration tests** to check recording,
+edited playback timing, microphone cleanup, cancellation, and permission errors.
+It substitutes synthetic microphone audio and never requests real device access.
 
 ## Build
 

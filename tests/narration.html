@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Narration regression tests</title></head>
+  <body>
+    <h1>Narration regression tests</h1>
+    <p>Uses synthetic video and microphone audio. No real microphone access is requested.</p>
+    <button id="run" type="button">Run narration tests</button>
+    <pre id="results" role="status">Ready.</pre>
+    <script type="module">
+      import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, Input, Mp4OutputFormat, Output } from "mediabunny";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { createVideoAudioPanel } from "../src/videoAudioPanel.ts";
+
+      const results = document.querySelector("#results");
+      const button = document.querySelector("#run");
+      function assert(condition, message) { if (!condition) throw new Error(message); }
+      async function until(predicate, message) {
+        const deadline = performance.now() + 10000;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await new Promise(resolve => setTimeout(resolve, 20));
+        }
+      }
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        results.textContent = "Running...";
+        const passed = [];
+        const streams = [];
+        const requests = [];
+        const nativeGetUserMedia = navigator.mediaDevices.getUserMedia;
+        const nativeEnumerateDevices = navigator.mediaDevices.enumerateDevices;
+        const context = new AudioContext({ sampleRate: 48000 });
+        const oscillator = context.createOscillator();
+        oscillator.frequency.value = 440;
+        const volume = context.createGain();
+        volume.gain.value = 0.1;
+        oscillator.connect(volume);
+        oscillator.start();
+        let permission = "allow";
+        let pendingPermission = null;
+        const makeStream = () => {
+          const destination = context.createMediaStreamDestination();
+          volume.connect(destination);
+          streams.push(destination.stream);
+          return destination.stream;
+        };
+        Object.defineProperty(navigator.mediaDevices, "getUserMedia", { configurable: true, value: async constraints => {
+          requests.push(constraints);
+          if (permission === "deny") throw new DOMException("Test permission denial", "NotAllowedError");
+          if (permission === "pending") return new Promise(resolve => { pendingPermission = resolve; });
+          return makeStream();
+        } });
+        Object.defineProperty(navigator.mediaDevices, "enumerateDevices", { configurable: true, value: async () => [
+          { kind: "audioinput", deviceId: "synthetic-mic", label: "Synthetic microphone" },
+        ] });
+        const host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        const template = document.createElement("template");
+        template.innerHTML = TOOLKIT_MARKUP;
+        root.append(template.content.querySelector("#panel-video-audio"));
+        root.querySelector("details").open = true;
+        document.body.append(host);
+        const original = document.createElement("video");
+        original.muted = true;
+        document.body.append(original);
+        let input = null;
+        let url = null;
+        let panel = null;
+        try {
+          await context.resume();
+          const canvas = document.createElement("canvas");
+          canvas.width = canvas.height = 32;
+          const target = new BufferTarget();
+          const output = new Output({ format: new Mp4OutputFormat(), target });
+          const source = new CanvasSource(canvas, { codec: "avc", bitrate: 100000 });
+          output.addVideoTrack(source, { frameRate: 4 });
+          await output.start();
+          for (let frame = 0; frame < 32; frame++) await source.add(frame / 4, 0.25);
+          source.close();
+          await output.finalize();
+          const blob = new Blob([target.buffer], { type: "video/mp4" });
+          input = new Input({ formats: ALL_FORMATS, source: new BlobSource(blob) });
+          url = URL.createObjectURL(blob);
+          original.src = url;
+          await until(() => original.readyState >= 1, "Original video metadata did not load");
+          const timeline = {
+            input, duration: 2.5, ranges: [{ start: 1, end: 3 }, { start: 4, end: 7 }],
+            speed: 2, speedAudio: "stretch",
+          };
+          panel = createVideoAudioPanel(root, { video: original, getTimeline: () => timeline, onChange: () => {} });
+          const get = id => root.querySelector(`#${id}`);
+          const record = () => get("video-narration-record").click();
+          const tracksReleased = () => streams.every(stream => stream.getTracks().every(track => track.readyState === "ended"));
+          const seek = async time => { original.currentTime = time; await until(() => !original.seeking, "Original seek timed out"); };
+          assert(requests.length === 0, "Opening Add Audio requested the microphone");
+          get("video-narration-mic").checked = true;
+          get("video-narration-mic").dispatchEvent(new Event("change"));
+          await until(() => get("video-narration-device").options.length === 1, "Microphone picker did not populate");
+          get("video-narration-mic").checked = false;
+          get("video-narration-mic").dispatchEvent(new Event("change"));
+          assert(tracksReleased(), "Microphone preview was not released");
+          passed.push("Microphone access is opt-in; device preview releases capture");
+
+          await seek(2);
+          record();
+          await until(() => !get("video-narration-stop").hidden, "Narration did not start");
+          const preview = get("video-narration-preview").querySelector("video");
+          assert(preview.muted && preview.playbackRate === 2, "Recording preview does not use muted edited speed");
+          assert(get("video-audio-fields").disabled, "Audio controls are editable during recording");
+          await until(() => preview.currentTime >= 4.2, "Narration did not skip the removed video section");
+          const expectedDuration = (3 - 2 + preview.currentTime - 4) / 2;
+          get("video-narration-stop").click();
+          await until(() => !panel.isLoading(), "Narration did not finish");
+          assert(panel.isEnabled(), get("video-narration-status").textContent);
+          assert(get("video-audio-offset").valueAsNumber === 0.5, "Narration offset does not match edited playhead");
+          assert(get("video-audio-mode").value === "mix", "Initial narration does not default to mixing");
+          assert(get("video-audio-trim-end").checkValidity(), "Narration duration fails browser validation");
+          assert(Math.abs(get("video-audio-trim-end").valueAsNumber - expectedDuration) < 0.15,
+            `Recorded duration drifts from edited playback: ${get("video-audio-trim-end").value} vs ${expectedDuration}`);
+          assert(requests.at(-1).audio.deviceId.ideal === "synthetic-mic", "Selected microphone was not used");
+          assert(tracksReleased(), "Keeping narration left the microphone active");
+          const mix = await panel.prepare(new AbortController().signal, () => {});
+          assert(mix.buffer.duration === timeline.duration, "Narration changed video duration");
+          const plane = mix.buffer.getChannelData(0);
+          assert(plane.slice(0, 24000).every(value => value === 0), "Narration starts before its offset");
+          assert(plane.some(value => Math.abs(value) > 0.01), "Recorded microphone audio is silent");
+          passed.push("Recording follows playhead, section skips and speed; kept PCM audio uses the shared mix");
+
+          const keptName = get("video-audio-name").textContent;
+          const keptDuration = get("video-audio-trim-end").value;
+          record();
+          await until(() => !get("video-narration-stop").hidden, "Second take did not start");
+          get("video-narration-discard").click();
+          await until(tracksReleased, "Discarding narration left the microphone active");
+          assert(!panel.isLoading() && get("video-audio-name").textContent === keptName
+            && get("video-audio-trim-end").value === keptDuration, "Discard replaced existing added audio");
+          passed.push("Discard releases the microphone and preserves the previous take");
+
+          record();
+          await until(() => !get("video-narration-stop").hidden, "Settings-change take did not start");
+          panel.invalidateTimeline();
+          await until(tracksReleased, "Settings change did not release the microphone");
+          assert(!panel.isLoading() && get("video-audio-trim-end").value === keptDuration,
+            "Changing video settings retained a stale recording or lost existing audio");
+          passed.push("Video setting changes cancel stale narration without losing added audio");
+
+          permission = "pending";
+          record();
+          await until(() => pendingPermission, "Microphone permission request was not made");
+          panel.reset();
+          const lateStream = makeStream();
+          pendingPermission(lateStream);
+          pendingPermission = null;
+          await until(tracksReleased, "Late microphone permission leaked a stream");
+          assert(!panel.isLoading() && !panel.isEnabled(), "Canceled permission request installed a recording");
+          passed.push("Reset cancels pending permission and releases a late microphone stream");
+
+          permission = "deny";
+          record();
+          await until(() => !panel.isLoading(), "Permission rejection left the recorder busy");
+          assert(get("video-narration-status").textContent.includes("blocked"), "Permission denial was not explained");
+          assert(!get("video-narration-record").disabled, "Recording cannot be retried after denial");
+          passed.push("Permission rejection is visible and permits retry");
+
+          permission = "allow";
+          await seek(6);
+          record();
+          await until(() => panel.isEnabled() && !panel.isLoading(), "Recording did not stop at the edited clip end");
+          assert(get("video-audio-offset").valueAsNumber === 2, "Final-section offset is incorrect");
+          assert(tracksReleased(), "Automatic stop left the microphone active");
+          assert(!get("video-narration-preview").querySelector("video"), "Stopped narration left its player attached");
+          passed.push("Edited clip end automatically keeps narration and releases playback/capture");
+
+          document.body.dataset.result = "passed";
+          results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+        } catch (error) {
+          document.body.dataset.result = "failed";
+          results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+          console.error(error);
+        } finally {
+          panel?.reset();
+          streams.forEach(stream => stream.getTracks().forEach(track => track.stop()));
+          oscillator.stop();
+          await context.close();
+          original.pause();
+          original.removeAttribute("src");
+          original.load();
+          original.remove();
+          input?.dispose();
+          if (url) URL.revokeObjectURL(url);
+          host.remove();
+          Object.defineProperty(navigator.mediaDevices, "getUserMedia", { configurable: true, value: nativeGetUserMedia });
+          Object.defineProperty(navigator.mediaDevices, "enumerateDevices", { configurable: true, value: nativeEnumerateDevices });
+          button.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
