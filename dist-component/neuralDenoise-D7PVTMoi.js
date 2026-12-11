@@ -1,4 +1,4 @@
-import { M as e, t, yt as n } from "./onnxRuntime-CH2V_fWe.js";
+import { M as e, bt as t, t as n } from "./onnxRuntime-BFcNPZo9.js";
 // src/neuralDenoise.ts
 var r = 44100, i = {
 	label: "Resemble denoiser",
@@ -118,12 +118,12 @@ async function h(e, t, n) {
 		frames: o.frames
 	}, a.length, t).subarray(0, n.length);
 }
-async function g(e, n, a) {
-	n("Loading AI denoiser…");
-	let s = await t(i, n), d = new u(o), f = c * r, p = Math.round(l * r), m = 507150, g = new Float32Array(e.length), _ = Math.max(1, Math.ceil(Math.max(0, e.length - p) / m));
-	for (let t = 0, r = 0; r < e.length; t++, r += m) {
+async function g(e, t, a) {
+	t("Loading AI denoiser…");
+	let s = await n(i, t), d = new u(o), f = c * r, p = Math.round(l * r), m = 507150, g = new Float32Array(e.length), _ = Math.max(1, Math.ceil(Math.max(0, e.length - p) / m));
+	for (let n = 0, r = 0; r < e.length; n++, r += m) {
 		if (a()) return g;
-		n(`Reducing noise… ${Math.round(t / _ * 100)}%`, t / _);
+		t(`Reducing noise… ${Math.round(n / _ * 100)}%`, n / _);
 		let i = Math.min(e.length, r + f), o = e.slice(r, i), c = 1e-7;
 		for (let e of o) c = Math.max(c, Math.abs(e));
 		for (let e = 0; e < o.length; e++) o[e] /= c;
@@ -134,7 +134,7 @@ async function g(e, n, a) {
 		}
 		if (u) break;
 	}
-	return n("Reducing noise… 100%", 1), g;
+	return t("Reducing noise… 100%", 1), g;
 }
 async function _(e, t, n) {
 	if (t === n || !e.length) return e;
@@ -178,25 +178,25 @@ async function v(t, n, i, a) {
 		start: u ?? 0
 	};
 }
-function y(e, t) {
+function y(e, n) {
 	let i = null, a = !1;
 	return (o) => {
 		i ??= o.timestamp;
 		let s = Math.max(0, Math.round((o.timestamp - i) * r)), c = o.numberOfFrames, l = o.numberOfChannels;
 		if (o.sampleRate !== 44100) return a || console.warn(`AI denoise skipped: audio is ${o.sampleRate} Hz, expected ${r} Hz.`), a = !0, o.clone();
 		let u = new Float32Array(c * l), d = new Float32Array(c);
-		for (let n = 0; n < l; n++) {
+		for (let t = 0; t < l; t++) {
 			o.copyTo(d, {
-				planeIndex: n,
+				planeIndex: t,
 				format: "f32-planar"
 			});
-			let r = n * c;
-			for (let n = 0; n < c; n++) {
-				let i = e.pcm[s + n] ?? 0;
-				u[r + n] = t * i + (1 - t) * d[n];
+			let r = t * c;
+			for (let t = 0; t < c; t++) {
+				let i = e.pcm[s + t] ?? 0;
+				u[r + t] = n * i + (1 - n) * d[t];
 			}
 		}
-		return new n({
+		return new t({
 			data: u,
 			format: "f32-planar",
 			numberOfChannels: l,
@@ -205,21 +205,21 @@ function y(e, t) {
 		});
 	};
 }
-async function* b(e, t) {
-	let i = 4096, a = t.length ? t : [{
+async function* b(e, n) {
+	let i = 4096, a = n.length ? n : [{
 		start: e.start,
 		end: e.start + e.pcm.length / r
 	}];
-	for (let t of a) {
-		let a = Math.max(0, Math.round((t.start - e.start) * r)), o = Math.min(e.pcm.length, Math.round((t.end - e.start) * r));
-		for (let t = a; t < o; t += i) {
-			let a = e.pcm.slice(t, Math.min(o, t + i));
-			yield new n({
+	for (let n of a) {
+		let a = Math.max(0, Math.round((n.start - e.start) * r)), o = Math.min(e.pcm.length, Math.round((n.end - e.start) * r));
+		for (let n = a; n < o; n += i) {
+			let a = e.pcm.slice(n, Math.min(o, n + i));
+			yield new t({
 				data: a,
 				format: "f32-planar",
 				numberOfChannels: 1,
 				sampleRate: r,
-				timestamp: t / r
+				timestamp: n / r
 			});
 		}
 	}

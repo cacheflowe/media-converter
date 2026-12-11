@@ -180,6 +180,8 @@ export function createBatchEngine(opts: BatchEngineOptions) {
   el.downloadAll.addEventListener("click", () => void downloadAll());
 
   return {
+    getFiles: () => items.map(item => item.file),
+    isProcessing: () => el.processBtn.getAttribute("aria-busy") === "true",
     start(files: File[]) {
       revokeAll();
       items = files.map((file) => ({ file, status: "pending" as BatchStatus, progress: 0 }));

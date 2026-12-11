@@ -1367,6 +1367,98 @@ nav.brand-nav > ul:last-child {
   font-weight: 600;
 }
 
+/* Lightweight clip sequence, without a timeline editor. */
+.sequence-entry,
+.sequence-actions,
+.sequence-clip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sequence-entry {
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 0.75rem;
+}
+
+.sequence-entry :is(p, button),
+.sequence-actions button,
+.sequence-clip-actions button {
+  margin: 0;
+}
+
+.sequence-list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0.75rem 0;
+  list-style: none;
+}
+
+.sequence-clip {
+  min-width: 0;
+}
+
+.sequence-choose {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem;
+  text-align: left;
+  margin-bottom: 0.4rem;
+}
+
+.sequence-choose[aria-current="true"] {
+  border-color: var(--pico-primary-border);
+  background: var(--pico-primary-focus);
+}
+
+.sequence-choose img {
+  width: 64px;
+  height: 48px;
+  object-fit: contain;
+  flex: 0 0 64px;
+  background: #000;
+}
+
+.sequence-choose span {
+  min-width: 0;
+}
+
+.sequence-choose :is(strong, small) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.sequence-clip-actions button {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+#video-sequence-workspace :is(video, a[role="button"]) {
+  width: 100%;
+}
+
+#video-sequence-workspace video {
+  max-height: 45vh;
+  background: #000;
+}
+
+#video-sequence-workspace :is(p, small) {
+  overflow-wrap: anywhere;
+}
+
+#video-sequence-workspace [hidden] {
+  display: none !important;
+}
+
+.sequence-error {
+  color: var(--pico-del-color);
+}
+
 /* Empty-state shell where the processed media will appear */
 .output-shell {
   display: flex;

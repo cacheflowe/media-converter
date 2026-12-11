@@ -61,6 +61,16 @@ Features:
   loudness normalization).
 - **Batch**: drop several images or several videos to convert them with shared
   settings and download everything as one ZIP.
+- **Join videos**: drop multiple videos, then choose **Join these clips** in the
+  Batch Input preview card. Add/remove clips, move them up/down, and preview or trim each
+  independently. Export one MP4 or WebM with a shared size, quality, and frame
+  rate; differing aspect ratios are letterboxed, not stretched. Original clip
+  audio follows its trim, with silence for silent clips or missing tails, and
+  stereo 48 kHz AAC/Opus encoding. Turn off **Keep clip audio** for a silent export.
+  Simple cuts only; no transitions or overlapping tracks. Video is re-encoded,
+  and audio preparation/output buffering use memory. **Edit joined video** opens
+  the result in the main editor for narration, captions, and other edits.
+  **Convert separately** returns the ordered files to batch mode (without trims).
 - **Screen capture**: record a screen, window, or tab to MP4 (with tab/system
   audio and mic, and an optional **webcam picture-in-picture** in any corner;
   pick the mic and webcam with a live level meter and preview first),
@@ -115,6 +125,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/voiceEnhance.ts` | Streaming voice-mastering chain (EQ, compressor, gate, loudness) used by the audio and video workspaces. |
 | `src/neuralDenoise.ts` | AI noise reduction: Resemble denoiser (ONNX) with a JS STFT/ISTFT, run as a pre-pass. |
 | `src/imageBatchWorkflow.ts`, `src/videoBatchWorkflow.ts`, `src/batchShared.ts` | Batch modes on a shared queue / thumbnail / ZIP engine (`src/zip.ts`). |
+| `src/videoSequence.ts`, `src/videoSequenceWorkflow.ts` | Clip inspection, trimmed/letterboxed video joining, synchronized clip audio, and the lightweight sequence workspace. |
 | `src/screenCapture.ts` | Screen recording (Mediabunny MediaStream sources → MP4) and screenshots. |
 | `src/cameraCapture.ts` | Camera-only recording: one camera + mic stream for the preview and the recording, CSS-cropped preview, Mediabunny crop transform for portrait / square. |
 | `src/gifPanel.ts`, `src/gifExport.ts`, `src/gifEncode.ts` | Video → GIF: panel UI + presets + URL params; frame pulling (trim / crop / speed) and box downsampling; palette, frame differencing and GIF writing ([gifenc](https://github.com/mattdesl/gifenc), lazy-loaded). |
@@ -161,6 +172,11 @@ Open `/tests/captionSources.html` to check caption source routing, trim/offset a
 section/speed timing, subtitle files, burn-in, editing, and stale-result cancellation.
 It uses deterministic transcripts instead of downloading Whisper models, plus real
 PCM resampling and frame drawing.
+Open `/tests/videoSequence.html` for generated-video joining tests: clip order,
+trims, exact cut duration, letterboxing, normalized PCM/silent audio, cancellation,
+and sequence controls/lifecycle. VP8 encoding/decoding is required; MP4/H.264 is
+also tested when encoding is available. Compressed AAC/Opus export depends on
+browser support/policy; the audio regressions use lossless PCM instead.
 
 ## Build
 

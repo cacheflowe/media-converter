@@ -20,6 +20,7 @@ import { createImageWorkflow } from "./imageWorkflow";
 import { createAudioWorkflow } from "./audioWorkflow";
 import { createImageBatchWorkflow } from "./imageBatchWorkflow";
 import { createVideoBatchWorkflow } from "./videoBatchWorkflow";
+import { createVideoSequenceWorkflow } from "./videoSequenceWorkflow";
 import { createTrimController } from "./trimController";
 import { createCropEditor } from "./cropEditor";
 import { createCropProcess, type CropFrameRect } from "./cropProcess";
@@ -261,6 +262,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   const audioWorkspace = root.getElementById("audio-workspace") as HTMLElement;
   const batchWorkspace = root.getElementById("batch-workspace") as HTMLElement;
   const videoBatchWorkspace = root.getElementById("video-batch-workspace") as HTMLElement;
+  const videoSequenceWorkspace = root.getElementById("video-sequence-workspace") as HTMLElement;
   const previewVideo = root.getElementById("preview-video") as HTMLVideoElement;
   const trimMobileCanvas = root.getElementById("trim-mobile-canvas") as HTMLCanvasElement;
 
@@ -415,11 +417,12 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   let addedAudioPanel: ReturnType<typeof createVideoAudioPanel> | null = null;
   let audioMixAbort: AbortController | null = null;
 
-  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch";
+  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "sequence";
   let imageWorkflow: ReturnType<typeof createImageWorkflow> | null = null;
   let audioWorkflow: ReturnType<typeof createAudioWorkflow> | null = null;
   let imageBatchWorkflow: ReturnType<typeof createImageBatchWorkflow> | null = null;
   let videoBatchWorkflow: ReturnType<typeof createVideoBatchWorkflow> | null = null;
+  let videoSequenceWorkflow: ReturnType<typeof createVideoSequenceWorkflow> | null = null;
 
   // --- Frame Interpolation / Blending State ---
   interface InterpolationState {
@@ -502,6 +505,25 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   imageBatchWorkflow = createImageBatchWorkflow({ root });
   videoBatchWorkflow = createVideoBatchWorkflow({ root });
+  videoSequenceWorkflow = createVideoSequenceWorkflow({
+    root,
+    onBatch: (files) => {
+      if (!files.length) { goHome(); return; }
+      setWorkspaceMode("vbatch");
+      videoBatchWorkflow?.start(files);
+    },
+    onEdit: (file) => withLoadingIndicator([file], () => handleFileLoad(file)),
+  });
+  root.getElementById("vbatch-join")!.addEventListener("click", () => {
+    if (videoBatchWorkflow?.isProcessing()) {
+      alert("Finish processing the batch before joining its clips.");
+      return;
+    }
+    const files = videoBatchWorkflow?.getFiles() ?? [];
+    setWorkspaceMode("sequence");
+    revealLoadedSection();
+    void videoSequenceWorkflow?.start(files);
+  });
 
   // Screen recordings (video) and screenshots (PNG) load like a dropped file
   // (bypasses the isLoading guard so a finished capture is never dropped)
@@ -588,8 +610,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     }
   });
 
-  // Route one or many files. Multiple images → batch mode; otherwise load the
-  // first file into its single-file workspace.
+  // Multiple images/videos keep their batch entry point; videos can then be joined.
   function handleFiles(files: File[]) {
     if (isLoading || files.length === 0) return;
     return withLoadingIndicator(files, () => routeFiles(files));
@@ -648,6 +669,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   function setWorkspaceMode(kind: MediaKind) {
     if (kind !== "video") {
+      previewVideo.pause();
+      outputVideo.pause();
       audioMixAbort?.abort();
       addedAudioPanel?.reset();
     }
@@ -656,6 +679,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     audioWorkspace.style.display = kind === "audio" ? "grid" : "none";
     batchWorkspace.style.display = kind === "batch" ? "block" : "none";
     videoBatchWorkspace.style.display = kind === "vbatch" ? "block" : "none";
+    videoSequenceWorkspace.style.display = kind === "sequence" ? "block" : "none";
     progressSection.style.display = "none";
     resultSection.style.display = "none";
     outputPlaceholder.style.display = "";
@@ -664,6 +688,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     audioWorkflow?.setActive(kind === "audio");
     if (kind !== "batch") imageBatchWorkflow?.dispose();
     if (kind !== "vbatch") videoBatchWorkflow?.dispose();
+    if (kind !== "sequence") videoSequenceWorkflow?.dispose();
   }
 
   async function handleFileLoad(file: File) {
@@ -2117,6 +2142,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     audioWorkflow?.dispose();
     imageBatchWorkflow?.dispose();
     videoBatchWorkflow?.dispose();
+    videoSequenceWorkflow?.dispose();
     if (currentSourceInput) {
       currentSourceInput.dispose();
       currentSourceInput = null;

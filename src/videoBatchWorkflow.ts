@@ -171,5 +171,8 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
     },
   });
 
-  return { start: engine.start, dispose: engine.dispose, setActive: engine.setActive };
+  return {
+    start: engine.start, dispose: engine.dispose, setActive: engine.setActive,
+    getFiles: engine.getFiles, isProcessing: engine.isProcessing,
+  };
 }
