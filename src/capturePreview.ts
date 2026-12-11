@@ -47,6 +47,19 @@ export const VOICE_AUDIO = {
   voiceIsolation: true,
 } as MediaTrackConstraints;
 
+/**
+ * Fully lets go of a Mediabunny MediaStreamAudioTrackSource after the output is
+ * finalized. Where MediaStreamTrackProcessor is missing (Safari, iOS) it
+ * records through its own AudioContext, which it only suspends when done; on
+ * iOS a live context that was capturing keeps the "microphone in use"
+ * indicator on even after the track is stopped. Closing it releases the mic.
+ * (Reaches into a private field; harmless if it's absent.)
+ */
+export function closeAudioSource(source: unknown) {
+  const context = (source as { _audioContext?: AudioContext | null } | null)?._audioContext;
+  if (context && context.state !== "closed") void context.close().catch(() => {});
+}
+
 /** `ideal` rather than `exact`, so an unplugged remembered device falls back to the default. */
 export const deviceConstraint = (deviceId: string | undefined): ConstrainDOMString | undefined =>
   deviceId ? { ideal: deviceId } : undefined;

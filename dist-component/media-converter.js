@@ -1,5 +1,5 @@
 import { i as e, r as t, t as n } from "./rolldown-runtime-CwxnZyOB.js";
-import { $ as r, $t as i, A as a, An as o, At as s, B as c, Bn as l, Bt as u, C as d, Cn as f, Ct as p, D as m, Dn as h, Dt as g, E as _, En as v, Et as y, F as b, Fn as x, Ft as S, G as C, Gt as w, H as T, Hn as E, Ht as D, I as O, In as k, It as A, J as j, Jt as M, K as N, Kt as P, L as ee, Ln as F, Lt as te, M as I, Mn as ne, Mt as L, N as R, Nn as z, Nt as B, O as V, On as re, Ot as ie, P as ae, Pn as oe, Pt as se, Q as ce, Qt as le, R as ue, Rn as H, Rt as U, S as de, Sn as fe, St as W, T as pe, Tn as G, Tt as me, U as K, Ut as q, V as he, Vn as ge, Vt as _e, W as ve, Wt as J, X as ye, Xt as be, Y as xe, Yt as Se, Z as Ce, Zt as we, _ as Te, _n as Ee, _t as De, a as Oe, an as ke, at as Ae, b as je, bn as Me, bt as Ne, c as Pe, cn as Fe, ct as Ie, d as Le, dn as Y, dt as Re, en as ze, et as Be, f as Ve, fn as He, ft as Ue, g as We, gn as Ge, gt as Ke, h as qe, hn as Je, ht as Ye, i as Xe, in as Ze, it as Qe, j as $e, jn as et, jt as tt, k as nt, kn as rt, kt as it, l as at, ln as ot, lt as st, m as ct, mn as lt, mt as ut, n as dt, nn as ft, nt as pt, o as mt, on as ht, ot as gt, p as _t, pn as vt, pt as yt, q as bt, qt as xt, r as St, rn as Ct, rt as wt, s as Tt, sn as Et, st as Dt, t as Ot, tn as kt, tt as At, u as jt, un as Mt, ut as Nt, v as Pt, vn as Ft, vt as It, w as Lt, wn as Rt, wt as zt, x as Bt, xn as Vt, xt as Ht, y as Ut, yn as Wt, yt as Gt, z as Kt, zn as qt, zt as Jt } from "./onnxRuntime-Ct9TWc6m.js";
+import { $ as r, $t as i, A as a, An as o, At as s, B as c, Bn as l, Bt as u, C as d, Cn as f, Ct as p, D as m, Dn as h, Dt as g, E as _, En as v, Et as y, F as b, Fn as x, Ft as S, G as C, Gt as w, H as T, Hn as E, Ht as D, I as O, In as k, It as A, J as j, Jt as M, K as N, Kt as P, L as ee, Ln as F, Lt as I, M as te, Mn as ne, Mt as L, N as R, Nn as z, Nt as B, O as V, On as re, Ot as ie, P as ae, Pn as oe, Pt as se, Q as ce, Qt as le, R as ue, Rn as H, Rt as U, S as de, Sn as fe, St as W, T as pe, Tn as G, Tt as me, U as K, Ut as q, V as he, Vn as ge, Vt as _e, W as ve, Wt as J, X as ye, Xt as be, Y as xe, Yt as Se, Z as Ce, Zt as we, _ as Te, _n as Ee, _t as De, a as Oe, an as ke, at as Ae, b as je, bn as Me, bt as Ne, c as Pe, cn as Fe, ct as Ie, d as Le, dn as Y, dt as Re, en as ze, et as Be, f as Ve, fn as He, ft as Ue, g as We, gn as Ge, gt as Ke, h as qe, hn as Je, ht as Ye, i as Xe, in as Ze, it as Qe, j as $e, jn as et, jt as tt, k as nt, kn as rt, kt as it, l as at, ln as ot, lt as st, m as ct, mn as lt, mt as ut, n as dt, nn as ft, nt as pt, o as mt, on as ht, ot as gt, p as _t, pn as vt, pt as yt, q as bt, qt as xt, r as St, rn as Ct, rt as wt, s as Tt, sn as Et, st as Dt, t as Ot, tn as kt, tt as At, u as jt, un as Mt, ut as Nt, v as Pt, vn as Ft, vt as It, w as Lt, wn as Rt, wt as zt, x as Bt, xn as Vt, xt as Ht, y as Ut, yn as Wt, yt as Gt, z as Kt, zn as qt, zt as Jt } from "./onnxRuntime-Ct9TWc6m.js";
 // src/style.css?inline
 var Yt = ":host,:root{--pico-font-family-emoji:\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\";--pico-font-family-sans-serif:system-ui,\"Segoe UI\",Roboto,Oxygen,Ubuntu,Cantarell,Helvetica,Arial,\"Helvetica Neue\",sans-serif,var(--pico-font-family-emoji);--pico-font-family-monospace:ui-monospace,SFMono-Regular,\"SF Mono\",Menlo,Consolas,\"Liberation Mono\",monospace,var(--pico-font-family-emoji);--pico-font-family:var(--pico-font-family-sans-serif);--pico-line-height:1.5;--pico-font-weight:400;--pico-font-size:100%;--pico-text-underline-offset:.1rem;--pico-border-radius:.25rem;--pico-border-width:.0625rem;--pico-outline-width:.125rem;--pico-transition:.2s ease-in-out;--pico-spacing:1rem;--pico-typography-spacing-vertical:1rem;--pico-block-spacing-vertical:var(--pico-spacing);--pico-block-spacing-horizontal:var(--pico-spacing);--pico-grid-column-gap:var(--pico-spacing);--pico-grid-row-gap:var(--pico-spacing);--pico-form-element-spacing-vertical:.75rem;--pico-form-element-spacing-horizontal:1rem;--pico-group-box-shadow:0 0 0 #0000;--pico-group-box-shadow-focus-with-button:0 0 0 var(--pico-outline-width) var(--pico-primary-focus);--pico-group-box-shadow-focus-with-input:0 0 0 .0625rem var(--pico-form-element-border-color);--pico-modal-overlay-backdrop-filter:blur(.375rem);--pico-nav-element-spacing-vertical:1rem;--pico-nav-element-spacing-horizontal:.5rem;--pico-nav-link-spacing-vertical:.5rem;--pico-nav-link-spacing-horizontal:.5rem;--pico-nav-breadcrumb-divider:\">\";--pico-icon-checkbox:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-minus:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-chevron:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-date:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Cline x1='16' y1='2' x2='16' y2='6'%3E%3C/line%3E%3Cline x1='8' y1='2' x2='8' y2='6'%3E%3C/line%3E%3Cline x1='3' y1='10' x2='21' y2='10'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-time:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpolyline points='12 6 12 12 16 14'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-search:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-close:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-loading:url(\"data:image/svg+xml,%3Csvg fill='none' height='24' width='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' %3E%3Cstyle%3E g %7B animation: rotate 2s linear infinite; transform-origin: center center; %7D circle %7B stroke-dasharray: 75,100; stroke-dashoffset: -5; animation: dash 1.5s ease-in-out infinite; stroke-linecap: round; %7D @keyframes rotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(360deg); %7D %7D @keyframes dash %7B 0%25 %7B stroke-dasharray: 1,100; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -17.5; %7D 100%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -62; %7D %7D %3C/style%3E%3Cg%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='rgb(136, 145, 164)' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E\")}@media (width>=576px){:host,:root{--pico-font-size:106.25%}}@media (width>=768px){:host,:root{--pico-font-size:112.5%}}@media (width>=1024px){:host,:root{--pico-font-size:118.75%}}@media (width>=1280px){:host,:root{--pico-font-size:125%}}@media (width>=1536px){:host,:root{--pico-font-size:131.25%}}a,a.contrast,a.secondary{--pico-text-decoration:underline}small{--pico-font-size:.875em}h1,h2,h3,h4,h5,h6{--pico-font-weight:700}h1{--pico-font-size:2rem;--pico-line-height:1.125;--pico-typography-spacing-top:3rem}h2{--pico-font-size:1.75rem;--pico-line-height:1.15;--pico-typography-spacing-top:2.625rem}h3{--pico-font-size:1.5rem;--pico-line-height:1.175;--pico-typography-spacing-top:2.25rem}h4{--pico-font-size:1.25rem;--pico-line-height:1.2;--pico-typography-spacing-top:1.874rem}h5{--pico-font-size:1.125rem;--pico-line-height:1.225;--pico-typography-spacing-top:1.6875rem}h6{--pico-font-size:1rem;--pico-line-height:1.25;--pico-typography-spacing-top:1.5rem}tfoot td,tfoot th,thead td,thead th{--pico-font-weight:600;--pico-border-width:.1875rem}code,kbd,pre,samp{--pico-font-family:var(--pico-font-family-monospace)}kbd{--pico-font-weight:bolder}:where(select,textarea),input:not([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-outline-width:.0625rem}[type=search]{--pico-border-radius:5rem}[type=checkbox],[type=radio]{--pico-border-width:.125rem}[type=checkbox][role=switch]{--pico-border-width:.1875rem}details.dropdown summary:not([role=button]){--pico-outline-width:.0625rem}nav details.dropdown summary:focus-visible{--pico-outline-width:.125rem}[role=search]{--pico-border-radius:5rem}:is([role=group]:has(button.secondary:focus,[type=submit].secondary:focus,[type=button].secondary:focus,[role=button].secondary:focus),[role=search]:has(button.secondary:focus,[type=submit].secondary:focus,[type=button].secondary:focus,[role=button].secondary:focus)){--pico-group-box-shadow-focus-with-button:0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}:is([role=group]:has(button.contrast:focus,[type=submit].contrast:focus,[type=button].contrast:focus,[role=button].contrast:focus),[role=search]:has(button.contrast:focus,[type=submit].contrast:focus,[type=button].contrast:focus,[role=button].contrast:focus)){--pico-group-box-shadow-focus-with-button:0 0 0 var(--pico-outline-width) var(--pico-contrast-focus)}[role=group] [role=button],[role=group] [type=button],[role=group] [type=submit],[role=group] button,[role=search] [role=button],[role=search] [type=button],[role=search] [type=submit],[role=search] button{--pico-form-element-spacing-horizontal:2rem}details summary[role=button]:not(.outline):after,[aria-busy=true]:not(input,select,textarea):is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before{filter:brightness(0)invert()}:host(:not([data-theme=dark])),:root:not([data-theme=dark]),[data-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;--pico-background-color:#fff;--pico-color:#373c44;--pico-text-selection-color:#029ae840;--pico-muted-color:#646b79;--pico-muted-border-color:#e7eaf0;--pico-primary:#0172ad;--pico-primary-background:#0172ad;--pico-primary-border:var(--pico-primary-background);--pico-primary-underline:#0172ad80;--pico-primary-hover:#015887;--pico-primary-hover-background:#02659a;--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:#029ae880;--pico-primary-inverse:#fff;--pico-secondary:#5d6b89;--pico-secondary-background:#525f7a;--pico-secondary-border:var(--pico-secondary-background);--pico-secondary-underline:#5d6b8980;--pico-secondary-hover:#48536b;--pico-secondary-hover-background:#48536b;--pico-secondary-hover-border:var(--pico-secondary-hover-background);--pico-secondary-hover-underline:var(--pico-secondary-hover);--pico-secondary-focus:#5d6b8940;--pico-secondary-inverse:#fff;--pico-contrast:#181c25;--pico-contrast-background:#181c25;--pico-contrast-border:var(--pico-contrast-background);--pico-contrast-underline:#181c2580;--pico-contrast-hover:#000;--pico-contrast-hover-background:#000;--pico-contrast-hover-border:var(--pico-contrast-hover-background);--pico-contrast-hover-underline:var(--pico-secondary-hover);--pico-contrast-focus:#5d6b8940;--pico-contrast-inverse:#fff;--pico-box-shadow:.0145rem .029rem .174rem #8191b504,.0335rem .067rem .402rem #8191b506,.0625rem .125rem .75rem #8191b508,.1125rem .225rem 1.35rem #8191b509,.2085rem .417rem 2.502rem #8191b50b,.5rem 1rem 6rem #8191b50f,0 0 0 .0625rem #8191b504;--pico-h1-color:#2d3138;--pico-h2-color:#373c44;--pico-h3-color:#424751;--pico-h4-color:#4d535e;--pico-h5-color:#5c6370;--pico-h6-color:#646b79;--pico-mark-background-color:#fde7c0;--pico-mark-color:#0f1114;--pico-ins-color:#1d6a54;--pico-del-color:#883935;--pico-blockquote-border-color:var(--pico-muted-border-color);--pico-blockquote-footer-color:var(--pico-muted-color);--pico-button-box-shadow:0 0 0 #0000;--pico-button-hover-box-shadow:0 0 0 #0000;--pico-table-border-color:var(--pico-muted-border-color);--pico-table-row-stripped-background-color:#6f78870a;--pico-code-background-color:#f3f5f7;--pico-code-color:#646b79;--pico-code-kbd-background-color:var(--pico-color);--pico-code-kbd-color:var(--pico-background-color);--pico-form-element-background-color:#fbfcfc;--pico-form-element-selected-background-color:#dfe3eb;--pico-form-element-border-color:#cfd5e2;--pico-form-element-color:#23262c;--pico-form-element-placeholder-color:var(--pico-muted-color);--pico-form-element-active-background-color:#fff;--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-border);--pico-form-element-disabled-opacity:.5;--pico-form-element-invalid-border-color:#b86a6b;--pico-form-element-invalid-active-border-color:#c84f48;--pico-form-element-invalid-focus-color:var(--pico-form-element-invalid-active-border-color);--pico-form-element-valid-border-color:#4c9b8a;--pico-form-element-valid-active-border-color:#279977;--pico-form-element-valid-focus-color:var(--pico-form-element-valid-active-border-color);--pico-switch-background-color:#bfc7d9;--pico-switch-checked-background-color:var(--pico-primary-background);--pico-switch-color:#fff;--pico-switch-thumb-box-shadow:0 0 0 #0000;--pico-range-border-color:#dfe3eb;--pico-range-active-border-color:#bfc7d9;--pico-range-thumb-border-color:var(--pico-background-color);--pico-range-thumb-color:var(--pico-secondary-background);--pico-range-thumb-active-color:var(--pico-primary-background);--pico-accordion-border-color:var(--pico-muted-border-color);--pico-accordion-active-summary-color:var(--pico-primary-hover);--pico-accordion-close-summary-color:var(--pico-color);--pico-accordion-open-summary-color:var(--pico-muted-color);--pico-card-background-color:var(--pico-background-color);--pico-card-border-color:var(--pico-muted-border-color);--pico-card-box-shadow:var(--pico-box-shadow);--pico-card-sectioning-background-color:#fbfcfc;--pico-dropdown-background-color:#fff;--pico-dropdown-border-color:#eff1f4;--pico-dropdown-box-shadow:var(--pico-box-shadow);--pico-dropdown-color:var(--pico-color);--pico-dropdown-hover-background-color:#eff1f4;--pico-loading-spinner-opacity:.5;--pico-modal-overlay-background-color:#e8eaedbf;--pico-progress-background-color:#dfe3eb;--pico-progress-color:var(--pico-primary-background);--pico-tooltip-background-color:var(--pico-contrast-background);--pico-tooltip-color:var(--pico-contrast-inverse);--pico-icon-valid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(76, 154.5, 137.5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-invalid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(200.25, 79.25, 72.25)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E\")}:host(:not([data-theme=dark])) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]),:root:not([data-theme=dark]) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]),[data-theme=light] input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-form-element-focus-color:var(--pico-primary-focus)}@media only screen and (prefers-color-scheme:dark){:host(:not([data-theme])),:root:not([data-theme]){--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--pico-background-color:#13171f;--pico-color:#c2c7d0;--pico-text-selection-color:#01aaff30;--pico-muted-color:#7b8495;--pico-muted-border-color:#202632;--pico-primary:#01aaff;--pico-primary-background:#0172ad;--pico-primary-border:var(--pico-primary-background);--pico-primary-underline:#01aaff80;--pico-primary-hover:#79c0ff;--pico-primary-hover-background:#017fc0;--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:#01aaff60;--pico-primary-inverse:#fff;--pico-secondary:#969eaf;--pico-secondary-background:#525f7a;--pico-secondary-border:var(--pico-secondary-background);--pico-secondary-underline:#969eaf80;--pico-secondary-hover:#b3b9c5;--pico-secondary-hover-background:#5d6b89;--pico-secondary-hover-border:var(--pico-secondary-hover-background);--pico-secondary-hover-underline:var(--pico-secondary-hover);--pico-secondary-focus:#909ebe40;--pico-secondary-inverse:#fff;--pico-contrast:#dfe3eb;--pico-contrast-background:#eff1f4;--pico-contrast-border:var(--pico-contrast-background);--pico-contrast-underline:#dfe3eb80;--pico-contrast-hover:#fff;--pico-contrast-hover-background:#fff;--pico-contrast-hover-border:var(--pico-contrast-hover-background);--pico-contrast-hover-underline:var(--pico-contrast-hover);--pico-contrast-focus:#cfd5e240;--pico-contrast-inverse:#000;--pico-box-shadow:.0145rem .029rem .174rem #07090c04,.0335rem .067rem .402rem #07090c06,.0625rem .125rem .75rem #07090c08,.1125rem .225rem 1.35rem #07090c09,.2085rem .417rem 2.502rem #07090c0b,.5rem 1rem 6rem #07090c0f,0 0 0 .0625rem #07090c04;--pico-h1-color:#f0f1f3;--pico-h2-color:#e0e3e7;--pico-h3-color:#c2c7d0;--pico-h4-color:#b3b9c5;--pico-h5-color:#a4acba;--pico-h6-color:#8891a4;--pico-mark-background-color:#014063;--pico-mark-color:#fff;--pico-ins-color:#62af9a;--pico-del-color:#ce7e7b;--pico-blockquote-border-color:var(--pico-muted-border-color);--pico-blockquote-footer-color:var(--pico-muted-color);--pico-button-box-shadow:0 0 0 #0000;--pico-button-hover-box-shadow:0 0 0 #0000;--pico-table-border-color:var(--pico-muted-border-color);--pico-table-row-stripped-background-color:#6f78870a;--pico-code-background-color:#1a1f28;--pico-code-color:#8891a4;--pico-code-kbd-background-color:var(--pico-color);--pico-code-kbd-color:var(--pico-background-color);--pico-form-element-background-color:#1c212c;--pico-form-element-selected-background-color:#2a3140;--pico-form-element-border-color:#2a3140;--pico-form-element-color:#e0e3e7;--pico-form-element-placeholder-color:#8891a4;--pico-form-element-active-background-color:#1a1f28;--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-border);--pico-form-element-disabled-opacity:.5;--pico-form-element-invalid-border-color:#964a50;--pico-form-element-invalid-active-border-color:#b7403b;--pico-form-element-invalid-focus-color:var(--pico-form-element-invalid-active-border-color);--pico-form-element-valid-border-color:#2a7b6f;--pico-form-element-valid-active-border-color:#16896a;--pico-form-element-valid-focus-color:var(--pico-form-element-valid-active-border-color);--pico-switch-background-color:#333c4e;--pico-switch-checked-background-color:var(--pico-primary-background);--pico-switch-color:#fff;--pico-switch-thumb-box-shadow:0 0 0 #0000;--pico-range-border-color:#202632;--pico-range-active-border-color:#2a3140;--pico-range-thumb-border-color:var(--pico-background-color);--pico-range-thumb-color:var(--pico-secondary-background);--pico-range-thumb-active-color:var(--pico-primary-background);--pico-accordion-border-color:var(--pico-muted-border-color);--pico-accordion-active-summary-color:var(--pico-primary-hover);--pico-accordion-close-summary-color:var(--pico-color);--pico-accordion-open-summary-color:var(--pico-muted-color);--pico-card-background-color:#181c25;--pico-card-border-color:var(--pico-card-background-color);--pico-card-box-shadow:var(--pico-box-shadow);--pico-card-sectioning-background-color:#1a1f28;--pico-dropdown-background-color:#181c25;--pico-dropdown-border-color:#202632;--pico-dropdown-box-shadow:var(--pico-box-shadow);--pico-dropdown-color:var(--pico-color);--pico-dropdown-hover-background-color:#202632;--pico-loading-spinner-opacity:.5;--pico-modal-overlay-background-color:#08090abf;--pico-progress-background-color:#202632;--pico-progress-color:var(--pico-primary-background);--pico-tooltip-background-color:var(--pico-contrast-background);--pico-tooltip-color:var(--pico-contrast-inverse);--pico-icon-valid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(42, 123, 111)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-invalid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(149.5, 74, 80)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E\")}:host(:not([data-theme])) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]),:root:not([data-theme]) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-form-element-focus-color:var(--pico-primary-focus)}:host(:not([data-theme])) details summary[role=button].contrast:not(.outline):after,:root:not([data-theme]) details summary[role=button].contrast:not(.outline):after,:host(:not([data-theme])) [aria-busy=true]:not(input,select,textarea).contrast:is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before,:root:not([data-theme]) [aria-busy=true]:not(input,select,textarea).contrast:is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before{filter:brightness(0)}}[data-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--pico-background-color:#13171f;--pico-color:#c2c7d0;--pico-text-selection-color:#01aaff30;--pico-muted-color:#7b8495;--pico-muted-border-color:#202632;--pico-primary:#01aaff;--pico-primary-background:#0172ad;--pico-primary-border:var(--pico-primary-background);--pico-primary-underline:#01aaff80;--pico-primary-hover:#79c0ff;--pico-primary-hover-background:#017fc0;--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:#01aaff60;--pico-primary-inverse:#fff;--pico-secondary:#969eaf;--pico-secondary-background:#525f7a;--pico-secondary-border:var(--pico-secondary-background);--pico-secondary-underline:#969eaf80;--pico-secondary-hover:#b3b9c5;--pico-secondary-hover-background:#5d6b89;--pico-secondary-hover-border:var(--pico-secondary-hover-background);--pico-secondary-hover-underline:var(--pico-secondary-hover);--pico-secondary-focus:#909ebe40;--pico-secondary-inverse:#fff;--pico-contrast:#dfe3eb;--pico-contrast-background:#eff1f4;--pico-contrast-border:var(--pico-contrast-background);--pico-contrast-underline:#dfe3eb80;--pico-contrast-hover:#fff;--pico-contrast-hover-background:#fff;--pico-contrast-hover-border:var(--pico-contrast-hover-background);--pico-contrast-hover-underline:var(--pico-contrast-hover);--pico-contrast-focus:#cfd5e240;--pico-contrast-inverse:#000;--pico-box-shadow:.0145rem .029rem .174rem #07090c04,.0335rem .067rem .402rem #07090c06,.0625rem .125rem .75rem #07090c08,.1125rem .225rem 1.35rem #07090c09,.2085rem .417rem 2.502rem #07090c0b,.5rem 1rem 6rem #07090c0f,0 0 0 .0625rem #07090c04;--pico-h1-color:#f0f1f3;--pico-h2-color:#e0e3e7;--pico-h3-color:#c2c7d0;--pico-h4-color:#b3b9c5;--pico-h5-color:#a4acba;--pico-h6-color:#8891a4;--pico-mark-background-color:#014063;--pico-mark-color:#fff;--pico-ins-color:#62af9a;--pico-del-color:#ce7e7b;--pico-blockquote-border-color:var(--pico-muted-border-color);--pico-blockquote-footer-color:var(--pico-muted-color);--pico-button-box-shadow:0 0 0 #0000;--pico-button-hover-box-shadow:0 0 0 #0000;--pico-table-border-color:var(--pico-muted-border-color);--pico-table-row-stripped-background-color:#6f78870a;--pico-code-background-color:#1a1f28;--pico-code-color:#8891a4;--pico-code-kbd-background-color:var(--pico-color);--pico-code-kbd-color:var(--pico-background-color);--pico-form-element-background-color:#1c212c;--pico-form-element-selected-background-color:#2a3140;--pico-form-element-border-color:#2a3140;--pico-form-element-color:#e0e3e7;--pico-form-element-placeholder-color:#8891a4;--pico-form-element-active-background-color:#1a1f28;--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-border);--pico-form-element-disabled-opacity:.5;--pico-form-element-invalid-border-color:#964a50;--pico-form-element-invalid-active-border-color:#b7403b;--pico-form-element-invalid-focus-color:var(--pico-form-element-invalid-active-border-color);--pico-form-element-valid-border-color:#2a7b6f;--pico-form-element-valid-active-border-color:#16896a;--pico-form-element-valid-focus-color:var(--pico-form-element-valid-active-border-color);--pico-switch-background-color:#333c4e;--pico-switch-checked-background-color:var(--pico-primary-background);--pico-switch-color:#fff;--pico-switch-thumb-box-shadow:0 0 0 #0000;--pico-range-border-color:#202632;--pico-range-active-border-color:#2a3140;--pico-range-thumb-border-color:var(--pico-background-color);--pico-range-thumb-color:var(--pico-secondary-background);--pico-range-thumb-active-color:var(--pico-primary-background);--pico-accordion-border-color:var(--pico-muted-border-color);--pico-accordion-active-summary-color:var(--pico-primary-hover);--pico-accordion-close-summary-color:var(--pico-color);--pico-accordion-open-summary-color:var(--pico-muted-color);--pico-card-background-color:#181c25;--pico-card-border-color:var(--pico-card-background-color);--pico-card-box-shadow:var(--pico-box-shadow);--pico-card-sectioning-background-color:#1a1f28;--pico-dropdown-background-color:#181c25;--pico-dropdown-border-color:#202632;--pico-dropdown-box-shadow:var(--pico-box-shadow);--pico-dropdown-color:var(--pico-color);--pico-dropdown-hover-background-color:#202632;--pico-loading-spinner-opacity:.5;--pico-modal-overlay-background-color:#08090abf;--pico-progress-background-color:#202632;--pico-progress-color:var(--pico-primary-background);--pico-tooltip-background-color:var(--pico-contrast-background);--pico-tooltip-color:var(--pico-contrast-inverse);--pico-icon-valid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(42, 123, 111)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-invalid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(149.5, 74, 80)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E\")}[data-theme=dark] input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-form-element-focus-color:var(--pico-primary-focus)}[data-theme=dark] details summary[role=button].contrast:not(.outline):after,[data-theme=dark] [aria-busy=true]:not(input,select,textarea).contrast:is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before{filter:brightness(0)}[type=checkbox],[type=radio],[type=range],progress{accent-color:var(--pico-primary)}*,:after,:before{box-sizing:border-box;background-repeat:no-repeat}:after,:before{-webkit-text-decoration:inherit;text-decoration:inherit;vertical-align:inherit}:where(:host),:where(:root){-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%;background-color:var(--pico-background-color);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:var(--pico-font-size);line-height:var(--pico-line-height);font-family:var(--pico-font-family);text-underline-offset:var(--pico-text-underline-offset);text-rendering:optimizelegibility;overflow-wrap:break-word;tab-size:4}body{width:100%;margin:0}main{display:block}body>footer,body>header,body>main{padding-block:var(--pico-block-spacing-vertical)}section{margin-bottom:var(--pico-block-spacing-vertical)}.container,.container-fluid{width:100%;padding-right:var(--pico-spacing);padding-left:var(--pico-spacing);margin-left:auto;margin-right:auto}@media (width>=576px){.container{max-width:510px;padding-left:0;padding-right:0}}@media (width>=768px){.container{max-width:700px}}@media (width>=1024px){.container{max-width:950px}}@media (width>=1280px){.container{max-width:1200px}}@media (width>=1536px){.container{max-width:1450px}}.grid{grid-column-gap:var(--pico-grid-column-gap);grid-row-gap:var(--pico-grid-row-gap);grid-template-columns:1fr;display:grid}@media (width>=768px){.grid{grid-template-columns:repeat(auto-fit,minmax(0%,1fr))}}.grid>*{min-width:0}.overflow-auto{overflow:auto}b,strong{font-weight:bolder}sub,sup{vertical-align:baseline;font-size:.75em;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}address,blockquote,dl,ol,p,pre,table,ul{margin-top:0;margin-bottom:var(--pico-typography-spacing-vertical);color:var(--pico-color);font-style:normal;font-weight:var(--pico-font-weight)}h1,h2,h3,h4,h5,h6{margin-top:0;margin-bottom:var(--pico-typography-spacing-vertical);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:var(--pico-font-size);line-height:var(--pico-line-height);font-family:var(--pico-font-family)}h1{--pico-color:var(--pico-h1-color)}h2{--pico-color:var(--pico-h2-color)}h3{--pico-color:var(--pico-h3-color)}h4{--pico-color:var(--pico-h4-color)}h5{--pico-color:var(--pico-h5-color)}h6{--pico-color:var(--pico-h6-color)}:where(article,address,blockquote,dl,figure,form,ol,p,pre,table,ul)~:is(h1,h2,h3,h4,h5,h6){margin-top:var(--pico-typography-spacing-top)}p,hgroup{margin-bottom:var(--pico-typography-spacing-vertical)}hgroup>*{margin-top:0;margin-bottom:0}hgroup>:not(:first-child):last-child{--pico-color:var(--pico-muted-color);--pico-font-weight:unset;font-size:1rem}:where(ol,ul) li{margin-bottom:calc(var(--pico-typography-spacing-vertical) * .25)}:where(dl,ol,ul) :where(dl,ol,ul){margin:0;margin-top:calc(var(--pico-typography-spacing-vertical) * .25)}ul li{list-style:square}mark{background-color:var(--pico-mark-background-color);color:var(--pico-mark-color);vertical-align:baseline;padding:.125rem .25rem}blockquote{margin:var(--pico-typography-spacing-vertical) 0;padding:var(--pico-spacing);border-right:none;border-left:.25rem solid var(--pico-blockquote-border-color);border-inline-start:.25rem solid var(--pico-blockquote-border-color);border-inline-end:none;display:block}blockquote footer{margin-top:calc(var(--pico-typography-spacing-vertical) * .5);color:var(--pico-blockquote-footer-color)}abbr[title]{cursor:help;border-bottom:1px dotted;text-decoration:none}ins{color:var(--pico-ins-color);text-decoration:none}del{color:var(--pico-del-color)}::selection{background-color:var(--pico-text-selection-color)}:where(a:not([role=button])),[role=link]{--pico-color:var(--pico-primary);--pico-background-color:transparent;--pico-underline:var(--pico-primary-underline);background-color:var(--pico-background-color);color:var(--pico-color);-webkit-text-decoration:var(--pico-text-decoration);-webkit-text-decoration:var(--pico-text-decoration);text-decoration:var(--pico-text-decoration);-webkit-text-decoration-color:var(--pico-underline);text-decoration-color:var(--pico-underline);text-underline-offset:.125em;transition:background-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition),-webkit-text-decoration var(--pico-transition);transition:background-color var(--pico-transition),color var(--pico-transition),text-decoration var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),color var(--pico-transition),text-decoration var(--pico-transition),box-shadow var(--pico-transition),-webkit-text-decoration var(--pico-transition);outline:0}:where(a:not([role=button])):is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[role=link]:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-primary-hover);--pico-underline:var(--pico-primary-hover-underline);--pico-text-decoration:underline}:where(a:not([role=button])):focus-visible,[role=link]:focus-visible{box-shadow:0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}:where(a:not([role=button])).secondary,[role=link].secondary{--pico-color:var(--pico-secondary);--pico-underline:var(--pico-secondary-underline)}:where(a:not([role=button])).secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[role=link].secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-secondary-hover);--pico-underline:var(--pico-secondary-hover-underline)}:where(a:not([role=button])).contrast,[role=link].contrast{--pico-color:var(--pico-contrast);--pico-underline:var(--pico-contrast-underline)}:where(a:not([role=button])).contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[role=link].contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-contrast-hover);--pico-underline:var(--pico-contrast-hover-underline)}a[role=button]{display:inline-block}button{text-transform:none;margin:0;font-family:inherit;overflow:visible}[type=button],[type=reset],[type=submit],button{-webkit-appearance:button}[role=button],[type=button],[type=reset],[type=submit],button{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);--pico-color:var(--pico-primary-inverse);--pico-box-shadow:var(--pico-button-box-shadow,0 0 0 #0000);padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);border:var(--pico-border-width) solid var(--pico-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-background-color);box-shadow:var(--pico-box-shadow);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:1rem;line-height:var(--pico-line-height);text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition);outline:0;text-decoration:none}[type=file]::file-selector-button{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);--pico-color:var(--pico-primary-inverse);--pico-box-shadow:var(--pico-button-box-shadow,0 0 0 #0000);padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);border:var(--pico-border-width) solid var(--pico-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-background-color);box-shadow:var(--pico-box-shadow);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:1rem;line-height:var(--pico-line-height);text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition);outline:0;text-decoration:none}[role=button]:is(:hover,:active,:focus),[role=button][aria-current]:not([aria-current=false]),[type=button]:is(:hover,:active,:focus),[type=button][aria-current]:not([aria-current=false]),[type=reset]:is(:hover,:active,:focus),[type=reset][aria-current]:not([aria-current=false]),[type=submit]:is(:hover,:active,:focus),[type=submit][aria-current]:not([aria-current=false]),button:is(:hover,:active,:focus),button[aria-current]:not([aria-current=false]){--pico-background-color:var(--pico-primary-hover-background);--pico-border-color:var(--pico-primary-hover-border);--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000);--pico-color:var(--pico-primary-inverse)}[type=file]::file-selector-button:is(:hover,:active,:focus){--pico-background-color:var(--pico-primary-hover-background);--pico-border-color:var(--pico-primary-hover-border);--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000);--pico-color:var(--pico-primary-inverse)}[type=file]::file-selector-button:is(){--pico-background-color:var(--pico-primary-hover-background);--pico-border-color:var(--pico-primary-hover-border);--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000);--pico-color:var(--pico-primary-inverse)}[role=button]:focus,[role=button][aria-current]:not([aria-current=false]):focus,[type=button]:focus,[type=button][aria-current]:not([aria-current=false]):focus,[type=reset]:focus,[type=reset][aria-current]:not([aria-current=false]):focus,[type=submit]:focus,[type=submit][aria-current]:not([aria-current=false]):focus,button:focus,button[aria-current]:not([aria-current=false]):focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}[type=file]::file-selector-button:focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}[type=file]::file-selector-button:is():focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}[type=button],[type=reset],[type=submit]{margin-bottom:var(--pico-spacing)}:is(button,[type=submit],[type=button],[role=button]).secondary,[type=reset]{--pico-background-color:var(--pico-secondary-background);--pico-border-color:var(--pico-secondary-border);--pico-color:var(--pico-secondary-inverse);cursor:pointer}[type=file]::file-selector-button{--pico-background-color:var(--pico-secondary-background);--pico-border-color:var(--pico-secondary-border);--pico-color:var(--pico-secondary-inverse);cursor:pointer}:is(button,[type=submit],[type=button],[role=button]).secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[type=reset]:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-background-color:var(--pico-secondary-hover-background);--pico-border-color:var(--pico-secondary-hover-border);--pico-color:var(--pico-secondary-inverse)}[type=file]::file-selector-button:is(:hover,:active,:focus){--pico-background-color:var(--pico-secondary-hover-background);--pico-border-color:var(--pico-secondary-hover-border);--pico-color:var(--pico-secondary-inverse)}:is(button,[type=submit],[type=button],[role=button]).secondary:focus,:is(button,[type=submit],[type=button],[role=button]).secondary[aria-current]:not([aria-current=false]):focus,[type=reset]:focus,[type=reset][aria-current]:not([aria-current=false]):focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}[type=file]::file-selector-button:focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}[type=file]::file-selector-button:is():focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}:is(button,[type=submit],[type=button],[role=button]).contrast{--pico-background-color:var(--pico-contrast-background);--pico-border-color:var(--pico-contrast-border);--pico-color:var(--pico-contrast-inverse)}:is(button,[type=submit],[type=button],[role=button]).contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-background-color:var(--pico-contrast-hover-background);--pico-border-color:var(--pico-contrast-hover-border);--pico-color:var(--pico-contrast-inverse)}:is(button,[type=submit],[type=button],[role=button]).contrast:focus,:is(button,[type=submit],[type=button],[role=button]).contrast[aria-current]:not([aria-current=false]):focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-contrast-focus)}:is(button,[type=submit],[type=button],[role=button]).outline,[type=reset].outline{--pico-background-color:transparent;--pico-color:var(--pico-primary);--pico-border-color:var(--pico-primary)}:is(button,[type=submit],[type=button],[role=button]).outline:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[type=reset].outline:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-background-color:transparent;--pico-color:var(--pico-primary-hover);--pico-border-color:var(--pico-primary-hover)}:is(button,[type=submit],[type=button],[role=button]).outline.secondary,[type=reset].outline{--pico-color:var(--pico-secondary);--pico-border-color:var(--pico-secondary)}:is(button,[type=submit],[type=button],[role=button]).outline.secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[type=reset].outline:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-secondary-hover);--pico-border-color:var(--pico-secondary-hover)}:is(button,[type=submit],[type=button],[role=button]).outline.contrast{--pico-color:var(--pico-contrast);--pico-border-color:var(--pico-contrast)}:is(button,[type=submit],[type=button],[role=button]).outline.contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-contrast-hover);--pico-border-color:var(--pico-contrast-hover)}:where(button,[type=submit],[type=reset],[type=button],[role=button])[disabled],:where(fieldset[disabled]) :is(button,[type=submit],[type=button],[type=reset],[role=button]){opacity:.5;pointer-events:none}:where(table){border-collapse:collapse;border-spacing:0;text-indent:0;width:100%}td,th{padding:calc(var(--pico-spacing)/ 2) var(--pico-spacing);border-bottom:var(--pico-border-width) solid var(--pico-table-border-color);background-color:var(--pico-background-color);color:var(--pico-color);font-weight:var(--pico-font-weight);text-align:left;text-align:start}tfoot td,tfoot th{border-top:var(--pico-border-width) solid var(--pico-table-border-color);border-bottom:0}table.striped tbody tr:nth-child(odd) td,table.striped tbody tr:nth-child(odd) th{background-color:var(--pico-table-row-stripped-background-color)}:where(audio,canvas,iframe,img,svg,video){vertical-align:middle}audio,video{display:inline-block}audio:not([controls]){height:0;display:none}:where(iframe){border-style:none}img{border-style:none;max-width:100%;height:auto}:where(svg:not([fill])){fill:currentColor}svg:not(:host),svg:not(:root){overflow:hidden}code,kbd,pre,samp{font-size:.875em;font-family:var(--pico-font-family)}pre code,pre samp{font-size:inherit;font-family:inherit}pre{-ms-overflow-style:scrollbar;overflow:auto}code,kbd,pre,samp{border-radius:var(--pico-border-radius);background:var(--pico-code-background-color);color:var(--pico-code-color);font-weight:var(--pico-font-weight);line-height:initial}code,kbd,samp{padding:.375rem;display:inline-block}pre{margin-bottom:var(--pico-spacing);display:block;overflow-x:auto}pre>code,pre>samp{padding:var(--pico-spacing);line-height:var(--pico-line-height);background:0 0;display:block}kbd{background-color:var(--pico-code-kbd-background-color);color:var(--pico-code-kbd-color);vertical-align:baseline}figure{margin:0;padding:0;display:block}figure figcaption{padding:calc(var(--pico-spacing) * .5) 0;color:var(--pico-muted-color)}hr{height:0;margin:var(--pico-typography-spacing-vertical) 0;border:0;border-top:1px solid var(--pico-muted-border-color);color:inherit}[hidden],template{display:none!important}canvas{display:inline-block}input,optgroup,select,textarea{font-size:1rem;line-height:var(--pico-line-height);letter-spacing:inherit;margin:0;font-family:inherit}input{overflow:visible}select{text-transform:none}legend{max-width:100%;color:inherit;white-space:normal;padding:0}textarea{overflow:auto}[type=checkbox],[type=radio]{padding:0}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}::-moz-focus-inner{border-style:none;padding:0}:-moz-focusring{outline:0}:-moz-ui-invalid{box-shadow:none}::-ms-expand{display:none}[type=file],[type=range]{border-width:0;padding:0}input:not([type=checkbox],[type=radio],[type=range]){height:calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2)}fieldset{width:100%;margin:0;margin-bottom:var(--pico-spacing);border:0;padding:0}fieldset legend,label{margin-bottom:calc(var(--pico-spacing) * .375);color:var(--pico-color);font-weight:var(--pico-form-label-font-weight,var(--pico-font-weight));display:block}fieldset legend{margin-bottom:calc(var(--pico-spacing) * .5)}button[type=submit],input:not([type=checkbox],[type=radio]),select,textarea{width:100%}input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea{appearance:none;padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal)}input,select,textarea{--pico-background-color:var(--pico-form-element-background-color);--pico-border-color:var(--pico-form-element-border-color);--pico-color:var(--pico-form-element-color);--pico-box-shadow:none;border:var(--pico-border-width) solid var(--pico-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-background-color);box-shadow:var(--pico-box-shadow);color:var(--pico-color);font-weight:var(--pico-font-weight);transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition);outline:0}:where(select,textarea):not([readonly]):is(:active,:focus),input:not([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[readonly]):is(:active,:focus){--pico-background-color:var(--pico-form-element-active-background-color)}:where(select,textarea):not([readonly]):is(:active,:focus),input:not([type=submit],[type=button],[type=reset],[role=switch],[readonly]):is(:active,:focus){--pico-border-color:var(--pico-form-element-active-border-color)}:where(select,textarea):not([readonly]):focus,input:not([type=submit],[type=button],[type=reset],[type=range],[type=file],[readonly]):focus{--pico-box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-focus-color)}:where(fieldset[disabled]) :is(input:not([type=submit],[type=button],[type=reset]),select,textarea),input:not([type=submit],[type=button],[type=reset])[disabled],label[aria-disabled=true],select[disabled],textarea[disabled]{opacity:var(--pico-form-element-disabled-opacity);pointer-events:none}label[aria-disabled=true] input[disabled]{opacity:1}:where(input,select,textarea):not([type=checkbox],[type=radio],[type=date],[type=datetime-local],[type=month],[type=time],[type=week],[type=range])[aria-invalid]{padding-left:var(--pico-form-element-spacing-horizontal);background-position:right .75rem center;background-repeat:no-repeat;background-size:1rem;padding-right:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem)!important;padding-inline-start:var(--pico-form-element-spacing-horizontal)!important;padding-inline-end:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem)!important}:where(input,select,textarea):not([type=checkbox],[type=radio],[type=date],[type=datetime-local],[type=month],[type=time],[type=week],[type=range])[aria-invalid=false]:not(select){background-image:var(--pico-icon-valid)}:where(input,select,textarea):not([type=checkbox],[type=radio],[type=date],[type=datetime-local],[type=month],[type=time],[type=week],[type=range])[aria-invalid=true]:not(select){background-image:var(--pico-icon-invalid)}:where(input,select,textarea)[aria-invalid=false]{--pico-border-color:var(--pico-form-element-valid-border-color)}:where(input,select,textarea)[aria-invalid=false]:is(:active,:focus){--pico-border-color:var(--pico-form-element-valid-active-border-color)!important}:where(input,select,textarea)[aria-invalid=false]:is(:active,:focus):not([type=checkbox],[type=radio]){--pico-box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-valid-focus-color)!important}:where(input,select,textarea)[aria-invalid=true]{--pico-border-color:var(--pico-form-element-invalid-border-color)}:where(input,select,textarea)[aria-invalid=true]:is(:active,:focus){--pico-border-color:var(--pico-form-element-invalid-active-border-color)!important}:where(input,select,textarea)[aria-invalid=true]:is(:active,:focus):not([type=checkbox],[type=radio]){--pico-box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-invalid-focus-color)!important}[dir=rtl] :where(input,select,textarea):not([type=checkbox],[type=radio]):is([aria-invalid],[aria-invalid=true],[aria-invalid=false]){background-position:.75rem}input::placeholder,select:invalid,textarea::placeholder{color:var(--pico-form-element-placeholder-color);opacity:1}input::-webkit-input-placeholder{color:var(--pico-form-element-placeholder-color);opacity:1}textarea::-webkit-input-placeholder{color:var(--pico-form-element-placeholder-color);opacity:1}input:not([type=checkbox],[type=radio]),select,textarea{margin-bottom:var(--pico-spacing)}select::-ms-expand{background-color:#0000;border:0}select:not([multiple],[size]){padding-right:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem);padding-left:var(--pico-form-element-spacing-horizontal);background-image:var(--pico-icon-chevron);background-position:right .75rem center;background-repeat:no-repeat;background-size:1rem;padding-inline-start:var(--pico-form-element-spacing-horizontal);padding-inline-end:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem)}select[multiple] option:checked{background:var(--pico-form-element-selected-background-color);color:var(--pico-form-element-color)}[dir=rtl] select:not([multiple],[size]){background-position:.75rem}textarea{resize:vertical;display:block}textarea[aria-invalid]{--pico-icon-height:calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2);background-position:right .75rem top!important;background-size:1rem var(--pico-icon-height)!important}:where(input,select,textarea,fieldset,.grid)+small{width:100%;margin-top:calc(var(--pico-spacing) * -.75);margin-bottom:var(--pico-spacing);color:var(--pico-muted-color);display:block}:where(input,select,textarea,fieldset,.grid)[aria-invalid=false]+small{color:var(--pico-ins-color)}:where(input,select,textarea,fieldset,.grid)[aria-invalid=true]+small{color:var(--pico-del-color)}label>:where(input,select,textarea){margin-top:calc(var(--pico-spacing) * .25)}label:has([type=checkbox],[type=radio]){cursor:pointer;width:fit-content}[type=checkbox],[type=radio]{appearance:none;margin-top:-.125em;border-width:var(--pico-border-width);vertical-align:middle;cursor:pointer;width:1.25em;height:1.25em;margin-inline-end:.5em}[type=checkbox]::-ms-check{display:none}[type=radio]::-ms-check{display:none}[type=checkbox]:checked,[type=checkbox]:checked:active,[type=checkbox]:checked:focus,[type=radio]:checked,[type=radio]:checked:active,[type=radio]:checked:focus{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);background-image:var(--pico-icon-checkbox);background-position:50%;background-repeat:no-repeat;background-size:.75em}[type=checkbox]~label,[type=radio]~label{cursor:pointer;margin-bottom:0;display:inline-block}[type=checkbox]~label:not(:last-of-type),[type=radio]~label:not(:last-of-type){margin-inline-end:1em}[type=checkbox]:indeterminate{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);background-image:var(--pico-icon-minus);background-position:50%;background-repeat:no-repeat;background-size:.75em}[type=radio]{border-radius:50%}[type=radio]:checked,[type=radio]:checked:active,[type=radio]:checked:focus{--pico-background-color:var(--pico-primary-inverse);background-image:none;border-width:.35em}[type=checkbox][role=switch]{--pico-background-color:var(--pico-switch-background-color);--pico-color:var(--pico-switch-color);border:var(--pico-border-width) solid var(--pico-border-color);background-color:var(--pico-background-color);border-radius:1.25em;width:2.25em;height:1.25em;line-height:1.25em}[type=checkbox][role=switch]:not([aria-invalid]){--pico-border-color:var(--pico-switch-background-color)}[type=checkbox][role=switch]:before{aspect-ratio:1;background-color:var(--pico-color);height:100%;box-shadow:var(--pico-switch-thumb-box-shadow);content:\"\";border-radius:50%;transition:margin .1s ease-in-out;display:block}[type=checkbox][role=switch]:focus{--pico-background-color:var(--pico-switch-background-color);--pico-border-color:var(--pico-switch-background-color)}[type=checkbox][role=switch]:checked{--pico-background-color:var(--pico-switch-checked-background-color);--pico-border-color:var(--pico-switch-checked-background-color);background-image:none}[type=checkbox][role=switch]:checked:before{margin-inline-start:1em}[type=checkbox][role=switch][disabled]{--pico-background-color:var(--pico-border-color)}[type=checkbox][aria-invalid=false]:checked,[type=checkbox][aria-invalid=false]:checked:active,[type=checkbox][aria-invalid=false]:checked:focus,[type=checkbox][role=switch][aria-invalid=false]:checked,[type=checkbox][role=switch][aria-invalid=false]:checked:active,[type=checkbox][role=switch][aria-invalid=false]:checked:focus{--pico-background-color:var(--pico-form-element-valid-border-color)}[type=checkbox]:checked:active[aria-invalid=true],[type=checkbox]:checked:focus[aria-invalid=true],[type=checkbox]:checked[aria-invalid=true],[type=checkbox][role=switch]:checked:active[aria-invalid=true],[type=checkbox][role=switch]:checked:focus[aria-invalid=true],[type=checkbox][role=switch]:checked[aria-invalid=true]{--pico-background-color:var(--pico-form-element-invalid-border-color)}[type=checkbox][aria-invalid=false]:checked,[type=checkbox][aria-invalid=false]:checked:active,[type=checkbox][aria-invalid=false]:checked:focus,[type=checkbox][role=switch][aria-invalid=false]:checked,[type=checkbox][role=switch][aria-invalid=false]:checked:active,[type=checkbox][role=switch][aria-invalid=false]:checked:focus,[type=radio][aria-invalid=false]:checked,[type=radio][aria-invalid=false]:checked:active,[type=radio][aria-invalid=false]:checked:focus{--pico-border-color:var(--pico-form-element-valid-border-color)}[type=checkbox]:checked:active[aria-invalid=true],[type=checkbox]:checked:focus[aria-invalid=true],[type=checkbox]:checked[aria-invalid=true],[type=checkbox][role=switch]:checked:active[aria-invalid=true],[type=checkbox][role=switch]:checked:focus[aria-invalid=true],[type=checkbox][role=switch]:checked[aria-invalid=true],[type=radio]:checked:active[aria-invalid=true],[type=radio]:checked:focus[aria-invalid=true],[type=radio]:checked[aria-invalid=true]{--pico-border-color:var(--pico-form-element-invalid-border-color)}[type=color]::-webkit-color-swatch-wrapper{padding:0}[type=color]::-moz-focus-inner{padding:0}[type=color]::-webkit-color-swatch{border-radius:calc(var(--pico-border-radius) * .5);border:0}[type=color]::-moz-color-swatch{border-radius:calc(var(--pico-border-radius) * .5);border:0}input:not([type=checkbox],[type=radio],[type=range],[type=file]):is([type=date],[type=datetime-local],[type=month],[type=time],[type=week]){--pico-icon-position:.75rem;--pico-icon-width:1rem;padding-right:calc(var(--pico-icon-width) + var(--pico-icon-position));background-image:var(--pico-icon-date);background-position:center right var(--pico-icon-position);background-size:var(--pico-icon-width) auto;background-repeat:no-repeat}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=time]{background-image:var(--pico-icon-time)}[type=date]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=datetime-local]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=month]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=time]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=week]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}@-moz-document url-prefix(){[type=date],[type=datetime-local],[type=month],[type=time],[type=week]{padding-right:var(--pico-form-element-spacing-horizontal)!important;background-image:none!important}}[dir=rtl] :is([type=date],[type=datetime-local],[type=month],[type=time],[type=week]){text-align:right}[type=file]{--pico-color:var(--pico-muted-color);margin-left:calc(var(--pico-outline-width) * -1);padding:calc(var(--pico-form-element-spacing-vertical) * .5) 0;padding-left:var(--pico-outline-width);background:0 0;border:0;border-radius:0}[type=file]::file-selector-button{margin-right:calc(var(--pico-spacing)/ 2);padding:calc(var(--pico-form-element-spacing-vertical) * .5) var(--pico-form-element-spacing-horizontal)}[type=file]:is(:hover,:active,:focus)::file-selector-button{--pico-background-color:var(--pico-secondary-hover-background);--pico-border-color:var(--pico-secondary-hover-border)}[type=file]:focus::file-selector-button{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}[type=range]{appearance:none;background:0 0;width:100%;height:1.25rem}[type=range]::-webkit-slider-runnable-track{border-radius:var(--pico-border-radius);background-color:var(--pico-range-border-color);width:100%;height:.375rem;-webkit-transition:background-color var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),box-shadow var(--pico-transition)}[type=range]::-moz-range-track{border-radius:var(--pico-border-radius);background-color:var(--pico-range-border-color);width:100%;height:.375rem;-moz-transition:background-color var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),box-shadow var(--pico-transition)}[type=range]::-ms-track{border-radius:var(--pico-border-radius);background-color:var(--pico-range-border-color);width:100%;height:.375rem;-ms-transition:background-color var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),box-shadow var(--pico-transition)}[type=range]::-webkit-slider-thumb{-webkit-appearance:none;border:2px solid var(--pico-range-thumb-border-color);background-color:var(--pico-range-thumb-color);cursor:pointer;width:1.25rem;height:1.25rem;-webkit-transition:background-color var(--pico-transition),transform var(--pico-transition);transition:background-color var(--pico-transition),transform var(--pico-transition);border-radius:50%;margin-top:-.4375rem}[type=range]::-moz-range-thumb{-webkit-appearance:none;border:2px solid var(--pico-range-thumb-border-color);background-color:var(--pico-range-thumb-color);cursor:pointer;width:1.25rem;height:1.25rem;-moz-transition:background-color var(--pico-transition),transform var(--pico-transition);transition:background-color var(--pico-transition),transform var(--pico-transition);border-radius:50%;margin-top:-.4375rem}[type=range]::-ms-thumb{-webkit-appearance:none;border:2px solid var(--pico-range-thumb-border-color);background-color:var(--pico-range-thumb-color);cursor:pointer;width:1.25rem;height:1.25rem;-ms-transition:background-color var(--pico-transition),transform var(--pico-transition);transition:background-color var(--pico-transition),transform var(--pico-transition);border-radius:50%;margin-top:-.4375rem}[type=range]:active,[type=range]:focus-within{--pico-range-border-color:var(--pico-range-active-border-color);--pico-range-thumb-color:var(--pico-range-thumb-active-color)}[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}[type=range]:active::-moz-range-thumb{transform:scale(1.25)}[type=range]:active::-ms-thumb{transform:scale(1.25)}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search]{background-image:var(--pico-icon-search);background-position:center left calc(var(--pico-form-element-spacing-horizontal) + .125rem);background-repeat:no-repeat;background-size:1rem;padding-inline-start:calc(var(--pico-form-element-spacing-horizontal) + 1.75rem)}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid]{background-position:1.125rem,right .75rem center;padding-inline-start:calc(var(--pico-form-element-spacing-horizontal) + 1.75rem)!important}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid=false]{background-image:var(--pico-icon-search),var(--pico-icon-valid)}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid=true]{background-image:var(--pico-icon-search),var(--pico-icon-invalid)}[dir=rtl] :where(input):not([type=checkbox],[type=radio],[type=range],[type=file])[type=search]{background-position:right 1.125rem center}[dir=rtl] :where(input):not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid]{background-position:right 1.125rem center,.75rem}details{margin-bottom:var(--pico-spacing);display:block}details summary{cursor:pointer;transition:color var(--pico-transition);line-height:1rem;list-style-type:none}details summary:not([role]){color:var(--pico-accordion-close-summary-color)}details summary::-webkit-details-marker{display:none}details summary::marker{display:none}details summary::-moz-list-bullet{list-style-type:none}details summary:after{width:1rem;height:1rem;float:right;background-image:var(--pico-icon-chevron);content:\"\";transition:transform var(--pico-transition);background-position:100%;background-repeat:no-repeat;background-size:1rem;margin-inline-start:calc(var(--pico-spacing,1rem) * .5);display:block;transform:rotate(-90deg)}details summary:focus{outline:0}details summary:focus:not([role]){color:var(--pico-accordion-active-summary-color)}details summary:focus-visible:not([role]){outline:var(--pico-outline-width) solid var(--pico-primary-focus);outline-offset:calc(var(--pico-spacing,1rem) * .5);color:var(--pico-primary)}details summary[role=button]{text-align:left;width:100%}details summary[role=button]:after{height:calc(1rem * var(--pico-line-height,1.5))}details[open]>summary{margin-bottom:var(--pico-spacing)}details[open]>summary:not([role]):not(:focus){color:var(--pico-accordion-open-summary-color)}details[open]>summary:after{transform:rotate(0)}[dir=rtl] details summary{text-align:right}[dir=rtl] details summary:after{float:left;background-position:0}article{margin-bottom:var(--pico-block-spacing-vertical);padding:var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);border-radius:var(--pico-border-radius);background:var(--pico-card-background-color);box-shadow:var(--pico-card-box-shadow)}article>footer,article>header{margin-right:calc(var(--pico-block-spacing-horizontal) * -1);margin-left:calc(var(--pico-block-spacing-horizontal) * -1);padding:calc(var(--pico-block-spacing-vertical) * .66) var(--pico-block-spacing-horizontal);background-color:var(--pico-card-sectioning-background-color)}article>header{margin-top:calc(var(--pico-block-spacing-vertical) * -1);margin-bottom:var(--pico-block-spacing-vertical);border-bottom:var(--pico-border-width) solid var(--pico-card-border-color);border-top-right-radius:var(--pico-border-radius);border-top-left-radius:var(--pico-border-radius)}article>footer{margin-top:var(--pico-block-spacing-vertical);margin-bottom:calc(var(--pico-block-spacing-vertical) * -1);border-top:var(--pico-border-width) solid var(--pico-card-border-color);border-bottom-right-radius:var(--pico-border-radius);border-bottom-left-radius:var(--pico-border-radius)}details.dropdown{border-bottom:none;position:relative}details.dropdown>a:after,details.dropdown>button:after,details.dropdown>summary:after{width:1rem;height:calc(1rem * var(--pico-line-height,1.5));float:right;background-image:var(--pico-icon-chevron);content:\"\";background-position:100%;background-repeat:no-repeat;background-size:1rem;margin-inline-start:.25rem;display:block;transform:rotate(0)translate(.2rem)}nav details.dropdown{margin-bottom:0}details.dropdown>summary:not([role]){height:calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2);padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);border:var(--pico-border-width) solid var(--pico-form-element-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-form-element-background-color);color:var(--pico-form-element-placeholder-color);line-height:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition)}details.dropdown>summary:not([role]):active,details.dropdown>summary:not([role]):focus{border-color:var(--pico-form-element-active-border-color);background-color:var(--pico-form-element-active-background-color)}details.dropdown>summary:not([role]):focus{box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-focus-color)}details.dropdown>summary:not([role]):focus-visible{outline:0}details.dropdown>summary:not([role])[aria-invalid=false]{--pico-form-element-border-color:var(--pico-form-element-valid-border-color);--pico-form-element-active-border-color:var(--pico-form-element-valid-focus-color);--pico-form-element-focus-color:var(--pico-form-element-valid-focus-color)}details.dropdown>summary:not([role])[aria-invalid=true]{--pico-form-element-border-color:var(--pico-form-element-invalid-border-color);--pico-form-element-active-border-color:var(--pico-form-element-invalid-focus-color);--pico-form-element-focus-color:var(--pico-form-element-invalid-focus-color)}nav details.dropdown{margin:calc(var(--pico-nav-element-spacing-vertical) * -1) 0;display:inline}nav details.dropdown>summary:after{transform:rotate(0)translate(0)}nav details.dropdown>summary:not([role]){height:calc(1rem * var(--pico-line-height) + var(--pico-nav-link-spacing-vertical) * 2);padding:calc(var(--pico-nav-link-spacing-vertical) - var(--pico-border-width) * 2) var(--pico-nav-link-spacing-horizontal)}nav details.dropdown>summary:not([role]):focus-visible{box-shadow:0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}details.dropdown>summary+ul{z-index:99;width:100%;min-width:fit-content;margin:0;margin-top:var(--pico-outline-width);border:var(--pico-border-width) solid var(--pico-dropdown-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-dropdown-background-color);box-shadow:var(--pico-dropdown-box-shadow);color:var(--pico-dropdown-color);white-space:nowrap;opacity:0;transition:opacity var(--pico-transition),transform 0s ease-in-out 1s;flex-direction:column;padding:0;display:flex;position:absolute;left:0}details.dropdown>summary+ul[dir=rtl]{left:auto;right:0}details.dropdown>summary+ul li{width:100%;padding:calc(var(--pico-form-element-spacing-vertical) * .5) var(--pico-form-element-spacing-horizontal);margin-bottom:0;list-style:none}details.dropdown>summary+ul li:first-of-type{margin-top:calc(var(--pico-form-element-spacing-vertical) * .5)}details.dropdown>summary+ul li:last-of-type{margin-bottom:calc(var(--pico-form-element-spacing-vertical) * .5)}details.dropdown>summary+ul li a{margin:calc(var(--pico-form-element-spacing-vertical) * -.5) calc(var(--pico-form-element-spacing-horizontal) * -1);padding:calc(var(--pico-form-element-spacing-vertical) * .5) var(--pico-form-element-spacing-horizontal);color:var(--pico-dropdown-color);text-overflow:ellipsis;border-radius:0;text-decoration:none;display:block;overflow:hidden}details.dropdown>summary+ul li a:active,details.dropdown>summary+ul li a:focus,details.dropdown>summary+ul li a:focus-visible,details.dropdown>summary+ul li a:hover,details.dropdown>summary+ul li a[aria-current]:not([aria-current=false]){background-color:var(--pico-dropdown-hover-background-color)}details.dropdown>summary+ul li label{width:100%}details.dropdown>summary+ul li:has(label):hover{background-color:var(--pico-dropdown-hover-background-color)}details.dropdown[open]>summary{margin-bottom:0}details.dropdown[open]>summary+ul{opacity:1;transition:opacity var(--pico-transition),transform 0s ease-in-out 0s;transform:scaleY(1)}details.dropdown[open]>summary:before{z-index:1;content:\"\";cursor:default;background:0 0;width:100vw;height:100vh;display:block;position:fixed;inset:0}label>details.dropdown{margin-top:calc(var(--pico-spacing) * .25)}[role=group],[role=search]{width:100%;margin-bottom:var(--pico-spacing);border-radius:var(--pico-border-radius);box-shadow:var(--pico-group-box-shadow,0 0 0 transparent);vertical-align:middle;transition:box-shadow var(--pico-transition);display:inline-flex;position:relative}[role=group] input:not([type=checkbox],[type=radio]),[role=group] select,[role=group]>*,[role=search] input:not([type=checkbox],[type=radio]),[role=search] select,[role=search]>*{flex:auto;margin-bottom:0;position:relative}[role=group] input:not([type=checkbox],[type=radio]):not(:first-child),[role=group] select:not(:first-child),[role=group]>:not(:first-child),[role=search] input:not([type=checkbox],[type=radio]):not(:first-child),[role=search] select:not(:first-child),[role=search]>:not(:first-child){border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}[role=group] input:not([type=checkbox],[type=radio]):not(:last-child),[role=group] select:not(:last-child),[role=group]>:not(:last-child),[role=search] input:not([type=checkbox],[type=radio]):not(:last-child),[role=search] select:not(:last-child),[role=search]>:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}[role=group] input:not([type=checkbox],[type=radio]):focus,[role=group] select:focus,[role=group]>:focus,[role=search] input:not([type=checkbox],[type=radio]):focus,[role=search] select:focus,[role=search]>:focus{z-index:2}[role=group] [role=button]:not(:first-child),[role=group] [type=button]:not(:first-child),[role=group] [type=reset]:not(:first-child),[role=group] [type=submit]:not(:first-child),[role=group] button:not(:first-child),[role=group] input:not([type=checkbox],[type=radio]):not(:first-child),[role=group] select:not(:first-child),[role=search] [role=button]:not(:first-child),[role=search] [type=button]:not(:first-child),[role=search] [type=reset]:not(:first-child),[role=search] [type=submit]:not(:first-child),[role=search] button:not(:first-child),[role=search] input:not([type=checkbox],[type=radio]):not(:first-child),[role=search] select:not(:first-child){margin-left:calc(var(--pico-border-width) * -1)}[role=group] [role=button],[role=group] [type=button],[role=group] [type=reset],[role=group] [type=submit],[role=group] button,[role=search] [role=button],[role=search] [type=button],[role=search] [type=reset],[role=search] [type=submit],[role=search] button{width:auto}@supports selector(:has(*)){:is([role=group]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus),[role=search]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus)){--pico-group-box-shadow:var(--pico-group-box-shadow-focus-with-button)}[role=group]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) input:not([type=checkbox],[type=radio]){border-color:#0000}[role=group]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) select{border-color:#0000}[role=search]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) input:not([type=checkbox],[type=radio]){border-color:#0000}[role=search]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) select{border-color:#0000}:is([role=group]:has(input:not([type=submit],[type=button]):focus,select:focus),[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus)){--pico-group-box-shadow:var(--pico-group-box-shadow-focus-with-input)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) [role=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=submit]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) button{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) [role=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=submit]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) button{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group] [role=button]:focus,[role=group] [type=button]:focus,[role=group] [type=reset]:focus,[role=group] [type=submit]:focus,[role=group] button:focus,[role=search] [role=button]:focus,[role=search] [type=button]:focus,[role=search] [type=reset]:focus,[role=search] [type=submit]:focus,[role=search] button:focus{box-shadow:none}}[role=search]>:first-child{border-top-left-radius:5rem;border-bottom-left-radius:5rem}[role=search]>:last-child{border-top-right-radius:5rem;border-bottom-right-radius:5rem}[aria-busy=true]:not(input,select,textarea,html,form){white-space:nowrap}[aria-busy=true]:not(input,select,textarea,html,form):before{background-image:var(--pico-icon-loading);content:\"\";vertical-align:-.125em;background-repeat:no-repeat;background-size:1em;width:1em;height:1em;display:inline-block}[aria-busy=true]:not(input,select,textarea,html,form):not(:empty):before{margin-inline-end:calc(var(--pico-spacing) * .5)}[aria-busy=true]:not(input,select,textarea,html,form):empty{text-align:center}[role=button][aria-busy=true],[type=button][aria-busy=true],[type=reset][aria-busy=true],[type=submit][aria-busy=true],a[aria-busy=true],button[aria-busy=true]{pointer-events:none}:host,:root{--pico-scrollbar-width:0px}dialog{z-index:999;width:inherit;min-width:100%;height:inherit;min-height:100%;-webkit-backdrop-filter:var(--pico-modal-overlay-backdrop-filter);backdrop-filter:var(--pico-modal-overlay-backdrop-filter);background-color:var(--pico-modal-overlay-background-color);color:var(--pico-color);border:0;justify-content:center;align-items:center;padding:0;display:flex;position:fixed;inset:0}dialog>article{width:100%;max-height:calc(100vh - var(--pico-spacing) * 2);margin:var(--pico-spacing);overflow:auto}@media (width>=576px){dialog>article{max-width:510px}}@media (width>=768px){dialog>article{max-width:700px}}dialog>article>header>*{margin-bottom:0}dialog>article>header .close,dialog>article>header :is(a,button)[rel=prev]{margin:0;margin-left:var(--pico-spacing);float:right;padding:0}dialog>article>footer{text-align:right}dialog>article>footer [role=button],dialog>article>footer button{margin-bottom:0}dialog>article>footer [role=button]:not(:first-of-type),dialog>article>footer button:not(:first-of-type){margin-left:calc(var(--pico-spacing) * .5)}dialog>article .close,dialog>article :is(a,button)[rel=prev]{width:1rem;height:1rem;margin-top:calc(var(--pico-spacing) * -1);margin-bottom:var(--pico-spacing);background-image:var(--pico-icon-close);opacity:.5;transition:opacity var(--pico-transition);background-color:#0000;background-position:50%;background-repeat:no-repeat;background-size:auto 1rem;border:none;margin-left:auto;display:block}dialog>article .close:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),dialog>article :is(a,button)[rel=prev]:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){opacity:1}dialog:not([open]),dialog[open=false]{display:none}.modal-is-open{padding-right:var(--pico-scrollbar-width,0);pointer-events:none;touch-action:none;overflow:hidden}.modal-is-open dialog{pointer-events:auto;touch-action:auto}:where(.modal-is-opening,.modal-is-closing) dialog,:where(.modal-is-opening,.modal-is-closing) dialog>article{animation-duration:.2s;animation-timing-function:ease-in-out;animation-fill-mode:both}:where(.modal-is-opening,.modal-is-closing) dialog{animation-name:modal-overlay;animation-duration:.8s}:where(.modal-is-opening,.modal-is-closing) dialog>article{animation-name:modal;animation-delay:.2s}.modal-is-closing dialog,.modal-is-closing dialog>article{animation-direction:reverse;animation-delay:0s}@keyframes modal-overlay{0%{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#0000}}@keyframes modal{0%{opacity:0;transform:translateY(-100%)}}:where(nav li):before{float:left;content:\"​\"}nav,nav ul{display:flex}nav{justify-content:space-between;overflow:visible}nav ol,nav ul{align-items:center;margin-bottom:0;padding:0;list-style:none}nav ol:first-of-type,nav ul:first-of-type{margin-left:calc(var(--pico-nav-element-spacing-horizontal) * -1)}nav ol:last-of-type,nav ul:last-of-type{margin-right:calc(var(--pico-nav-element-spacing-horizontal) * -1)}nav li{padding:var(--pico-nav-element-spacing-vertical) var(--pico-nav-element-spacing-horizontal);margin:0;display:inline-block}nav li :where(a,[role=link]){margin:calc(var(--pico-nav-link-spacing-vertical) * -1) calc(var(--pico-nav-link-spacing-horizontal) * -1);padding:var(--pico-nav-link-spacing-vertical) var(--pico-nav-link-spacing-horizontal);border-radius:var(--pico-border-radius);display:inline-block}nav li :where(a,[role=link]):not(:hover){text-decoration:none}nav li [role=button],nav li [type=button],nav li button,nav li input:not([type=checkbox],[type=radio],[type=range],[type=file]),nav li select{height:auto;margin-right:inherit;margin-bottom:0;margin-left:inherit;padding:calc(var(--pico-nav-link-spacing-vertical) - var(--pico-border-width) * 2) var(--pico-nav-link-spacing-horizontal)}nav[aria-label=breadcrumb]{justify-content:start;align-items:center}nav[aria-label=breadcrumb] ul li:not(:first-child){margin-inline-start:var(--pico-nav-link-spacing-horizontal)}nav[aria-label=breadcrumb] ul li a{margin:calc(var(--pico-nav-link-spacing-vertical) * -1) 0;margin-inline-start:calc(var(--pico-nav-link-spacing-horizontal) * -1)}nav[aria-label=breadcrumb] ul li:not(:last-child):after{width:calc(var(--pico-nav-link-spacing-horizontal) * 4);margin:0 calc(var(--pico-nav-link-spacing-horizontal) * -1);content:var(--pico-nav-breadcrumb-divider);color:var(--pico-muted-color);text-align:center;white-space:nowrap;text-decoration:none;display:inline-block;position:absolute}nav[aria-label=breadcrumb] a[aria-current]:not([aria-current=false]){color:inherit;pointer-events:none;background-color:#0000;text-decoration:none}aside li,aside nav,aside ol,aside ul{display:block}aside li{padding:calc(var(--pico-nav-element-spacing-vertical) * .5) var(--pico-nav-element-spacing-horizontal)}aside li a{display:block}aside li [role=button]{margin:inherit}[dir=rtl] nav[aria-label=breadcrumb] ul li:not(:last-child) :after{content:\"\\\\\"}progress{vertical-align:baseline;appearance:none;width:100%;height:.5rem;margin-bottom:calc(var(--pico-spacing) * .5);border-radius:var(--pico-border-radius);background-color:var(--pico-progress-background-color);color:var(--pico-progress-color);border:0;display:inline-block;overflow:hidden}progress::-webkit-progress-bar{border-radius:var(--pico-border-radius);background:0 0}progress[value]::-webkit-progress-value{background-color:var(--pico-progress-color);-webkit-transition:inline-size var(--pico-transition);transition:inline-size var(--pico-transition)}progress::-moz-progress-bar{background-color:var(--pico-progress-color)}@media (prefers-reduced-motion:no-preference){progress:indeterminate{background:var(--pico-progress-background-color) linear-gradient(to right,var(--pico-progress-color) 30%,var(--pico-progress-background-color) 30%) top left/150% 150% no-repeat;animation:1s linear infinite progress-indeterminate}progress:indeterminate[value]::-webkit-progress-value{background-color:#0000}progress:indeterminate::-moz-progress-bar{background-color:#0000}[dir=rtl] progress:indeterminate{animation-direction:reverse}}@keyframes progress-indeterminate{0%{background-position:200% 0}to{background-position:-200% 0}}[data-tooltip]{position:relative}[data-tooltip]:not(a,button,input,[role=button]){cursor:help;border-bottom:1px dotted;text-decoration:none}[data-tooltip]:after,[data-tooltip]:before,[data-tooltip][data-placement=top]:after,[data-tooltip][data-placement=top]:before{z-index:99;border-radius:var(--pico-border-radius);background:var(--pico-tooltip-background-color);content:attr(data-tooltip);color:var(--pico-tooltip-color);font-style:normal;font-weight:var(--pico-font-weight);text-overflow:ellipsis;white-space:nowrap;opacity:0;pointer-events:none;padding:.25rem .5rem;font-size:.875rem;text-decoration:none;display:block;position:absolute;bottom:100%;left:50%;overflow:hidden;transform:translate(-50%,-.25rem)}[data-tooltip]:after,[data-tooltip][data-placement=top]:after{content:\"\";color:var(--pico-tooltip-background-color);background-color:#0000;border-top:.3rem solid;border-left:.3rem solid #0000;border-right:.3rem solid #0000;border-radius:0;padding:0;transform:translate(-50%)}[data-tooltip][data-placement=bottom]:after,[data-tooltip][data-placement=bottom]:before{top:100%;bottom:auto;transform:translate(-50%,.25rem)}[data-tooltip][data-placement=bottom]:after{border:.3rem solid #0000;border-bottom-color:currentColor;transform:translate(-50%,-.3rem)}[data-tooltip][data-placement=left]:after,[data-tooltip][data-placement=left]:before{inset:50% 100% auto auto;transform:translate(-.25rem,-50%)}[data-tooltip][data-placement=left]:after{border:.3rem solid #0000;border-left-color:currentColor;transform:translate(.3rem,-50%)}[data-tooltip][data-placement=right]:after,[data-tooltip][data-placement=right]:before{inset:50% auto auto 100%;transform:translate(.25rem,-50%)}[data-tooltip][data-placement=right]:after{border:.3rem solid #0000;border-right-color:currentColor;transform:translate(-.3rem,-50%)}[data-tooltip]:focus:after,[data-tooltip]:focus:before,[data-tooltip]:hover:after,[data-tooltip]:hover:before{opacity:1}@media (hover:hover) and (pointer:fine){[data-tooltip]:focus:after,[data-tooltip]:focus:before,[data-tooltip]:hover:after,[data-tooltip]:hover:before{--pico-tooltip-slide-to:translate(-50%, -.25rem);opacity:0;animation-name:tooltip-slide;animation-duration:.2s;animation-fill-mode:forwards;transform:translate(-50%,.75rem)}[data-tooltip]:focus:after,[data-tooltip]:hover:after{--pico-tooltip-caret-slide-to:translate(-50%, 0rem);animation-name:tooltip-caret-slide;transform:translate(-50%,-.25rem)}[data-tooltip][data-placement=bottom]:focus:after,[data-tooltip][data-placement=bottom]:focus:before,[data-tooltip][data-placement=bottom]:hover:after,[data-tooltip][data-placement=bottom]:hover:before{--pico-tooltip-slide-to:translate(-50%, .25rem);animation-name:tooltip-slide;transform:translate(-50%,-.75rem)}[data-tooltip][data-placement=bottom]:focus:after,[data-tooltip][data-placement=bottom]:hover:after{--pico-tooltip-caret-slide-to:translate(-50%, -.3rem);animation-name:tooltip-caret-slide;transform:translate(-50%,-.5rem)}[data-tooltip][data-placement=left]:focus:after,[data-tooltip][data-placement=left]:focus:before,[data-tooltip][data-placement=left]:hover:after,[data-tooltip][data-placement=left]:hover:before{--pico-tooltip-slide-to:translate(-.25rem, -50%);animation-name:tooltip-slide;transform:translate(.75rem,-50%)}[data-tooltip][data-placement=left]:focus:after,[data-tooltip][data-placement=left]:hover:after{--pico-tooltip-caret-slide-to:translate(.3rem, -50%);animation-name:tooltip-caret-slide;transform:translate(.05rem,-50%)}[data-tooltip][data-placement=right]:focus:after,[data-tooltip][data-placement=right]:focus:before,[data-tooltip][data-placement=right]:hover:after,[data-tooltip][data-placement=right]:hover:before{--pico-tooltip-slide-to:translate(.25rem, -50%);animation-name:tooltip-slide;transform:translate(-.75rem,-50%)}[data-tooltip][data-placement=right]:focus:after,[data-tooltip][data-placement=right]:hover:after{--pico-tooltip-caret-slide-to:translate(-.3rem, -50%);animation-name:tooltip-caret-slide;transform:translate(-.05rem,-50%)}}@keyframes tooltip-slide{to{transform:var(--pico-tooltip-slide-to);opacity:1}}@keyframes tooltip-caret-slide{50%{opacity:0}to{transform:var(--pico-tooltip-caret-slide-to);opacity:1}}[aria-controls]{cursor:pointer}[aria-disabled=true],[disabled]{cursor:not-allowed}[aria-hidden=false][hidden]{display:initial}[aria-hidden=false][hidden]:not(:focus){clip:rect(0,0,0,0);position:absolute}[tabindex],a,area,button,input,label,select,summary,textarea{-ms-touch-action:manipulation}[dir=rtl]{direction:rtl}@media (prefers-reduced-motion:reduce){:not([aria-busy=true]),:not([aria-busy=true]):after,:not([aria-busy=true]):before{background-attachment:initial!important;scroll-behavior:auto!important;transition-duration:0s!important;transition-delay:0s!important;animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:-1ms!important}}:root{--primary-color:#ff6b81}body{padding:.5rem 1.5rem 2rem}#dropzone{border:3px dashed var(--pico-muted-border-color);text-align:center;background-color:var(--pico-card-background-color);cursor:pointer;border-radius:12px;margin-bottom:2rem;padding:40px 20px;transition:all .3s}#dropzone.dragging{border-color:var(--pico-primary-background);background-color:#ff6b810d;box-shadow:0 0 15px #ff6b8126}#dropzone svg{color:var(--pico-muted-color);margin-bottom:1rem;transition:color .3s}#dropzone.dragging svg{color:var(--pico-primary-background)}#dropzone-status{margin:0;font-weight:600;display:none}#dropzone.loading{cursor:progress;border-color:var(--pico-primary-background)}#dropzone.loading svg{color:var(--pico-primary-background)}#dropzone.loading #dropzone-status{display:block}#dropzone.loading h3,#dropzone.loading .dropzone-hint,#dropzone.loading small{display:none}.entry-grid{--entry-text-color:var(--pico-color);flex-direction:column;gap:.75rem;margin-bottom:2rem;display:flex}.entry-grid #dropzone{color:var(--entry-text-color);margin-bottom:0}.entry-grid #dropzone,.entry-grid .capture-card{align-self:center;width:100%;max-width:760px}.capture-card{text-align:center;border:2px dashed var(--pico-muted-border-color);background-color:var(--pico-card-background-color);border-radius:12px;flex-direction:column;align-items:center;gap:.75rem;padding:16px 20px;transition:all .3s;display:flex}.capture-intro{flex-direction:column;align-items:center;gap:.35rem;display:flex}.capture-intro svg{color:var(--pico-muted-color);flex-shrink:0;transition:color .3s}.capture-card h3{margin:0;font-size:1rem}.capture-card .capture-subtitle{color:var(--pico-muted-color);margin:0;font-size:.8rem}.capture-actions{flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 1rem;display:flex}.capture-card button{margin:0;padding:.4rem 1rem;font-size:.9rem}.capture-card.is-recording{background-color:#e5484d0d;border-color:#e5484d;box-shadow:0 0 15px #e5484d26}.capture-card.is-recording .capture-intro svg{color:#e5484d;animation:1.4s ease-in-out infinite capture-pulse}@keyframes capture-pulse{50%{opacity:.45}}.capture-options{flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem 1rem;font-size:.85rem;display:flex}.capture-options label{align-items:center;gap:.35rem;margin:0;display:inline-flex}.capture-options input[type=checkbox]{margin:0}.capture-devices{flex-wrap:wrap;flex-basis:100%;justify-content:center;gap:.5rem 1.25rem;display:flex}.capture-device-row{align-items:center;gap:.5rem;display:inline-flex}.capture-device-row select{max-width:14rem}.capture-meter{background:var(--pico-muted-border-color);border-radius:4px;width:90px;height:8px;overflow:hidden}.capture-meter>span{background:#30a46c;width:0;height:100%;display:block}.capture-cam-source{opacity:0;pointer-events:none;width:1px;height:1px;position:absolute}.capture-layout-preview{border:1px solid var(--pico-muted-border-color);background:#000;border-radius:6px;width:260px;height:auto}.capture-options select,.capture-shot select{width:auto;height:auto;margin:0;padding:.25rem 2rem .25rem .6rem;font-size:.85rem}.capture-shot{align-items:center;gap:.4rem;display:inline-flex}.capture-status{color:var(--pico-muted-color);font-size:.85rem}.capture-status:empty{display:none}.capture-card.is-recording .capture-status{color:#e5484d;font-variant-numeric:tabular-nums;font-weight:600}.camera-panel{flex-direction:column;align-items:center;gap:.75rem;width:100%;display:flex}.camera-stage{--camera-aspect:1.7778;width:min(100%, calc(55vh * var(--camera-aspect)));aspect-ratio:var(--camera-aspect);background:#000;border-radius:10px;position:relative;overflow:hidden}.camera-stage video{object-fit:cover;width:100%;height:100%;display:block}.camera-stage.is-mirrored video{transform:scaleX(-1)}.camera-rec-badge{color:#fff;font-variant-numeric:tabular-nums;background:#e5484de6;border-radius:4px;padding:.15rem .5rem;font-size:.8rem;font-weight:700;position:absolute;top:.5rem;left:.5rem}.capture-card.is-recording .camera-stage{box-shadow:0 0 0 2px #e5484d}.camera-panel .capture-options.is-locked{opacity:.6}#video-file-input{display:none}.video-container{border-radius:8px;width:100%;display:block;position:relative;overflow:hidden;box-shadow:0 4px 12px #00000040}.video-container video{width:100%;height:auto;display:block}.crop-overlay{z-index:2;pointer-events:none;position:absolute;inset:0;overflow:hidden}.crop-box{box-sizing:border-box;border:2px solid var(--primary-color,#ff6b81);pointer-events:none;position:absolute;box-shadow:0 0 0 9999px #00000073}.crop-handle,.crop-move{box-sizing:border-box;background:var(--primary-color,#ff6b81);pointer-events:auto;touch-action:none;border:2px solid #fff;border-radius:50%;position:absolute}.crop-handle{border-radius:3px;width:16px;height:16px}.crop-handle:before,.crop-move:before{content:\"\";position:absolute;inset:-8px}.crop-move{cursor:move;background:#00000059;width:18px;height:18px;margin:-9px 0 0 -9px;top:50%;left:50%}.crop-overlay.is-passive .crop-handle,.crop-overlay.is-passive .crop-move{display:none}.crop-loupe{z-index:1000;pointer-events:none;border:2px solid var(--primary-color,#ff6b81);background:#111;border-radius:6px;width:168px;position:fixed;overflow:hidden;box-shadow:0 6px 18px #00000073}.crop-overlay .crop-loupe canvas{width:168px;height:168px;display:block;position:static}.crop-loupe-label{color:#fff;white-space:pre;background:#000000bf;padding:2px 6px;font-family:monospace;font-size:.7rem;line-height:1.35}.crop-handle[data-handle=nw]{cursor:nwse-resize;top:-2px;left:-2px}.crop-handle[data-handle=ne]{cursor:nesw-resize;top:-2px;right:-2px}.crop-handle[data-handle=sw]{cursor:nesw-resize;bottom:-2px;left:-2px}.crop-handle[data-handle=se]{cursor:nwse-resize;bottom:-2px;right:-2px}.meta-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin-bottom:1.5rem;display:grid}.meta-item{background:var(--pico-card-background-color);border:1px solid var(--pico-muted-border-color);border-radius:6px;padding:.5rem .75rem;font-size:.85rem}.meta-label{color:var(--pico-muted-color);text-transform:uppercase;letter-spacing:.5px;font-size:.75rem;font-weight:700;display:block}.slider-group{margin-bottom:1.5rem}.slider-group label{justify-content:space-between;align-items:center;font-weight:500;display:flex}.time-val{background:var(--pico-code-background-color);border-radius:4px;padding:2px 6px;font-family:monospace;font-size:.85rem;display:inline-block}.time-val-primary{background:var(--pico-primary-background);color:var(--pico-primary-inverse)}.trim-visualizer{background-color:var(--pico-muted-border-color);border:1px solid var(--pico-muted-border-color);border-radius:10px;height:20px;margin:1.5rem 0;position:relative;overflow:hidden}.trim-selection{border-left:2px solid var(--pico-primary-background);border-right:2px solid var(--pico-primary-background);background-color:#ff6b8159;height:100%;transition:all .1s;position:absolute;top:0}.trim-ghost{background-color:#ff6b812e;border-left:1px solid #ff6b8199;border-right:1px solid #ff6b8199;height:100%;position:absolute;top:0}.range-slider-wrapper{cursor:ew-resize;touch-action:none}.trim-playhead{background:var(--pico-color);pointer-events:none;z-index:1;border-radius:1px;width:2px;height:26px;margin-left:-1px;position:absolute;top:7px}.range-slider-wrapper.is-scrubbing .trim-playhead{background:var(--pico-primary-background)}.range-slider-wrapper.is-fine .trim-playhead{width:4px;margin-left:-2px}.trim-scrub-bar{flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem;margin-bottom:.5rem;display:flex}.trim-scrub-bar button{width:auto;margin:0;padding:.2rem .55rem;font-size:.8rem}.trim-scrub-bar .time-val{text-align:center;min-width:5.5em}.trim-sections-header{justify-content:space-between;align-items:center;margin-bottom:.5rem;font-size:.85rem;display:flex}.trim-section-list{--trim-row-color:var(--pico-color);margin:0 0 .75rem;padding:0;list-style:none}.trim-section-row{gap:.4rem;margin-bottom:.35rem;list-style:none;display:flex}.trim-section-row button{border:1px solid var(--pico-muted-border-color);color:var(--trim-row-color);background:0 0;margin:0;padding:.3rem .6rem;font-size:.8rem}.trim-section-pick{text-align:left;flex:1;font-family:monospace}.trim-section-row.active .trim-section-pick{border-color:var(--pico-primary-background);background:#ff6b8126}.trim-section-remove:disabled{opacity:.35}#trim-add-section{width:100%;margin-bottom:.5rem;padding:.4rem .75rem;font-size:.9rem}.trim-sections-help{color:var(--pico-muted-color);font-size:.75rem;display:block}header.card-header{background-color:var(--pico-card-sectioning-background-color);border-bottom:1px solid var(--pico-muted-border-color);margin:-1rem -1rem 1.5rem;padding:1rem 1.5rem;font-weight:700}header.card-header.success{color:#2ecc71;background:#2ecc710d}.info-card{margin-bottom:0;padding:1rem}.result-card{border:1px solid #2ecc71;margin-bottom:2rem;padding:1rem}.success-note{background:#2ecc711a;border:1px solid #2ecc71;border-radius:8px;margin-bottom:2rem;padding:1.5rem;display:block}.success-note h3{color:#2ecc71;margin-bottom:.5rem}.download-btn{border:none;align-items:center;gap:8px;font-weight:700;display:inline-flex}.output-size{opacity:.85;margin-left:1rem;font-size:.9rem;font-weight:700}details.config-card{border:1px solid var(--pico-muted-border-color);background-color:var(--pico-card-background-color);border-radius:12px;margin-bottom:0;padding:0;overflow:hidden}details.config-card>summary.card-header{background-color:var(--pico-card-sectioning-background-color);border-bottom:1px solid var(--pico-muted-border-color);cursor:pointer;justify-content:space-between;align-items:center;gap:.75rem;margin:0;padding:1rem 1.5rem;font-weight:700;list-style:none;transition:background-color .15s;display:flex}details.config-card>summary.card-header:hover{background-color:var(--pico-muted-border-color)}details.config-card:not([open])>summary.card-header{border-bottom:none}details.config-card>summary.card-header::-webkit-details-marker{display:none}details.config-card>summary.card-header:after{content:\"\";opacity:.55;background:0 0;border:2px solid;border-top:0;border-left:0;flex:none;width:.5rem;height:.5rem;transition:transform .2s;transform:rotate(45deg)}details.config-card[open]>summary.card-header:after{transform:rotate(-135deg)}.config-card-body{padding:1.25rem 1.5rem}.settings-stack{flex-direction:column;gap:1.5rem;display:flex}.audio-waveform{background:var(--pico-card-sectioning-background-color);border:1px solid var(--pico-muted-border-color);width:100%;height:90px;color:var(--primary-color);cursor:pointer;border-radius:6px;margin-top:.75rem;display:block}.quality-readout{grid-template-columns:1fr 1fr;place-items:center start;gap:.5rem;margin-bottom:.75rem;display:grid}.quality-rate{color:var(--pico-muted-color);font-family:monospace;font-size:.85rem;font-weight:600}.size-estimate{border-top:1px dashed var(--pico-muted-border-color);margin-top:1rem;padding-top:.75rem;font-size:.9rem}.size-estimate strong{color:var(--pico-primary);font-family:monospace}.log-section{margin:0}.log-section pre{color:#a6e22e;background-color:#1a1a1a;border-radius:6px;max-height:200px;margin:0;padding:10px;font-family:Courier New,Courier,monospace;font-size:.8rem;overflow-y:auto}.theme-toggle-btn{cursor:pointer;color:inherit;background:0 0;border:none;border-radius:50%;justify-content:center;align-items:center;width:40px;height:40px;padding:.5rem;transition:background-color .2s;display:inline-flex}.theme-toggle-btn:hover{background-color:var(--pico-muted-border-color)}.theme-toggle-btn svg{width:20px;height:20px}nav.brand-nav{grid-template-columns:1fr auto 1fr;align-items:center;padding:.5rem 0;display:grid}nav.brand-nav>ul{margin:0}nav.brand-nav>ul:first-child{grid-column:2}nav.brand-nav>ul:last-child{grid-column:3;justify-self:end}.home-link{color:inherit;text-decoration:none}.home-link:hover code{color:var(--pico-primary)}.preset-badge{background:var(--pico-primary-background);color:var(--pico-primary-inverse);vertical-align:middle;border-radius:4px;margin-left:.5rem;padding:2px 6px;font-size:.75rem}#loaded-file-section{container-type:inline-size}.workshop-layout{grid-template-columns:minmax(0,1fr);gap:1.5rem;margin-top:1.5rem;display:grid}@container (width>=720px) and (width<=1099px){.workshop-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.workshop-output{grid-column:1/-1}}@container (width>=1100px){.workshop-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr) minmax(0,1fr);align-items:start}}.workshop-sidebar,.workshop-main,.workshop-output{flex-direction:column;gap:1.5rem;display:flex}.rife-source{margin:.25rem 0 .6rem;font-size:.9rem}.rife-presets{flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem;display:flex}.rife-presets button{flex:10rem;width:auto;margin:0;padding:.3rem .8rem;font-size:.85rem}.rife-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:.5rem .75rem;display:grid}.rife-grid .rife-audio{grid-column:1/-1}.rife-summary{border-left:3px solid var(--pico-primary-background);background:var(--pico-card-sectioning-background-color);margin:.75rem 0 .5rem;padding:.5rem .75rem;font-size:.85rem;display:block}.rife-summary.warn{border-left-color:#e5a50a}.column-heading{border-bottom:1px solid var(--pico-muted-border-color);align-items:center;gap:.6rem;margin:0 0 -.75rem;padding-bottom:.5rem;font-size:1.1rem;display:flex}.column-step{background:var(--pico-primary-background);width:1.6rem;height:1.6rem;color:var(--pico-primary-inverse);border-radius:50%;justify-content:center;align-items:center;font-size:.85rem;font-weight:700;display:inline-flex}.output-actions{flex-direction:column;gap:.5rem;display:flex}.output-actions button{width:100%;margin:0;padding:.8rem 2rem;font-size:1.1rem;font-weight:700}.batch-thumbs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.4rem;max-height:40vh;display:grid;overflow-y:auto}.batch-thumb{aspect-ratio:1;object-fit:cover;border:1px solid var(--pico-muted-border-color);background:var(--pico-card-sectioning-background-color);border-radius:4px;width:100%}#batch-queue{flex-direction:column;gap:.5rem;max-height:60vh;display:flex;overflow-y:auto}.batch-item{border:1px solid var(--pico-muted-border-color);border-radius:6px;grid-template-columns:1fr auto auto;align-items:center;gap:.75rem;padding:.5rem .75rem;font-size:.85rem;display:grid}.batch-item-name{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.batch-item-status{color:var(--pico-muted-color);font-family:monospace;font-size:.78rem}.batch-item[data-status=done] .batch-item-status{color:#2ecc71}.batch-item[data-status=error] .batch-item-status{color:#f92672}.batch-item-dl{font-size:.78rem;font-weight:600}.output-shell{border:2px dashed var(--pico-muted-border-color);min-height:240px;color:var(--pico-muted-color);text-align:center;border-radius:12px;flex-direction:column;justify-content:center;align-items:center;gap:.75rem;padding:2rem;display:flex}.output-shell svg{opacity:.5}.output-shell p{margin:0;font-size:.9rem}.workshop-output>section{margin-top:0!important}.range-slider-wrapper{align-items:center;height:40px;margin-top:.5rem;margin-bottom:.75rem;display:flex;position:relative}.range-slider-wrapper .trim-visualizer{background-color:var(--pico-muted-border-color);z-index:1;border-radius:5px;width:100%;height:10px;margin:0;position:absolute;top:15px;left:0;right:0}.range-slider-wrapper .range-slider-input{pointer-events:none;touch-action:none;appearance:none;width:100%;position:absolute;height:40px!important;box-shadow:none!important;background:0 0!important;border:none!important;margin:0!important;padding:0!important}.range-slider-wrapper .range-slider-input::-webkit-slider-thumb{pointer-events:auto;appearance:none;background:var(--pico-primary-background,#ff6b81);cursor:pointer;border:2.5px solid #fff;border-radius:50%;width:20px;height:20px;margin-top:0;transition:transform .12s;box-shadow:0 1.5px 5px #00000073}.range-slider-wrapper .range-slider-input.is-fine::-webkit-slider-thumb{box-shadow:0 0 0 4px #ff6b8173}.range-slider-wrapper .range-slider-input.is-fine::-moz-range-thumb{box-shadow:0 0 0 4px #ff6b8173}.range-slider-wrapper .range-slider-input::-webkit-slider-thumb:hover{transform:scale(1.22)}.range-slider-wrapper .range-slider-input::-moz-range-thumb{pointer-events:auto;background:var(--pico-primary-background,#ff6b81);cursor:pointer;border:2.5px solid #fff;border-radius:50%;width:20px;height:20px;transition:transform .12s;box-shadow:0 1.5px 5px #00000073}.range-slider-wrapper .range-slider-input::-moz-range-thumb:hover{transform:scale(1.22)}.range-slider-wrapper .range-slider-input::-webkit-slider-runnable-track{background:0 0!important;border:none!important}.range-slider-wrapper .range-slider-input::-moz-range-track{background:0 0!important;border:none!important}.image-canvas-stage{border:1px solid var(--pico-muted-border-color);cursor:crosshair;background-color:#0000;background-image:linear-gradient(45deg,#7878782e 25%,#0000 25%),linear-gradient(-45deg,#7878782e 25%,#0000 25%),linear-gradient(45deg,#0000 75%,#7878782e 75%),linear-gradient(-45deg,#0000 75%,#7878782e 75%);background-position:0 0,0 10px,10px -10px,-10px 0;background-repeat:repeat,repeat,repeat,repeat;background-size:20px 20px;background-attachment:scroll,scroll,scroll,scroll;background-origin:padding-box,padding-box,padding-box,padding-box;background-clip:border-box,border-box,border-box,border-box;border-radius:8px;width:100%;min-height:320px;position:relative;overflow:hidden}.image-toolbar{grid-template-columns:auto minmax(150px,220px) 1fr;align-items:center;gap:.65rem;margin-bottom:.75rem;display:grid}.canvas-tool-picker{flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin-top:.75rem;display:flex}.canvas-tool-picker .canvas-tool-label{text-transform:uppercase;letter-spacing:.5px;color:var(--pico-muted-color);font-size:.75rem;font-weight:700}.canvas-tool-picker label{cursor:pointer;align-items:center;gap:.4rem;margin:0;display:inline-flex}.canvas-tool-picker label:has(input:disabled){opacity:.45;cursor:not-allowed}.tool-badge{border:1px solid #0000;border-radius:999px;justify-self:end;padding:.3rem .55rem;font-size:.8rem;font-weight:600}.tool-badge-crop{color:#fff;background:#ff6b81d9;border-color:#ff6b81}.tool-badge-paint{color:#fff;background:#2ecc71d9;border-color:#2ecc71}@media (width<=640px){.image-toolbar{grid-template-columns:1fr}.tool-badge{justify-self:start}}.trim-mobile-preview{display:none}@media (width<=640px){.trim-mobile-preview{margin-bottom:.75rem;display:block}.trim-mobile-preview canvas{object-fit:contain;background:#000;border-radius:6px;width:100%;max-height:40vh;display:block}}.image-canvas-stage canvas{display:block;position:absolute}#image-mask-canvas{touch-action:none}.image-canvas-stage.is-crop-mode{cursor:move}.image-canvas-stage.is-paint-mode{cursor:crosshair}.caption-overlay{pointer-events:none;width:100%;height:100%;position:absolute;inset:0}.caption-style-grid{margin-bottom:.25rem}.caption-results-header{color:var(--pico-muted-color);justify-content:space-between;align-items:center;gap:.5rem;margin:.5rem 0;font-size:.8rem;display:flex}.caption-results-header button{width:auto;margin:0 0 0 .25rem;padding:.2rem .55rem;font-size:.8rem}.caption-list{border:1px solid var(--pico-muted-border-color);border-radius:6px;max-height:22rem;margin:0;padding:0;overflow-y:auto}.caption-list li{margin:0;list-style:none}.caption-list .caption-row{width:100%;color:var(--pico-color);text-align:left;background:0 0;border:none;border-radius:0;margin:0;padding:.3rem .6rem;font-size:.82rem;display:block}.caption-list .caption-row:hover{background:#ff6b8114}.caption-list li.active .caption-row{background:#ff6b812e}.caption-list .caption-time{color:var(--pico-muted-color);margin-right:.4rem;font-family:monospace}.caption-list li.selected .caption-row{font-weight:600}.caption-edit-toolbar{gap:.35rem;margin-bottom:.4rem;display:flex}.caption-edit-toolbar button,.caption-editor button{border-radius:4px;width:auto;margin:0;padding:.1rem .4rem;font-size:.72rem;line-height:1.3}.caption-editor button{background:var(--pico-secondary-background);border:1px solid var(--pico-secondary-border);color:var(--pico-secondary-inverse);box-shadow:none}.caption-editor button:hover:not(:disabled){background:var(--pico-secondary-hover-background);border-color:var(--pico-secondary-hover-border)}.caption-editor{border-top:1px solid var(--pico-muted-border-color);border-bottom:1px solid var(--pico-muted-border-color);background:#ff6b810f;padding:.5rem .6rem .6rem}.caption-editor .caption-edit-text{height:auto;margin-bottom:.4rem;padding:.35rem .5rem;font-size:.9rem}.caption-edit-times,.caption-edit-actions{flex-wrap:wrap;gap:.35rem 1rem;font-size:.8rem;display:flex}.caption-edit-times{margin-bottom:.4rem}.caption-edit-time{align-items:center;gap:.25rem;display:inline-flex}.caption-edit-time button{min-width:1.4rem}.caption-edit-value{text-align:center;min-width:3.2rem;font-family:monospace}.caption-edit-actions{gap:.35rem}details.config-card#panel-captions{overflow:clip}.caption-preview{z-index:2;cursor:pointer;background:#000;border-radius:6px;justify-content:center;margin-bottom:.5rem;display:flex;position:sticky;top:.5rem}.caption-preview canvas{border-radius:6px;max-width:100%;max-height:35vh;display:block}.caption-preview-state{color:#fff;pointer-events:none;background:#00000073;border-radius:50%;justify-content:center;align-items:center;width:2.6rem;height:2.6rem;padding-left:.2rem;font-size:1.1rem;display:flex;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}.caption-edit-toolbar{flex-wrap:wrap;align-items:center}.caption-shift{color:var(--pico-muted-color);align-items:center;gap:.25rem;margin-left:auto;font-size:.75rem;display:inline-flex}#caption-shift-value{text-align:center;min-width:3.4rem;font-family:monospace}", Xt = (e) => `
 <details class="config-card" id="panel-${e}-enhance">
@@ -3440,7 +3440,7 @@ var $r = class extends ht {
 			if (!t) throw Error("No AVC description provided; you must therefore provide a priming packet.");
 			let e = ie(t.data);
 			if (!e) throw Error("Couldn't extract an AVCDecoderConfigurationRecord from the AVC packet. Make sure the packets are in Annex B format (as specified in ITU-T-REC-H.264) when not providing a description, or provide a description (must be an AVCDecoderConfigurationRecord as specified in ISO 14496-15) and ensure the packets are in AVCC format.");
-			i.description = te(e), a = !0;
+			i.description = I(e), a = !0;
 		} else if (e.source._codec === "hevc" && !i.description) {
 			if (!t) throw Error("No HEVC description provided; you must therefore provide a priming packet.");
 			let e = it(t.data);
@@ -7015,7 +7015,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 	function F(e, t, n, r, i) {
 		this.static_tree = e, this.extra_bits = t, this.extra_base = n, this.elems = r, this.max_length = i, this.has_stree = e && e.length;
 	}
-	var te, I, ne;
+	var I, te, ne;
 	function L(e, t) {
 		this.dyn_tree = e, this.max_code = 0, this.stat_desc = t;
 	}
@@ -7071,7 +7071,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 		for (; e <= 279;) A[e * 2 + 1] = 7, e++, a[7]++;
 		for (; e <= 287;) A[e * 2 + 1] = 8, e++, a[8]++;
 		for (oe(A, m + 1, a), e = 0; e < h; e++) j[e * 2 + 1] = 5, j[e * 2] = re(e, 5);
-		te = new F(A, T, p + 1, m, v), I = new F(j, E, 0, h, v), ne = new F([], D, 0, g, b);
+		I = new F(A, T, p + 1, m, v), te = new F(j, E, 0, h, v), ne = new F([], D, 0, g, b);
 	}
 	function ce(e) {
 		for (var t = 0; t < m; t++) e.dyn_ltree[t * 2] = 0;
@@ -7143,7 +7143,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 	}
 	var q = !1;
 	function he(e) {
-		q ||= (se(), !0), e.l_desc = new L(e.dyn_ltree, te), e.d_desc = new L(e.dyn_dtree, I), e.bl_desc = new L(e.bl_tree, ne), e.bi_buf = 0, e.bi_valid = 0, ce(e);
+		q ||= (se(), !0), e.l_desc = new L(e.dyn_ltree, I), e.d_desc = new L(e.dyn_dtree, te), e.bl_desc = new L(e.bl_tree, ne), e.bi_buf = 0, e.bi_valid = 0, ce(e);
 	}
 	function ge(e, t, n, r) {
 		B(e, (s << 1) + +!!r, 3), ue(e, t, n, !0);
@@ -7201,7 +7201,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 		"-6": "incompatible version"
 	};
 })), aa = /* @__PURE__ */ n(((e) => {
-	var t = ea(), n = ta(), r = na(), i = ra(), a = ia(), o = 0, s = 1, c = 3, l = 4, u = 5, d = 0, f = 1, p = -2, m = -3, h = -5, g = -1, _ = 1, v = 2, y = 3, b = 4, x = 0, S = 2, C = 8, w = 9, T = 15, E = 8, D = 286, O = 30, k = 19, A = 2 * D + 1, j = 15, M = 3, N = 258, P = N + M + 1, ee = 32, F = 42, te = 69, I = 73, ne = 91, L = 103, R = 113, z = 666, B = 1, V = 2, re = 3, ie = 4, ae = 3;
+	var t = ea(), n = ta(), r = na(), i = ra(), a = ia(), o = 0, s = 1, c = 3, l = 4, u = 5, d = 0, f = 1, p = -2, m = -3, h = -5, g = -1, _ = 1, v = 2, y = 3, b = 4, x = 0, S = 2, C = 8, w = 9, T = 15, E = 8, D = 286, O = 30, k = 19, A = 2 * D + 1, j = 15, M = 3, N = 258, P = N + M + 1, ee = 32, F = 42, I = 69, te = 73, ne = 91, L = 103, R = 113, z = 666, B = 1, V = 2, re = 3, ie = 4, ae = 3;
 	function oe(e, t) {
 		return e.msg = a[t], t;
 	}
@@ -7386,19 +7386,19 @@ Tracks were discarded because your environment is not able to encode any of the 
 		if (!e || !e.state || t > u || t < 0) return e ? oe(e, p) : p;
 		if (a = e.state, !e.output || !e.input && e.avail_in !== 0 || a.status === z && t !== l) return oe(e, e.avail_out === 0 ? h : p);
 		if (a.strm = e, r = a.last_flush, a.last_flush = t, a.status === F) {
-			if (a.wrap === 2) e.adler = 0, H(a, 31), H(a, 139), H(a, 8), a.gzhead ? (H(a, +!!a.gzhead.text + (a.gzhead.hcrc ? 2 : 0) + (a.gzhead.extra ? 4 : 0) + (a.gzhead.name ? 8 : 0) + (a.gzhead.comment ? 16 : 0)), H(a, a.gzhead.time & 255), H(a, a.gzhead.time >> 8 & 255), H(a, a.gzhead.time >> 16 & 255), H(a, a.gzhead.time >> 24 & 255), H(a, a.level === 9 ? 2 : a.strategy >= v || a.level < 2 ? 4 : 0), H(a, a.gzhead.os & 255), a.gzhead.extra && a.gzhead.extra.length && (H(a, a.gzhead.extra.length & 255), H(a, a.gzhead.extra.length >> 8 & 255)), a.gzhead.hcrc && (e.adler = i(e.adler, a.pending_buf, a.pending, 0)), a.gzindex = 0, a.status = te) : (H(a, 0), H(a, 0), H(a, 0), H(a, 0), H(a, 0), H(a, a.level === 9 ? 2 : a.strategy >= v || a.level < 2 ? 4 : 0), H(a, ae), a.status = R);
+			if (a.wrap === 2) e.adler = 0, H(a, 31), H(a, 139), H(a, 8), a.gzhead ? (H(a, +!!a.gzhead.text + (a.gzhead.hcrc ? 2 : 0) + (a.gzhead.extra ? 4 : 0) + (a.gzhead.name ? 8 : 0) + (a.gzhead.comment ? 16 : 0)), H(a, a.gzhead.time & 255), H(a, a.gzhead.time >> 8 & 255), H(a, a.gzhead.time >> 16 & 255), H(a, a.gzhead.time >> 24 & 255), H(a, a.level === 9 ? 2 : a.strategy >= v || a.level < 2 ? 4 : 0), H(a, a.gzhead.os & 255), a.gzhead.extra && a.gzhead.extra.length && (H(a, a.gzhead.extra.length & 255), H(a, a.gzhead.extra.length >> 8 & 255)), a.gzhead.hcrc && (e.adler = i(e.adler, a.pending_buf, a.pending, 0)), a.gzindex = 0, a.status = I) : (H(a, 0), H(a, 0), H(a, 0), H(a, 0), H(a, 0), H(a, a.level === 9 ? 2 : a.strategy >= v || a.level < 2 ? 4 : 0), H(a, ae), a.status = R);
 			else {
 				var _ = C + (a.w_bits - 8 << 4) << 8, b = -1;
 				b = a.strategy >= v || a.level < 2 ? 0 : a.level < 6 ? 1 : a.level === 6 ? 2 : 3, _ |= b << 6, a.strstart !== 0 && (_ |= ee), _ += 31 - _ % 31, a.status = R, U(a, _), a.strstart !== 0 && (U(a, e.adler >>> 16), U(a, e.adler & 65535)), e.adler = 1;
 			}
 		}
-		if (a.status === te) {
+		if (a.status === I) {
 			if (a.gzhead.extra) {
 				for (m = a.pending; a.gzindex < (a.gzhead.extra.length & 65535) && !(a.pending === a.pending_buf_size && (a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), le(e), m = a.pending, a.pending === a.pending_buf_size));) H(a, a.gzhead.extra[a.gzindex] & 255), a.gzindex++;
-				a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), a.gzindex === a.gzhead.extra.length && (a.gzindex = 0, a.status = I);
-			} else a.status = I;
+				a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), a.gzindex === a.gzhead.extra.length && (a.gzindex = 0, a.status = te);
+			} else a.status = te;
 		}
-		if (a.status === I) {
+		if (a.status === te) {
 			if (a.gzhead.name) {
 				m = a.pending;
 				do {
@@ -7437,7 +7437,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 	}
 	function we(e) {
 		var t;
-		return !e || !e.state ? p : (t = e.state.status, t !== F && t !== te && t !== I && t !== ne && t !== L && t !== R && t !== z ? oe(e, p) : (e.state = null, t === R ? oe(e, m) : d));
+		return !e || !e.state ? p : (t = e.state.status, t !== F && t !== I && t !== te && t !== ne && t !== L && t !== R && t !== z ? oe(e, p) : (e.state = null, t === R ? oe(e, m) : d));
 	}
 	function Te(e, n) {
 		var i = n.length, a, o, s, c, l, u, f, m;
@@ -7765,29 +7765,29 @@ Tracks were discarded because your environment is not able to encode any of the 
 		64
 	];
 	t.exports = function(e, t, p, m, h, g, _, v) {
-		var y = v.bits, b = 0, x = 0, S = 0, C = 0, w = 0, T = 0, E = 0, D = 0, O = 0, k = 0, A, j, M, N, P, ee = null, F = 0, te, I = new n.Buf16(r + 1), ne = new n.Buf16(r + 1), L = null, R = 0, z, B, V;
-		for (b = 0; b <= r; b++) I[b] = 0;
-		for (x = 0; x < m; x++) I[t[p + x]]++;
-		for (w = y, C = r; C >= 1 && I[C] === 0; C--);
+		var y = v.bits, b = 0, x = 0, S = 0, C = 0, w = 0, T = 0, E = 0, D = 0, O = 0, k = 0, A, j, M, N, P, ee = null, F = 0, I, te = new n.Buf16(r + 1), ne = new n.Buf16(r + 1), L = null, R = 0, z, B, V;
+		for (b = 0; b <= r; b++) te[b] = 0;
+		for (x = 0; x < m; x++) te[t[p + x]]++;
+		for (w = y, C = r; C >= 1 && te[C] === 0; C--);
 		if (w > C && (w = C), C === 0) return h[g++] = 20971520, h[g++] = 20971520, v.bits = 1, 0;
-		for (S = 1; S < C && I[S] === 0; S++);
-		for (w < S && (w = S), D = 1, b = 1; b <= r; b++) if (D <<= 1, D -= I[b], D < 0) return -1;
+		for (S = 1; S < C && te[S] === 0; S++);
+		for (w < S && (w = S), D = 1, b = 1; b <= r; b++) if (D <<= 1, D -= te[b], D < 0) return -1;
 		if (D > 0 && (e === o || C !== 1)) return -1;
-		for (ne[1] = 0, b = 1; b < r; b++) ne[b + 1] = ne[b] + I[b];
+		for (ne[1] = 0, b = 1; b < r; b++) ne[b + 1] = ne[b] + te[b];
 		for (x = 0; x < m; x++) t[p + x] !== 0 && (_[ne[t[p + x]]++] = x);
-		if (e === o ? (ee = L = _, te = 19) : e === s ? (ee = l, F -= 257, L = u, R -= 257, te = 256) : (ee = d, L = f, te = -1), k = 0, x = 0, b = S, P = g, T = w, E = 0, M = -1, O = 1 << w, N = O - 1, e === s && O > i || e === c && O > a) return 1;
+		if (e === o ? (ee = L = _, I = 19) : e === s ? (ee = l, F -= 257, L = u, R -= 257, I = 256) : (ee = d, L = f, I = -1), k = 0, x = 0, b = S, P = g, T = w, E = 0, M = -1, O = 1 << w, N = O - 1, e === s && O > i || e === c && O > a) return 1;
 		for (;;) {
-			z = b - E, _[x] < te ? (B = 0, V = _[x]) : _[x] > te ? (B = L[R + _[x]], V = ee[F + _[x]]) : (B = 96, V = 0), A = 1 << b - E, j = 1 << T, S = j;
+			z = b - E, _[x] < I ? (B = 0, V = _[x]) : _[x] > I ? (B = L[R + _[x]], V = ee[F + _[x]]) : (B = 96, V = 0), A = 1 << b - E, j = 1 << T, S = j;
 			do
 				j -= A, h[P + (k >> E) + j] = z << 24 | B << 16 | V;
 			while (j !== 0);
 			for (A = 1 << b - 1; k & A;) A >>= 1;
-			if (A === 0 ? k = 0 : (k &= A - 1, k += A), x++, --I[b] === 0) {
+			if (A === 0 ? k = 0 : (k &= A - 1, k += A), x++, --te[b] === 0) {
 				if (b === C) break;
 				b = t[p + _[x]];
 			}
 			if (b > w && (k & N) !== M) {
-				for (E === 0 && (E = w), P += S, T = b - E, D = 1 << T; T + E < C && (D -= I[T + E], !(D <= 0));) T++, D <<= 1;
+				for (E === 0 && (E = w), P += S, T = b - E, D = 1 << T; T + E < C && (D -= te[T + E], !(D <= 0));) T++, D <<= 1;
 				if (O += 1 << T, e === s && O > i || e === c && O > a) return 1;
 				M = k & N, h[M] = w << 24 | T << 16 | P - g;
 			}
@@ -7795,7 +7795,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 		return k !== 0 && (h[P + k] = b - E << 24 | 4194304), v.bits = w, 0;
 	};
 })), da = /* @__PURE__ */ n(((e) => {
-	var t = ea(), n = na(), r = ra(), i = la(), a = ua(), o = 0, s = 1, c = 2, l = 4, u = 5, d = 6, f = 0, p = 1, m = 2, h = -2, g = -3, _ = -4, v = -5, y = 8, b = 1, x = 2, S = 3, C = 4, w = 5, T = 6, E = 7, D = 8, O = 9, k = 10, A = 11, j = 12, M = 13, N = 14, P = 15, ee = 16, F = 17, te = 18, I = 19, ne = 20, L = 21, R = 22, z = 23, B = 24, V = 25, re = 26, ie = 27, ae = 28, oe = 29, se = 30, ce = 31, le = 32, ue = 852, H = 592, U = 15;
+	var t = ea(), n = na(), r = ra(), i = la(), a = ua(), o = 0, s = 1, c = 2, l = 4, u = 5, d = 6, f = 0, p = 1, m = 2, h = -2, g = -3, _ = -4, v = -5, y = 8, b = 1, x = 2, S = 3, C = 4, w = 5, T = 6, E = 7, D = 8, O = 9, k = 10, A = 11, j = 12, M = 13, N = 14, P = 15, ee = 16, F = 17, I = 18, te = 19, ne = 20, L = 21, R = 22, z = 23, B = 24, V = 25, re = 26, ie = 27, ae = 28, oe = 29, se = 30, ce = 31, le = 32, ue = 852, H = 592, U = 15;
 	function de(e) {
 		return (e >>> 24 & 255) + (e >>> 8 & 65280) + ((e & 65280) << 8) + ((e & 255) << 24);
 	}
@@ -8027,8 +8027,8 @@ Tracks were discarded because your environment is not able to encode any of the 
 					e.msg = "too many length or distance symbols", H.mode = se;
 					break;
 				}
-				H.have = 0, H.mode = te;
-			case te:
+				H.have = 0, H.mode = I;
+			case I:
 				for (; H.have < H.ncode;) {
 					for (; q < 3;) {
 						if (G === 0) break inf_leave;
@@ -8041,8 +8041,8 @@ Tracks were discarded because your environment is not able to encode any of the 
 					e.msg = "invalid code lengths set", H.mode = se;
 					break;
 				}
-				H.have = 0, H.mode = I;
-			case I:
+				H.have = 0, H.mode = te;
+			case te:
 				for (; H.have < H.nlen + H.ndist;) {
 					for (; xe = H.lencode[K & (1 << H.lenbits) - 1], Se = xe >>> 24, Ce = xe >>> 16 & 255, we = xe & 65535, !(Se <= q);) {
 						if (G === 0) break inf_leave;
@@ -8721,12 +8721,12 @@ Tracks were discarded because your environment is not able to encode any of the 
 					var w = new Uint8Array(t[d]), T = new Uint32Array(w.buffer), E = 0, D = 0, O = n, k = r, A = 0;
 					if (d != 0 && !x) {
 						for (var j = a || d == 1 || C[C.length - 2].dispose == 2 ? 1 : 2, M = 0, N = 1e9, P = 0; P < j; P++) {
-							for (var ee = new Uint8Array(t[d - 1 - P]), F = new Uint32Array(t[d - 1 - P]), te = n, I = r, ne = -1, L = -1, R = 0; R < r; R++) for (var z = 0; z < n; z++) {
+							for (var ee = new Uint8Array(t[d - 1 - P]), F = new Uint32Array(t[d - 1 - P]), I = n, te = r, ne = -1, L = -1, R = 0; R < r; R++) for (var z = 0; z < n; z++) {
 								var m = R * n + z;
-								T[m] != F[m] && (z < te && (te = z), z > ne && (ne = z), R < I && (I = R), R > L && (L = R));
+								T[m] != F[m] && (z < I && (I = z), z > ne && (ne = z), R < te && (te = R), R > L && (L = R));
 							}
-							var B = ne == -1 ? 1 : (ne - te + 1) * (L - I + 1);
-							B < N && (N = B, M = P, ne == -1 ? (E = D = 0, O = k = 1) : (E = te, D = I, O = ne - te + 1, k = L - I + 1));
+							var B = ne == -1 ? 1 : (ne - I + 1) * (L - te + 1);
+							B < N && (N = B, M = P, ne == -1 ? (E = D = 0, O = k = 1) : (E = I, D = te, O = ne - I + 1, k = L - te + 1));
 						}
 						var ee = new Uint8Array(t[d - 1 - M]);
 						M == 1 && (C[C.length - 1].dispose = 2);
@@ -9296,7 +9296,7 @@ function Wa({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		if (!r) throw Error(`DOM element not found: #${t} (expected ${n})`);
 		return r;
 	}
-	let i = r("image-canvas-stage", "div#image-canvas-stage"), a = r("image-preview-canvas", "canvas#image-preview-canvas"), o = r("image-mask-canvas", "canvas#image-mask-canvas"), s = r("img-meta-name", "span#img-meta-name"), c = r("img-meta-size", "span#img-meta-size"), l = r("img-meta-resolution", "span#img-meta-resolution"), u = r("img-meta-aspect", "span#img-meta-aspect"), d = r("img-meta-type", "span#img-meta-type"), f = r("img-enable-crop", "input#img-enable-crop"), p = r("img-tool-crop", "input#img-tool-crop"), m = r("img-tool-paint", "input#img-tool-paint"), h = r("img-crop-x", "input#img-crop-x"), g = r("img-crop-y", "input#img-crop-y"), _ = r("img-crop-width", "input#img-crop-width"), v = r("img-crop-height", "input#img-crop-height"), y = r("img-crop-full", "button#img-crop-full"), b = r("img-crop-square", "button#img-crop-square"), x = r("img-enable-resize", "input#img-enable-resize"), S = r("img-out-width", "input#img-out-width"), C = r("img-out-height", "input#img-out-height"), w = r("img-scale-preset", "select#img-scale-preset"), T = r("img-maxdim-preset", "select#img-maxdim-preset"), E = r("img-lock-aspect", "input#img-lock-aspect"), D = r("img-resize-status", "small#img-resize-status"), O = r("img-enable-upscale", "input#img-enable-upscale"), k = r("img-upscale-model", "select#img-upscale-model"), A = r("img-upscale-status", "small#img-upscale-status"), j = r("img-enable-blur", "input#img-enable-blur"), M = r("img-redaction-mode", "select#img-redaction-mode"), N = r("img-brush-size", "input#img-brush-size"), P = r("img-blur-strength", "input#img-blur-strength"), ee = r("img-erase-mode", "input#img-erase-mode"), F = r("img-clear-mask", "button#img-clear-mask"), te = r("img-out-format", "select#img-out-format"), I = r("img-quality", "input#img-quality"), ne = r("img-quality-label", "span#img-quality-label"), L = r("img-base64-colors", "select#img-base64-colors"), R = r("image-copy-base64-btn", "button#image-copy-base64-btn"), z = r("image-copy-base64-status", "small#image-copy-base64-status"), B = r("image-base64-preview-wrap", "div#image-base64-preview-wrap"), V = r("image-base64-preview", "img#image-base64-preview"), re = r("image-base64-output", "textarea#image-base64-output"), ie = r("image-form", "form#image-form"), ae = r("image-process-btn", "button#image-process-btn"), oe = r("image-result-section", "section#image-result-section"), se = r("image-output-placeholder", "div#image-output-placeholder"), ce = r("image-download-anchor", "a#image-download-anchor"), le = r("image-output-size-tag", "span#image-output-size-tag"), ue = r("image-output-preview", "img#image-output-preview"), H = null, U = null, de = null, fe = null, W = 0, pe = 0, G = null, me = null, K = !1, q = null, he = !1, ge = {
+	let i = r("image-canvas-stage", "div#image-canvas-stage"), a = r("image-preview-canvas", "canvas#image-preview-canvas"), o = r("image-mask-canvas", "canvas#image-mask-canvas"), s = r("img-meta-name", "span#img-meta-name"), c = r("img-meta-size", "span#img-meta-size"), l = r("img-meta-resolution", "span#img-meta-resolution"), u = r("img-meta-aspect", "span#img-meta-aspect"), d = r("img-meta-type", "span#img-meta-type"), f = r("img-enable-crop", "input#img-enable-crop"), p = r("img-tool-crop", "input#img-tool-crop"), m = r("img-tool-paint", "input#img-tool-paint"), h = r("img-crop-x", "input#img-crop-x"), g = r("img-crop-y", "input#img-crop-y"), _ = r("img-crop-width", "input#img-crop-width"), v = r("img-crop-height", "input#img-crop-height"), y = r("img-crop-full", "button#img-crop-full"), b = r("img-crop-square", "button#img-crop-square"), x = r("img-enable-resize", "input#img-enable-resize"), S = r("img-out-width", "input#img-out-width"), C = r("img-out-height", "input#img-out-height"), w = r("img-scale-preset", "select#img-scale-preset"), T = r("img-maxdim-preset", "select#img-maxdim-preset"), E = r("img-lock-aspect", "input#img-lock-aspect"), D = r("img-resize-status", "small#img-resize-status"), O = r("img-enable-upscale", "input#img-enable-upscale"), k = r("img-upscale-model", "select#img-upscale-model"), A = r("img-upscale-status", "small#img-upscale-status"), j = r("img-enable-blur", "input#img-enable-blur"), M = r("img-redaction-mode", "select#img-redaction-mode"), N = r("img-brush-size", "input#img-brush-size"), P = r("img-blur-strength", "input#img-blur-strength"), ee = r("img-erase-mode", "input#img-erase-mode"), F = r("img-clear-mask", "button#img-clear-mask"), I = r("img-out-format", "select#img-out-format"), te = r("img-quality", "input#img-quality"), ne = r("img-quality-label", "span#img-quality-label"), L = r("img-base64-colors", "select#img-base64-colors"), R = r("image-copy-base64-btn", "button#image-copy-base64-btn"), z = r("image-copy-base64-status", "small#image-copy-base64-status"), B = r("image-base64-preview-wrap", "div#image-base64-preview-wrap"), V = r("image-base64-preview", "img#image-base64-preview"), re = r("image-base64-output", "textarea#image-base64-output"), ie = r("image-form", "form#image-form"), ae = r("image-process-btn", "button#image-process-btn"), oe = r("image-result-section", "section#image-result-section"), se = r("image-output-placeholder", "div#image-output-placeholder"), ce = r("image-download-anchor", "a#image-download-anchor"), le = r("image-output-size-tag", "span#image-output-size-tag"), ue = r("image-output-preview", "img#image-output-preview"), H = null, U = null, de = null, fe = null, W = 0, pe = 0, G = null, me = null, K = !1, q = null, he = !1, ge = {
 		scale: 1,
 		offsetX: 0,
 		offsetY: 0,
@@ -9440,8 +9440,8 @@ function Wa({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		D.textContent = `Resize is on — output will be scaled to ${t}×${n}.`;
 	}
 	function Y() {
-		let e = parseFloat(I.value).toFixed(2);
-		ne.textContent = te.value === "image/png" ? "Lossless" : e, I.disabled = te.value === "image/png";
+		let e = parseFloat(te.value).toFixed(2);
+		ne.textContent = I.value === "image/png" ? "Lossless" : e, te.disabled = I.value === "image/png";
 	}
 	function Re(e) {
 		if (!Number.isFinite(e) || e <= 0) return;
@@ -9584,9 +9584,9 @@ function Wa({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		Ie(), Ee();
 	}), F.addEventListener("click", () => {
 		Oe();
-	}), te.addEventListener("change", () => {
+	}), I.addEventListener("change", () => {
 		Y();
-	}), I.addEventListener("input", () => {
+	}), te.addEventListener("input", () => {
 		Y();
 	}), o.addEventListener("pointerdown", (e) => {
 		if (!U) return;
@@ -9621,7 +9621,7 @@ function Wa({ root: e, formatBytes: t, revealLoadedSection: n }) {
 	}), ie.addEventListener("submit", async (e) => {
 		if (e.preventDefault(), !H || !U) alert("Please load an image first.");
 		else try {
-			let e = await Ue(He), n = te.value, r = n === "image/png" ? void 0 : parseFloat(I.value), i;
+			let e = await Ue(He), n = I.value, r = n === "image/png" ? void 0 : parseFloat(te.value), i;
 			try {
 				i = await Ge(e, n, r);
 			} catch {
@@ -9842,19 +9842,19 @@ function Ya(e) {
 		let r = Math.max(0, Math.min(p, t.currentTime + n * (e.fineSecondsPerPixel?.() ?? .01)));
 		t.currentTime = r, ne(r);
 	}, F = document.createElement("div");
-	F.className = "trim-scrub-bar", F.append(P("⇤ Start here", "Move this section's start to the player position", () => te("start")), P("◀", "Back one frame", () => ee(-1)), N, P("▶", "Forward one frame", () => ee(1)), P("End here ⇥", "Move this section's end to the player position", () => te("end"))), j.after(F);
-	function te(e) {
+	F.className = "trim-scrub-bar", F.append(P("⇤ Start here", "Move this section's start to the player position", () => I("start")), P("◀", "Back one frame", () => ee(-1)), N, P("▶", "Forward one frame", () => ee(1)), P("End here ⇥", "Move this section's end to the player position", () => I("end"))), j.after(F);
+	function I(e) {
 		if (!p) return;
 		t.pause();
 		let n = t.currentTime, { start: r, end: o } = b;
 		e === "start" ? r = Math.max(0, Math.min(n, o - qa)) : o = Math.min(p, Math.max(n, r + qa)), i.value = String(r), a.value = String(o), E(r, o);
 	}
-	let I = null;
+	let te = null;
 	function ne(e = t.currentTime) {
 		N.textContent = `${e.toFixed(2)}s`, p && (M.style.left = `${Math.max(0, Math.min(1, e / p)) * 100}%`);
 	}
 	let L = 0, R = () => {
-		I || ne(), L = t.paused ? 0 : requestAnimationFrame(R);
+		te || ne(), L = t.paused ? 0 : requestAnimationFrame(R);
 	};
 	t.addEventListener("play", () => {
 		L ||= requestAnimationFrame(R);
@@ -9866,27 +9866,27 @@ function Ya(e) {
 		"pause",
 		"loadedmetadata"
 	]) t.addEventListener(e, () => {
-		I || ne();
+		te || ne();
 	});
 	j.addEventListener("pointerdown", (e) => {
 		if (e.button !== 0 || !p || e.target instanceof HTMLInputElement) return;
 		e.preventDefault(), j.setPointerCapture(e.pointerId);
 		let n = j.getBoundingClientRect(), r = Math.max(0, Math.min(1, (e.clientX - n.left) / n.width)) * p;
-		I = {
+		te = {
 			pointerId: e.pointerId,
 			lastX: e.clientX,
 			startY: e.clientY,
 			value: r
 		}, m = !0, t.pause(), j.classList.add("is-scrubbing"), ne(r), v(r);
 	}), j.addEventListener("pointermove", (e) => {
-		if (!I || e.pointerId !== I.pointerId) return;
+		if (!te || e.pointerId !== te.pointerId) return;
 		let t = j.getBoundingClientRect().width;
 		if (!t) return;
-		let { perPixel: n, isFine: r } = A(e, I.startY, t);
-		j.classList.toggle("is-fine", r), I.value = Math.max(0, Math.min(p, I.value + (e.clientX - I.lastX) * n)), I.lastX = e.clientX, ne(I.value), v(I.value);
+		let { perPixel: n, isFine: r } = A(e, te.startY, t);
+		j.classList.toggle("is-fine", r), te.value = Math.max(0, Math.min(p, te.value + (e.clientX - te.lastX) * n)), te.lastX = e.clientX, ne(te.value), v(te.value);
 	});
 	let z = (e) => {
-		I && e.pointerId === I.pointerId && (I = null, m = !1, j.classList.remove("is-scrubbing", "is-fine"), h = null, t.currentTime = g);
+		te && e.pointerId === te.pointerId && (te = null, m = !1, j.classList.remove("is-scrubbing", "is-fine"), h = null, t.currentTime = g);
 	};
 	return j.addEventListener("pointerup", z), j.addEventListener("pointercancel", z), t.addEventListener("timeupdate", () => {
 		if (!n.checked || m || t.paused) return;
@@ -10093,7 +10093,7 @@ function So({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		if (!r) throw Error(`DOM element not found: #${t} (expected ${n})`);
 		return r;
 	}
-	let i = r("audio-preview", "audio#audio-preview"), o = r("audio-waveform", "canvas#audio-waveform"), s = r("audio-meta-name", "span"), c = r("audio-meta-size", "span"), l = r("audio-meta-duration", "span"), u = r("audio-meta-codec", "span"), d = r("audio-meta-samplerate", "span"), f = r("audio-meta-channels", "span"), p = r("audio-meta-bitrate", "span"), m = r("audio-form", "form#audio-form"), h = r("audio-enable-trim", "input"), g = r("audio-trim-controls", "div"), _ = r("audio-trim-start", "input"), v = r("audio-trim-end", "input"), y = r("audio-trim-start-val", "span"), x = r("audio-trim-end-val", "span"), S = r("audio-trim-selection-bar", "div"), C = r("audio-out-format", "select"), w = r("audio-out-bitrate", "select"), T = r("audio-out-samplerate", "select"), E = r("audio-out-channels", "select"), D = r("audio-process-btn", "button"), k = r("audio-cancel-btn", "button"), A = r("audio-size-estimate", "strong"), j = r("audio-output-placeholder", "div"), M = r("audio-progress-section", "section"), N = r("audio-progress-title", "span"), P = r("audio-progress-pct", "strong"), ee = r("audio-progress", "progress"), F = r("audio-result-section", "section"), te = r("audio-output-preview", "audio"), I = r("audio-download-anchor", "a"), ne = r("audio-output-size-tag", "span"), L = null, R = null, z = 0, B = null, V = !1, re = null, ie = null, ae = [], oe = null, se = 0;
+	let i = r("audio-preview", "audio#audio-preview"), o = r("audio-waveform", "canvas#audio-waveform"), s = r("audio-meta-name", "span"), c = r("audio-meta-size", "span"), l = r("audio-meta-duration", "span"), u = r("audio-meta-codec", "span"), d = r("audio-meta-samplerate", "span"), f = r("audio-meta-channels", "span"), p = r("audio-meta-bitrate", "span"), m = r("audio-form", "form#audio-form"), h = r("audio-enable-trim", "input"), g = r("audio-trim-controls", "div"), _ = r("audio-trim-start", "input"), v = r("audio-trim-end", "input"), y = r("audio-trim-start-val", "span"), x = r("audio-trim-end-val", "span"), S = r("audio-trim-selection-bar", "div"), C = r("audio-out-format", "select"), w = r("audio-out-bitrate", "select"), T = r("audio-out-samplerate", "select"), E = r("audio-out-channels", "select"), D = r("audio-process-btn", "button"), k = r("audio-cancel-btn", "button"), A = r("audio-size-estimate", "strong"), j = r("audio-output-placeholder", "div"), M = r("audio-progress-section", "section"), N = r("audio-progress-title", "span"), P = r("audio-progress-pct", "strong"), ee = r("audio-progress", "progress"), F = r("audio-result-section", "section"), I = r("audio-output-preview", "audio"), te = r("audio-download-anchor", "a"), ne = r("audio-output-size-tag", "span"), L = null, R = null, z = 0, B = null, V = !1, re = null, ie = null, ae = [], oe = null, se = 0;
 	function ce() {
 		re &&= (URL.revokeObjectURL(re), null), ie &&= (URL.revokeObjectURL(ie), null);
 	}
@@ -10266,7 +10266,7 @@ function So({ root: e, formatBytes: t, revealLoadedSection: n }) {
 				let u = new Blob([l], { type: e.mime });
 				ie && URL.revokeObjectURL(ie), ie = URL.createObjectURL(u);
 				let d = L.name.lastIndexOf("."), f = d > 0 ? L.name.slice(0, d) : L.name;
-				I.href = ie, I.download = `${f}_web_export.${e.ext}`, te.src = ie, ne.textContent = `Size: ${t(u.size)}`, console.log(`🎉 Audio conversion complete! Output: ${t(u.size)} (${e.ext.toUpperCase()}).`), F.style.display = "block", F.scrollIntoView({ behavior: "smooth" });
+				te.href = ie, te.download = `${f}_web_export.${e.ext}`, I.src = ie, ne.textContent = `Size: ${t(u.size)}`, console.log(`🎉 Audio conversion complete! Output: ${t(u.size)} (${e.ext.toUpperCase()}).`), F.style.display = "block", F.scrollIntoView({ behavior: "smooth" });
 			} catch (e) {
 				e.name === "ConversionCanceledError" || e.message?.includes("canceled") ? console.warn("Audio conversion canceled.") : (console.error("Audio conversion failed: ", e), alert(`Audio conversion failed: ${e.message || e}`));
 			} finally {
@@ -10277,7 +10277,7 @@ function So({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		V = !0, B && (console.log("Requesting cancellation of audio conversion..."), await B.cancel());
 	});
 	function me() {
-		R &&= (R.dispose(), null), ce(), i.removeAttribute("src"), te.removeAttribute("src"), z = 0, L = null, se++, ae = [], de();
+		R &&= (R.dispose(), null), ce(), i.removeAttribute("src"), I.removeAttribute("src"), z = 0, L = null, se++, ae = [], de();
 	}
 	function K(e) {
 		e || i.pause();
@@ -11084,7 +11084,7 @@ async function Xo(e) {
 	e.limitSeconds && e.limitSeconds < l && (l = e.limitSeconds);
 	let u = Math.max(1, Math.min(50, e.fps)), d = Math.max(50, Math.min(Jo, Math.floor(3e8 / (i * a * 3)))), f = Math.max(1, Math.round(l * u));
 	f > d && console.warn(`GIF: ${f} frames requested, limiting to ${d} (lowering the frame rate).`);
-	let p = Math.min(d, f), m = l / p, h = Math.max(640, Math.max(i, a) * 3), g = e.resample === "nearest" ? 1 : Math.min(1, h / Math.max(o.width, o.height)), _ = new I(t, {
+	let p = Math.min(d, f), m = l / p, h = Math.max(640, Math.max(i, a) * 3), g = e.resample === "nearest" ? 1 : Math.min(1, h / Math.max(o.width, o.height)), _ = new te(t, {
 		crop: {
 			left: o.x,
 			top: o.y,
@@ -11240,7 +11240,7 @@ function ts(e, t) {
 	].forEach((e) => e.addEventListener("input", F)), f.addEventListener("input", () => {
 		p.textContent = f.value, F();
 	});
-	function te(e) {
+	function I(e) {
 		ee({
 			...$o[e.preset ?? i.value] ?? Zo,
 			...e.overrides
@@ -11251,9 +11251,9 @@ function ts(e, t) {
 	}
 	window.addEventListener("hashchange", () => {
 		let e = es(window.location.hash);
-		e && (t.getInput() ? te(e) : P = e);
+		e && (t.getInput() ? I(e) : P = e);
 	});
-	function I() {
+	function te() {
 		C.style.display = "none", j && URL.revokeObjectURL(j), j = null, w.removeAttribute("src"), T.removeAttribute("src"), S.textContent = "";
 	}
 	function ne(e) {
@@ -11294,7 +11294,7 @@ function ts(e, t) {
 			return;
 		}
 		let n = L(t), r = ne(e ? Math.min(1.5, n) : void 0);
-		r.onProgress = (e) => x.value = Math.round(e * 100), M = !1, e || I(), B(!0, e ? "Encoding a short sample…" : "Creating GIF…");
+		r.onProgress = (e) => x.value = Math.round(e * 100), M = !1, e || te(), B(!0, e ? "Encoding a short sample…" : "Creating GIF…");
 		try {
 			let t = await Xo(r);
 			if (e) {
@@ -11323,13 +11323,13 @@ function ts(e, t) {
 	}
 	return v.addEventListener("click", () => void V(!1)), y.addEventListener("click", () => void V(!0)), b.addEventListener("click", () => M = !0), {
 		onVideoLoaded() {
-			if (I(), P) {
+			if (te(), P) {
 				let e = P;
-				P = null, te(e);
+				P = null, I(e);
 			}
 		},
 		dispose() {
-			M = !0, I();
+			M = !0, te();
 		}
 	};
 }
@@ -11724,7 +11724,7 @@ function nc(e, t) {
 	}
 	let P = document.createElement("canvas");
 	P.className = "caption-overlay", T.after(P);
-	let ee = P.getContext("2d"), F = null, te = n("caption-preview-canvas"), I = n("caption-preview-state"), ne = te.getContext("2d");
+	let ee = P.getContext("2d"), F = null, I = n("caption-preview-canvas"), te = n("caption-preview-state"), ne = I.getContext("2d");
 	function L() {
 		let e = window.devicePixelRatio || 1, n = Math.round(T.clientWidth * e), r = Math.round(T.clientHeight * e);
 		(P.width !== n || P.height !== r) && (P.width = n, P.height = r), ee.clearRect(0, 0, n, r);
@@ -11741,11 +11741,11 @@ function nc(e, t) {
 		}, a, i, N());
 	}
 	function R(e, t, n) {
-		I.style.display = T.paused ? "" : "none";
-		let r = te.parentElement?.clientWidth ?? 0;
+		te.style.display = T.paused ? "" : "none";
+		let r = I.parentElement?.clientWidth ?? 0;
 		if (!r || !T.videoWidth || T.readyState < 2) return;
 		let { region: i } = e, a = window.devicePixelRatio || 1, o = Math.max(1, Math.round(Math.min(i.width, r * a))), s = Math.max(1, Math.round(o * i.height / i.width));
-		(te.width !== o || te.height !== s) && (te.width = o, te.height = s);
+		(I.width !== o || I.height !== s) && (I.width = o, I.height = s);
 		let c = T.videoWidth / e.width, l = T.videoHeight / e.height;
 		ne.drawImage(T, i.x * c, i.y * l, i.width * c, i.height * l, 0, 0, o, s), t && u.checked && _s(ne, {
 			x: 0,
@@ -11754,7 +11754,7 @@ function nc(e, t) {
 			height: s
 		}, t, n, N());
 	}
-	te.addEventListener("click", () => {
+	I.addEventListener("click", () => {
 		T.paused ? T.play().catch(() => {}) : T.pause();
 	}), e.getElementById("panel-captions")?.addEventListener("toggle", () => L());
 	let z = 0, B = () => {
@@ -11954,8 +11954,13 @@ var rc = (e) => {
 	noiseSuppression: !0,
 	autoGainControl: !0,
 	voiceIsolation: !0
-}, oc = (e) => e ? { ideal: e } : void 0;
-function sc(e) {
+};
+function oc(e) {
+	let t = e?._audioContext;
+	t && t.state !== "closed" && t.close().catch(() => {});
+}
+var sc = (e) => e ? { ideal: e } : void 0;
+function cc(e) {
 	let { kind: t, checkbox: n, select: r, wrap: i, constraints: a, onStream: o, onError: s, storageKey: c } = e, l = null, u = 0, d = rc(c);
 	async function f(e) {
 		let n = (await navigator.mediaDevices.enumerateDevices()).filter((e) => e.kind === t && e.deviceId !== "communications");
@@ -11973,7 +11978,7 @@ function sc(e) {
 		p();
 		let e = u;
 		try {
-			let t = await navigator.mediaDevices.getUserMedia(a(oc(r.value || d)));
+			let t = await navigator.mediaDevices.getUserMedia(a(sc(r.value || d)));
 			if (e !== u || !n.checked) {
 				t.getTracks().forEach((e) => e.stop());
 				return;
@@ -11998,7 +12003,7 @@ function sc(e) {
 		}
 	};
 }
-function cc(e, t) {
+function lc(e, t) {
 	let n = new AudioContext(), r = n.createAnalyser();
 	r.fftSize = 1024, n.createMediaStreamSource(e).connect(r);
 	let i = new Float32Array(r.fftSize), a = window.setInterval(() => {
@@ -12013,12 +12018,12 @@ function cc(e, t) {
 	};
 }
 // src/webcamCompositor.ts
-var lc = {
+var uc = {
 	small: .16,
 	medium: .22,
 	large: .3
 };
-function uc(e) {
+function dc(e) {
 	let t = window.MediaStreamTrackProcessor;
 	if (!t) throw Error("This browser can't composite a webcam into the recording.");
 	let n = new t({ track: e }).readable.getReader(), r = null, i = !1;
@@ -12041,20 +12046,20 @@ function uc(e) {
 		}
 	};
 }
-function dc(e, t) {
+function fc(e, t) {
 	let n = URL.createObjectURL(new Blob([`setInterval(() => postMessage(0), ${t})`], { type: "text/javascript" })), r = new Worker(n);
 	return r.onmessage = e, () => {
 		r.terminate(), URL.revokeObjectURL(n);
 	};
 }
-function fc(e, t, n, r, i, a) {
+function pc(e, t, n, r, i, a) {
 	let { width: o, height: s } = e.canvas;
 	if (!n || !r) return;
 	let c = Math.round(o * a), l = Math.round(c * r / n), u = Math.round(o * .02), d = i.endsWith("left") ? u : o - c - u, f = i.startsWith("top") ? u : s - l - u, p = Math.round(c * .06);
 	e.save(), e.shadowColor = "rgba(0, 0, 0, 0.45)", e.shadowBlur = Math.round(c * .06), e.beginPath(), e.roundRect(d, f, c, l, p), e.fillStyle = "#000", e.fill(), e.restore(), e.save(), e.beginPath(), e.roundRect(d, f, c, l, p), e.clip(), e.drawImage(t, d, f, c, l), e.restore(), e.beginPath(), e.roundRect(d, f, c, l, p), e.lineWidth = Math.max(2, Math.round(c * .012)), e.strokeStyle = "rgba(255, 255, 255, 0.85)", e.stroke();
 }
-function pc(e) {
-	let { canvas: t, source: n, fps: r, corner: i, size: a, onError: o } = e, s = t.getContext("2d"), c = uc(e.screenTrack), l = uc(e.webcamTrack), u = null, d = 0, f = 0, p = null;
+function mc(e) {
+	let { canvas: t, source: n, fps: r, corner: i, size: a, onError: o } = e, s = t.getContext("2d"), c = dc(e.screenTrack), l = dc(e.webcamTrack), u = null, d = 0, f = 0, p = null;
 	function m() {
 		let e = c.latest;
 		if (!e) return !1;
@@ -12063,7 +12068,7 @@ function pc(e) {
 		let o = e.displayWidth, u = e.displayHeight, d = Math.min(n / o, r / u);
 		s.drawImage(e, (n - o * d) / 2, (r - u * d) / 2, o * d, u * d);
 		let f = l.latest;
-		return f && fc(s, f, f.displayWidth, f.displayHeight, i, a), !0;
+		return f && pc(s, f, f.displayWidth, f.displayHeight, i, a), !0;
 	}
 	function h() {
 		if (p) return;
@@ -12075,7 +12080,7 @@ function pc(e) {
 	return {
 		canvas: t,
 		start() {
-			d = performance.now(), u = dc(h, Math.max(4, Math.floor(500 / r)));
+			d = performance.now(), u = fc(h, Math.max(4, Math.floor(500 / r)));
 		},
 		async stop() {
 			u?.(), u = null, await p, c.close(), l.close();
@@ -12083,13 +12088,13 @@ function pc(e) {
 	};
 }
 // src/screenCapture.ts
-var mc = {
+var hc = {
 	low: Ie,
 	medium: st,
 	high: Dt,
 	"very-high": Nt
 };
-function hc() {
+function gc() {
 	let e = document.createElement("canvas");
 	e.width = e.height = 64;
 	let t = e.getContext("2d"), n = null, r = [], i = "", a = 0;
@@ -12114,7 +12119,7 @@ function hc() {
 		}
 	};
 }
-async function gc(e) {
+async function _c(e) {
 	let t = document.createElement("canvas"), n = t.getContext("2d"), r = window.ImageCapture;
 	if (r) try {
 		let i = await new r(e).grabFrame();
@@ -12123,12 +12128,12 @@ async function gc(e) {
 	let i = document.createElement("video");
 	return i.muted = !0, i.playsInline = !0, i.srcObject = new MediaStream([e]), await i.play(), "requestVideoFrameCallback" in i && await new Promise((e) => i.requestVideoFrameCallback(e)), t.width = i.videoWidth, t.height = i.videoHeight, n.drawImage(i, 0, 0), i.pause(), i.srcObject = null, t;
 }
-var _c = {
+var vc = {
 	echoCancellation: !1,
 	noiseSuppression: !1,
 	autoGainControl: !1
 };
-function vc(e, t, n) {
+function yc(e, t, n) {
 	let r = e.getContext("2d"), i = null, a = 0;
 	function o() {
 		let { width: t, height: n } = e, i = r.createLinearGradient(0, 0, t, n);
@@ -12139,7 +12144,7 @@ function vc(e, t, n) {
 	function s() {
 		if (i ? r.drawImage(i, 0, 0, e.width, e.height) : o(), t.readyState >= 2) {
 			let { corner: e, size: i } = n();
-			fc(r, t, t.videoWidth, t.videoHeight, e, i);
+			pc(r, t, t.videoWidth, t.videoHeight, e, i);
 		}
 	}
 	let c = () => {
@@ -12156,7 +12161,7 @@ function vc(e, t, n) {
 		}
 	};
 }
-function yc(e) {
+function bc(e) {
 	let t = e.getContext("2d"), n = 0, r = 0;
 	return {
 		start(i) {
@@ -12171,17 +12176,17 @@ function yc(e) {
 		}
 	};
 }
-var bc = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-"), xc = (e) => new Promise((t) => setTimeout(t, e));
-function Sc({ root: e, onCaptured: t }) {
+var xc = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-"), Sc = (e) => new Promise((t) => setTimeout(t, e));
+function Cc({ root: e, onCaptured: t }) {
 	let n = (t) => e.getElementById(t), r = n("screen-capture-bar"), i = n("capture-start"), a = n("capture-audio"), o = n("capture-stop"), s = n("capture-system-audio"), c = n("capture-mic"), l = n("capture-cam"), u = n("capture-cam-corner"), f = n("capture-cam-size"), p = n("capture-fps"), m = n("capture-quality"), h = n("capture-options"), g = n("capture-status"), _ = n("capture-shot"), v = n("capture-screenshot"), y = n("capture-shot-delay"), b = n("capture-options").querySelector(".capture-devices");
 	if (!navigator.mediaDevices?.getDisplayMedia) {
 		r.style.display = "none";
 		return;
 	}
-	let x = null, S = !1, C = null, w = hc(), T = (e) => Math.max(2, Math.floor(e / 2) * 2), E = yc(n("capture-live-preview")), D = n("capture-cam-preview"), O = vc(n("capture-layout-preview"), D, () => ({
+	let x = null, S = !1, C = null, w = gc(), T = (e) => Math.max(2, Math.floor(e / 2) * 2), E = bc(n("capture-live-preview")), D = n("capture-cam-preview"), O = yc(n("capture-layout-preview"), D, () => ({
 		corner: u.value,
-		size: lc[f.value] ?? lc.medium
-	})), k = n("capture-mic-level"), A = null, j = sc({
+		size: uc[f.value] ?? uc.medium
+	})), k = n("capture-mic-level"), A = null, j = cc({
 		kind: "audioinput",
 		checkbox: c,
 		select: n("capture-mic-device"),
@@ -12191,11 +12196,11 @@ function Sc({ root: e, onCaptured: t }) {
 			deviceId: e
 		} }),
 		onStream: (e) => {
-			A?.(), A = e ? cc(e, k) : null;
+			A?.(), A = e ? lc(e, k) : null;
 		},
 		onError: (e) => g.textContent = e,
 		storageKey: "media-converter.mic-device"
-	}), M = sc({
+	}), M = cc({
 		kind: "videoinput",
 		checkbox: l,
 		select: n("capture-cam-device"),
@@ -12223,12 +12228,12 @@ function Sc({ root: e, onCaptured: t }) {
 	function F(e) {
 		i.style.display = e ? "none" : "", a.style.display = e ? "none" : "", h.style.display = e ? "none" : "", o.style.display = e ? "" : "none", _.style.display = e ? "none" : "", r.classList.toggle("is-recording", e), e || ee();
 	}
-	function te(e, t) {
+	function I(e, t) {
 		C && URL.revokeObjectURL(C), C = URL.createObjectURL(e);
 		let n = document.createElement("a");
 		n.href = C, n.download = e.name, n.textContent = e.type.startsWith("image/") ? "Download screenshot" : "Download recording", g.replaceChildren(t, n);
 	}
-	async function I() {
+	async function te() {
 		if (x) return;
 		let e = parseInt(y.value) || 0, n = null;
 		v.disabled = i.disabled = a.disabled = !0;
@@ -12238,14 +12243,14 @@ function Sc({ root: e, onCaptured: t }) {
 				audio: !1
 			});
 			let r = n.getVideoTracks()[0];
-			for (let t = e; t > 0; t--) g.textContent = `📸 Capturing in ${t}…`, await xc(1e3);
-			e || await xc(300);
-			let i = await gc(r);
+			for (let t = e; t > 0; t--) g.textContent = `📸 Capturing in ${t}…`, await Sc(1e3);
+			e || await Sc(300);
+			let i = await _c(r);
 			O.setScreen(i);
 			let a = await new Promise((e) => i.toBlob(e, "image/png"));
 			if (!a) throw Error("Could not encode the screenshot.");
-			let o = new File([a], `screenshot_${bc()}.png`, { type: "image/png" });
-			te(o, `Screenshot ${i.width}×${i.height} (${ya(o.size)}) — loaded below for editing. `), console.log(`Screenshot captured: ${o.name}, ${i.width}x${i.height}, ${ya(o.size)}.`), n.getTracks().forEach((e) => e.stop()), n = null, await t(o);
+			let o = new File([a], `screenshot_${xc()}.png`, { type: "image/png" });
+			I(o, `Screenshot ${i.width}×${i.height} (${ya(o.size)}) — loaded below for editing. `), console.log(`Screenshot captured: ${o.name}, ${i.width}x${i.height}, ${ya(o.size)}.`), n.getTracks().forEach((e) => e.stop()), n = null, await t(o);
 		} catch (e) {
 			e?.name === "NotAllowedError" ? g.textContent = "Screenshot was cancelled." : (console.error("Screenshot failed:", e), g.textContent = `Screenshot failed: ${e?.message || e}`);
 		} finally {
@@ -12273,7 +12278,7 @@ function Sc({ root: e, onCaptured: t }) {
 			if (l.checked) try {
 				let r = await navigator.mediaDevices.getUserMedia({
 					video: {
-						deviceId: oc(M.deviceId()),
+						deviceId: sc(M.deviceId()),
 						width: { ideal: 1280 },
 						height: { ideal: 720 },
 						frameRate: { ideal: e }
@@ -12286,19 +12291,19 @@ function Sc({ root: e, onCaptured: t }) {
 			}
 			let r = await navigator.mediaDevices.getDisplayMedia({
 				video: { frameRate: { ideal: e } },
-				audio: s.checked && _c
+				audio: s.checked && vc
 			});
 			if (t.push(r), c.checked) try {
 				t.push(await navigator.mediaDevices.getUserMedia({ audio: {
 					...ac,
-					deviceId: oc(j.deviceId())
+					deviceId: sc(j.deviceId())
 				} }));
 			} catch (e) {
 				console.warn("Microphone unavailable; recording without it:", e);
 			}
 			let i = r.getVideoTracks()[0];
 			setTimeout(() => {
-				i.readyState === "live" && gc(i).then(O.setScreen, () => {});
+				i.readyState === "live" && _c(i).then(O.setScreen, () => {});
 			}, 1e3);
 			let { width: a = 1920, height: o = 1080 } = i.getSettings(), p = T(a), h = T(o), _ = await Ke([
 				"avc",
@@ -12313,7 +12318,7 @@ function Sc({ root: e, onCaptured: t }) {
 			let v = _ === "avc" || _ === "av1", y = v ? new Ei({ fastStart: "in-memory" }) : new Ai(), b = new ni(), S = new Hi({
 				format: y,
 				target: b
-			}), C = mc[m.value] ?? (parseFloat(m.value) || 5) * 1e6, D = [], k;
+			}), C = hc[m.value] ?? (parseFloat(m.value) || 5) * 1e6, D = [], k;
 			if (n) {
 				let t = document.createElement("canvas");
 				t.width = p, t.height = h;
@@ -12322,14 +12327,14 @@ function Sc({ root: e, onCaptured: t }) {
 					bitrate: C,
 					contentHint: "detail"
 				});
-				S.addVideoTrack(r, { frameRate: e }), k = pc({
+				S.addVideoTrack(r, { frameRate: e }), k = mc({
 					canvas: t,
 					source: r,
 					screenTrack: i,
 					webcamTrack: n,
 					fps: e,
 					corner: u.value,
-					size: lc[f.value] ?? lc.medium,
+					size: uc[f.value] ?? uc.medium,
 					onError: (e) => {
 						console.error("Screen capture error:", e), g.textContent = `Recording error: ${e?.message || e}`, z();
 					}
@@ -12348,35 +12353,33 @@ function Sc({ root: e, onCaptured: t }) {
 				}, { frameRate: e });
 				S.addVideoTrack(t, { frameRate: e }), D.push(t.errorPromise);
 			}
-			let A = t.flatMap((e) => e.getAudioTracks()), { track: N, audioContext: P } = ne(A);
+			let A = t.flatMap((e) => e.getAudioTracks()), { track: N, audioContext: P } = ne(A), ee;
 			if (N) {
 				let e = await Ye(v ? ["aac", "opus"] : ["opus"]);
-				if (e) {
-					let t = new d(N, {
-						codec: e,
-						bitrate: 16e4
-					});
-					S.addAudioTrack(t), D.push(t.errorPromise);
-				}
+				e && (ee = new d(N, {
+					codec: e,
+					bitrate: 16e4
+				}), S.addAudioTrack(ee), D.push(ee.errorPromise));
 			}
 			Promise.race(D).catch((e) => {
 				console.error("Screen capture error:", e), g.textContent = `Recording error: ${e?.message || e}`, z();
 			}), await S.start();
-			let ee = performance.now();
+			let I = performance.now();
 			x = {
 				output: S,
 				target: b,
 				streams: t,
 				audioContext: P,
-				startedAt: ee,
+				startedAt: I,
 				ext: v ? "mp4" : "webm",
 				mime: v ? "video/mp4" : "video/webm",
 				prefix: "screen-capture",
 				compositor: k,
+				audioSource: ee,
 				timer: window.setInterval(() => {
-					g.textContent = `● Recording ${ba((performance.now() - ee) / 1e3).replace(/\.\d+$/, "")}`;
+					g.textContent = `● Recording ${ba((performance.now() - I) / 1e3).replace(/\.\d+$/, "")}`;
 				}, 250)
-			}, k?.start(), k && i.getSettings().displaySurface !== "browser" && E.start(k.canvas), g.textContent = "● Recording 0:00", F(!0), w.start(ee), console.log(`Screen capture started: ${p}x${h} @ ${e} fps, ${_} (${m.selectedOptions[0]?.text})${n ? " + webcam" : ""}${N ? ` + ${A.length > 1 ? "mixed " : ""}audio` : ", no audio"}.`), i.addEventListener("ended", () => void z());
+			}, k?.start(), k && i.getSettings().displaySurface !== "browser" && E.start(k.canvas), g.textContent = "● Recording 0:00", F(!0), w.start(I), console.log(`Screen capture started: ${p}x${h} @ ${e} fps, ${_} (${m.selectedOptions[0]?.text})${n ? " + webcam" : ""}${N ? ` + ${A.length > 1 ? "mixed " : ""}audio` : ", no audio"}.`), i.addEventListener("ended", () => void z());
 		} catch (e) {
 			t.forEach((e) => e.getTracks().forEach((e) => e.stop())), E.stop(), ee(), e?.name === "NotAllowedError" ? g.textContent = "Screen capture was cancelled." : (console.error("Screen capture failed:", e), g.textContent = `Screen capture failed: ${e?.message || e}`);
 		}
@@ -12388,13 +12391,13 @@ function Sc({ root: e, onCaptured: t }) {
 		try {
 			let t = await navigator.mediaDevices.getDisplayMedia({
 				video: !0,
-				audio: _c
+				audio: vc
 			});
 			if (e.push(t), !t.getAudioTracks().length && !c.checked) throw Error("No audio was shared. In the picker, choose a tab or entire screen and enable \"Share audio\".");
 			if (c.checked) try {
 				e.push(await navigator.mediaDevices.getUserMedia({ audio: {
 					...ac,
-					deviceId: oc(j.deviceId())
+					deviceId: sc(j.deviceId())
 				} }));
 			} catch (e) {
 				console.warn("Microphone unavailable; recording without it:", e);
@@ -12427,6 +12430,7 @@ function Sc({ root: e, onCaptured: t }) {
 				ext: l.fileExtension.replace(/^\./, ""),
 				mime: o ? "audio/wav" : s ? "audio/webm" : "audio/mp4",
 				prefix: "audio-capture",
+				audioSource: p,
 				timer: window.setInterval(() => {
 					g.textContent = `● Recording audio ${ba((performance.now() - m) / 1e3).replace(/\.\d+$/, "")}`;
 				}, 250)
@@ -12443,28 +12447,28 @@ function Sc({ root: e, onCaptured: t }) {
 		try {
 			await e.compositor?.stop(), await e.output.finalize();
 		} finally {
-			e.streams.forEach((e) => e.getTracks().forEach((e) => e.stop())), e.audioContext?.close(), x = null, S = !1, F(!1);
+			e.streams.forEach((e) => e.getTracks().forEach((e) => e.stop())), e.audioContext?.close(), oc(e.audioSource), x = null, S = !1, F(!1);
 		}
 		let n = e.target.buffer;
 		if (!n) {
 			g.textContent = "Recording was empty.";
 			return;
 		}
-		let r = new File([n], `${e.prefix}_${bc()}.${e.ext}`, { type: e.mime });
-		te(r, `Recorded ${ya(r.size)} — loaded below for editing. `), console.log(`Screen capture finished: ${r.name}, ${ya(r.size)}.`), await t(r);
+		let r = new File([n], `${e.prefix}_${xc()}.${e.ext}`, { type: e.mime });
+		I(r, `Recorded ${ya(r.size)} — loaded below for editing. `), console.log(`Screen capture finished: ${r.name}, ${ya(r.size)}.`), await t(r);
 	}
 	i.addEventListener("click", () => void L()), l.addEventListener("change", () => {
 		u.disabled = f.disabled = !l.checked;
-	}), a.addEventListener("click", () => void R()), o.addEventListener("click", () => void z()), v.addEventListener("click", () => void I());
+	}), a.addEventListener("click", () => void R()), o.addEventListener("click", () => void z()), v.addEventListener("click", () => void te());
 }
 // src/cameraCapture.ts
-var Cc = {
+var wc = {
 	portrait: 9 / 16,
 	square: 1
-}, wc = 30, Tc = "media-converter.camera-only-device", Ec = "media-converter.mic-device", Dc = "media-converter.camera-framing", Oc = (e) => Math.max(2, Math.floor(e / 2) * 2);
-function kc(e, t, n) {
+}, Tc = 30, Ec = "media-converter.camera-only-device", Dc = "media-converter.mic-device", Oc = "media-converter.camera-framing", kc = (e) => Math.max(2, Math.floor(e / 2) * 2);
+function Ac(e, t, n) {
 	if (n === "original" || !e || !t) return null;
-	let r = Cc[n], i = e / t > r, a = Oc(i ? t : Math.min(t, e / r)), o = Oc(i ? Math.min(e, t * r) : e);
+	let r = wc[n], i = e / t > r, a = kc(i ? t : Math.min(t, e / r)), o = kc(i ? Math.min(e, t * r) : e);
 	return o >= e - 1 && a >= t - 1 ? null : {
 		left: Math.floor((e - o) / 2),
 		top: Math.floor((t - a) / 2),
@@ -12472,12 +12476,12 @@ function kc(e, t, n) {
 		height: a
 	};
 }
-function Ac(e, t, n, r, i) {
+function jc(e, t, n, r, i) {
 	let a = t.getContext("2d"), o = 0, s = 0, c = 0, l = null;
 	function u() {
 		let n = e.videoWidth, i = e.videoHeight;
 		if (!n || !i || e.readyState < 2) return !1;
-		let o = kc(n, i, r) ?? {
+		let o = Ac(n, i, r) ?? {
 			left: 0,
 			top: 0,
 			width: n,
@@ -12487,43 +12491,43 @@ function Ac(e, t, n, r, i) {
 	}
 	function d() {
 		if (l) return;
-		let e = Math.floor((performance.now() - o) / 1e3 * wc);
-		s > e || (e - s > 1 && (s = e), u() && (l = n.add(s / wc, 1 / wc).catch(i).finally(() => {
+		let e = Math.floor((performance.now() - o) / 1e3 * Tc);
+		s > e || (e - s > 1 && (s = e), u() && (l = n.add(s / Tc, 1 / Tc).catch(i).finally(() => {
 			l = null;
 		}), s++));
 	}
 	return {
 		start() {
-			o = performance.now(), c = window.setInterval(d, Math.floor(500 / wc));
+			o = performance.now(), c = window.setInterval(d, Math.floor(500 / Tc));
 		},
 		async stop() {
 			clearInterval(c), await l;
 		}
 	};
 }
-var jc = (e) => {
+var Mc = (e) => {
 	try {
 		return localStorage.getItem(e) || void 0;
 	} catch {
 		return;
 	}
-}, Mc = (e, t) => {
+}, Nc = (e, t) => {
 	try {
 		localStorage.setItem(e, t);
 	} catch {}
-}, Nc = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-");
-function Pc({ root: e, onCaptured: t }) {
+}, Pc = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-");
+function Fc({ root: e, onCaptured: t }) {
 	let n = (t) => {
 		let n = e.getElementById(t);
 		if (!n) throw Error(`DOM element not found: #${t}`);
 		return n;
 	}, r = n("camera-capture-bar"), i = n("camera-open"), a = n("camera-panel"), o = n("camera-stage"), s = n("camera-preview"), c = n("camera-rec-badge"), l = n("camera-options"), u = n("camera-device"), f = n("camera-framing"), p = n("camera-mic"), m = n("camera-mic-row"), h = n("camera-mic-device"), g = n("camera-mic-level"), _ = n("camera-start"), v = n("camera-stop"), y = n("camera-close"), b = n("camera-status");
 	if (!navigator.mediaDevices?.getUserMedia) return r.style.display = "none", { close: () => {} };
-	let x = jc(Dc);
+	let x = Mc(Oc);
 	x && [...f.options].some((e) => e.value === x) && (f.value = x);
-	let S = null, C = null, w = 0, T = null, E = !1, D = null, O = hc(), k = () => f.value;
+	let S = null, C = null, w = 0, T = null, E = !1, D = null, O = gc(), k = () => f.value;
 	function A() {
-		let { videoWidth: e, videoHeight: t } = s, n = k(), r = n === "original" ? e && t ? e / t : 16 / 9 : Cc[n];
+		let { videoWidth: e, videoHeight: t } = s, n = k(), r = n === "original" ? e && t ? e / t : 16 / 9 : wc[n];
 		o.style.setProperty("--camera-aspect", String(r));
 	}
 	async function j(e, t, n) {
@@ -12543,14 +12547,14 @@ function Pc({ root: e, onCaptured: t }) {
 		try {
 			let t = await navigator.mediaDevices.getUserMedia({
 				video: {
-					deviceId: oc(u.value || jc(Tc)),
+					deviceId: sc(u.value || Mc(Ec)),
 					width: { ideal: 1920 },
 					height: { ideal: 1080 },
-					frameRate: { ideal: wc }
+					frameRate: { ideal: Tc }
 				},
 				audio: p.checked ? {
 					...ac,
-					deviceId: oc(h.value || jc(Ec))
+					deviceId: sc(h.value || Mc(Dc))
 				} : !1
 			});
 			if (e !== w) {
@@ -12562,7 +12566,7 @@ function Pc({ root: e, onCaptured: t }) {
 			if (await j("videoinput", u, n?.getSettings().deviceId), r && await j("audioinput", h, r.getSettings().deviceId), e !== w) return;
 			o.classList.toggle("is-mirrored", n?.getSettings().facingMode !== "environment");
 			let c = s.cloneNode(!1);
-			c.muted = !0, c.playsInline = !0, c.addEventListener("resize", A), c.addEventListener("loadedmetadata", A), s.replaceWith(c), s = c, s.srcObject = t, s.play().catch(() => {}), C = r ? cc(new MediaStream([r]), g) : null, a.style.display = "", i.style.display = "none", m.style.display = r ? "" : "none", _.disabled = !1, b.textContent = "";
+			c.muted = !0, c.playsInline = !0, c.addEventListener("resize", A), c.addEventListener("loadedmetadata", A), s.replaceWith(c), s = c, s.srcObject = t, s.play().catch(() => {}), C = r ? lc(new MediaStream([r]), g) : null, a.style.display = "", i.style.display = "none", m.style.display = r ? "" : "none", _.disabled = !1, b.textContent = "";
 		} catch (t) {
 			if (e !== w) return;
 			b.textContent = t?.name === "NotAllowedError" ? "Camera access was blocked. Allow it in the browser's site settings, then try again." : `Camera unavailable: ${t?.message || t}`, S || (a.style.display = "none", i.style.display = "");
@@ -12579,7 +12583,7 @@ function Pc({ root: e, onCaptured: t }) {
 		let e = S.getVideoTracks()[0], t = S.getAudioTracks()[0];
 		if (!e || e.readyState !== "live") b.textContent = "The camera stopped. Close it and open it again.";
 		else try {
-			let n = e.getSettings(), r = s.videoWidth || n.width || 1280, i = s.videoHeight || n.height || 720, a = kc(r, i, k()), o = a ? a.width : Oc(r), l = a ? a.height : Oc(i), u = await Ke([
+			let n = e.getSettings(), r = s.videoWidth || n.width || 1280, i = s.videoHeight || n.height || 720, a = Ac(r, i, k()), o = a ? a.width : kc(r), l = a ? a.height : kc(i), u = await Ke([
 				"avc",
 				"vp9",
 				"av1",
@@ -12592,8 +12596,8 @@ function Pc({ root: e, onCaptured: t }) {
 			let f = u === "avc" || u === "av1", p = new ni(), m = new Hi({
 				format: f ? new Ei({ fastStart: "in-memory" }) : new Ai(),
 				target: p
-			}), h = [], g, _ = (e) => {
-				console.error("Camera recording error:", e), b.textContent = `Recording error: ${e?.message || e}`, te();
+			}), h = [], g, _, v = (e) => {
+				console.error("Camera recording error:", e), b.textContent = `Recording error: ${e?.message || e}`, I();
 			};
 			if (window.MediaStreamTrackProcessor !== void 0) {
 				let t = new Lt(e, {
@@ -12605,8 +12609,8 @@ function Pc({ root: e, onCaptured: t }) {
 						width: o,
 						height: l
 					} } : {}
-				}, { frameRate: wc });
-				m.addVideoTrack(t, { frameRate: wc }), h.push(t.errorPromise);
+				}, { frameRate: Tc });
+				m.addVideoTrack(t, { frameRate: Tc }), h.push(t.errorPromise);
 			} else {
 				let e = document.createElement("canvas");
 				e.width = o, e.height = l;
@@ -12615,21 +12619,18 @@ function Pc({ root: e, onCaptured: t }) {
 					bitrate: Dt,
 					contentHint: "motion"
 				});
-				m.addVideoTrack(t, { frameRate: wc }), g = Ac(s, e, t, k(), _);
+				m.addVideoTrack(t, { frameRate: Tc }), _ = jc(s, e, t, k(), v);
 			}
 			if (t) {
 				let e = await Ye(f ? ["aac", "opus"] : ["opus"]);
-				if (e) {
-					let n = new d(t, {
-						codec: e,
-						bitrate: 16e4
-					});
-					m.addAudioTrack(n), h.push(n.errorPromise);
-				}
+				e && (g = new d(t, {
+					codec: e,
+					bitrate: 16e4
+				}), m.addAudioTrack(g), h.push(g.errorPromise));
 			}
-			h.length && Promise.race(h).catch(_), await m.start();
-			let v = performance.now(), y = () => {
-				let e = ba((performance.now() - v) / 1e3).replace(/\.\d+$/, "");
+			h.length && Promise.race(h).catch(v), await m.start();
+			let y = performance.now(), x = () => {
+				let e = ba((performance.now() - y) / 1e3).replace(/\.\d+$/, "");
 				c.textContent = `● REC ${e}`, b.textContent = `● Recording ${e}`;
 			};
 			T = {
@@ -12637,14 +12638,15 @@ function Pc({ root: e, onCaptured: t }) {
 				target: p,
 				ext: f ? "mp4" : "webm",
 				mime: f ? "video/mp4" : "video/webm",
-				timer: window.setInterval(y, 250),
-				pump: g
-			}, g?.start(), y(), ee(!0), O.start(v), console.log(`Camera recording started: ${o}x${l}${a ? ` (${k()} crop of ${r}x${i})` : ""} @ ${wc} fps, ${u}${g ? " via canvas" : ""}${t ? " + mic" : ", no audio"}.`), e.addEventListener("ended", () => void te(), { once: !0 });
+				timer: window.setInterval(x, 250),
+				pump: _,
+				audioSource: g
+			}, _?.start(), x(), ee(!0), O.start(y), console.log(`Camera recording started: ${o}x${l}${a ? ` (${k()} crop of ${r}x${i})` : ""} @ ${Tc} fps, ${u}${_ ? " via canvas" : ""}${t ? " + mic" : ", no audio"}.`), e.addEventListener("ended", () => void I(), { once: !0 });
 		} catch (e) {
 			console.error("Camera recording failed:", e), b.textContent = `Recording failed: ${e?.message || e}`;
 		}
 	}
-	async function te() {
+	async function I() {
 		if (!T || E) return;
 		E = !0;
 		let e = T;
@@ -12655,29 +12657,28 @@ function Pc({ root: e, onCaptured: t }) {
 			console.error("Camera recording failed to finish:", e), b.textContent = `Recording failed: ${e?.message || e}`;
 			return;
 		} finally {
-			T = null, E = !1, ee(!1);
+			T = null, E = !1, ee(!1), oc(e.audioSource), P();
 		}
 		let n = e.target.buffer;
 		if (!n) {
 			b.textContent = "Recording was empty.";
 			return;
 		}
-		P();
-		let r = new File([n], `camera_${Nc()}.${e.ext}`, { type: e.mime });
+		let r = new File([n], `camera_${Pc()}.${e.ext}`, { type: e.mime });
 		D && URL.revokeObjectURL(D), D = URL.createObjectURL(r);
 		let i = document.createElement("a");
 		i.href = D, i.download = r.name, i.textContent = "Download recording", b.replaceChildren(`Recorded ${ya(r.size)} — loaded below for editing. `, i), console.log(`Camera recording finished: ${r.name}, ${ya(r.size)}.`), await t(r);
 	}
-	return i.addEventListener("click", () => void N()), y.addEventListener("click", P), _.addEventListener("click", () => void F()), v.addEventListener("click", () => void te()), u.addEventListener("change", () => {
-		Mc(Tc, u.value), N();
+	return i.addEventListener("click", () => void N()), y.addEventListener("click", P), _.addEventListener("click", () => void F()), v.addEventListener("click", () => void I()), u.addEventListener("change", () => {
+		Nc(Ec, u.value), N();
 	}), h.addEventListener("change", () => {
-		Mc(Ec, h.value), N();
+		Nc(Dc, h.value), N();
 	}), p.addEventListener("change", () => void N()), f.addEventListener("change", () => {
-		Mc(Dc, f.value), A();
+		Nc(Oc, f.value), A();
 	}), s.addEventListener("resize", A), s.addEventListener("loadedmetadata", A), A(), { close: P };
 }
 // src/videoUpscale.ts
-function Fc(e, t, n) {
+function Ic(e, t, n) {
 	let r = document.createElement("canvas"), i = r.getContext("2d");
 	n && (r.width = n.width, r.height = n.height);
 	function a(e, t) {
@@ -12707,22 +12708,22 @@ function Fc(e, t, n) {
 	};
 }
 // src/frameInterpolation.ts
-var Ic = {
+var Lc = {
 	label: "RIFE 4.9",
 	url: "https://huggingface.co/yuvraj108c/rife-onnx/resolve/64de7265b6a06637c2f2c6a92ecd1972326499fe/rife49_ensemble_True_scale_1_sim.onnx",
 	bytes: 21458882
-}, Lc = 64, Rc = .2;
-async function zc(e = () => {}) {
-	let { ort: t, session: n } = await Ot(Ic, e), r = document.createElement("canvas"), i = r.getContext("2d", { willReadFrequently: !0 }), a = document.createElement("canvas"), o = a.getContext("2d"), s = 0, c = 0, l = null, u = null;
+}, Rc = 64, zc = .2;
+async function Bc(e = () => {}) {
+	let { ort: t, session: n } = await Ot(Lc, e), r = document.createElement("canvas"), i = r.getContext("2d", { willReadFrequently: !0 }), a = document.createElement("canvas"), o = a.getContext("2d"), s = 0, c = 0, l = null, u = null;
 	function d(e, t, n) {
-		let a = Math.ceil(t / Lc) * Lc, o = Math.ceil(n / Lc) * Lc;
+		let a = Math.ceil(t / Rc) * Rc, o = Math.ceil(n / Rc) * Rc;
 		(r.width !== a || r.height !== o) && (r.width = a, r.height = o), i.drawImage(e, 0, 0, t, n), a > t && i.drawImage(r, t - 1, 0, 1, n, t, 0, a - t, n), o > n && i.drawImage(r, 0, n - 1, a, 1, 0, n, a, o - n);
 		let s = i.getImageData(0, 0, a, o).data, c = a * o, l = new Float32Array(3 * c);
 		for (let e = 0, t = 0; e < c; e++, t += 4) l[e] = s[t] / 255, l[c + e] = s[t + 1] / 255, l[2 * c + e] = s[t + 2] / 255;
 		return l;
 	}
 	return {
-		label: Ic.label,
+		label: Lc.label,
 		push(e, t, n) {
 			(t !== s || n !== c) && (s = t, c = n, u = null), l = u, u = d(e, t, n);
 		},
@@ -12730,7 +12731,7 @@ async function zc(e = () => {}) {
 			if (!l || !u) return !1;
 			let e = 0, t = 0;
 			for (let n = 0; n < u.length; n += 97, t++) e += Math.abs(u[n] - l[n]);
-			return e / t > Rc;
+			return e / t > zc;
 		},
 		async interpolate(e) {
 			if (!l || !u) throw Error("Interpolation needs two frames.");
@@ -12749,7 +12750,7 @@ async function zc(e = () => {}) {
 		}
 	};
 }
-function Bc(e, t, n = 1) {
+function Vc(e, t, n = 1) {
 	let r = 1 / t, i = r * .001, a = null, o = 0, s = 0, c = 0, l = (e, t) => {
 		let n = e.clone();
 		return n.setTimestamp(t), n.setDuration(r), n;
@@ -12771,8 +12772,8 @@ function Bc(e, t, n = 1) {
 	};
 }
 // src/toolkitCore.ts
-var Vc = [], Hc = !1;
-function Uc(e) {
+var Hc = [], Uc = !1;
+function Wc(e) {
 	if (typeof e != "object" || !e) return String(e);
 	try {
 		return JSON.stringify(e);
@@ -12780,19 +12781,19 @@ function Uc(e) {
 		return String(e);
 	}
 }
-function Wc() {
-	if (Hc) return;
-	Hc = !0;
+function Gc() {
+	if (Uc) return;
+	Uc = !0;
 	let e = console.log, t = console.warn, n = console.error, r = (e, t, n) => {
-		if (n.apply(console, t), Vc.length === 0) return;
-		let r = (/* @__PURE__ */ new Date()).toLocaleTimeString(), i = t.map(Uc).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;"), a = "#a6e22e";
+		if (n.apply(console, t), Hc.length === 0) return;
+		let r = (/* @__PURE__ */ new Date()).toLocaleTimeString(), i = t.map(Wc).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;"), a = "#a6e22e";
 		e === "warn" && (a = "#fd971f"), e === "error" && (a = "#f92672");
-		for (let e of Vc) e.innerHTML += `<div style="color: ${a}">[${r}] ${i}</div>`, e.scrollTop = e.scrollHeight;
+		for (let e of Hc) e.innerHTML += `<div style="color: ${a}">[${r}] ${i}</div>`, e.scrollTop = e.scrollHeight;
 	};
 	console.log = (...t) => r("log", t, e), console.warn = (...e) => r("warn", e, t), console.error = (...e) => r("error", e, n);
 }
-function Gc(e, { themeElement: t }) {
-	Wc();
+function Kc(e, { themeElement: t }) {
+	Gc();
 	let n = [
 		e.getElementById("log-console"),
 		e.getElementById("log-console-img"),
@@ -12800,7 +12801,7 @@ function Gc(e, { themeElement: t }) {
 		e.getElementById("log-console-batch"),
 		e.getElementById("log-console-vbatch")
 	].filter((e) => e != null);
-	n.forEach((e) => Vc.push(e)), [
+	n.forEach((e) => Hc.push(e)), [
 		e.getElementById("clear-console-btn"),
 		e.getElementById("clear-console-btn-img"),
 		e.getElementById("clear-console-btn-audio"),
@@ -12813,7 +12814,7 @@ function Gc(e, { themeElement: t }) {
 			});
 		});
 	});
-	let r = e.getElementById("theme-toggle"), i = e.getElementById("theme-icon-moon"), o = e.getElementById("theme-icon-sun"), s = e.getElementById("dropzone"), c = e.getElementById("dropzone-status"), l = e.getElementById("video-file-input"), u = e.getElementById("loaded-file-section"), d = e.getElementById("video-workspace"), f = e.getElementById("image-workspace"), p = e.getElementById("audio-workspace"), m = e.getElementById("batch-workspace"), h = e.getElementById("video-batch-workspace"), g = e.getElementById("preview-video"), _ = e.getElementById("trim-mobile-canvas"), v = e.getElementById("meta-name"), y = e.getElementById("meta-size"), x = e.getElementById("meta-duration"), S = e.getElementById("meta-resolution"), C = e.getElementById("meta-aspect"), w = e.getElementById("meta-vcodec"), T = e.getElementById("meta-fps"), E = e.getElementById("meta-atrack"), D = e.getElementById("meta-tags"), k = e.getElementById("conversion-form"), A = e.getElementById("enable-trim"), j = e.getElementById("trim-controls-group"), M = e.getElementById("trim-start"), N = e.getElementById("trim-end"), P = e.getElementById("trim-start-val"), ee = e.getElementById("trim-end-val"), F = e.getElementById("trim-selection-bar"), te = e.getElementById("enable-resize"), I = e.getElementById("resize-controls-group"), ne = e.getElementById("resize-preset"), L = e.getElementById("resize-width"), R = e.getElementById("resize-height"), z = e.getElementById("preserve-aspect"), B = e.getElementById("resize-fit"), V = e.getElementById("enable-upscale"), re = e.getElementById("upscale-model"), ie = e.getElementById("upscale-status"), oe = e.getElementById("enable-rife"), se = e.getElementById("rife-controls-group"), ce = e.getElementById("rife-source-fps"), le = e.getElementById("rife-speed"), ue = e.getElementById("rife-fps"), H = e.getElementById("rife-audio-wrap"), U = e.getElementById("rife-audio"), de = e.getElementById("rife-summary"), fe = e.getElementById("rife-preset-smooth"), W = e.getElementById("rife-preset-slowmo"), pe = e.getElementById("panel-resample"), G = e.getElementById("out-format"), me = e.getElementById("out-vcodec"), K = e.getElementById("out-quality"), q = e.getElementById("out-quality-val"), he = e.getElementById("out-quality-rate"), ge = e.getElementById("quality-help"), _e = e.getElementById("fast-copy-tag"), ve = [
+	let r = e.getElementById("theme-toggle"), i = e.getElementById("theme-icon-moon"), o = e.getElementById("theme-icon-sun"), s = e.getElementById("dropzone"), c = e.getElementById("dropzone-status"), l = e.getElementById("video-file-input"), u = e.getElementById("loaded-file-section"), d = e.getElementById("video-workspace"), f = e.getElementById("image-workspace"), p = e.getElementById("audio-workspace"), m = e.getElementById("batch-workspace"), h = e.getElementById("video-batch-workspace"), g = e.getElementById("preview-video"), _ = e.getElementById("trim-mobile-canvas"), v = e.getElementById("meta-name"), y = e.getElementById("meta-size"), x = e.getElementById("meta-duration"), S = e.getElementById("meta-resolution"), C = e.getElementById("meta-aspect"), w = e.getElementById("meta-vcodec"), T = e.getElementById("meta-fps"), E = e.getElementById("meta-atrack"), D = e.getElementById("meta-tags"), k = e.getElementById("conversion-form"), A = e.getElementById("enable-trim"), j = e.getElementById("trim-controls-group"), M = e.getElementById("trim-start"), N = e.getElementById("trim-end"), P = e.getElementById("trim-start-val"), ee = e.getElementById("trim-end-val"), F = e.getElementById("trim-selection-bar"), I = e.getElementById("enable-resize"), te = e.getElementById("resize-controls-group"), ne = e.getElementById("resize-preset"), L = e.getElementById("resize-width"), R = e.getElementById("resize-height"), z = e.getElementById("preserve-aspect"), B = e.getElementById("resize-fit"), V = e.getElementById("enable-upscale"), re = e.getElementById("upscale-model"), ie = e.getElementById("upscale-status"), oe = e.getElementById("enable-rife"), se = e.getElementById("rife-controls-group"), ce = e.getElementById("rife-source-fps"), le = e.getElementById("rife-speed"), ue = e.getElementById("rife-fps"), H = e.getElementById("rife-audio-wrap"), U = e.getElementById("rife-audio"), de = e.getElementById("rife-summary"), fe = e.getElementById("rife-preset-smooth"), W = e.getElementById("rife-preset-slowmo"), pe = e.getElementById("panel-resample"), G = e.getElementById("out-format"), me = e.getElementById("out-vcodec"), K = e.getElementById("out-quality"), q = e.getElementById("out-quality-val"), he = e.getElementById("out-quality-rate"), ge = e.getElementById("quality-help"), _e = e.getElementById("fast-copy-tag"), ve = [
 		"panel-crop",
 		"panel-upscale",
 		"panel-rife",
@@ -12863,11 +12864,11 @@ function Gc(e, { themeElement: t }) {
 		root: e,
 		formatBytes: ya,
 		revealLoadedSection: Pt
-	}), Ot = jo({ root: e }), kt = No({ root: e }), Sc({
+	}), Ot = jo({ root: e }), kt = No({ root: e }), Cc({
 		root: e,
 		onCaptured: (e) => Lt([e], () => Ht(e))
 	});
-	let Ft = Pc({
+	let Ft = Fc({
 		root: e,
 		onCaptured: (e) => Lt([e], () => Ht(e))
 	}), It = !1;
@@ -13117,8 +13118,8 @@ function Gc(e, { themeElement: t }) {
 	}
 	oe.addEventListener("change", () => {
 		oe.checked && !oe.dataset.touched && (oe.dataset.touched = "1", $t((St || 30) >= 50 ? "slowmo" : "smooth")), en();
-	}), [le, ue].forEach((e) => e.addEventListener("change", en)), fe.addEventListener("click", () => $t("smooth")), W.addEventListener("click", () => $t("slowmo")), te.addEventListener("change", () => {
-		I.style.display = te.checked ? "block" : "none";
+	}), [le, ue].forEach((e) => e.addEventListener("change", en)), fe.addEventListener("click", () => $t("smooth")), W.addEventListener("click", () => $t("slowmo")), I.addEventListener("change", () => {
+		te.style.display = I.checked ? "block" : "none";
 	});
 	function tn() {
 		let e = V.checked ? 2 : 1;
@@ -13263,7 +13264,7 @@ function Gc(e, { themeElement: t }) {
 		let e = xt, t = Wt.getRanges();
 		t && (e = t.reduce((e, t) => e + (t.end - t.start), 0));
 		let n = vt, r = yt;
-		if (J.checked && X.width && X.height && (n = X.width, r = X.height), V.checked && (n *= 2, r *= 2), te.checked) {
+		if (J.checked && X.width && X.height && (n = X.width, r = X.height), V.checked && (n *= 2, r *= 2), I.checked) {
 			let e = parseInt(L.value), t = parseInt(R.value);
 			e > 0 && (n = e), t > 0 && (r = t);
 		}
@@ -13324,25 +13325,25 @@ function Gc(e, { themeElement: t }) {
 					top: X.y,
 					width: X.width,
 					height: X.height
-				}, console.log(`Cropping frame to ${X.width}x${X.height} at (${X.x}, ${X.y})${o ? " via canvas (touch device)" : ""}.`)) : !te.checked && (bt || vt % 2 || yt % 2) && (a.crop = {
+				}, console.log(`Cropping frame to ${X.width}x${X.height} at (${X.x}, ${X.y})${o ? " via canvas (touch device)" : ""}.`)) : !I.checked && (bt || vt % 2 || yt % 2) && (a.crop = {
 					left: 0,
 					top: 0,
 					width: ln(vt),
 					height: ln(yt)
-				}, console.log(`Pinning output to ${a.crop.width}x${a.crop.height} (decoded ${vt}x${yt}).`)), te.checked && c) {
+				}, console.log(`Pinning output to ${a.crop.width}x${a.crop.height} (decoded ${vt}x${yt}).`)), I.checked && c) {
 					let e = parseInt(L.value), t = parseInt(R.value);
 					(e > 0 || t > 0) && (l = {
 						width: rn(e > 0 ? e : on(t)),
 						height: rn(t > 0 ? t : an(e)),
 						fit: B.value
 					}, console.log(`Resizing upscaled frames to ${l.width}x${l.height} (${l.fit})`));
-				} else te.checked && (L.value && (a.width = rn(parseInt(L.value))), R.value && (a.height = rn(parseInt(R.value))), a.fit = B.value, console.log(`Setting resize dimensions: ${a.width}x${a.height} (${a.fit})`));
+				} else I.checked && (L.value && (a.width = rn(parseInt(L.value))), R.value && (a.height = rn(parseInt(R.value))), a.fit = B.value, console.log(`Setting resize dimensions: ${a.width}x${a.height} (${a.fit})`));
 				let e = qt();
 				if (oe.checked) {
-					let t = Qt(), n = await zc((e) => {
+					let t = Qt(), n = await Bc((e) => {
 						rt.textContent = `✨ ${e}`;
 					});
-					a.process = Bc(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${Zt(St || 30)} source → ${e ?? 1}× speed at ${Zt(t)}.`);
+					a.process = Vc(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${Zt(St || 30)} source → ${e ?? 1}× speed at ${Zt(t)}.`);
 				} else if (e) {
 					let t = Jt(), n = Re.value;
 					a.process = Fo(e, t, n), console.log(`Time-lapse: ${e}× speed at ${t} FPS (${n} frames).`);
@@ -13438,7 +13439,7 @@ function Gc(e, { themeElement: t }) {
 				let e = re.value, t = await La(e, (e) => {
 					rt.textContent = `✨ ${e}`;
 				});
-				a.process = Fc(t, a.process, l);
+				a.process = Ic(t, a.process, l);
 				let n = a.crop ?? o, r = n?.width ?? vt, i = n?.height ?? yt;
 				n || u !== 90 && u !== 270 || ([r, i] = [i, r]), a.processedWidth = l?.width ?? r * 2, a.processedHeight = l?.height ?? i * 2, console.log(`✨ AI upscale (${t.label}): ${r}x${i} → ${r * 2}x${i * 2}` + (l ? `, then resized to ${l.width}x${l.height}` : ""));
 			}
@@ -13565,14 +13566,14 @@ function Gc(e, { themeElement: t }) {
 	});
 }
 // src/component.ts
-var Kc = Yt.replace(/:root\b/g, ":host"), qc = "\n:host { display: block; }\n.mb-app {\n  font-family: var(--pico-font-family, system-ui, sans-serif);\n  line-height: var(--pico-line-height, 1.5);\n  color: var(--pico-color);\n  background-color: var(--pico-background-color);\n  -webkit-font-smoothing: antialiased;\n  padding: 0.5rem 1.5rem 2rem;\n}\n", Jc = class extends HTMLElement {
+var qc = Yt.replace(/:root\b/g, ":host"), Jc = "\n:host { display: block; }\n.mb-app {\n  font-family: var(--pico-font-family, system-ui, sans-serif);\n  line-height: var(--pico-line-height, 1.5);\n  color: var(--pico-color);\n  background-color: var(--pico-background-color);\n  -webkit-font-smoothing: antialiased;\n  padding: 0.5rem 1.5rem 2rem;\n}\n", Yc = class extends HTMLElement {
 	connectedCallback() {
 		if (this.shadowRoot) return;
 		let e = this.attachShadow({ mode: "open" }), t = document.createElement("style");
-		t.textContent = Kc + qc, e.appendChild(t);
+		t.textContent = qc + Jc, e.appendChild(t);
 		let n = document.createElement("div");
-		n.className = "mb-app", n.setAttribute("data-theme", this.getAttribute("theme") || "dark"), n.innerHTML = Zt, e.appendChild(n), Gc(e, { themeElement: n });
+		n.className = "mb-app", n.setAttribute("data-theme", this.getAttribute("theme") || "dark"), n.innerHTML = Zt, e.appendChild(n), Kc(e, { themeElement: n });
 	}
 };
-customElements.get("media-converter") || customElements.define("media-converter", Jc), customElements.get("mediabunny-toolkit") || customElements.define("mediabunny-toolkit", class extends Jc {});
-export { Jc as MediaConverter };
+customElements.get("media-converter") || customElements.define("media-converter", Yc), customElements.get("mediabunny-toolkit") || customElements.define("mediabunny-toolkit", class extends Yc {});
+export { Yc as MediaConverter };

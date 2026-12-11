@@ -34,7 +34,7 @@ const QUALITY_PRESETS: Record<string, Quality> = {
   "very-high": QUALITY_VERY_HIGH,
 };
 import { formatBytes, formatDuration } from "./shared";
-import { createDevicePicker, deviceConstraint, startLevelMeter, VOICE_AUDIO } from "./capturePreview";
+import { closeAudioSource, createDevicePicker, deviceConstraint, startLevelMeter, VOICE_AUDIO } from "./capturePreview";
 import { createWebcamCompositor, drawWebcamPip, WEBCAM_SIZES } from "./webcamCompositor";
 import type { WebcamCorner } from "./webcamCompositor";
 
@@ -304,6 +304,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
     mime: string;
     prefix: string;
     compositor?: ReturnType<typeof createWebcamCompositor>;
+    audioSource?: MediaStreamAudioTrackSource;
   } | null = null;
   let stopping = false;
   let lastUrl: string | null = null;
@@ -532,10 +533,11 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
 
       const audioTracks = streams.flatMap((s) => s.getAudioTracks());
       const { track: audioTrack, audioContext } = combineAudio(audioTracks);
+      let audioSource: MediaStreamAudioTrackSource | undefined;
       if (audioTrack) {
         const audioCodec = await getFirstEncodableAudioCodec(isMp4 ? ["aac", "opus"] : ["opus"]);
         if (audioCodec) {
-          const audioSource = new MediaStreamAudioTrackSource(audioTrack as MediaStreamAudioTrack, {
+          audioSource = new MediaStreamAudioTrackSource(audioTrack as MediaStreamAudioTrack, {
             codec: audioCodec,
             bitrate: 160_000,
           });
@@ -563,6 +565,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
         mime: isMp4 ? "video/mp4" : "video/webm",
         prefix: "screen-capture",
         compositor,
+        audioSource,
         timer: window.setInterval(() => {
           status.textContent = `● Recording ${formatDuration((performance.now() - startedAt) / 1000).replace(/\.\d+$/, "")}`;
         }, 250),
@@ -650,6 +653,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
         ext: format.fileExtension.replace(/^\./, ""),
         mime: isWav ? "audio/wav" : isOpus ? "audio/webm" : "audio/mp4",
         prefix: "audio-capture",
+        audioSource,
         timer: window.setInterval(() => {
           status.textContent = `● Recording audio ${formatDuration((performance.now() - startedAt) / 1000).replace(/\.\d+$/, "")}`;
         }, 250),
@@ -687,6 +691,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
     } finally {
       s.streams.forEach((st) => st.getTracks().forEach((t) => t.stop()));
       void s.audioContext?.close();
+      closeAudioSource(s.audioSource);
       session = null;
       stopping = false;
       setRecordingUI(false);

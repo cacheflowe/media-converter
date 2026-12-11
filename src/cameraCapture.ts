@@ -27,7 +27,7 @@ import {
   getFirstEncodableAudioCodec,
   QUALITY_HIGH,
 } from "mediabunny";
-import { deviceConstraint, startLevelMeter, VOICE_AUDIO } from "./capturePreview";
+import { closeAudioSource, deviceConstraint, startLevelMeter, VOICE_AUDIO } from "./capturePreview";
 import { createRecordingIndicator } from "./screenCapture";
 import { formatBytes, formatDuration } from "./shared";
 
@@ -188,6 +188,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
     mime: string;
     timer: number;
     pump?: ReturnType<typeof createFramePump>;
+    audioSource?: MediaStreamAudioTrackSource;
   } | null = null;
   let stopping = false;
   let lastUrl: string | null = null;
@@ -329,6 +330,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
       const output = new Output({ format: isMp4 ? new Mp4OutputFormat({ fastStart: "in-memory" }) : new WebMOutputFormat(), target });
 
       const errorSources: Promise<void>[] = [];
+      let audioSource: MediaStreamAudioTrackSource | undefined;
       let pump: ReturnType<typeof createFramePump> | undefined;
       const onError = (err: any) => {
         console.error("Camera recording error:", err);
@@ -366,7 +368,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
       if (audioTrack) {
         const audioCodec = await getFirstEncodableAudioCodec(isMp4 ? ["aac", "opus"] : ["opus"]);
         if (audioCodec) {
-          const audioSource = new MediaStreamAudioTrackSource(audioTrack as MediaStreamAudioTrack, {
+          audioSource = new MediaStreamAudioTrackSource(audioTrack as MediaStreamAudioTrack, {
             codec: audioCodec,
             bitrate: 160_000,
           });
@@ -391,6 +393,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
         mime: isMp4 ? "video/mp4" : "video/webm",
         timer: window.setInterval(showTime, 250),
         pump,
+        audioSource,
       };
       pump?.start();
       showTime();
@@ -425,6 +428,10 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
       session = null;
       stopping = false;
       setRecordingUI(false);
+      // Done with the camera and mic however the recording ended (the editor
+      // replaces this screen anyway), so the phone's camera / mic indicator goes off
+      closeAudioSource(s.audioSource);
+      close();
     }
 
     const buffer = s.target.buffer;
@@ -432,9 +439,6 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
       status.textContent = "Recording was empty.";
       return;
     }
-    // The recording opens in the editor, which replaces this screen, so let the camera go
-    // (session is already cleared, so close() goes ahead)
-    close();
     const file = new File([buffer], `camera_${timestamp()}.${s.ext}`, { type: s.mime });
     if (lastUrl) URL.revokeObjectURL(lastUrl);
     lastUrl = URL.createObjectURL(file);
