@@ -103,14 +103,16 @@ export const TOOLKIT_MARKUP = /*html*/ `
       </ul>
     </nav>
 
-    <main>
-      <!-- Step 1: drop a file or record the screen -->
+    <main class="toolkit-main">
+      <!-- Starting points: convert media, capture a screen, or record a camera -->
       <div class="entry-grid">
       <div id="dropzone" role="button" tabindex="0">
+        <div class="entry-intro">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="48"
-          height="48"
+          width="40"
+          height="40"
+          aria-hidden="true"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -122,24 +124,30 @@ export const TOOLKIT_MARKUP = /*html*/ `
             d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"
           />
         </svg>
-        <h3>Drag & Drop media file here</h3>
+          <div>
+            <h3>Convert your media</h3>
+            <p class="dropzone-hint">
+              Drag &amp; drop media here, or click to select files from your device
+            </p>
+          </div>
+        </div>
         <p id="dropzone-status" aria-busy="true"></p>
-        <p class="dropzone-hint" style="margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--pico-muted-color)">
-          or click to select a file from your device
-        </p>
-        <small style="font-size: 0.8rem; opacity: 0.7"
-          >Supports video (MP4, WebM, MOV), images (PNG, JPG, WebP, AVIF), and audio (MP3, WAV, M4A, FLAC, OGG)</small
-        >
+        <small class="supported-formats">
+          <span><strong>Video:</strong> MP4, WebM, MOV</span>
+          <span><strong>Image:</strong> PNG, JPG, WebP, AVIF, HEIC/HEIF</span>
+          <span><strong>Audio:</strong> MP3, WAV, M4A, FLAC, OGG</span>
+        </small>
         <input type="file" id="video-file-input" accept="video/*,image/*,audio/*,.heic,.heif" multiple />
       </div>
 
       <!-- Screen capture: record a screen/window/tab straight into the video workspace -->
       <div id="screen-capture-bar" class="capture-card">
-        <div class="capture-intro">
+        <div class="entry-intro">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="32"
-          height="32"
+          width="40"
+          height="40"
+          aria-hidden="true"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -153,77 +161,113 @@ export const TOOLKIT_MARKUP = /*html*/ `
           <circle cx="12" cy="10.125" r="2.25" fill="currentColor" stroke="none" />
         </svg>
           <div>
-            <h3>Or capture your screen</h3>
+            <h3>Capture your screen</h3>
             <p class="capture-subtitle">Record or screenshot a screen, window, or tab, then edit it below</p>
           </div>
         </div>
-        <div class="capture-actions">
-        <div id="capture-options" class="capture-options">
-          <label><input type="checkbox" id="capture-system-audio" checked /> Tab / system audio</label>
-          <label><input type="checkbox" id="capture-mic" /> Microphone</label>
-          <label title="Picture-in-picture: your webcam in a corner of the screen recording"><input type="checkbox" id="capture-cam" /> Webcam</label>
-          <select id="capture-cam-corner" aria-label="Webcam position" disabled>
-            <option value="bottom-right" selected>Bottom right</option>
-            <option value="bottom-left">Bottom left</option>
-            <option value="top-right">Top right</option>
-            <option value="top-left">Top left</option>
-          </select>
-          <select id="capture-cam-size" aria-label="Webcam size" disabled>
-            <option value="small">Small</option>
-            <option value="medium" selected>Medium</option>
-            <option value="large">Large</option>
-          </select>
-          <select id="capture-fps" aria-label="Capture frame rate">
-            <option value="30" selected>30 fps</option>
-            <option value="60">60 fps</option>
-          </select>
-          <select id="capture-quality" aria-label="Capture quality" title="Video bitrate. Quality presets scale with the captured resolution; fixed rates don't.">
-            <optgroup label="Scales with resolution">
-              <option value="low">Low quality</option>
-              <option value="medium">Medium quality</option>
-              <option value="high" selected>High quality</option>
-              <option value="very-high">Very high quality</option>
-            </optgroup>
-            <optgroup label="Fixed bitrate">
-              <option value="2">2 Mbps</option>
-              <option value="5">5 Mbps</option>
-              <option value="10">10 Mbps</option>
-              <option value="20">20 Mbps</option>
-            </optgroup>
-          </select>
-          <div class="capture-devices">
-            <div id="capture-mic-row" class="capture-device-row">
-              <span class="capture-device-label">🎤</span>
-              <select id="capture-mic-device" aria-label="Microphone"></select>
-              <div class="capture-meter" title="Microphone level"><span id="capture-mic-level"></span></div>
+        <button type="button" id="capture-open" class="secondary" aria-controls="capture-panel" aria-expanded="false">🎥 Start Screen Capture</button>
+        <div id="capture-panel" class="screen-capture-panel" style="display: none">
+        <div id="capture-options" class="capture-options screen-capture-options">
+          <fieldset class="capture-settings-group">
+            <legend>Audio sources</legend>
+            <div class="capture-source-options">
+              <label><input type="checkbox" id="capture-system-audio" checked /> Tab / system audio</label>
+              <label><input type="checkbox" id="capture-mic" /> Microphone</label>
+              <div id="capture-mic-row" class="screen-mic-device">
+                <div class="capture-field">
+                  <label for="capture-mic-device">Microphone device</label>
+                  <select id="capture-mic-device"></select>
+                </div>
+                <div class="capture-meter" title="Microphone level"><span id="capture-mic-level"></span></div>
+              </div>
             </div>
-            <div id="capture-cam-row" class="capture-device-row">
-              <span class="capture-device-label">📷</span>
-              <select id="capture-cam-device" aria-label="Webcam"></select>
-              <!-- The camera feed plays in the (hidden) video; the canvas shows the recording's layout with it -->
+          </fieldset>
+          <fieldset class="capture-settings-group">
+            <legend>Webcam overlay</legend>
+            <label title="Picture-in-picture: your webcam in a corner of the screen recording"><input type="checkbox" id="capture-cam" /> Add webcam to recording</label>
+            <div id="capture-cam-row" class="screen-cam-device">
+              <div class="capture-field">
+                <label for="capture-cam-device">Camera device</label>
+                <select id="capture-cam-device"></select>
+              </div>
+              <div class="capture-field-grid">
+                <div class="capture-field">
+                  <label for="capture-cam-corner">Position</label>
+                  <select id="capture-cam-corner" aria-label="Webcam position" disabled>
+                    <option value="bottom-right" selected>Bottom right</option>
+                    <option value="bottom-left">Bottom left</option>
+                    <option value="top-right">Top right</option>
+                    <option value="top-left">Top left</option>
+                  </select>
+                </div>
+                <div class="capture-field">
+                  <label for="capture-cam-size">Size</label>
+                  <select id="capture-cam-size" aria-label="Webcam size" disabled>
+                    <option value="small">Small</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="large">Large</option>
+                  </select>
+                </div>
+              </div>
+              <!-- The hidden video supplies the webcam frames for the layout preview. -->
               <video id="capture-cam-preview" class="capture-cam-source" muted playsinline></video>
               <canvas
                 id="capture-layout-preview"
                 class="capture-layout-preview"
                 width="640"
                 height="360"
+                aria-label="Webcam overlay preview"
                 title="Layout preview: where the webcam will sit in the recording. Take a screenshot to preview it over your real screen."
               ></canvas>
             </div>
-          </div>
+          </fieldset>
+          <fieldset class="capture-settings-group">
+            <legend>Recording quality</legend>
+            <div class="capture-field-grid">
+              <div class="capture-field">
+                <label for="capture-fps">Frame rate</label>
+                <select id="capture-fps" aria-label="Capture frame rate">
+                  <option value="30" selected>30 fps</option>
+                  <option value="60">60 fps</option>
+                </select>
+              </div>
+              <div class="capture-field">
+                <label for="capture-quality">Quality</label>
+                <select id="capture-quality" aria-label="Capture quality" title="Video bitrate. Quality presets scale with the captured resolution; fixed rates don't.">
+                  <optgroup label="Scales with resolution">
+                    <option value="low">Low quality</option>
+                    <option value="medium">Medium quality</option>
+                    <option value="high" selected>High quality</option>
+                    <option value="very-high">Very high quality</option>
+                  </optgroup>
+                  <optgroup label="Fixed bitrate">
+                    <option value="2">2 Mbps</option>
+                    <option value="5">5 Mbps</option>
+                    <option value="10">10 Mbps</option>
+                    <option value="20">20 Mbps</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+          </fieldset>
         </div>
-        <button type="button" id="capture-start" class="secondary">🎥 Start Recording</button>
-        <button type="button" id="capture-audio" class="secondary outline" title="Record tab/system audio (and mic if checked) to the audio editor">🎧 Record Audio</button>
-        <button type="button" id="capture-stop" class="contrast" style="display: none">⏹ Stop Recording</button>
-        <!-- While recording with the webcam: a small copy of the frames being recorded -->
-        <canvas id="capture-live-preview" class="capture-layout-preview" style="display: none" title="What's being recorded"></canvas>
-        <div id="capture-shot" class="capture-shot">
+        <div class="screen-record-actions">
+          <button type="button" id="capture-start" class="secondary">🎥 Start Recording</button>
+          <button type="button" id="capture-audio" class="secondary outline" title="Record tab/system audio (and mic if checked) to the audio editor">🎧 Record Audio Only</button>
+          <button type="button" id="capture-stop" class="contrast" style="display: none">⏹ Stop Recording</button>
+          <!-- While recording with the webcam: a small copy of the frames being recorded -->
+          <canvas id="capture-live-preview" class="capture-layout-preview" style="display: none" title="What's being recorded"></canvas>
+        </div>
+        <div id="capture-shot" class="capture-shot screen-shot-actions">
           <button type="button" id="capture-screenshot" class="secondary outline">📸 Screenshot</button>
-          <select id="capture-shot-delay" aria-label="Screenshot delay" title="Wait before grabbing, e.g. to open a menu">
-            <option value="0" selected>Now</option>
-            <option value="3">In 3 s</option>
-            <option value="5">In 5 s</option>
-          </select>
+          <div class="capture-field">
+            <label for="capture-shot-delay">Screenshot delay</label>
+            <select id="capture-shot-delay" title="Wait before grabbing, e.g. to open a menu">
+              <option value="0" selected>Now</option>
+              <option value="3">In 3 s</option>
+              <option value="5">In 5 s</option>
+            </select>
+          </div>
         </div>
         </div>
         <div id="capture-status" class="capture-status" aria-live="polite"></div>
@@ -231,11 +275,12 @@ export const TOOLKIT_MARKUP = /*html*/ `
 
       <!-- Camera recording (src/cameraCapture.ts): just you and the camera, no screen. Also works on phones. -->
       <div id="camera-capture-bar" class="capture-card">
-        <div class="capture-intro">
+        <div class="entry-intro">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="32"
-            height="32"
+            width="40"
+            height="40"
+            aria-hidden="true"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -248,7 +293,7 @@ export const TOOLKIT_MARKUP = /*html*/ `
             />
           </svg>
           <div>
-            <h3>Or record your camera</h3>
+            <h3>Record your camera</h3>
             <p class="capture-subtitle">Talk to the camera (no screen), in its own framing or cropped to portrait, then edit it below</p>
           </div>
         </div>
@@ -366,7 +411,7 @@ None detected</pre
           </div>
           <!-- Column 2: conversion settings -->
           <div class="workshop-main">
-            <h3 class="column-heading"><span class="column-step">2</span>Conversion Settings</h3>
+            <h3 class="column-heading"><span class="column-step">2</span>Edit & Configure</h3>
             <!-- Settings & Form Options Block -->
             <form id="conversion-form" class="settings-stack" style="margin-bottom: 0">
                 <details class="config-card" id="panel-processing">
@@ -1207,7 +1252,7 @@ None detected</pre
           </div>
           <!-- Column 3: output / download -->
           <div class="workshop-output">
-            <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
             <div class="output-actions">
               <button type="submit" form="conversion-form" id="convert-btn" class="contrast">
                 🚀 Convert & Process Video File
@@ -1220,6 +1265,8 @@ None detected</pre
                 </small>
               </div>
             </div>
+
+            <div id="video-extra-exports" class="export-stack settings-stack"></div>
 
             <div id="output-placeholder" class="output-shell">
               <svg
@@ -1382,7 +1429,7 @@ None detected</pre
           </div>
           <!-- Column 2: image settings -->
           <div class="workshop-main">
-            <h3 class="column-heading"><span class="column-step">2</span>Conversion Settings</h3>
+            <h3 class="column-heading"><span class="column-step">2</span>Edit & Configure</h3>
             <form id="image-form" class="settings-stack" style="margin-bottom: 0">
               <details class="config-card" id="panel-img-crop">
                   <summary class="card-header">✂️ Crop Region</summary>
@@ -1623,12 +1670,14 @@ None detected</pre
           </div>
           <!-- Column 3: output / download -->
           <div class="workshop-output">
-            <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
             <div class="output-actions">
               <button type="submit" form="image-form" id="image-process-btn" class="contrast">
                 🖼️ Process & Export Image
               </button>
             </div>
+
+            <div id="image-extra-exports" class="export-stack settings-stack"></div>
 
             <div id="image-output-placeholder" class="output-shell">
               <svg
@@ -1736,7 +1785,7 @@ None detected</pre
 
           <!-- Column 2: audio settings -->
           <div class="workshop-main">
-            <h3 class="column-heading"><span class="column-step">2</span>Conversion Settings</h3>
+            <h3 class="column-heading"><span class="column-step">2</span>Edit & Configure</h3>
             <form id="audio-form" class="settings-stack" style="margin-bottom: 0">
               <details class="config-card" id="panel-audio-trim">
                 <summary class="card-header">✂️ Time Crop & Trim</summary>
@@ -1821,7 +1870,7 @@ None detected</pre
 
           <!-- Column 3: output / download -->
           <div class="workshop-output">
-            <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
             <div class="output-actions">
               <button type="submit" form="audio-form" id="audio-process-btn" class="contrast">🎵 Convert & Process Audio</button>
               <button type="button" id="audio-cancel-btn" class="secondary" style="display: none">🛑 Cancel Conversion</button>

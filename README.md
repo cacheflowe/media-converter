@@ -38,7 +38,9 @@ Features:
   or grab a single-frame **screenshot** (optionally after a 3–5 s
   delay) as a PNG that opens straight in the image workspace, or **record
   audio only** (tab/system audio and/or mic) to a WAV that opens in the audio
-  editor.
+  editor. **Start Screen Capture** reveals settings grouped into audio sources,
+  webcam overlay, and recording quality, with separate recording and screenshot
+  actions. Opening the settings does not start a recording or request permissions.
 - **Camera recording**: record just yourself (no screen) with a webcam or phone
   camera, in the camera's own framing or cropped to **portrait 9:16** or
   **square**; pick the camera and mic first. Works on phones.
@@ -87,6 +89,18 @@ The exact same UI and logic build into **three targets** from one shared codebas
 
 Because the core queries a passed-in `root` and both `Document` and `ShadowRoot`
 implement `getElementById`, the identical wiring runs in both targets.
+
+### Theme and density
+
+The shared `src/style.css` overrides Pico's variables for a compact 16px base
+(at the browser's default font size), reduced control padding, and tighter panel
+spacing. Change `--primary-color` to retheme primary buttons, links, focus rings,
+sliders, and progress indicators; light/dark variants are derived with `color-mix()`.
+Secondary and contrast colors retain Pico's defaults.
+
+Use the optional `small` attribute on a container for extra-compact text inputs,
+selects, buttons, and textareas. It preserves select arrows and textarea height,
+and does not shrink checkboxes, radios, file inputs, or range sliders.
 
 ## Develop
 

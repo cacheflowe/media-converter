@@ -61,6 +61,53 @@ export interface MountToolkitOptions {
   themeElement: HTMLElement;
 }
 
+interface PanelGroup {
+  title: string;
+  panelIds: string[];
+}
+
+function organizePanels(root: ToolkitRoot, formId: string, groups: PanelGroup[]) {
+  const form = root.getElementById(formId);
+  if (!form) throw new Error(`Unable to organize missing settings form #${formId}.`);
+
+  groups.forEach((group, index) => {
+    const section = document.createElement("section");
+    const heading = document.createElement("h4");
+    const headingId = `${formId}-group-${index}`;
+
+    section.className = "settings-group";
+    section.setAttribute("aria-labelledby", headingId);
+    heading.id = headingId;
+    heading.className = "settings-group-heading";
+    heading.textContent = group.title;
+    section.append(heading);
+
+    group.panelIds.forEach((panelId) => {
+      const panel = root.getElementById(panelId);
+      if (!panel) throw new Error(`Unable to organize missing settings panel #${panelId}.`);
+      section.append(panel);
+    });
+
+    form.append(section);
+  });
+}
+
+function moveExportPanels(root: ToolkitRoot, targetId: string, headingText: string, panelIds: string[]) {
+  const target = root.getElementById(targetId);
+  if (!target) throw new Error(`Unable to find export panel target #${targetId}.`);
+
+  const heading = document.createElement("h4");
+  heading.className = "settings-group-heading export-group-heading";
+  heading.textContent = headingText;
+  target.append(heading);
+
+  panelIds.forEach((panelId) => {
+    const panel = root.getElementById(panelId);
+    if (!panel) throw new Error(`Unable to move missing export panel #${panelId}.`);
+    target.append(panel);
+  });
+}
+
 // --- System Logging Interceptor (module singleton) ---
 // The console tee is installed once globally and fans out to every mounted
 // toolkit's log console. This keeps behavior sane when multiple components are
@@ -113,6 +160,54 @@ function ensureConsolePatched() {
  */
 export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOptions) {
   ensureConsolePatched();
+
+  organizePanels(root, "conversion-form", [
+    {
+      title: "Editing",
+      panelIds: [
+        "panel-trim",
+        "panel-crop",
+        "panel-upscale",
+        "panel-resize",
+        "panel-rotation",
+        "panel-rife",
+        "panel-resample",
+        "panel-captions",
+      ],
+    },
+    {
+      title: "Video output",
+      panelIds: ["panel-processing", "panel-codec", "panel-compression"],
+    },
+    {
+      title: "Audio output",
+      panelIds: ["panel-audio", "panel-video-enhance"],
+    },
+  ]);
+  moveExportPanels(root, "video-extra-exports", "Additional exports", ["panel-extract-audio", "panel-gif"]);
+
+  organizePanels(root, "image-form", [
+    {
+      title: "Editing",
+      panelIds: ["panel-img-crop", "panel-img-upscale", "panel-img-resize", "panel-img-redact"],
+    },
+    {
+      title: "Image output",
+      panelIds: ["panel-img-format"],
+    },
+  ]);
+  moveExportPanels(root, "image-extra-exports", "Additional exports", ["panel-img-base64"]);
+
+  organizePanels(root, "audio-form", [
+    {
+      title: "Editing",
+      panelIds: ["panel-audio-trim", "panel-audio-enhance"],
+    },
+    {
+      title: "Audio output",
+      panelIds: ["panel-audio-output"],
+    },
+  ]);
 
   // --- System Logging Interceptor ---
   // There is one log panel per output column (video + image). The console tee

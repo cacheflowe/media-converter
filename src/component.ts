@@ -17,6 +17,7 @@ const baseCss = `
 :host { display: block; }
 .mb-app {
   font-family: var(--pico-font-family, system-ui, sans-serif);
+  font-size: 1rem;
   line-height: var(--pico-line-height, 1.5);
   color: var(--pico-color);
   background-color: var(--pico-background-color);

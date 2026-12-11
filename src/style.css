@@ -2,6 +2,65 @@
 
 :root {
   --primary-color: #ff6b81;
+  --pico-font-size: 100%;
+  --pico-line-height: 1.4;
+  --pico-spacing: 0.75rem;
+  --pico-typography-spacing-vertical: 0.75rem;
+  --pico-form-element-spacing-vertical: 0.375rem;
+  --pico-form-element-spacing-horizontal: 0.625rem;
+  --pico-nav-element-spacing-vertical: 0.5rem;
+  --toolkit-panel-spacing-vertical: 0.65rem;
+  --toolkit-panel-spacing-horizontal: 0.875rem;
+}
+
+/* Scheme tokens must live on the theme element as well as the root so they
+   override Pico inside the component's themed shadow-DOM wrapper. */
+:root,
+:root:not([data-theme="dark"]),
+[data-theme] {
+  --pico-primary-background: var(--primary-color);
+  --pico-primary-border: var(--pico-primary-background);
+  --pico-primary-hover-background: color-mix(in oklab, var(--primary-color) 85%, white);
+  --pico-primary-hover-border: var(--pico-primary-hover-background);
+  --pico-primary-underline: color-mix(in srgb, var(--primary-color) 50%, transparent);
+  --pico-primary-hover-underline: var(--pico-primary-hover);
+  --pico-primary-focus: color-mix(in srgb, var(--primary-color) 30%, transparent);
+  --pico-primary-inverse: #24141a;
+  --pico-icon-checkbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324141a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  --pico-form-element-active-border-color: var(--pico-primary-border);
+  --pico-form-element-focus-color: var(--pico-primary-focus);
+  --pico-switch-checked-background-color: var(--pico-primary-background);
+  --pico-range-thumb-color: var(--pico-primary-background);
+  --pico-range-thumb-active-color: var(--pico-primary-hover-background);
+  --pico-progress-color: var(--pico-primary-background);
+  --pico-text-selection-color: color-mix(in srgb, var(--primary-color) 25%, transparent);
+}
+
+:root,
+:root:not([data-theme="dark"]),
+[data-theme="light"] {
+  --pico-primary: color-mix(in oklab, var(--primary-color) 65%, black);
+  --pico-primary-hover: color-mix(in oklab, var(--primary-color) 50%, black);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --pico-primary: var(--primary-color);
+    --pico-primary-hover: color-mix(in oklab, var(--primary-color) 80%, white);
+  }
+}
+
+[data-theme="dark"] {
+  --pico-primary: var(--primary-color);
+  --pico-primary-hover: color-mix(in oklab, var(--primary-color) 80%, white);
+}
+
+/* Keep native checkboxes, sliders, and multi-line controls usable. */
+[small] :is(button, select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])) {
+  --pico-form-element-spacing-vertical: 0.25rem;
+  --pico-form-element-spacing-horizontal: 0.5rem;
+  font-size: 0.8125rem;
+  min-height: 2rem;
 }
 
 /* Full-width standalone layout with a small gutter (no Pico .container clamp) */
@@ -27,14 +86,15 @@ body {
   box-shadow: 0 0 15px rgba(255, 107, 129, 0.15);
 }
 
-#dropzone svg {
-  margin-bottom: 1rem;
-  color: var(--pico-muted-color);
-  transition: color 0.3s ease;
-}
-
 #dropzone.dragging svg {
   color: var(--pico-primary-background);
+}
+
+.supported-formats {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
 }
 
 /* Loading: swap the prompt text for a spinner + filename while the file is parsed */
@@ -63,35 +123,57 @@ body {
   display: none;
 }
 
-/* Entry point: drop zone, with the smaller screen-capture strip beneath it */
+.toolkit-main {
+  container-type: inline-size;
+}
+
+/* Starting points stack in narrow pages and embeds, and share a row on desktop. */
 .entry-grid {
   /* Capture the page text color here: Pico redefines --pico-color inside
      [role="button"] (the drop zone) as the inverse, which hid its text */
   --entry-text-color: var(--pico-color);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
   gap: 0.75rem;
   margin-bottom: 2rem;
 }
 
 .entry-grid #dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
   margin-bottom: 0;
   color: var(--entry-text-color);
 }
 
-/* Drop zone and capture card share one centered, capped column */
 .entry-grid #dropzone,
 .entry-grid .capture-card {
   width: 100%;
   max-width: 760px;
-  align-self: center;
+  min-width: 0;
 }
 
-/* Screen capture card: centered like the drop zone, but smaller and quieter */
+@container (min-width: 1100px) {
+  .entry-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .entry-grid #dropzone,
+  .entry-grid .capture-card {
+    max-width: none;
+  }
+}
+
+/* Capture cards use a quieter treatment than the conversion drop zone. */
 .capture-card {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem;
   text-align: center;
   border: 2px dashed var(--pico-muted-border-color);
@@ -101,25 +183,28 @@ body {
   transition: all 0.3s ease;
 }
 
-.capture-intro {
+.entry-intro {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.5rem;
 }
 
-.capture-intro svg {
+.entry-intro svg {
   flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
   color: var(--pico-muted-color);
   transition: color 0.3s ease;
 }
 
-.capture-card h3 {
-  margin: 0;
-  font-size: 1rem;
+.entry-intro h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
 }
 
-.capture-card .capture-subtitle {
+.entry-intro p {
   margin: 0;
   font-size: 0.8rem;
   color: var(--pico-muted-color);
@@ -145,7 +230,7 @@ body {
   box-shadow: 0 0 15px rgba(229, 72, 77, 0.15);
 }
 
-.capture-card.is-recording .capture-intro svg {
+.capture-card.is-recording .entry-intro svg {
   color: #e5484d;
   animation: capture-pulse 1.4s ease-in-out infinite;
 }
@@ -174,15 +259,6 @@ body {
 
 .capture-options input[type="checkbox"] {
   margin: 0;
-}
-
-/* Mic / webcam pickers with live previews, on their own full-width row */
-.capture-devices {
-  flex-basis: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1.25rem;
 }
 
 .capture-device-row {
@@ -243,6 +319,98 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+}
+
+.screen-capture-panel,
+.screen-capture-options,
+.screen-record-actions,
+.screen-cam-device {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.capture-settings-group {
+  margin: 0;
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  text-align: left;
+  min-width: 0;
+}
+
+.capture-settings-group legend {
+  margin-bottom: 0.5rem;
+  color: var(--pico-muted-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.capture-source-options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.capture-field-grid,
+.screen-shot-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.capture-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.capture-field > label {
+  display: block;
+  margin: 0;
+}
+
+#screen-capture-bar .capture-field select {
+  width: 100%;
+  min-width: 0;
+}
+
+.screen-mic-device {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.screen-mic-device .capture-meter {
+  width: 100%;
+}
+
+.screen-cam-device {
+  margin-top: 0.75rem;
+}
+
+#screen-capture-bar .capture-layout-preview {
+  max-width: 100%;
+  align-self: center;
+}
+
+.screen-record-actions button {
+  width: 100%;
+}
+
+.screen-shot-actions {
+  width: 100%;
+  align-items: end;
+}
+
+.screen-shot-actions button {
+  padding-inline: 0.4rem;
 }
 
 .capture-status {
@@ -645,8 +813,8 @@ body {
    .result-card); the collapsible <details> panels use `summary.card-header`
    (styled separately below). */
 header.card-header {
-  margin: -1rem -1rem 1.5rem -1rem;
-  padding: 1rem 1.5rem;
+  margin: -1rem -1rem var(--pico-spacing) -1rem;
+  padding: var(--toolkit-panel-spacing-vertical) var(--toolkit-panel-spacing-horizontal);
   background-color: var(--pico-card-sectioning-background-color);
   border-bottom: 1px solid var(--pico-muted-border-color);
   font-weight: bold;
@@ -718,7 +886,7 @@ details.config-card > summary.card-header {
   justify-content: space-between;
   gap: 0.75rem;
   margin: 0;
-  padding: 1rem 1.5rem;
+  padding: var(--toolkit-panel-spacing-vertical) var(--toolkit-panel-spacing-horizontal);
   background-color: var(--pico-card-sectioning-background-color);
   border-bottom: 1px solid var(--pico-muted-border-color);
   font-weight: bold;
@@ -759,16 +927,54 @@ details.config-card[open] > summary.card-header::after {
 }
 
 .config-card-body {
-  padding: 1.25rem 1.5rem;
+  padding: var(--toolkit-panel-spacing-horizontal);
 }
 
 /* Standard settings-panel spacing across all editing interfaces (video, image,
-   audio). Panels are direct children; this gives every workspace the same
-   vertical rhythm between sections. */
+   audio). */
 .settings-stack {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--pico-spacing);
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.settings-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--pico-muted-color);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.settings-group-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--pico-muted-border-color);
+}
+
+.settings-group + .settings-group {
+  margin-top: 0.5rem;
+}
+
+.export-stack:empty {
+  display: none;
+}
+
+.export-group-heading {
+  margin-bottom: -0.5rem;
 }
 
 /* Audio waveform preview */
@@ -911,8 +1117,8 @@ nav.brand-nav > ul:last-child {
 .workshop-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+  gap: var(--pico-spacing);
+  margin-top: var(--pico-spacing);
 }
 
 /* Medium width: two columns (info | settings), output drops to a full-width row */
@@ -938,7 +1144,7 @@ nav.brand-nav > ul:last-child {
 .workshop-output {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--pico-spacing);
 }
 
 /* AI frame interpolation (RIFE) panel */
@@ -992,8 +1198,8 @@ nav.brand-nav > ul:last-child {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  /* Pull the first card closer than the column's normal 1.5rem gap */
-  margin: 0 0 -0.75rem;
+  /* Pull the first card closer than the column's normal gap. */
+  margin: 0 0 -0.25rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--pico-muted-border-color);
   font-size: 1.1rem;

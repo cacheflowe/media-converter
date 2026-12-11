@@ -270,6 +270,8 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) {
   const get = <T extends HTMLElement>(id: string) => root.getElementById(id) as T;
   const bar = get<HTMLElement>("screen-capture-bar");
+  const openBtn = get<HTMLButtonElement>("capture-open");
+  const panel = get<HTMLElement>("capture-panel");
   const startBtn = get<HTMLButtonElement>("capture-start");
   const audioBtn = get<HTMLButtonElement>("capture-audio");
   const stopBtn = get<HTMLButtonElement>("capture-stop");
@@ -285,7 +287,6 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
   const shotWrap = get<HTMLElement>("capture-shot");
   const shotBtn = get<HTMLButtonElement>("capture-screenshot");
   const shotDelay = get<HTMLSelectElement>("capture-shot-delay");
-  const devices = get<HTMLElement>("capture-options").querySelector(".capture-devices") as HTMLElement;
 
   if (!navigator.mediaDevices?.getDisplayMedia) {
     // e.g. mobile browsers
@@ -349,11 +350,6 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
     onError: (message) => (status.textContent = message),
     storageKey: "media-converter.cam-device",
   });
-  const updateDevicesRow = () => (devices.style.display = mic.checked || cam.checked ? "" : "none");
-  mic.addEventListener("change", updateDevicesRow);
-  cam.addEventListener("change", updateDevicesRow);
-  updateDevicesRow();
-
   /** The preview streams are released while recording, since cameras often can't be opened twice. */
   const releasePreviews = () => {
     micPicker.release();
@@ -709,6 +705,12 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
     await onCaptured(file);
   }
 
+  openBtn.addEventListener("click", () => {
+    panel.style.display = "";
+    openBtn.style.display = "none";
+    openBtn.setAttribute("aria-expanded", "true");
+    systemAudio.focus();
+  });
   startBtn.addEventListener("click", () => void start());
   cam.addEventListener("change", () => {
     camCorner.disabled = camSize.disabled = !cam.checked;
