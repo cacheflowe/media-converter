@@ -1,0 +1,786 @@
+import {
+  createOrganizerFolder, moveOrganizerFile, organizerMediaKind, readOrganizerDirectory,
+  type OrganizerDirectory,
+} from "./fileOrganizer";
+import { formatBytes } from "./shared";
+import { createVideoThumbnail } from "./videoThumbnail";
+import {
+  createOrganizerDestinationStore, requestOrganizerDirectoryAccess,
+  type OrganizerDestinationStore, type SavedOrganizerDestination,
+} from "./organizerDestinations";
+import type { ToolkitRoot } from "./toolkitCore";
+
+type DirectorySide = "source" | "destination";
+interface OrganizerServices {
+  pickDirectory: ((side: DirectorySide) => Promise<OrganizerDirectory>) | null;
+  destinationStore?: OrganizerDestinationStore;
+}
+
+const picker = (window as Window & {
+  showDirectoryPicker?: (options: { id: string; mode: "readwrite" }) => Promise<OrganizerDirectory>;
+}).showDirectoryPicker;
+
+export function createFileOrganizerWorkflow(
+  { root }: { root: ToolkitRoot },
+  services: OrganizerServices = {
+    pickDirectory: window.isSecureContext && picker
+      ? side => picker.call(window, { id: `media-organizer-${side}`, mode: "readwrite" })
+      : null,
+  },
+) {
+  const get = <T extends HTMLElement>(id: string) => {
+    const element = root.getElementById(`organizer-${id}`);
+    if (!element) throw new Error(`Missing organizer control #organizer-${id}.`);
+    return element as T;
+  };
+  const workspace = get<HTMLElement>("workspace");
+  const sourceFields = get<HTMLFieldSetElement>("source-fields");
+  const destinationFields = get<HTMLFieldSetElement>("destination-fields");
+  const previewFields = get<HTMLFieldSetElement>("preview-fields");
+  const sourcePath = get<HTMLElement>("source-path");
+  const destinationPath = get<HTMLElement>("destination-path");
+  const sourceFolders = get<HTMLElement>("source-folders");
+  const destinations = get<HTMLElement>("destinations");
+  const fileList = get<HTMLElement>("files");
+  const summary = get<HTMLElement>("summary");
+  const filter = get<HTMLSelectElement>("filter");
+  const thumbnailSize = get<HTMLSelectElement>("thumbnail-size");
+  const multiple = get<HTMLInputElement>("multiple");
+  const selectAll = get<HTMLButtonElement>("select-all");
+  const clearSelection = get<HTMLButtonElement>("clear-selection");
+  const search = get<HTMLInputElement>("search");
+  const filename = get<HTMLInputElement>("filename");
+  const projectName = get<HTMLInputElement>("project-name");
+  const consent = get<HTMLInputElement>("consent");
+  const sourceUp = get<HTMLButtonElement>("source-up");
+  const destinationUp = get<HTMLButtonElement>("destination-up");
+  const refresh = get<HTMLButtonElement>("refresh");
+  const moveHere = get<HTMLButtonElement>("move-here");
+  const createProject = get<HTMLButtonElement>("create-project");
+  const previous = get<HTMLButtonElement>("previous");
+  const next = get<HTMLButtonElement>("next");
+  const image = get<HTMLImageElement>("image");
+  const video = get<HTMLVideoElement>("video");
+  const audio = get<HTMLAudioElement>("audio");
+  const previewName = get<HTMLElement>("preview-name");
+  const previewInfo = get<HTMLElement>("preview-info");
+  const previewFallback = get<HTMLElement>("preview-fallback");
+  const status = get<HTMLElement>("status");
+  const progress = get<HTMLProgressElement>("progress");
+  const cancel = get<HTMLButtonElement>("cancel");
+  const history = get<HTMLOListElement>("history");
+  const savedList = get<HTMLElement>("saved-list");
+  const savedStatus = get<HTMLElement>("saved-status");
+  const addSaved = get<HTMLButtonElement>("saved-add");
+  const saveCurrent = get<HTMLButtonElement>("saved-current");
+  const savedRetry = get<HTMLButtonElement>("saved-retry");
+  const destinationStore = services.destinationStore ?? createOrganizerDestinationStore();
+  let savedDestinations: SavedOrganizerDestination[] = [];
+  let savedLoading = false;
+  let savedError: string | null = null;
+  let savedLoadVersion = 0;
+  let sourceStack: OrganizerDirectory[] = [];
+  let destinationStack: OrganizerDirectory[] = [];
+  let sourceEntries: Awaited<ReturnType<typeof readOrganizerDirectory>> = { files: [], folders: [] };
+  let destinationEntries: OrganizerDirectory[] = [];
+  let visibleFiles: FileSystemFileHandle[] = [];
+  let visibleDestinations: OrganizerDirectory[] = [];
+  let selected: FileSystemFileHandle | null = null;
+  const selection = new Set<FileSystemFileHandle>();
+  let selectionAnchor: FileSystemFileHandle | null = null;
+  let operation: AbortController | null = null;
+  let moving = false;
+  let active = false;
+  let previewVersion = 0;
+  let previewUrl: string | null = null;
+  const thumbnailUrls: string[] = [];
+  let thumbnailAbort: AbortController | null = null;
+  let listVersion = 0;
+  const hoverVideo = document.createElement("video");
+  hoverVideo.className = "organizer-hover-video";
+  hoverVideo.muted = true;
+  hoverVideo.loop = true;
+  hoverVideo.playsInline = true;
+  hoverVideo.preload = "auto";
+  hoverVideo.hidden = true;
+  hoverVideo.tabIndex = -1;
+  hoverVideo.setAttribute("aria-hidden", "true");
+  let hoverOwner: HTMLButtonElement | null = null;
+  let hoverAbort: AbortController | null = null;
+  let hoverUrl: string | null = null;
+  let hoverTimer: number | undefined;
+
+  const source = () => sourceStack.at(-1);
+  const destination = () => destinationStack.at(-1);
+
+  function message(text: string, error = false) {
+    status.textContent = text;
+    status.classList.toggle("organizer-error", error);
+  }
+
+  function sync() {
+    const busy = !!operation;
+    sourceFields.disabled = destinationFields.disabled = busy || !services.pickDirectory;
+    previewFields.disabled = busy || !selected;
+    sourceUp.disabled = busy || sourceStack.length < 2;
+    destinationUp.disabled = busy || destinationStack.length < 2;
+    refresh.disabled = busy || !source();
+    filter.disabled = busy || !source();
+    thumbnailSize.disabled = busy;
+    search.disabled = busy || !destination();
+    projectName.disabled = createProject.disabled = busy || !destination();
+    moveHere.disabled = busy || !selection.size || !destination() || !consent.checked;
+    multiple.disabled = busy || !source();
+    selectAll.disabled = busy || !visibleFiles.length;
+    clearSelection.disabled = busy || !selection.size;
+    filename.disabled = busy || selection.size !== 1;
+    previous.disabled = next.disabled = busy || visibleFiles.length < 2;
+    destinations.querySelectorAll<HTMLButtonElement>("[data-move]").forEach(button => {
+      button.disabled = busy || !selection.size || !consent.checked;
+    });
+    savedList.querySelectorAll<HTMLButtonElement>("button").forEach(button => {
+      button.disabled = busy || savedLoading || (button.hasAttribute("data-move") && (!selection.size || !consent.checked));
+    });
+    addSaved.disabled = busy || savedLoading || !!savedError;
+    saveCurrent.disabled = busy || savedLoading || !!savedError || !destination();
+    savedRetry.disabled = busy || savedLoading;
+    cancel.hidden = !busy;
+    progress.hidden = !busy;
+    workspace.setAttribute("aria-busy", String(busy));
+    sourcePath.textContent = sourceStack.map(folder => folder.name).join(" / ") || "No source folder selected";
+    destinationPath.textContent = destinationStack.map(folder => folder.name).join(" / ") || "No destination folder selected";
+    summary.textContent = source()
+      ? `${visibleFiles.length} of ${sourceEntries.files.length} files in this folder · ${selection.size} selected`
+      : "Choose the folder you want to sort.";
+  }
+
+  function clearPreview() {
+    previewVersion++;
+    video.pause();
+    audio.pause();
+    for (const media of [video, audio]) {
+      media.removeAttribute("src");
+      media.load();
+      media.hidden = true;
+    }
+    image.removeAttribute("src");
+    image.hidden = true;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+    previewFallback.hidden = false;
+  }
+
+  function clearThumbnails() {
+    stopHoverPreview();
+    listVersion++;
+    thumbnailAbort?.abort();
+    thumbnailAbort = null;
+    thumbnailUrls.forEach(url => URL.revokeObjectURL(url));
+    thumbnailUrls.length = 0;
+  }
+
+  function stopHoverPreview() {
+    if (!hoverAbort && !hoverUrl) return;
+    hoverAbort?.abort();
+    hoverAbort = null;
+    hoverOwner = null;
+    window.clearTimeout(hoverTimer);
+    hoverTimer = undefined;
+    hoverVideo.pause();
+    hoverVideo.removeAttribute("src");
+    hoverVideo.load();
+    hoverVideo.hidden = true;
+    hoverVideo.remove();
+    if (hoverUrl) URL.revokeObjectURL(hoverUrl);
+    hoverUrl = null;
+  }
+
+  async function showHoverPreview(handle: FileSystemFileHandle, choose: HTMLButtonElement) {
+    if (!active || operation || hoverOwner === choose) return;
+    stopHoverPreview();
+    const controller = new AbortController();
+    hoverAbort = controller;
+    hoverOwner = choose;
+    const version = listVersion;
+    choose.querySelector(".organizer-hover-status")?.remove();
+    const current = () => !controller.signal.aborted && active && version === listVersion && hoverOwner === choose;
+    function fail(error: unknown) {
+      if (!current()) return;
+      console.warn(`Organizer hover preview unavailable for "${handle.name}":`, error);
+      stopHoverPreview();
+      const notice = document.createElement("span");
+      notice.className = "organizer-hover-status";
+      notice.textContent = "No hover preview";
+      notice.title = error instanceof Error ? error.message : String(error);
+      notice.setAttribute("role", "status");
+      choose.append(notice);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopHoverPreview();
+    }, { signal: controller.signal });
+    window.addEventListener("blur", stopHoverPreview, { signal: controller.signal });
+    hoverTimer = window.setTimeout(() => {
+      fail(new Error("Video hover preview did not start. This browser may block automatic playback."));
+    }, 8000);
+    try {
+      const file = await handle.getFile();
+      if (!current()) return;
+      hoverUrl = URL.createObjectURL(file);
+      hoverVideo.addEventListener("playing", () => {
+        if (!current()) return;
+        window.clearTimeout(hoverTimer);
+        hoverTimer = undefined;
+        hoverVideo.hidden = false;
+      }, { once: true, signal: controller.signal });
+      hoverVideo.addEventListener("loadeddata", () => {
+        if (!current()) return;
+        hoverVideo.hidden = false;
+        void hoverVideo.play().catch(fail);
+      }, { once: true, signal: controller.signal });
+      hoverVideo.addEventListener("error", () => {
+        if (hoverVideo.error && hoverVideo.getAttribute("src")) {
+          fail(new Error(hoverVideo.error.message || "This browser cannot play this video."));
+        }
+      }, { once: true, signal: controller.signal });
+      hoverVideo.src = hoverUrl;
+      choose.append(hoverVideo);
+    } catch (error) {
+      fail(error);
+    }
+  }
+
+  async function showPreview(handle: FileSystemFileHandle) {
+    const version = previewVersion;
+    try {
+      const file = await handle.getFile();
+      if (version !== previewVersion || !active) return;
+      previewInfo.textContent = `${formatBytes(file.size)} - ${file.type || "File"}`;
+      const kind = organizerMediaKind(file.name, file.type);
+      if (kind === "file") {
+        previewFallback.textContent = "No preview for this file type. You can still move it.";
+        return;
+      }
+      const element = kind === "image" ? image : kind === "video" ? video : audio;
+      previewUrl = URL.createObjectURL(file);
+      element.src = previewUrl;
+      element.hidden = false;
+      previewFallback.hidden = true;
+    } catch (error) {
+      if (version === previewVersion && active) {
+        console.error("Organizer preview failed:", error);
+        previewFallback.textContent = `Cannot read this file: ${error instanceof Error ? error.message : String(error)}`;
+      }
+    }
+  }
+
+  function selectFile(handle: FileSystemFileHandle | null, preserveSelection = false) {
+    if (!preserveSelection) {
+      selection.clear();
+      if (handle) selection.add(handle);
+      selectionAnchor = handle;
+    }
+    clearPreview();
+    selected = handle;
+    filename.value = handle?.name ?? "";
+    previewName.textContent = handle?.name ?? "Select a file";
+    previewInfo.textContent = "";
+    previewFallback.textContent = source() && !visibleFiles.length
+      ? "No matching files here. Browse a subfolder or change the file filter."
+      : "Choose a file on the left to preview it.";
+    fileList.querySelectorAll<HTMLButtonElement>("button").forEach((button, index) => {
+      button.setAttribute("aria-pressed", String(selection.has(visibleFiles[index])));
+      button.classList.toggle("organizer-file-preview", visibleFiles[index] === handle);
+    });
+    if (handle && active) void showPreview(handle);
+    sync();
+  }
+
+  function chooseFile(handle: FileSystemFileHandle, event: MouseEvent) {
+    if (event.shiftKey && selectionAnchor && visibleFiles.includes(selectionAnchor)) {
+      const start = visibleFiles.indexOf(selectionAnchor);
+      const end = visibleFiles.indexOf(handle);
+      if (!event.ctrlKey && !event.metaKey && !multiple.checked) selection.clear();
+      visibleFiles.slice(Math.min(start, end), Math.max(start, end) + 1).forEach(file => selection.add(file));
+    } else if (multiple.checked || event.ctrlKey || event.metaKey) {
+      if (selection.has(handle)) selection.delete(handle);
+      else selection.add(handle);
+      selectionAnchor = handle;
+    } else {
+      selection.clear();
+      selection.add(handle);
+      selectionAnchor = handle;
+    }
+    selectFile(handle, true);
+  }
+
+  function button(label: string, action: () => void, className = "secondary outline") {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.className = className;
+    element.textContent = label;
+    element.addEventListener("click", action);
+    return element;
+  }
+
+  function renderFiles(preferred = selected) {
+    clearThumbnails();
+    const version = listVersion;
+    const controller = new AbortController();
+    thumbnailAbort = controller;
+    const jobs: (() => Promise<void>)[] = [];
+    let running = 0;
+    function drain() {
+      while (running < 2 && !controller.signal.aborted) {
+        const job = jobs.shift();
+        if (!job) break;
+        running++;
+        void job().finally(() => { running--; drain(); });
+      }
+    }
+    visibleFiles = sourceEntries.files.filter(file => {
+      const kind = organizerMediaKind(file.name);
+      return filter.value === "all" || (filter.value === "media" ? kind !== "file" : kind === filter.value);
+    });
+    fileList.replaceChildren(...visibleFiles.map(handle => {
+      const choose = document.createElement("button");
+      choose.type = "button";
+      choose.className = "organizer-file secondary outline";
+      choose.addEventListener("click", event => chooseFile(handle, event));
+      const badge = document.createElement("span");
+      const kind = organizerMediaKind(handle.name);
+      badge.className = "organizer-file-badge";
+      badge.textContent = kind === "file" ? "FILE" : kind.toUpperCase();
+      const name = document.createElement("span");
+      name.textContent = handle.name;
+      choose.append(badge, name);
+      if (kind === "video") {
+        choose.addEventListener("pointerenter", event => {
+          if (event.pointerType === "mouse" || event.pointerType === "pen") void showHoverPreview(handle, choose);
+        });
+        choose.addEventListener("pointerleave", () => {
+          if (hoverOwner === choose && !choose.matches(":focus-visible")) stopHoverPreview();
+        });
+        choose.addEventListener("focus", () => {
+          if (choose.matches(":focus-visible")) void showHoverPreview(handle, choose);
+        });
+        choose.addEventListener("blur", () => { if (hoverOwner === choose) stopHoverPreview(); });
+      }
+      if (kind === "image" || kind === "video") {
+        const thumbnail = document.createElement("img");
+        thumbnail.alt = "";
+        thumbnail.hidden = true;
+        const observer = new IntersectionObserver(entries => {
+          if (controller.signal.aborted || !entries.some(entry => entry.isIntersecting)) return;
+          observer.disconnect();
+          jobs.push(async () => {
+            try {
+              const file = await handle.getFile();
+              if (version !== listVersion || !active) return;
+              if (kind === "video") {
+                const src = await createVideoThumbnail(file, controller.signal);
+                if (version !== listVersion || !active) return;
+                thumbnail.src = src;
+              } else {
+                const url = URL.createObjectURL(file);
+                thumbnailUrls.push(url);
+                thumbnail.src = url;
+              }
+            } catch (error) {
+              if (version === listVersion && active) {
+                console.warn(`Organizer thumbnail unavailable for "${handle.name}":`, error);
+                badge.textContent = `${kind.toUpperCase()} - No preview`;
+                badge.title = error instanceof Error ? error.message : String(error);
+              }
+            }
+          });
+          drain();
+        });
+        thumbnail.addEventListener("load", () => {
+          thumbnail.hidden = false;
+          badge.hidden = kind !== "video";
+          badge.classList.toggle("organizer-video-label", kind === "video");
+        });
+        thumbnail.addEventListener("error", () => { thumbnail.hidden = true; });
+        choose.prepend(thumbnail);
+        observer.observe(choose);
+        thumbnailObservers.push(observer);
+      }
+      return choose;
+    }));
+    for (const handle of selection) {
+      if (!visibleFiles.includes(handle)) selection.delete(handle);
+    }
+    const preview = preferred && visibleFiles.includes(preferred) ? preferred : visibleFiles[0] ?? null;
+    selectFile(preview, selection.size > 0);
+  }
+
+  const thumbnailObservers: IntersectionObserver[] = [];
+
+  function renderSource(preferred?: FileSystemFileHandle | null) {
+    thumbnailObservers.forEach(observer => observer.disconnect());
+    thumbnailObservers.length = 0;
+    sourceFolders.replaceChildren(...sourceEntries.folders.map(folder =>
+      button(`Open ${folder.name}`, () => void browse("source", [...sourceStack, folder])),
+    ));
+    renderFiles(preferred);
+  }
+
+  function renderDestinations() {
+    const query = search.value.toLowerCase();
+    visibleDestinations = destinationEntries.filter(folder => folder.name.toLowerCase().includes(query));
+    destinations.replaceChildren(...visibleDestinations.map((folder, index) => {
+      const row = document.createElement("div");
+      row.className = "organizer-destination";
+      const move = button("", () => void moveTo(folder), "organizer-project");
+      move.dataset.move = "";
+      move.setAttribute("aria-label", `Move to ${folder.name}`);
+      if (index < 9) {
+        const key = document.createElement("kbd");
+        key.textContent = String(index + 1);
+        move.append(key);
+      }
+      const name = document.createElement("span");
+      name.textContent = folder.name;
+      move.append(name);
+      const open = button("Open", () => void browse("destination", [...destinationStack, folder]));
+      open.setAttribute("aria-label", `Open destination ${folder.name}`);
+      row.append(move, open);
+      return row;
+    }));
+    if (!visibleDestinations.length) {
+      const hint = document.createElement("p");
+      hint.className = "organizer-hint";
+      hint.textContent = !destination() ? "Choose your projects folder to see destinations."
+        : query ? "No matching project folders." : "No subfolders yet. Create a project folder below.";
+      destinations.append(hint);
+    }
+    sync();
+  }
+
+  function renderSavedDestinations() {
+    savedStatus.textContent = savedLoading ? "Loading saved destinations..."
+      : savedError ? `Saved folders unavailable: ${savedError} Folder browsing still works.`
+      : savedDestinations.length ? "Saved on this browser. Open or move to a folder to reconnect if prompted."
+      : "No saved destinations yet. Add any folder, or save the current destination.";
+    savedStatus.classList.toggle("organizer-error", !!savedError);
+    savedRetry.hidden = !savedError;
+    savedList.replaceChildren(...savedDestinations.map(entry => {
+      const row = document.createElement("div");
+      row.className = "organizer-destination";
+      const move = button(entry.label, () => void moveTo(entry.directory, true), "organizer-project");
+      move.dataset.move = "";
+      move.setAttribute("aria-label", `Move to saved ${entry.label}`);
+      const open = button("Open", () => {
+        void run(async signal => {
+          await requestOrganizerDirectoryAccess(entry.directory);
+          signal.throwIfAborted();
+          await readFolder("destination", [entry.directory], signal);
+        });
+      });
+      open.setAttribute("aria-label", `Open saved destination ${entry.label}`);
+      const remove = button("Remove", () => {
+        void run(async signal => {
+          signal.throwIfAborted();
+          cancel.disabled = true;
+          await destinationStore.remove(entry.id);
+          savedLoadVersion++;
+          savedDestinations = savedDestinations.filter(item => item.id !== entry.id);
+          renderSavedDestinations();
+          message(`Removed "${entry.label}" from saved destinations. The folder and its files were not deleted.`);
+        }).then(() => { if (active) addSaved.focus({ preventScroll: true }); });
+      });
+      remove.setAttribute("aria-label", `Remove saved destination ${entry.label}`);
+      row.append(move, open, remove);
+      return row;
+    }));
+    sync();
+  }
+
+  async function loadSavedDestinations() {
+    const version = ++savedLoadVersion;
+    savedLoading = true;
+    savedError = null;
+    renderSavedDestinations();
+    try {
+      const entries = await destinationStore.list();
+      if (version === savedLoadVersion) savedDestinations = entries;
+    } catch (error) {
+      if (version === savedLoadVersion) {
+        console.error("Loading saved destinations failed:", error);
+        savedError = error instanceof Error ? error.message : String(error);
+      }
+    } finally {
+      if (version === savedLoadVersion) {
+        savedLoading = false;
+        renderSavedDestinations();
+      }
+    }
+  }
+
+  async function saveDestination(directory: OrganizerDirectory, label: string, signal: AbortSignal) {
+    const entries = await destinationStore.list();
+    let existing: SavedOrganizerDestination | undefined;
+    for (const entry of entries) {
+      signal.throwIfAborted();
+      if (await entry.directory.isSameEntry(directory)) { existing = entry; break; }
+    }
+    signal.throwIfAborted();
+    cancel.disabled = true;
+    const entry = { id: existing?.id ?? crypto.randomUUID(), label: label || "Destination folder", directory };
+    await destinationStore.put(entry);
+    savedLoadVersion++;
+    savedDestinations = [...entries.filter(item => item.id !== entry.id), entry]
+      .sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true }));
+    renderSavedDestinations();
+    message(`Saved "${entry.label}" for future visits.`);
+  }
+
+  async function run(action: (signal: AbortSignal) => Promise<void>, isMove = false) {
+    if (operation) return;
+    stopHoverPreview();
+    const controller = new AbortController();
+    operation = controller;
+    moving = isMove;
+    cancel.disabled = false;
+    progress.removeAttribute("value");
+    sync();
+    try {
+      await action(controller.signal);
+    } catch (error) {
+      const aborted = error instanceof Error && error.name === "AbortError";
+      if (!aborted) console.error("File organizer failed:", error);
+      message(aborted && !isMove ? "Folder selection or reading canceled. Previous selections are unchanged."
+        : error instanceof Error ? error.message : String(error), !aborted);
+    } finally {
+      operation = null;
+      moving = false;
+      sync();
+    }
+  }
+
+  async function readFolder(side: DirectorySide, stack: OrganizerDirectory[], signal: AbortSignal) {
+    const entries = await readOrganizerDirectory(stack[stack.length - 1], signal);
+    if (side === "source") {
+      selection.clear();
+      selectionAnchor = null;
+      sourceStack = stack;
+      sourceEntries = entries;
+      renderSource(null);
+    } else {
+      destinationStack = stack;
+      destinationEntries = entries.folders;
+      search.value = "";
+      renderDestinations();
+    }
+    message("Choose a file, then click a project folder to move it.");
+  }
+
+  async function browse(side: DirectorySide, stack: OrganizerDirectory[]) {
+    await run(async signal => {
+      message("Reading folder...");
+      await readFolder(side, stack, signal);
+    });
+  }
+
+  async function pickFolder(side: DirectorySide) {
+    const pickDirectory = services.pickDirectory;
+    if (!pickDirectory) return;
+    await run(async signal => {
+      const directory = await pickDirectory(side);
+      signal.throwIfAborted();
+      await readFolder(side, [directory], signal);
+    });
+  }
+
+  async function moveTo(folder: OrganizerDirectory, reconnect = false) {
+    const handles = visibleFiles.filter(handle => selection.has(handle));
+    const parent = source();
+    if (operation || !handles.length || !parent || !consent.checked) return;
+    const name = handles.length === 1 ? filename.value : null;
+    const index = selected ? visibleFiles.indexOf(selected) : 0;
+    const focused = root.activeElement;
+    const scrollPositions: { element: HTMLElement; top: number; left: number }[] = [];
+    let ancestor: HTMLElement | null = fileList;
+    while (ancestor) {
+      scrollPositions.push({ element: ancestor, top: ancestor.scrollTop, left: ancestor.scrollLeft });
+      ancestor = ancestor.parentElement ?? (ancestor.getRootNode() instanceof ShadowRoot
+        ? (ancestor.getRootNode() as ShadowRoot).host as HTMLElement : null);
+    }
+    const pageX = window.scrollX;
+    const pageY = window.scrollY;
+    const restoreScroll = () => {
+      scrollPositions.forEach(({ element, top, left }) => { element.scrollTop = top; element.scrollLeft = left; });
+      window.scrollTo({ left: pageX, top: pageY, behavior: "instant" });
+    };
+    let completed = 0;
+    video.pause();
+    audio.pause();
+    await run(async signal => {
+      if (reconnect) await requestOrganizerDirectoryAccess(folder);
+      for (const handle of handles) {
+        try {
+          signal.throwIfAborted();
+          cancel.disabled = false;
+          const result = await moveOrganizerFile(parent, handle, folder, name ?? handle.name, signal, (stage, fraction) => {
+            const fileProgress = stage === "copying" ? fraction / 2 : stage === "verifying" ? 0.5 + fraction / 2 : 1;
+            progress.value = (completed + fileProgress) / handles.length;
+            cancel.disabled = stage === "deleting";
+            message(`${completed + 1} of ${handles.length}: ${stage === "deleting" ? "Verified. Removing" : stage === "copying" ? "Copying" : "Verifying"} ${handle.name} - ${Math.round(fraction * 100)}%`);
+          });
+          const tile = fileList.children[visibleFiles.indexOf(handle)];
+          tile?.remove();
+          sourceEntries.files = sourceEntries.files.filter(file => file !== handle);
+          visibleFiles = visibleFiles.filter(file => file !== handle);
+          selection.delete(handle);
+          completed++;
+          const item = document.createElement("li");
+          item.textContent = `${handle.name} -> ${folder.name} / ${result.name} (${formatBytes(result.size)})`;
+          history.prepend(item);
+          while (history.children.length > 10) history.lastElementChild?.remove();
+          restoreScroll();
+        } catch (error) {
+          const detail = error instanceof Error ? error.message : String(error);
+          throw new Error(`${completed} of ${handles.length} files moved. Stopped at "${handle.name}". ${detail}`);
+        }
+      }
+      message(handles.length === 1 ? `Moved "${handles[0].name}" to ${folder.name} / ${name}.`
+        : `Moved ${completed} files to ${folder.name}.`);
+    }, true);
+    if (active) {
+      if (completed) {
+        const nextSelection = visibleFiles.find(handle => selection.has(handle))
+          ?? (selected && visibleFiles.includes(selected) ? selected : visibleFiles[Math.min(index, visibleFiles.length - 1)])
+          ?? null;
+        selectFile(nextSelection, selection.size > 0);
+      }
+      if (focused instanceof HTMLElement && focused.isConnected && workspace.contains(focused)) {
+        focused.focus({ preventScroll: true });
+      } else {
+        fileList.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+      }
+      restoreScroll();
+      requestAnimationFrame(restoreScroll);
+    }
+  }
+
+  function step(direction: number) {
+    if (!visibleFiles.length || operation) return;
+    const index = selected ? visibleFiles.indexOf(selected) : -1;
+    selectFile(visibleFiles[(index + direction + visibleFiles.length) % visibleFiles.length]);
+    fileList.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: "nearest" });
+  }
+
+  for (const media of [image, video, audio]) {
+    media.addEventListener("error", () => {
+      if (!media.getAttribute("src") || (media instanceof HTMLImageElement
+        ? !media.complete || media.naturalWidth > 0 : !media.error)) return;
+      media.hidden = true;
+      previewFallback.hidden = false;
+      previewFallback.textContent = "This browser cannot preview this format. You can still move the original file.";
+    });
+  }
+  get<HTMLButtonElement>("source").addEventListener("click", () => void pickFolder("source"));
+  get<HTMLButtonElement>("destination").addEventListener("click", () => void pickFolder("destination"));
+  addSaved.addEventListener("click", () => {
+    const pickDirectory = services.pickDirectory;
+    if (!pickDirectory) return;
+    void run(async signal => {
+      const directory = await pickDirectory("destination");
+      await saveDestination(directory, directory.name, signal);
+    });
+  });
+  saveCurrent.addEventListener("click", () => {
+    const directory = destination();
+    if (directory) {
+      void run(signal => saveDestination(directory, destinationStack.map(folder => folder.name).join(" / "), signal));
+    }
+  });
+  savedRetry.addEventListener("click", () => void loadSavedDestinations());
+  sourceUp.addEventListener("click", () => void browse("source", sourceStack.slice(0, -1)));
+  destinationUp.addEventListener("click", () => void browse("destination", destinationStack.slice(0, -1)));
+  refresh.addEventListener("click", () => void browse("source", sourceStack));
+  filter.addEventListener("change", () => renderSource());
+  thumbnailSize.addEventListener("change", () => {
+    stopHoverPreview();
+    fileList.dataset.thumbnailSize = thumbnailSize.value;
+  });
+  multiple.addEventListener("change", () => {
+    if (!multiple.checked) selectFile(selected);
+  });
+  selectAll.addEventListener("click", () => {
+    visibleFiles.forEach(handle => selection.add(handle));
+    selectFile(selected ?? visibleFiles[0] ?? null, true);
+  });
+  clearSelection.addEventListener("click", () => {
+    selection.clear();
+    selectionAnchor = null;
+    selectFile(selected, true);
+  });
+  search.addEventListener("input", renderDestinations);
+  consent.addEventListener("change", sync);
+  previous.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  moveHere.addEventListener("click", () => { const folder = destination(); if (folder) void moveTo(folder); });
+  cancel.addEventListener("click", () => {
+    operation?.abort();
+    message("Canceling. The source will be kept unless its verified removal has already begun.");
+  });
+  createProject.addEventListener("click", () => {
+    const parent = destination();
+    if (!parent) return;
+    void run(async signal => {
+      const folder = await createOrganizerFolder(parent, projectName.value);
+      const entries = await readOrganizerDirectory(parent, signal);
+      destinationEntries = entries.folders;
+      search.value = "";
+      projectName.value = "";
+      renderDestinations();
+      message(`Project folder "${folder.name}" is ready.`);
+    });
+  });
+  projectName.addEventListener("keydown", event => {
+    if (event.key === "Enter") { event.preventDefault(); createProject.click(); }
+  });
+  workspace.addEventListener("keydown", event => {
+    const target = event.composedPath()[0];
+    if (!active || operation || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey
+      || !(target instanceof HTMLElement)
+      || target.closest("input, select, textarea, video, audio, [contenteditable]")) return;
+    if (/^[1-9]$/.test(event.key)) {
+      if (target.closest("#organizer-saved-list")) return;
+      const folder = visibleDestinations[Number(event.key) - 1];
+      if (folder && selected && consent.checked) { event.preventDefault(); void moveTo(folder); }
+    } else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      step(event.key === "ArrowRight" ? 1 : -1);
+    }
+  });
+  window.addEventListener("beforeunload", event => {
+    if (!moving) return;
+    event.preventDefault();
+    event.returnValue = "";
+  });
+
+  get<HTMLElement>("unsupported").hidden = !!services.pickDirectory;
+  renderDestinations();
+  renderSavedDestinations();
+  sync();
+
+  return {
+    isMoving: () => moving,
+    setActive(value: boolean) {
+      active = value;
+      if (!value) {
+        if (!moving) operation?.abort();
+        clearPreview();
+        clearThumbnails();
+        thumbnailObservers.forEach(observer => observer.disconnect());
+        thumbnailObservers.length = 0;
+      } else {
+        renderSource();
+        if (!operation) void loadSavedDestinations();
+        sync();
+      }
+    },
+  };
+}

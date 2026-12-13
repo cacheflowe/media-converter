@@ -21,6 +21,7 @@ import { createAudioWorkflow } from "./audioWorkflow";
 import { createImageBatchWorkflow } from "./imageBatchWorkflow";
 import { createVideoBatchWorkflow } from "./videoBatchWorkflow";
 import { createVideoSequenceWorkflow } from "./videoSequenceWorkflow";
+import { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
 import { createTrimController } from "./trimController";
 import { createCropEditor } from "./cropEditor";
 import { createCropProcess, type CropFrameRect } from "./cropProcess";
@@ -263,6 +264,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   const batchWorkspace = root.getElementById("batch-workspace") as HTMLElement;
   const videoBatchWorkspace = root.getElementById("video-batch-workspace") as HTMLElement;
   const videoSequenceWorkspace = root.getElementById("video-sequence-workspace") as HTMLElement;
+  const organizerWorkspace = root.getElementById("organizer-workspace") as HTMLElement;
   const previewVideo = root.getElementById("preview-video") as HTMLVideoElement;
   const trimMobileCanvas = root.getElementById("trim-mobile-canvas") as HTMLCanvasElement;
 
@@ -417,7 +419,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   let addedAudioPanel: ReturnType<typeof createVideoAudioPanel> | null = null;
   let audioMixAbort: AbortController | null = null;
 
-  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "sequence";
+  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "sequence" | "organizer";
   let imageWorkflow: ReturnType<typeof createImageWorkflow> | null = null;
   let audioWorkflow: ReturnType<typeof createAudioWorkflow> | null = null;
   let imageBatchWorkflow: ReturnType<typeof createImageBatchWorkflow> | null = null;
@@ -505,12 +507,14 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   imageBatchWorkflow = createImageBatchWorkflow({ root });
   videoBatchWorkflow = createVideoBatchWorkflow({ root });
+  const fileOrganizerWorkflow = createFileOrganizerWorkflow({ root });
   videoSequenceWorkflow = createVideoSequenceWorkflow({
     root,
     onBatch: (files) => {
       if (!files.length) { goHome(); return; }
       setWorkspaceMode("vbatch");
       videoBatchWorkflow?.start(files);
+      root.getElementById("vbatch-mode-batch")?.focus();
     },
     onEdit: (file) => withLoadingIndicator([file], () => handleFileLoad(file)),
   });
@@ -522,7 +526,11 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     const files = videoBatchWorkflow?.getFiles() ?? [];
     setWorkspaceMode("sequence");
     revealLoadedSection();
-    void videoSequenceWorkflow?.start(files);
+    void videoSequenceWorkflow?.start(files).then(() => {
+      if (videoSequenceWorkspace.style.display === "block") {
+        root.getElementById("sequence-mode-join")?.focus();
+      }
+    });
   });
 
   // Screen recordings (video) and screenshots (PNG) load like a dropped file
@@ -532,6 +540,17 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     root,
     onCaptured: (file) => withLoadingIndicator([file], () => handleFileLoad(file)),
   });
+  root.getElementById("organizer-open")!.addEventListener("click", () => {
+    if (isLoading || fileOrganizerWorkflow.isMoving()) return;
+    if (currentActiveConversion || videoBatchWorkflow?.isProcessing()) {
+      alert("Finish or cancel the current conversion before organizing files.");
+      return;
+    }
+    cameraCapture.close();
+    setWorkspaceMode("organizer");
+    revealLoadedSection();
+    root.getElementById("organizer-source")?.focus({ preventScroll: true });
+  });
 
   // --- Loading indicator ---
   // Parsing a large file can take a while (duration/packet scans), so show
@@ -539,6 +558,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   let isLoading = false;
 
   async function withLoadingIndicator(files: File[], load: () => Promise<void>) {
+    if (fileOrganizerWorkflow.isMoving()) {
+      alert("Finish or cancel the file move before opening media.");
+      return;
+    }
     // Opening a file leaves the start screen, so turn off the camera if it's on
     cameraCapture.close();
     isLoading = true;
@@ -680,6 +703,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     batchWorkspace.style.display = kind === "batch" ? "block" : "none";
     videoBatchWorkspace.style.display = kind === "vbatch" ? "block" : "none";
     videoSequenceWorkspace.style.display = kind === "sequence" ? "block" : "none";
+    organizerWorkspace.style.display = kind === "organizer" ? "block" : "none";
+    fileOrganizerWorkflow.setActive(kind === "organizer");
     progressSection.style.display = "none";
     resultSection.style.display = "none";
     outputPlaceholder.style.display = "";
@@ -2131,6 +2156,11 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   const homeLink = root.getElementById("home-link") as HTMLAnchorElement;
 
   function goHome() {
+    if (fileOrganizerWorkflow.isMoving()) {
+      alert("Finish or cancel the file move before leaving Organize files.");
+      return;
+    }
+    fileOrganizerWorkflow.setActive(false);
     audioMixAbort?.abort();
     addedAudioPanel?.reset();
     gifPanel.dispose();

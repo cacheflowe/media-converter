@@ -1,7 +1,7 @@
 import { i as e, r as t, t as n } from "./rolldown-runtime-CwxnZyOB.js";
-import { $ as r, $t as i, A as a, An as o, At as s, B as c, Bn as l, Bt as u, C as d, Cn as f, Ct as p, D as m, Dn as h, Dt as g, E as _, En as v, Et as y, F as b, Fn as x, Ft as S, G as C, Gt as w, H as T, Hn as E, Ht as D, I as O, In as k, It as A, J as j, Jt as M, K as N, Kt as P, L as ee, Ln as te, Lt as ne, M as F, Mn as re, Mt as I, N as L, Nn as R, Nt as z, O as B, On as ie, Ot as ae, P as oe, Pn as se, Pt as ce, Q as le, Qt as ue, R as de, Rn as V, Rt as H, S as fe, Sn as pe, St as U, T as me, Tn as W, Tt as G, U as K, Un as q, Ut as he, V as ge, Vn as _e, Vt as ve, W as J, Wn as ye, Wt as be, X as xe, Xt as Se, Y as Ce, Yt as we, Z as Te, Zt as Ee, _ as De, _n as Oe, _t as ke, a as Ae, an as je, at as Me, b as Ne, bn as Pe, bt as Fe, c as Ie, cn as Le, ct as Re, d as ze, dn as Be, dt as Ve, en as He, et as Y, f as Ue, fn as We, ft as Ge, g as Ke, gn as qe, gt as Je, h as Ye, hn as Xe, ht as Ze, i as Qe, in as $e, it as et, j as tt, jn as nt, jt as rt, k as it, kn as at, kt as ot, l as st, ln as ct, lt, m as ut, mn as dt, mt as ft, n as pt, nn as mt, nt as ht, o as gt, on as _t, ot as vt, p as yt, pn as X, pt as bt, q as xt, qt as St, r as Ct, rn as wt, rt as Tt, s as Et, sn as Dt, st as Ot, t as kt, tn as At, tt as jt, u as Mt, un as Nt, ut as Pt, v as Ft, vn as It, vt as Lt, w as Rt, wn as zt, wt as Bt, x as Vt, xn as Ht, xt as Ut, y as Wt, yn as Gt, yt as Kt, z as qt, zn as Jt, zt as Yt } from "./onnxRuntime-BFcNPZo9.js";
+import { $ as r, $t as i, A as a, An as o, At as s, B as c, Bn as l, Bt as u, C as d, Cn as f, Ct as p, D as m, Dn as h, Dt as g, E as _, En as v, Et as y, F as b, Fn as x, Ft as S, G as C, Gt as w, H as T, Hn as E, Ht as D, I as O, In as k, It as A, J as j, Jt as M, K as N, Kt as P, L as ee, Ln as te, Lt as ne, M as F, Mn as re, Mt as ie, N as I, Nn as L, Nt as R, O as z, On as ae, Ot as oe, P as se, Pn as ce, Pt as le, Q as ue, Qt as de, R as fe, Rn as B, Rt as V, S as pe, Sn as H, St as U, T as W, Tn as G, Tt as K, U as q, Un as J, Ut as me, V as he, Vn as ge, Vt as _e, W as Y, Wn as ve, Wt as ye, X as be, Xt as xe, Y as Se, Yt as Ce, Z as we, Zt as Te, _ as Ee, _n as De, _t as Oe, a as ke, an as Ae, at as je, b as Me, bn as Ne, bt as Pe, c as Fe, cn as Ie, ct as Le, d as Re, dn as ze, dt as Be, en as Ve, et as X, f as He, fn as Ue, ft as We, g as Ge, gn as Ke, gt as qe, h as Je, hn as Ye, ht as Xe, i as Ze, in as Qe, it as $e, j as et, jn as tt, jt as nt, k as rt, kn as it, kt as at, l as ot, ln as st, lt as ct, m as lt, mn as ut, mt as dt, n as ft, nn as pt, nt as mt, o as ht, on as gt, ot as _t, p as vt, pn as Z, pt as yt, q as bt, qt as xt, r as St, rn as Ct, rt as wt, s as Tt, sn as Et, st as Dt, t as Ot, tn as kt, tt as At, u as jt, un as Mt, ut as Nt, v as Pt, vn as Ft, vt as It, w as Lt, wn as Rt, wt as zt, x as Bt, xn as Vt, xt as Ht, y as Ut, yn as Wt, yt as Gt, z as Kt, zn as qt, zt as Jt } from "./onnxRuntime-BFcNPZo9.js";
 // src/style.css?inline
-var Xt = ":host,:root{--pico-font-family-emoji:\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\";--pico-font-family-sans-serif:system-ui,\"Segoe UI\",Roboto,Oxygen,Ubuntu,Cantarell,Helvetica,Arial,\"Helvetica Neue\",sans-serif,var(--pico-font-family-emoji);--pico-font-family-monospace:ui-monospace,SFMono-Regular,\"SF Mono\",Menlo,Consolas,\"Liberation Mono\",monospace,var(--pico-font-family-emoji);--pico-font-family:var(--pico-font-family-sans-serif);--pico-line-height:1.5;--pico-font-weight:400;--pico-font-size:100%;--pico-text-underline-offset:.1rem;--pico-border-radius:.25rem;--pico-border-width:.0625rem;--pico-outline-width:.125rem;--pico-transition:.2s ease-in-out;--pico-spacing:1rem;--pico-typography-spacing-vertical:1rem;--pico-block-spacing-vertical:var(--pico-spacing);--pico-block-spacing-horizontal:var(--pico-spacing);--pico-grid-column-gap:var(--pico-spacing);--pico-grid-row-gap:var(--pico-spacing);--pico-form-element-spacing-vertical:.75rem;--pico-form-element-spacing-horizontal:1rem;--pico-group-box-shadow:0 0 0 #0000;--pico-group-box-shadow-focus-with-button:0 0 0 var(--pico-outline-width) var(--pico-primary-focus);--pico-group-box-shadow-focus-with-input:0 0 0 .0625rem var(--pico-form-element-border-color);--pico-modal-overlay-backdrop-filter:blur(.375rem);--pico-nav-element-spacing-vertical:1rem;--pico-nav-element-spacing-horizontal:.5rem;--pico-nav-link-spacing-vertical:.5rem;--pico-nav-link-spacing-horizontal:.5rem;--pico-nav-breadcrumb-divider:\">\";--pico-icon-checkbox:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-minus:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-chevron:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-date:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Cline x1='16' y1='2' x2='16' y2='6'%3E%3C/line%3E%3Cline x1='8' y1='2' x2='8' y2='6'%3E%3C/line%3E%3Cline x1='3' y1='10' x2='21' y2='10'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-time:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpolyline points='12 6 12 12 16 14'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-search:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-close:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-loading:url(\"data:image/svg+xml,%3Csvg fill='none' height='24' width='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' %3E%3Cstyle%3E g %7B animation: rotate 2s linear infinite; transform-origin: center center; %7D circle %7B stroke-dasharray: 75,100; stroke-dashoffset: -5; animation: dash 1.5s ease-in-out infinite; stroke-linecap: round; %7D @keyframes rotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(360deg); %7D %7D @keyframes dash %7B 0%25 %7B stroke-dasharray: 1,100; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -17.5; %7D 100%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -62; %7D %7D %3C/style%3E%3Cg%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='rgb(136, 145, 164)' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E\")}@media (width>=576px){:host,:root{--pico-font-size:106.25%}}@media (width>=768px){:host,:root{--pico-font-size:112.5%}}@media (width>=1024px){:host,:root{--pico-font-size:118.75%}}@media (width>=1280px){:host,:root{--pico-font-size:125%}}@media (width>=1536px){:host,:root{--pico-font-size:131.25%}}a,a.contrast,a.secondary{--pico-text-decoration:underline}small{--pico-font-size:.875em}h1,h2,h3,h4,h5,h6{--pico-font-weight:700}h1{--pico-font-size:2rem;--pico-line-height:1.125;--pico-typography-spacing-top:3rem}h2{--pico-font-size:1.75rem;--pico-line-height:1.15;--pico-typography-spacing-top:2.625rem}h3{--pico-font-size:1.5rem;--pico-line-height:1.175;--pico-typography-spacing-top:2.25rem}h4{--pico-font-size:1.25rem;--pico-line-height:1.2;--pico-typography-spacing-top:1.874rem}h5{--pico-font-size:1.125rem;--pico-line-height:1.225;--pico-typography-spacing-top:1.6875rem}h6{--pico-font-size:1rem;--pico-line-height:1.25;--pico-typography-spacing-top:1.5rem}tfoot td,tfoot th,thead td,thead th{--pico-font-weight:600;--pico-border-width:.1875rem}code,kbd,pre,samp{--pico-font-family:var(--pico-font-family-monospace)}kbd{--pico-font-weight:bolder}:where(select,textarea),input:not([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-outline-width:.0625rem}[type=search]{--pico-border-radius:5rem}[type=checkbox],[type=radio]{--pico-border-width:.125rem}[type=checkbox][role=switch]{--pico-border-width:.1875rem}details.dropdown summary:not([role=button]){--pico-outline-width:.0625rem}nav details.dropdown summary:focus-visible{--pico-outline-width:.125rem}[role=search]{--pico-border-radius:5rem}:is([role=group]:has(button.secondary:focus,[type=submit].secondary:focus,[type=button].secondary:focus,[role=button].secondary:focus),[role=search]:has(button.secondary:focus,[type=submit].secondary:focus,[type=button].secondary:focus,[role=button].secondary:focus)){--pico-group-box-shadow-focus-with-button:0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}:is([role=group]:has(button.contrast:focus,[type=submit].contrast:focus,[type=button].contrast:focus,[role=button].contrast:focus),[role=search]:has(button.contrast:focus,[type=submit].contrast:focus,[type=button].contrast:focus,[role=button].contrast:focus)){--pico-group-box-shadow-focus-with-button:0 0 0 var(--pico-outline-width) var(--pico-contrast-focus)}[role=group] [role=button],[role=group] [type=button],[role=group] [type=submit],[role=group] button,[role=search] [role=button],[role=search] [type=button],[role=search] [type=submit],[role=search] button{--pico-form-element-spacing-horizontal:2rem}details summary[role=button]:not(.outline):after,[aria-busy=true]:not(input,select,textarea):is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before{filter:brightness(0)invert()}:host(:not([data-theme=dark])),:root:not([data-theme=dark]),[data-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;--pico-background-color:#fff;--pico-color:#373c44;--pico-text-selection-color:#029ae840;--pico-muted-color:#646b79;--pico-muted-border-color:#e7eaf0;--pico-primary:#0172ad;--pico-primary-background:#0172ad;--pico-primary-border:var(--pico-primary-background);--pico-primary-underline:#0172ad80;--pico-primary-hover:#015887;--pico-primary-hover-background:#02659a;--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:#029ae880;--pico-primary-inverse:#fff;--pico-secondary:#5d6b89;--pico-secondary-background:#525f7a;--pico-secondary-border:var(--pico-secondary-background);--pico-secondary-underline:#5d6b8980;--pico-secondary-hover:#48536b;--pico-secondary-hover-background:#48536b;--pico-secondary-hover-border:var(--pico-secondary-hover-background);--pico-secondary-hover-underline:var(--pico-secondary-hover);--pico-secondary-focus:#5d6b8940;--pico-secondary-inverse:#fff;--pico-contrast:#181c25;--pico-contrast-background:#181c25;--pico-contrast-border:var(--pico-contrast-background);--pico-contrast-underline:#181c2580;--pico-contrast-hover:#000;--pico-contrast-hover-background:#000;--pico-contrast-hover-border:var(--pico-contrast-hover-background);--pico-contrast-hover-underline:var(--pico-secondary-hover);--pico-contrast-focus:#5d6b8940;--pico-contrast-inverse:#fff;--pico-box-shadow:.0145rem .029rem .174rem #8191b504,.0335rem .067rem .402rem #8191b506,.0625rem .125rem .75rem #8191b508,.1125rem .225rem 1.35rem #8191b509,.2085rem .417rem 2.502rem #8191b50b,.5rem 1rem 6rem #8191b50f,0 0 0 .0625rem #8191b504;--pico-h1-color:#2d3138;--pico-h2-color:#373c44;--pico-h3-color:#424751;--pico-h4-color:#4d535e;--pico-h5-color:#5c6370;--pico-h6-color:#646b79;--pico-mark-background-color:#fde7c0;--pico-mark-color:#0f1114;--pico-ins-color:#1d6a54;--pico-del-color:#883935;--pico-blockquote-border-color:var(--pico-muted-border-color);--pico-blockquote-footer-color:var(--pico-muted-color);--pico-button-box-shadow:0 0 0 #0000;--pico-button-hover-box-shadow:0 0 0 #0000;--pico-table-border-color:var(--pico-muted-border-color);--pico-table-row-stripped-background-color:#6f78870a;--pico-code-background-color:#f3f5f7;--pico-code-color:#646b79;--pico-code-kbd-background-color:var(--pico-color);--pico-code-kbd-color:var(--pico-background-color);--pico-form-element-background-color:#fbfcfc;--pico-form-element-selected-background-color:#dfe3eb;--pico-form-element-border-color:#cfd5e2;--pico-form-element-color:#23262c;--pico-form-element-placeholder-color:var(--pico-muted-color);--pico-form-element-active-background-color:#fff;--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-border);--pico-form-element-disabled-opacity:.5;--pico-form-element-invalid-border-color:#b86a6b;--pico-form-element-invalid-active-border-color:#c84f48;--pico-form-element-invalid-focus-color:var(--pico-form-element-invalid-active-border-color);--pico-form-element-valid-border-color:#4c9b8a;--pico-form-element-valid-active-border-color:#279977;--pico-form-element-valid-focus-color:var(--pico-form-element-valid-active-border-color);--pico-switch-background-color:#bfc7d9;--pico-switch-checked-background-color:var(--pico-primary-background);--pico-switch-color:#fff;--pico-switch-thumb-box-shadow:0 0 0 #0000;--pico-range-border-color:#dfe3eb;--pico-range-active-border-color:#bfc7d9;--pico-range-thumb-border-color:var(--pico-background-color);--pico-range-thumb-color:var(--pico-secondary-background);--pico-range-thumb-active-color:var(--pico-primary-background);--pico-accordion-border-color:var(--pico-muted-border-color);--pico-accordion-active-summary-color:var(--pico-primary-hover);--pico-accordion-close-summary-color:var(--pico-color);--pico-accordion-open-summary-color:var(--pico-muted-color);--pico-card-background-color:var(--pico-background-color);--pico-card-border-color:var(--pico-muted-border-color);--pico-card-box-shadow:var(--pico-box-shadow);--pico-card-sectioning-background-color:#fbfcfc;--pico-dropdown-background-color:#fff;--pico-dropdown-border-color:#eff1f4;--pico-dropdown-box-shadow:var(--pico-box-shadow);--pico-dropdown-color:var(--pico-color);--pico-dropdown-hover-background-color:#eff1f4;--pico-loading-spinner-opacity:.5;--pico-modal-overlay-background-color:#e8eaedbf;--pico-progress-background-color:#dfe3eb;--pico-progress-color:var(--pico-primary-background);--pico-tooltip-background-color:var(--pico-contrast-background);--pico-tooltip-color:var(--pico-contrast-inverse);--pico-icon-valid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(76, 154.5, 137.5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-invalid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(200.25, 79.25, 72.25)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E\")}:host(:not([data-theme=dark])) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]),:root:not([data-theme=dark]) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]),[data-theme=light] input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-form-element-focus-color:var(--pico-primary-focus)}@media only screen and (prefers-color-scheme:dark){:host(:not([data-theme])),:root:not([data-theme]){--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--pico-background-color:#13171f;--pico-color:#c2c7d0;--pico-text-selection-color:#01aaff30;--pico-muted-color:#7b8495;--pico-muted-border-color:#202632;--pico-primary:#01aaff;--pico-primary-background:#0172ad;--pico-primary-border:var(--pico-primary-background);--pico-primary-underline:#01aaff80;--pico-primary-hover:#79c0ff;--pico-primary-hover-background:#017fc0;--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:#01aaff60;--pico-primary-inverse:#fff;--pico-secondary:#969eaf;--pico-secondary-background:#525f7a;--pico-secondary-border:var(--pico-secondary-background);--pico-secondary-underline:#969eaf80;--pico-secondary-hover:#b3b9c5;--pico-secondary-hover-background:#5d6b89;--pico-secondary-hover-border:var(--pico-secondary-hover-background);--pico-secondary-hover-underline:var(--pico-secondary-hover);--pico-secondary-focus:#909ebe40;--pico-secondary-inverse:#fff;--pico-contrast:#dfe3eb;--pico-contrast-background:#eff1f4;--pico-contrast-border:var(--pico-contrast-background);--pico-contrast-underline:#dfe3eb80;--pico-contrast-hover:#fff;--pico-contrast-hover-background:#fff;--pico-contrast-hover-border:var(--pico-contrast-hover-background);--pico-contrast-hover-underline:var(--pico-contrast-hover);--pico-contrast-focus:#cfd5e240;--pico-contrast-inverse:#000;--pico-box-shadow:.0145rem .029rem .174rem #07090c04,.0335rem .067rem .402rem #07090c06,.0625rem .125rem .75rem #07090c08,.1125rem .225rem 1.35rem #07090c09,.2085rem .417rem 2.502rem #07090c0b,.5rem 1rem 6rem #07090c0f,0 0 0 .0625rem #07090c04;--pico-h1-color:#f0f1f3;--pico-h2-color:#e0e3e7;--pico-h3-color:#c2c7d0;--pico-h4-color:#b3b9c5;--pico-h5-color:#a4acba;--pico-h6-color:#8891a4;--pico-mark-background-color:#014063;--pico-mark-color:#fff;--pico-ins-color:#62af9a;--pico-del-color:#ce7e7b;--pico-blockquote-border-color:var(--pico-muted-border-color);--pico-blockquote-footer-color:var(--pico-muted-color);--pico-button-box-shadow:0 0 0 #0000;--pico-button-hover-box-shadow:0 0 0 #0000;--pico-table-border-color:var(--pico-muted-border-color);--pico-table-row-stripped-background-color:#6f78870a;--pico-code-background-color:#1a1f28;--pico-code-color:#8891a4;--pico-code-kbd-background-color:var(--pico-color);--pico-code-kbd-color:var(--pico-background-color);--pico-form-element-background-color:#1c212c;--pico-form-element-selected-background-color:#2a3140;--pico-form-element-border-color:#2a3140;--pico-form-element-color:#e0e3e7;--pico-form-element-placeholder-color:#8891a4;--pico-form-element-active-background-color:#1a1f28;--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-border);--pico-form-element-disabled-opacity:.5;--pico-form-element-invalid-border-color:#964a50;--pico-form-element-invalid-active-border-color:#b7403b;--pico-form-element-invalid-focus-color:var(--pico-form-element-invalid-active-border-color);--pico-form-element-valid-border-color:#2a7b6f;--pico-form-element-valid-active-border-color:#16896a;--pico-form-element-valid-focus-color:var(--pico-form-element-valid-active-border-color);--pico-switch-background-color:#333c4e;--pico-switch-checked-background-color:var(--pico-primary-background);--pico-switch-color:#fff;--pico-switch-thumb-box-shadow:0 0 0 #0000;--pico-range-border-color:#202632;--pico-range-active-border-color:#2a3140;--pico-range-thumb-border-color:var(--pico-background-color);--pico-range-thumb-color:var(--pico-secondary-background);--pico-range-thumb-active-color:var(--pico-primary-background);--pico-accordion-border-color:var(--pico-muted-border-color);--pico-accordion-active-summary-color:var(--pico-primary-hover);--pico-accordion-close-summary-color:var(--pico-color);--pico-accordion-open-summary-color:var(--pico-muted-color);--pico-card-background-color:#181c25;--pico-card-border-color:var(--pico-card-background-color);--pico-card-box-shadow:var(--pico-box-shadow);--pico-card-sectioning-background-color:#1a1f28;--pico-dropdown-background-color:#181c25;--pico-dropdown-border-color:#202632;--pico-dropdown-box-shadow:var(--pico-box-shadow);--pico-dropdown-color:var(--pico-color);--pico-dropdown-hover-background-color:#202632;--pico-loading-spinner-opacity:.5;--pico-modal-overlay-background-color:#08090abf;--pico-progress-background-color:#202632;--pico-progress-color:var(--pico-primary-background);--pico-tooltip-background-color:var(--pico-contrast-background);--pico-tooltip-color:var(--pico-contrast-inverse);--pico-icon-valid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(42, 123, 111)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-invalid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(149.5, 74, 80)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E\")}:host(:not([data-theme])) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]),:root:not([data-theme]) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-form-element-focus-color:var(--pico-primary-focus)}:host(:not([data-theme])) details summary[role=button].contrast:not(.outline):after,:root:not([data-theme]) details summary[role=button].contrast:not(.outline):after,:host(:not([data-theme])) [aria-busy=true]:not(input,select,textarea).contrast:is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before,:root:not([data-theme]) [aria-busy=true]:not(input,select,textarea).contrast:is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before{filter:brightness(0)}}[data-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--pico-background-color:#13171f;--pico-color:#c2c7d0;--pico-text-selection-color:#01aaff30;--pico-muted-color:#7b8495;--pico-muted-border-color:#202632;--pico-primary:#01aaff;--pico-primary-background:#0172ad;--pico-primary-border:var(--pico-primary-background);--pico-primary-underline:#01aaff80;--pico-primary-hover:#79c0ff;--pico-primary-hover-background:#017fc0;--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:#01aaff60;--pico-primary-inverse:#fff;--pico-secondary:#969eaf;--pico-secondary-background:#525f7a;--pico-secondary-border:var(--pico-secondary-background);--pico-secondary-underline:#969eaf80;--pico-secondary-hover:#b3b9c5;--pico-secondary-hover-background:#5d6b89;--pico-secondary-hover-border:var(--pico-secondary-hover-background);--pico-secondary-hover-underline:var(--pico-secondary-hover);--pico-secondary-focus:#909ebe40;--pico-secondary-inverse:#fff;--pico-contrast:#dfe3eb;--pico-contrast-background:#eff1f4;--pico-contrast-border:var(--pico-contrast-background);--pico-contrast-underline:#dfe3eb80;--pico-contrast-hover:#fff;--pico-contrast-hover-background:#fff;--pico-contrast-hover-border:var(--pico-contrast-hover-background);--pico-contrast-hover-underline:var(--pico-contrast-hover);--pico-contrast-focus:#cfd5e240;--pico-contrast-inverse:#000;--pico-box-shadow:.0145rem .029rem .174rem #07090c04,.0335rem .067rem .402rem #07090c06,.0625rem .125rem .75rem #07090c08,.1125rem .225rem 1.35rem #07090c09,.2085rem .417rem 2.502rem #07090c0b,.5rem 1rem 6rem #07090c0f,0 0 0 .0625rem #07090c04;--pico-h1-color:#f0f1f3;--pico-h2-color:#e0e3e7;--pico-h3-color:#c2c7d0;--pico-h4-color:#b3b9c5;--pico-h5-color:#a4acba;--pico-h6-color:#8891a4;--pico-mark-background-color:#014063;--pico-mark-color:#fff;--pico-ins-color:#62af9a;--pico-del-color:#ce7e7b;--pico-blockquote-border-color:var(--pico-muted-border-color);--pico-blockquote-footer-color:var(--pico-muted-color);--pico-button-box-shadow:0 0 0 #0000;--pico-button-hover-box-shadow:0 0 0 #0000;--pico-table-border-color:var(--pico-muted-border-color);--pico-table-row-stripped-background-color:#6f78870a;--pico-code-background-color:#1a1f28;--pico-code-color:#8891a4;--pico-code-kbd-background-color:var(--pico-color);--pico-code-kbd-color:var(--pico-background-color);--pico-form-element-background-color:#1c212c;--pico-form-element-selected-background-color:#2a3140;--pico-form-element-border-color:#2a3140;--pico-form-element-color:#e0e3e7;--pico-form-element-placeholder-color:#8891a4;--pico-form-element-active-background-color:#1a1f28;--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-border);--pico-form-element-disabled-opacity:.5;--pico-form-element-invalid-border-color:#964a50;--pico-form-element-invalid-active-border-color:#b7403b;--pico-form-element-invalid-focus-color:var(--pico-form-element-invalid-active-border-color);--pico-form-element-valid-border-color:#2a7b6f;--pico-form-element-valid-active-border-color:#16896a;--pico-form-element-valid-focus-color:var(--pico-form-element-valid-active-border-color);--pico-switch-background-color:#333c4e;--pico-switch-checked-background-color:var(--pico-primary-background);--pico-switch-color:#fff;--pico-switch-thumb-box-shadow:0 0 0 #0000;--pico-range-border-color:#202632;--pico-range-active-border-color:#2a3140;--pico-range-thumb-border-color:var(--pico-background-color);--pico-range-thumb-color:var(--pico-secondary-background);--pico-range-thumb-active-color:var(--pico-primary-background);--pico-accordion-border-color:var(--pico-muted-border-color);--pico-accordion-active-summary-color:var(--pico-primary-hover);--pico-accordion-close-summary-color:var(--pico-color);--pico-accordion-open-summary-color:var(--pico-muted-color);--pico-card-background-color:#181c25;--pico-card-border-color:var(--pico-card-background-color);--pico-card-box-shadow:var(--pico-box-shadow);--pico-card-sectioning-background-color:#1a1f28;--pico-dropdown-background-color:#181c25;--pico-dropdown-border-color:#202632;--pico-dropdown-box-shadow:var(--pico-box-shadow);--pico-dropdown-color:var(--pico-color);--pico-dropdown-hover-background-color:#202632;--pico-loading-spinner-opacity:.5;--pico-modal-overlay-background-color:#08090abf;--pico-progress-background-color:#202632;--pico-progress-color:var(--pico-primary-background);--pico-tooltip-background-color:var(--pico-contrast-background);--pico-tooltip-color:var(--pico-contrast-inverse);--pico-icon-valid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(42, 123, 111)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-invalid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(149.5, 74, 80)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E\")}[data-theme=dark] input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-form-element-focus-color:var(--pico-primary-focus)}[data-theme=dark] details summary[role=button].contrast:not(.outline):after,[data-theme=dark] [aria-busy=true]:not(input,select,textarea).contrast:is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before{filter:brightness(0)}[type=checkbox],[type=radio],[type=range],progress{accent-color:var(--pico-primary)}*,:after,:before{box-sizing:border-box;background-repeat:no-repeat}:after,:before{-webkit-text-decoration:inherit;text-decoration:inherit;vertical-align:inherit}:where(:host),:where(:root){-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%;background-color:var(--pico-background-color);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:var(--pico-font-size);line-height:var(--pico-line-height);font-family:var(--pico-font-family);text-underline-offset:var(--pico-text-underline-offset);text-rendering:optimizelegibility;overflow-wrap:break-word;tab-size:4}body{width:100%;margin:0}main{display:block}body>footer,body>header,body>main{padding-block:var(--pico-block-spacing-vertical)}section{margin-bottom:var(--pico-block-spacing-vertical)}.container,.container-fluid{width:100%;padding-right:var(--pico-spacing);padding-left:var(--pico-spacing);margin-left:auto;margin-right:auto}@media (width>=576px){.container{max-width:510px;padding-left:0;padding-right:0}}@media (width>=768px){.container{max-width:700px}}@media (width>=1024px){.container{max-width:950px}}@media (width>=1280px){.container{max-width:1200px}}@media (width>=1536px){.container{max-width:1450px}}.grid{grid-column-gap:var(--pico-grid-column-gap);grid-row-gap:var(--pico-grid-row-gap);grid-template-columns:1fr;display:grid}@media (width>=768px){.grid{grid-template-columns:repeat(auto-fit,minmax(0%,1fr))}}.grid>*{min-width:0}.overflow-auto{overflow:auto}b,strong{font-weight:bolder}sub,sup{vertical-align:baseline;font-size:.75em;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}address,blockquote,dl,ol,p,pre,table,ul{margin-top:0;margin-bottom:var(--pico-typography-spacing-vertical);color:var(--pico-color);font-style:normal;font-weight:var(--pico-font-weight)}h1,h2,h3,h4,h5,h6{margin-top:0;margin-bottom:var(--pico-typography-spacing-vertical);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:var(--pico-font-size);line-height:var(--pico-line-height);font-family:var(--pico-font-family)}h1{--pico-color:var(--pico-h1-color)}h2{--pico-color:var(--pico-h2-color)}h3{--pico-color:var(--pico-h3-color)}h4{--pico-color:var(--pico-h4-color)}h5{--pico-color:var(--pico-h5-color)}h6{--pico-color:var(--pico-h6-color)}:where(article,address,blockquote,dl,figure,form,ol,p,pre,table,ul)~:is(h1,h2,h3,h4,h5,h6){margin-top:var(--pico-typography-spacing-top)}p,hgroup{margin-bottom:var(--pico-typography-spacing-vertical)}hgroup>*{margin-top:0;margin-bottom:0}hgroup>:not(:first-child):last-child{--pico-color:var(--pico-muted-color);--pico-font-weight:unset;font-size:1rem}:where(ol,ul) li{margin-bottom:calc(var(--pico-typography-spacing-vertical) * .25)}:where(dl,ol,ul) :where(dl,ol,ul){margin:0;margin-top:calc(var(--pico-typography-spacing-vertical) * .25)}ul li{list-style:square}mark{background-color:var(--pico-mark-background-color);color:var(--pico-mark-color);vertical-align:baseline;padding:.125rem .25rem}blockquote{margin:var(--pico-typography-spacing-vertical) 0;padding:var(--pico-spacing);border-right:none;border-left:.25rem solid var(--pico-blockquote-border-color);border-inline-start:.25rem solid var(--pico-blockquote-border-color);border-inline-end:none;display:block}blockquote footer{margin-top:calc(var(--pico-typography-spacing-vertical) * .5);color:var(--pico-blockquote-footer-color)}abbr[title]{cursor:help;border-bottom:1px dotted;text-decoration:none}ins{color:var(--pico-ins-color);text-decoration:none}del{color:var(--pico-del-color)}::selection{background-color:var(--pico-text-selection-color)}:where(a:not([role=button])),[role=link]{--pico-color:var(--pico-primary);--pico-background-color:transparent;--pico-underline:var(--pico-primary-underline);background-color:var(--pico-background-color);color:var(--pico-color);-webkit-text-decoration:var(--pico-text-decoration);-webkit-text-decoration:var(--pico-text-decoration);text-decoration:var(--pico-text-decoration);-webkit-text-decoration-color:var(--pico-underline);text-decoration-color:var(--pico-underline);text-underline-offset:.125em;transition:background-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition),-webkit-text-decoration var(--pico-transition);transition:background-color var(--pico-transition),color var(--pico-transition),text-decoration var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),color var(--pico-transition),text-decoration var(--pico-transition),box-shadow var(--pico-transition),-webkit-text-decoration var(--pico-transition);outline:0}:where(a:not([role=button])):is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[role=link]:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-primary-hover);--pico-underline:var(--pico-primary-hover-underline);--pico-text-decoration:underline}:where(a:not([role=button])):focus-visible,[role=link]:focus-visible{box-shadow:0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}:where(a:not([role=button])).secondary,[role=link].secondary{--pico-color:var(--pico-secondary);--pico-underline:var(--pico-secondary-underline)}:where(a:not([role=button])).secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[role=link].secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-secondary-hover);--pico-underline:var(--pico-secondary-hover-underline)}:where(a:not([role=button])).contrast,[role=link].contrast{--pico-color:var(--pico-contrast);--pico-underline:var(--pico-contrast-underline)}:where(a:not([role=button])).contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[role=link].contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-contrast-hover);--pico-underline:var(--pico-contrast-hover-underline)}a[role=button]{display:inline-block}button{text-transform:none;margin:0;font-family:inherit;overflow:visible}[type=button],[type=reset],[type=submit],button{-webkit-appearance:button}[role=button],[type=button],[type=reset],[type=submit],button{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);--pico-color:var(--pico-primary-inverse);--pico-box-shadow:var(--pico-button-box-shadow,0 0 0 #0000);padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);border:var(--pico-border-width) solid var(--pico-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-background-color);box-shadow:var(--pico-box-shadow);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:1rem;line-height:var(--pico-line-height);text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition);outline:0;text-decoration:none}[type=file]::file-selector-button{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);--pico-color:var(--pico-primary-inverse);--pico-box-shadow:var(--pico-button-box-shadow,0 0 0 #0000);padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);border:var(--pico-border-width) solid var(--pico-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-background-color);box-shadow:var(--pico-box-shadow);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:1rem;line-height:var(--pico-line-height);text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition);outline:0;text-decoration:none}[role=button]:is(:hover,:active,:focus),[role=button][aria-current]:not([aria-current=false]),[type=button]:is(:hover,:active,:focus),[type=button][aria-current]:not([aria-current=false]),[type=reset]:is(:hover,:active,:focus),[type=reset][aria-current]:not([aria-current=false]),[type=submit]:is(:hover,:active,:focus),[type=submit][aria-current]:not([aria-current=false]),button:is(:hover,:active,:focus),button[aria-current]:not([aria-current=false]){--pico-background-color:var(--pico-primary-hover-background);--pico-border-color:var(--pico-primary-hover-border);--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000);--pico-color:var(--pico-primary-inverse)}[type=file]::file-selector-button:is(:hover,:active,:focus){--pico-background-color:var(--pico-primary-hover-background);--pico-border-color:var(--pico-primary-hover-border);--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000);--pico-color:var(--pico-primary-inverse)}[type=file]::file-selector-button:is(){--pico-background-color:var(--pico-primary-hover-background);--pico-border-color:var(--pico-primary-hover-border);--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000);--pico-color:var(--pico-primary-inverse)}[role=button]:focus,[role=button][aria-current]:not([aria-current=false]):focus,[type=button]:focus,[type=button][aria-current]:not([aria-current=false]):focus,[type=reset]:focus,[type=reset][aria-current]:not([aria-current=false]):focus,[type=submit]:focus,[type=submit][aria-current]:not([aria-current=false]):focus,button:focus,button[aria-current]:not([aria-current=false]):focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}[type=file]::file-selector-button:focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}[type=file]::file-selector-button:is():focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}[type=button],[type=reset],[type=submit]{margin-bottom:var(--pico-spacing)}:is(button,[type=submit],[type=button],[role=button]).secondary,[type=reset]{--pico-background-color:var(--pico-secondary-background);--pico-border-color:var(--pico-secondary-border);--pico-color:var(--pico-secondary-inverse);cursor:pointer}[type=file]::file-selector-button{--pico-background-color:var(--pico-secondary-background);--pico-border-color:var(--pico-secondary-border);--pico-color:var(--pico-secondary-inverse);cursor:pointer}:is(button,[type=submit],[type=button],[role=button]).secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[type=reset]:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-background-color:var(--pico-secondary-hover-background);--pico-border-color:var(--pico-secondary-hover-border);--pico-color:var(--pico-secondary-inverse)}[type=file]::file-selector-button:is(:hover,:active,:focus){--pico-background-color:var(--pico-secondary-hover-background);--pico-border-color:var(--pico-secondary-hover-border);--pico-color:var(--pico-secondary-inverse)}:is(button,[type=submit],[type=button],[role=button]).secondary:focus,:is(button,[type=submit],[type=button],[role=button]).secondary[aria-current]:not([aria-current=false]):focus,[type=reset]:focus,[type=reset][aria-current]:not([aria-current=false]):focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}[type=file]::file-selector-button:focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}[type=file]::file-selector-button:is():focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}:is(button,[type=submit],[type=button],[role=button]).contrast{--pico-background-color:var(--pico-contrast-background);--pico-border-color:var(--pico-contrast-border);--pico-color:var(--pico-contrast-inverse)}:is(button,[type=submit],[type=button],[role=button]).contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-background-color:var(--pico-contrast-hover-background);--pico-border-color:var(--pico-contrast-hover-border);--pico-color:var(--pico-contrast-inverse)}:is(button,[type=submit],[type=button],[role=button]).contrast:focus,:is(button,[type=submit],[type=button],[role=button]).contrast[aria-current]:not([aria-current=false]):focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-contrast-focus)}:is(button,[type=submit],[type=button],[role=button]).outline,[type=reset].outline{--pico-background-color:transparent;--pico-color:var(--pico-primary);--pico-border-color:var(--pico-primary)}:is(button,[type=submit],[type=button],[role=button]).outline:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[type=reset].outline:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-background-color:transparent;--pico-color:var(--pico-primary-hover);--pico-border-color:var(--pico-primary-hover)}:is(button,[type=submit],[type=button],[role=button]).outline.secondary,[type=reset].outline{--pico-color:var(--pico-secondary);--pico-border-color:var(--pico-secondary)}:is(button,[type=submit],[type=button],[role=button]).outline.secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[type=reset].outline:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-secondary-hover);--pico-border-color:var(--pico-secondary-hover)}:is(button,[type=submit],[type=button],[role=button]).outline.contrast{--pico-color:var(--pico-contrast);--pico-border-color:var(--pico-contrast)}:is(button,[type=submit],[type=button],[role=button]).outline.contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-contrast-hover);--pico-border-color:var(--pico-contrast-hover)}:where(button,[type=submit],[type=reset],[type=button],[role=button])[disabled],:where(fieldset[disabled]) :is(button,[type=submit],[type=button],[type=reset],[role=button]){opacity:.5;pointer-events:none}:where(table){border-collapse:collapse;border-spacing:0;text-indent:0;width:100%}td,th{padding:calc(var(--pico-spacing)/ 2) var(--pico-spacing);border-bottom:var(--pico-border-width) solid var(--pico-table-border-color);background-color:var(--pico-background-color);color:var(--pico-color);font-weight:var(--pico-font-weight);text-align:left;text-align:start}tfoot td,tfoot th{border-top:var(--pico-border-width) solid var(--pico-table-border-color);border-bottom:0}table.striped tbody tr:nth-child(odd) td,table.striped tbody tr:nth-child(odd) th{background-color:var(--pico-table-row-stripped-background-color)}:where(audio,canvas,iframe,img,svg,video){vertical-align:middle}audio,video{display:inline-block}audio:not([controls]){height:0;display:none}:where(iframe){border-style:none}img{border-style:none;max-width:100%;height:auto}:where(svg:not([fill])){fill:currentColor}svg:not(:host),svg:not(:root){overflow:hidden}code,kbd,pre,samp{font-size:.875em;font-family:var(--pico-font-family)}pre code,pre samp{font-size:inherit;font-family:inherit}pre{-ms-overflow-style:scrollbar;overflow:auto}code,kbd,pre,samp{border-radius:var(--pico-border-radius);background:var(--pico-code-background-color);color:var(--pico-code-color);font-weight:var(--pico-font-weight);line-height:initial}code,kbd,samp{padding:.375rem;display:inline-block}pre{margin-bottom:var(--pico-spacing);display:block;overflow-x:auto}pre>code,pre>samp{padding:var(--pico-spacing);line-height:var(--pico-line-height);background:0 0;display:block}kbd{background-color:var(--pico-code-kbd-background-color);color:var(--pico-code-kbd-color);vertical-align:baseline}figure{margin:0;padding:0;display:block}figure figcaption{padding:calc(var(--pico-spacing) * .5) 0;color:var(--pico-muted-color)}hr{height:0;margin:var(--pico-typography-spacing-vertical) 0;border:0;border-top:1px solid var(--pico-muted-border-color);color:inherit}[hidden],template{display:none!important}canvas{display:inline-block}input,optgroup,select,textarea{font-size:1rem;line-height:var(--pico-line-height);letter-spacing:inherit;margin:0;font-family:inherit}input{overflow:visible}select{text-transform:none}legend{max-width:100%;color:inherit;white-space:normal;padding:0}textarea{overflow:auto}[type=checkbox],[type=radio]{padding:0}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}::-moz-focus-inner{border-style:none;padding:0}:-moz-focusring{outline:0}:-moz-ui-invalid{box-shadow:none}::-ms-expand{display:none}[type=file],[type=range]{border-width:0;padding:0}input:not([type=checkbox],[type=radio],[type=range]){height:calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2)}fieldset{width:100%;margin:0;margin-bottom:var(--pico-spacing);border:0;padding:0}fieldset legend,label{margin-bottom:calc(var(--pico-spacing) * .375);color:var(--pico-color);font-weight:var(--pico-form-label-font-weight,var(--pico-font-weight));display:block}fieldset legend{margin-bottom:calc(var(--pico-spacing) * .5)}button[type=submit],input:not([type=checkbox],[type=radio]),select,textarea{width:100%}input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea{appearance:none;padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal)}input,select,textarea{--pico-background-color:var(--pico-form-element-background-color);--pico-border-color:var(--pico-form-element-border-color);--pico-color:var(--pico-form-element-color);--pico-box-shadow:none;border:var(--pico-border-width) solid var(--pico-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-background-color);box-shadow:var(--pico-box-shadow);color:var(--pico-color);font-weight:var(--pico-font-weight);transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition);outline:0}:where(select,textarea):not([readonly]):is(:active,:focus),input:not([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[readonly]):is(:active,:focus){--pico-background-color:var(--pico-form-element-active-background-color)}:where(select,textarea):not([readonly]):is(:active,:focus),input:not([type=submit],[type=button],[type=reset],[role=switch],[readonly]):is(:active,:focus){--pico-border-color:var(--pico-form-element-active-border-color)}:where(select,textarea):not([readonly]):focus,input:not([type=submit],[type=button],[type=reset],[type=range],[type=file],[readonly]):focus{--pico-box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-focus-color)}:where(fieldset[disabled]) :is(input:not([type=submit],[type=button],[type=reset]),select,textarea),input:not([type=submit],[type=button],[type=reset])[disabled],label[aria-disabled=true],select[disabled],textarea[disabled]{opacity:var(--pico-form-element-disabled-opacity);pointer-events:none}label[aria-disabled=true] input[disabled]{opacity:1}:where(input,select,textarea):not([type=checkbox],[type=radio],[type=date],[type=datetime-local],[type=month],[type=time],[type=week],[type=range])[aria-invalid]{padding-left:var(--pico-form-element-spacing-horizontal);background-position:right .75rem center;background-repeat:no-repeat;background-size:1rem;padding-right:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem)!important;padding-inline-start:var(--pico-form-element-spacing-horizontal)!important;padding-inline-end:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem)!important}:where(input,select,textarea):not([type=checkbox],[type=radio],[type=date],[type=datetime-local],[type=month],[type=time],[type=week],[type=range])[aria-invalid=false]:not(select){background-image:var(--pico-icon-valid)}:where(input,select,textarea):not([type=checkbox],[type=radio],[type=date],[type=datetime-local],[type=month],[type=time],[type=week],[type=range])[aria-invalid=true]:not(select){background-image:var(--pico-icon-invalid)}:where(input,select,textarea)[aria-invalid=false]{--pico-border-color:var(--pico-form-element-valid-border-color)}:where(input,select,textarea)[aria-invalid=false]:is(:active,:focus){--pico-border-color:var(--pico-form-element-valid-active-border-color)!important}:where(input,select,textarea)[aria-invalid=false]:is(:active,:focus):not([type=checkbox],[type=radio]){--pico-box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-valid-focus-color)!important}:where(input,select,textarea)[aria-invalid=true]{--pico-border-color:var(--pico-form-element-invalid-border-color)}:where(input,select,textarea)[aria-invalid=true]:is(:active,:focus){--pico-border-color:var(--pico-form-element-invalid-active-border-color)!important}:where(input,select,textarea)[aria-invalid=true]:is(:active,:focus):not([type=checkbox],[type=radio]){--pico-box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-invalid-focus-color)!important}[dir=rtl] :where(input,select,textarea):not([type=checkbox],[type=radio]):is([aria-invalid],[aria-invalid=true],[aria-invalid=false]){background-position:.75rem}input::placeholder,select:invalid,textarea::placeholder{color:var(--pico-form-element-placeholder-color);opacity:1}input::-webkit-input-placeholder{color:var(--pico-form-element-placeholder-color);opacity:1}textarea::-webkit-input-placeholder{color:var(--pico-form-element-placeholder-color);opacity:1}input:not([type=checkbox],[type=radio]),select,textarea{margin-bottom:var(--pico-spacing)}select::-ms-expand{background-color:#0000;border:0}select:not([multiple],[size]){padding-right:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem);padding-left:var(--pico-form-element-spacing-horizontal);background-image:var(--pico-icon-chevron);background-position:right .75rem center;background-repeat:no-repeat;background-size:1rem;padding-inline-start:var(--pico-form-element-spacing-horizontal);padding-inline-end:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem)}select[multiple] option:checked{background:var(--pico-form-element-selected-background-color);color:var(--pico-form-element-color)}[dir=rtl] select:not([multiple],[size]){background-position:.75rem}textarea{resize:vertical;display:block}textarea[aria-invalid]{--pico-icon-height:calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2);background-position:right .75rem top!important;background-size:1rem var(--pico-icon-height)!important}:where(input,select,textarea,fieldset,.grid)+small{width:100%;margin-top:calc(var(--pico-spacing) * -.75);margin-bottom:var(--pico-spacing);color:var(--pico-muted-color);display:block}:where(input,select,textarea,fieldset,.grid)[aria-invalid=false]+small{color:var(--pico-ins-color)}:where(input,select,textarea,fieldset,.grid)[aria-invalid=true]+small{color:var(--pico-del-color)}label>:where(input,select,textarea){margin-top:calc(var(--pico-spacing) * .25)}label:has([type=checkbox],[type=radio]){cursor:pointer;width:fit-content}[type=checkbox],[type=radio]{appearance:none;margin-top:-.125em;border-width:var(--pico-border-width);vertical-align:middle;cursor:pointer;width:1.25em;height:1.25em;margin-inline-end:.5em}[type=checkbox]::-ms-check{display:none}[type=radio]::-ms-check{display:none}[type=checkbox]:checked,[type=checkbox]:checked:active,[type=checkbox]:checked:focus,[type=radio]:checked,[type=radio]:checked:active,[type=radio]:checked:focus{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);background-image:var(--pico-icon-checkbox);background-position:50%;background-repeat:no-repeat;background-size:.75em}[type=checkbox]~label,[type=radio]~label{cursor:pointer;margin-bottom:0;display:inline-block}[type=checkbox]~label:not(:last-of-type),[type=radio]~label:not(:last-of-type){margin-inline-end:1em}[type=checkbox]:indeterminate{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);background-image:var(--pico-icon-minus);background-position:50%;background-repeat:no-repeat;background-size:.75em}[type=radio]{border-radius:50%}[type=radio]:checked,[type=radio]:checked:active,[type=radio]:checked:focus{--pico-background-color:var(--pico-primary-inverse);background-image:none;border-width:.35em}[type=checkbox][role=switch]{--pico-background-color:var(--pico-switch-background-color);--pico-color:var(--pico-switch-color);border:var(--pico-border-width) solid var(--pico-border-color);background-color:var(--pico-background-color);border-radius:1.25em;width:2.25em;height:1.25em;line-height:1.25em}[type=checkbox][role=switch]:not([aria-invalid]){--pico-border-color:var(--pico-switch-background-color)}[type=checkbox][role=switch]:before{aspect-ratio:1;background-color:var(--pico-color);height:100%;box-shadow:var(--pico-switch-thumb-box-shadow);content:\"\";border-radius:50%;transition:margin .1s ease-in-out;display:block}[type=checkbox][role=switch]:focus{--pico-background-color:var(--pico-switch-background-color);--pico-border-color:var(--pico-switch-background-color)}[type=checkbox][role=switch]:checked{--pico-background-color:var(--pico-switch-checked-background-color);--pico-border-color:var(--pico-switch-checked-background-color);background-image:none}[type=checkbox][role=switch]:checked:before{margin-inline-start:1em}[type=checkbox][role=switch][disabled]{--pico-background-color:var(--pico-border-color)}[type=checkbox][aria-invalid=false]:checked,[type=checkbox][aria-invalid=false]:checked:active,[type=checkbox][aria-invalid=false]:checked:focus,[type=checkbox][role=switch][aria-invalid=false]:checked,[type=checkbox][role=switch][aria-invalid=false]:checked:active,[type=checkbox][role=switch][aria-invalid=false]:checked:focus{--pico-background-color:var(--pico-form-element-valid-border-color)}[type=checkbox]:checked:active[aria-invalid=true],[type=checkbox]:checked:focus[aria-invalid=true],[type=checkbox]:checked[aria-invalid=true],[type=checkbox][role=switch]:checked:active[aria-invalid=true],[type=checkbox][role=switch]:checked:focus[aria-invalid=true],[type=checkbox][role=switch]:checked[aria-invalid=true]{--pico-background-color:var(--pico-form-element-invalid-border-color)}[type=checkbox][aria-invalid=false]:checked,[type=checkbox][aria-invalid=false]:checked:active,[type=checkbox][aria-invalid=false]:checked:focus,[type=checkbox][role=switch][aria-invalid=false]:checked,[type=checkbox][role=switch][aria-invalid=false]:checked:active,[type=checkbox][role=switch][aria-invalid=false]:checked:focus,[type=radio][aria-invalid=false]:checked,[type=radio][aria-invalid=false]:checked:active,[type=radio][aria-invalid=false]:checked:focus{--pico-border-color:var(--pico-form-element-valid-border-color)}[type=checkbox]:checked:active[aria-invalid=true],[type=checkbox]:checked:focus[aria-invalid=true],[type=checkbox]:checked[aria-invalid=true],[type=checkbox][role=switch]:checked:active[aria-invalid=true],[type=checkbox][role=switch]:checked:focus[aria-invalid=true],[type=checkbox][role=switch]:checked[aria-invalid=true],[type=radio]:checked:active[aria-invalid=true],[type=radio]:checked:focus[aria-invalid=true],[type=radio]:checked[aria-invalid=true]{--pico-border-color:var(--pico-form-element-invalid-border-color)}[type=color]::-webkit-color-swatch-wrapper{padding:0}[type=color]::-moz-focus-inner{padding:0}[type=color]::-webkit-color-swatch{border-radius:calc(var(--pico-border-radius) * .5);border:0}[type=color]::-moz-color-swatch{border-radius:calc(var(--pico-border-radius) * .5);border:0}input:not([type=checkbox],[type=radio],[type=range],[type=file]):is([type=date],[type=datetime-local],[type=month],[type=time],[type=week]){--pico-icon-position:.75rem;--pico-icon-width:1rem;padding-right:calc(var(--pico-icon-width) + var(--pico-icon-position));background-image:var(--pico-icon-date);background-position:center right var(--pico-icon-position);background-size:var(--pico-icon-width) auto;background-repeat:no-repeat}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=time]{background-image:var(--pico-icon-time)}[type=date]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=datetime-local]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=month]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=time]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=week]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}@-moz-document url-prefix(){[type=date],[type=datetime-local],[type=month],[type=time],[type=week]{padding-right:var(--pico-form-element-spacing-horizontal)!important;background-image:none!important}}[dir=rtl] :is([type=date],[type=datetime-local],[type=month],[type=time],[type=week]){text-align:right}[type=file]{--pico-color:var(--pico-muted-color);margin-left:calc(var(--pico-outline-width) * -1);padding:calc(var(--pico-form-element-spacing-vertical) * .5) 0;padding-left:var(--pico-outline-width);background:0 0;border:0;border-radius:0}[type=file]::file-selector-button{margin-right:calc(var(--pico-spacing)/ 2);padding:calc(var(--pico-form-element-spacing-vertical) * .5) var(--pico-form-element-spacing-horizontal)}[type=file]:is(:hover,:active,:focus)::file-selector-button{--pico-background-color:var(--pico-secondary-hover-background);--pico-border-color:var(--pico-secondary-hover-border)}[type=file]:focus::file-selector-button{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}[type=range]{appearance:none;background:0 0;width:100%;height:1.25rem}[type=range]::-webkit-slider-runnable-track{border-radius:var(--pico-border-radius);background-color:var(--pico-range-border-color);width:100%;height:.375rem;-webkit-transition:background-color var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),box-shadow var(--pico-transition)}[type=range]::-moz-range-track{border-radius:var(--pico-border-radius);background-color:var(--pico-range-border-color);width:100%;height:.375rem;-moz-transition:background-color var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),box-shadow var(--pico-transition)}[type=range]::-ms-track{border-radius:var(--pico-border-radius);background-color:var(--pico-range-border-color);width:100%;height:.375rem;-ms-transition:background-color var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),box-shadow var(--pico-transition)}[type=range]::-webkit-slider-thumb{-webkit-appearance:none;border:2px solid var(--pico-range-thumb-border-color);background-color:var(--pico-range-thumb-color);cursor:pointer;width:1.25rem;height:1.25rem;-webkit-transition:background-color var(--pico-transition),transform var(--pico-transition);transition:background-color var(--pico-transition),transform var(--pico-transition);border-radius:50%;margin-top:-.4375rem}[type=range]::-moz-range-thumb{-webkit-appearance:none;border:2px solid var(--pico-range-thumb-border-color);background-color:var(--pico-range-thumb-color);cursor:pointer;width:1.25rem;height:1.25rem;-moz-transition:background-color var(--pico-transition),transform var(--pico-transition);transition:background-color var(--pico-transition),transform var(--pico-transition);border-radius:50%;margin-top:-.4375rem}[type=range]::-ms-thumb{-webkit-appearance:none;border:2px solid var(--pico-range-thumb-border-color);background-color:var(--pico-range-thumb-color);cursor:pointer;width:1.25rem;height:1.25rem;-ms-transition:background-color var(--pico-transition),transform var(--pico-transition);transition:background-color var(--pico-transition),transform var(--pico-transition);border-radius:50%;margin-top:-.4375rem}[type=range]:active,[type=range]:focus-within{--pico-range-border-color:var(--pico-range-active-border-color);--pico-range-thumb-color:var(--pico-range-thumb-active-color)}[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}[type=range]:active::-moz-range-thumb{transform:scale(1.25)}[type=range]:active::-ms-thumb{transform:scale(1.25)}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search]{background-image:var(--pico-icon-search);background-position:center left calc(var(--pico-form-element-spacing-horizontal) + .125rem);background-repeat:no-repeat;background-size:1rem;padding-inline-start:calc(var(--pico-form-element-spacing-horizontal) + 1.75rem)}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid]{background-position:1.125rem,right .75rem center;padding-inline-start:calc(var(--pico-form-element-spacing-horizontal) + 1.75rem)!important}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid=false]{background-image:var(--pico-icon-search),var(--pico-icon-valid)}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid=true]{background-image:var(--pico-icon-search),var(--pico-icon-invalid)}[dir=rtl] :where(input):not([type=checkbox],[type=radio],[type=range],[type=file])[type=search]{background-position:right 1.125rem center}[dir=rtl] :where(input):not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid]{background-position:right 1.125rem center,.75rem}details{margin-bottom:var(--pico-spacing);display:block}details summary{cursor:pointer;transition:color var(--pico-transition);line-height:1rem;list-style-type:none}details summary:not([role]){color:var(--pico-accordion-close-summary-color)}details summary::-webkit-details-marker{display:none}details summary::marker{display:none}details summary::-moz-list-bullet{list-style-type:none}details summary:after{width:1rem;height:1rem;float:right;background-image:var(--pico-icon-chevron);content:\"\";transition:transform var(--pico-transition);background-position:100%;background-repeat:no-repeat;background-size:1rem;margin-inline-start:calc(var(--pico-spacing,1rem) * .5);display:block;transform:rotate(-90deg)}details summary:focus{outline:0}details summary:focus:not([role]){color:var(--pico-accordion-active-summary-color)}details summary:focus-visible:not([role]){outline:var(--pico-outline-width) solid var(--pico-primary-focus);outline-offset:calc(var(--pico-spacing,1rem) * .5);color:var(--pico-primary)}details summary[role=button]{text-align:left;width:100%}details summary[role=button]:after{height:calc(1rem * var(--pico-line-height,1.5))}details[open]>summary{margin-bottom:var(--pico-spacing)}details[open]>summary:not([role]):not(:focus){color:var(--pico-accordion-open-summary-color)}details[open]>summary:after{transform:rotate(0)}[dir=rtl] details summary{text-align:right}[dir=rtl] details summary:after{float:left;background-position:0}article{margin-bottom:var(--pico-block-spacing-vertical);padding:var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);border-radius:var(--pico-border-radius);background:var(--pico-card-background-color);box-shadow:var(--pico-card-box-shadow)}article>footer,article>header{margin-right:calc(var(--pico-block-spacing-horizontal) * -1);margin-left:calc(var(--pico-block-spacing-horizontal) * -1);padding:calc(var(--pico-block-spacing-vertical) * .66) var(--pico-block-spacing-horizontal);background-color:var(--pico-card-sectioning-background-color)}article>header{margin-top:calc(var(--pico-block-spacing-vertical) * -1);margin-bottom:var(--pico-block-spacing-vertical);border-bottom:var(--pico-border-width) solid var(--pico-card-border-color);border-top-right-radius:var(--pico-border-radius);border-top-left-radius:var(--pico-border-radius)}article>footer{margin-top:var(--pico-block-spacing-vertical);margin-bottom:calc(var(--pico-block-spacing-vertical) * -1);border-top:var(--pico-border-width) solid var(--pico-card-border-color);border-bottom-right-radius:var(--pico-border-radius);border-bottom-left-radius:var(--pico-border-radius)}details.dropdown{border-bottom:none;position:relative}details.dropdown>a:after,details.dropdown>button:after,details.dropdown>summary:after{width:1rem;height:calc(1rem * var(--pico-line-height,1.5));float:right;background-image:var(--pico-icon-chevron);content:\"\";background-position:100%;background-repeat:no-repeat;background-size:1rem;margin-inline-start:.25rem;display:block;transform:rotate(0)translate(.2rem)}nav details.dropdown{margin-bottom:0}details.dropdown>summary:not([role]){height:calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2);padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);border:var(--pico-border-width) solid var(--pico-form-element-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-form-element-background-color);color:var(--pico-form-element-placeholder-color);line-height:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition)}details.dropdown>summary:not([role]):active,details.dropdown>summary:not([role]):focus{border-color:var(--pico-form-element-active-border-color);background-color:var(--pico-form-element-active-background-color)}details.dropdown>summary:not([role]):focus{box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-focus-color)}details.dropdown>summary:not([role]):focus-visible{outline:0}details.dropdown>summary:not([role])[aria-invalid=false]{--pico-form-element-border-color:var(--pico-form-element-valid-border-color);--pico-form-element-active-border-color:var(--pico-form-element-valid-focus-color);--pico-form-element-focus-color:var(--pico-form-element-valid-focus-color)}details.dropdown>summary:not([role])[aria-invalid=true]{--pico-form-element-border-color:var(--pico-form-element-invalid-border-color);--pico-form-element-active-border-color:var(--pico-form-element-invalid-focus-color);--pico-form-element-focus-color:var(--pico-form-element-invalid-focus-color)}nav details.dropdown{margin:calc(var(--pico-nav-element-spacing-vertical) * -1) 0;display:inline}nav details.dropdown>summary:after{transform:rotate(0)translate(0)}nav details.dropdown>summary:not([role]){height:calc(1rem * var(--pico-line-height) + var(--pico-nav-link-spacing-vertical) * 2);padding:calc(var(--pico-nav-link-spacing-vertical) - var(--pico-border-width) * 2) var(--pico-nav-link-spacing-horizontal)}nav details.dropdown>summary:not([role]):focus-visible{box-shadow:0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}details.dropdown>summary+ul{z-index:99;width:100%;min-width:fit-content;margin:0;margin-top:var(--pico-outline-width);border:var(--pico-border-width) solid var(--pico-dropdown-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-dropdown-background-color);box-shadow:var(--pico-dropdown-box-shadow);color:var(--pico-dropdown-color);white-space:nowrap;opacity:0;transition:opacity var(--pico-transition),transform 0s ease-in-out 1s;flex-direction:column;padding:0;display:flex;position:absolute;left:0}details.dropdown>summary+ul[dir=rtl]{left:auto;right:0}details.dropdown>summary+ul li{width:100%;padding:calc(var(--pico-form-element-spacing-vertical) * .5) var(--pico-form-element-spacing-horizontal);margin-bottom:0;list-style:none}details.dropdown>summary+ul li:first-of-type{margin-top:calc(var(--pico-form-element-spacing-vertical) * .5)}details.dropdown>summary+ul li:last-of-type{margin-bottom:calc(var(--pico-form-element-spacing-vertical) * .5)}details.dropdown>summary+ul li a{margin:calc(var(--pico-form-element-spacing-vertical) * -.5) calc(var(--pico-form-element-spacing-horizontal) * -1);padding:calc(var(--pico-form-element-spacing-vertical) * .5) var(--pico-form-element-spacing-horizontal);color:var(--pico-dropdown-color);text-overflow:ellipsis;border-radius:0;text-decoration:none;display:block;overflow:hidden}details.dropdown>summary+ul li a:active,details.dropdown>summary+ul li a:focus,details.dropdown>summary+ul li a:focus-visible,details.dropdown>summary+ul li a:hover,details.dropdown>summary+ul li a[aria-current]:not([aria-current=false]){background-color:var(--pico-dropdown-hover-background-color)}details.dropdown>summary+ul li label{width:100%}details.dropdown>summary+ul li:has(label):hover{background-color:var(--pico-dropdown-hover-background-color)}details.dropdown[open]>summary{margin-bottom:0}details.dropdown[open]>summary+ul{opacity:1;transition:opacity var(--pico-transition),transform 0s ease-in-out 0s;transform:scaleY(1)}details.dropdown[open]>summary:before{z-index:1;content:\"\";cursor:default;background:0 0;width:100vw;height:100vh;display:block;position:fixed;inset:0}label>details.dropdown{margin-top:calc(var(--pico-spacing) * .25)}[role=group],[role=search]{width:100%;margin-bottom:var(--pico-spacing);border-radius:var(--pico-border-radius);box-shadow:var(--pico-group-box-shadow,0 0 0 transparent);vertical-align:middle;transition:box-shadow var(--pico-transition);display:inline-flex;position:relative}[role=group] input:not([type=checkbox],[type=radio]),[role=group] select,[role=group]>*,[role=search] input:not([type=checkbox],[type=radio]),[role=search] select,[role=search]>*{flex:auto;margin-bottom:0;position:relative}[role=group] input:not([type=checkbox],[type=radio]):not(:first-child),[role=group] select:not(:first-child),[role=group]>:not(:first-child),[role=search] input:not([type=checkbox],[type=radio]):not(:first-child),[role=search] select:not(:first-child),[role=search]>:not(:first-child){border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}[role=group] input:not([type=checkbox],[type=radio]):not(:last-child),[role=group] select:not(:last-child),[role=group]>:not(:last-child),[role=search] input:not([type=checkbox],[type=radio]):not(:last-child),[role=search] select:not(:last-child),[role=search]>:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}[role=group] input:not([type=checkbox],[type=radio]):focus,[role=group] select:focus,[role=group]>:focus,[role=search] input:not([type=checkbox],[type=radio]):focus,[role=search] select:focus,[role=search]>:focus{z-index:2}[role=group] [role=button]:not(:first-child),[role=group] [type=button]:not(:first-child),[role=group] [type=reset]:not(:first-child),[role=group] [type=submit]:not(:first-child),[role=group] button:not(:first-child),[role=group] input:not([type=checkbox],[type=radio]):not(:first-child),[role=group] select:not(:first-child),[role=search] [role=button]:not(:first-child),[role=search] [type=button]:not(:first-child),[role=search] [type=reset]:not(:first-child),[role=search] [type=submit]:not(:first-child),[role=search] button:not(:first-child),[role=search] input:not([type=checkbox],[type=radio]):not(:first-child),[role=search] select:not(:first-child){margin-left:calc(var(--pico-border-width) * -1)}[role=group] [role=button],[role=group] [type=button],[role=group] [type=reset],[role=group] [type=submit],[role=group] button,[role=search] [role=button],[role=search] [type=button],[role=search] [type=reset],[role=search] [type=submit],[role=search] button{width:auto}@supports selector(:has(*)){:is([role=group]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus),[role=search]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus)){--pico-group-box-shadow:var(--pico-group-box-shadow-focus-with-button)}[role=group]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) input:not([type=checkbox],[type=radio]){border-color:#0000}[role=group]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) select{border-color:#0000}[role=search]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) input:not([type=checkbox],[type=radio]){border-color:#0000}[role=search]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) select{border-color:#0000}:is([role=group]:has(input:not([type=submit],[type=button]):focus,select:focus),[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus)){--pico-group-box-shadow:var(--pico-group-box-shadow-focus-with-input)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) [role=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=submit]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) button{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) [role=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=submit]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) button{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group] [role=button]:focus,[role=group] [type=button]:focus,[role=group] [type=reset]:focus,[role=group] [type=submit]:focus,[role=group] button:focus,[role=search] [role=button]:focus,[role=search] [type=button]:focus,[role=search] [type=reset]:focus,[role=search] [type=submit]:focus,[role=search] button:focus{box-shadow:none}}[role=search]>:first-child{border-top-left-radius:5rem;border-bottom-left-radius:5rem}[role=search]>:last-child{border-top-right-radius:5rem;border-bottom-right-radius:5rem}[aria-busy=true]:not(input,select,textarea,html,form){white-space:nowrap}[aria-busy=true]:not(input,select,textarea,html,form):before{background-image:var(--pico-icon-loading);content:\"\";vertical-align:-.125em;background-repeat:no-repeat;background-size:1em;width:1em;height:1em;display:inline-block}[aria-busy=true]:not(input,select,textarea,html,form):not(:empty):before{margin-inline-end:calc(var(--pico-spacing) * .5)}[aria-busy=true]:not(input,select,textarea,html,form):empty{text-align:center}[role=button][aria-busy=true],[type=button][aria-busy=true],[type=reset][aria-busy=true],[type=submit][aria-busy=true],a[aria-busy=true],button[aria-busy=true]{pointer-events:none}:host,:root{--pico-scrollbar-width:0px}dialog{z-index:999;width:inherit;min-width:100%;height:inherit;min-height:100%;-webkit-backdrop-filter:var(--pico-modal-overlay-backdrop-filter);backdrop-filter:var(--pico-modal-overlay-backdrop-filter);background-color:var(--pico-modal-overlay-background-color);color:var(--pico-color);border:0;justify-content:center;align-items:center;padding:0;display:flex;position:fixed;inset:0}dialog>article{width:100%;max-height:calc(100vh - var(--pico-spacing) * 2);margin:var(--pico-spacing);overflow:auto}@media (width>=576px){dialog>article{max-width:510px}}@media (width>=768px){dialog>article{max-width:700px}}dialog>article>header>*{margin-bottom:0}dialog>article>header .close,dialog>article>header :is(a,button)[rel=prev]{margin:0;margin-left:var(--pico-spacing);float:right;padding:0}dialog>article>footer{text-align:right}dialog>article>footer [role=button],dialog>article>footer button{margin-bottom:0}dialog>article>footer [role=button]:not(:first-of-type),dialog>article>footer button:not(:first-of-type){margin-left:calc(var(--pico-spacing) * .5)}dialog>article .close,dialog>article :is(a,button)[rel=prev]{width:1rem;height:1rem;margin-top:calc(var(--pico-spacing) * -1);margin-bottom:var(--pico-spacing);background-image:var(--pico-icon-close);opacity:.5;transition:opacity var(--pico-transition);background-color:#0000;background-position:50%;background-repeat:no-repeat;background-size:auto 1rem;border:none;margin-left:auto;display:block}dialog>article .close:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),dialog>article :is(a,button)[rel=prev]:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){opacity:1}dialog:not([open]),dialog[open=false]{display:none}.modal-is-open{padding-right:var(--pico-scrollbar-width,0);pointer-events:none;touch-action:none;overflow:hidden}.modal-is-open dialog{pointer-events:auto;touch-action:auto}:where(.modal-is-opening,.modal-is-closing) dialog,:where(.modal-is-opening,.modal-is-closing) dialog>article{animation-duration:.2s;animation-timing-function:ease-in-out;animation-fill-mode:both}:where(.modal-is-opening,.modal-is-closing) dialog{animation-name:modal-overlay;animation-duration:.8s}:where(.modal-is-opening,.modal-is-closing) dialog>article{animation-name:modal;animation-delay:.2s}.modal-is-closing dialog,.modal-is-closing dialog>article{animation-direction:reverse;animation-delay:0s}@keyframes modal-overlay{0%{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#0000}}@keyframes modal{0%{opacity:0;transform:translateY(-100%)}}:where(nav li):before{float:left;content:\"​\"}nav,nav ul{display:flex}nav{justify-content:space-between;overflow:visible}nav ol,nav ul{align-items:center;margin-bottom:0;padding:0;list-style:none}nav ol:first-of-type,nav ul:first-of-type{margin-left:calc(var(--pico-nav-element-spacing-horizontal) * -1)}nav ol:last-of-type,nav ul:last-of-type{margin-right:calc(var(--pico-nav-element-spacing-horizontal) * -1)}nav li{padding:var(--pico-nav-element-spacing-vertical) var(--pico-nav-element-spacing-horizontal);margin:0;display:inline-block}nav li :where(a,[role=link]){margin:calc(var(--pico-nav-link-spacing-vertical) * -1) calc(var(--pico-nav-link-spacing-horizontal) * -1);padding:var(--pico-nav-link-spacing-vertical) var(--pico-nav-link-spacing-horizontal);border-radius:var(--pico-border-radius);display:inline-block}nav li :where(a,[role=link]):not(:hover){text-decoration:none}nav li [role=button],nav li [type=button],nav li button,nav li input:not([type=checkbox],[type=radio],[type=range],[type=file]),nav li select{height:auto;margin-right:inherit;margin-bottom:0;margin-left:inherit;padding:calc(var(--pico-nav-link-spacing-vertical) - var(--pico-border-width) * 2) var(--pico-nav-link-spacing-horizontal)}nav[aria-label=breadcrumb]{justify-content:start;align-items:center}nav[aria-label=breadcrumb] ul li:not(:first-child){margin-inline-start:var(--pico-nav-link-spacing-horizontal)}nav[aria-label=breadcrumb] ul li a{margin:calc(var(--pico-nav-link-spacing-vertical) * -1) 0;margin-inline-start:calc(var(--pico-nav-link-spacing-horizontal) * -1)}nav[aria-label=breadcrumb] ul li:not(:last-child):after{width:calc(var(--pico-nav-link-spacing-horizontal) * 4);margin:0 calc(var(--pico-nav-link-spacing-horizontal) * -1);content:var(--pico-nav-breadcrumb-divider);color:var(--pico-muted-color);text-align:center;white-space:nowrap;text-decoration:none;display:inline-block;position:absolute}nav[aria-label=breadcrumb] a[aria-current]:not([aria-current=false]){color:inherit;pointer-events:none;background-color:#0000;text-decoration:none}aside li,aside nav,aside ol,aside ul{display:block}aside li{padding:calc(var(--pico-nav-element-spacing-vertical) * .5) var(--pico-nav-element-spacing-horizontal)}aside li a{display:block}aside li [role=button]{margin:inherit}[dir=rtl] nav[aria-label=breadcrumb] ul li:not(:last-child) :after{content:\"\\\\\"}progress{vertical-align:baseline;appearance:none;width:100%;height:.5rem;margin-bottom:calc(var(--pico-spacing) * .5);border-radius:var(--pico-border-radius);background-color:var(--pico-progress-background-color);color:var(--pico-progress-color);border:0;display:inline-block;overflow:hidden}progress::-webkit-progress-bar{border-radius:var(--pico-border-radius);background:0 0}progress[value]::-webkit-progress-value{background-color:var(--pico-progress-color);-webkit-transition:inline-size var(--pico-transition);transition:inline-size var(--pico-transition)}progress::-moz-progress-bar{background-color:var(--pico-progress-color)}@media (prefers-reduced-motion:no-preference){progress:indeterminate{background:var(--pico-progress-background-color) linear-gradient(to right,var(--pico-progress-color) 30%,var(--pico-progress-background-color) 30%) top left/150% 150% no-repeat;animation:1s linear infinite progress-indeterminate}progress:indeterminate[value]::-webkit-progress-value{background-color:#0000}progress:indeterminate::-moz-progress-bar{background-color:#0000}[dir=rtl] progress:indeterminate{animation-direction:reverse}}@keyframes progress-indeterminate{0%{background-position:200% 0}to{background-position:-200% 0}}[data-tooltip]{position:relative}[data-tooltip]:not(a,button,input,[role=button]){cursor:help;border-bottom:1px dotted;text-decoration:none}[data-tooltip]:after,[data-tooltip]:before,[data-tooltip][data-placement=top]:after,[data-tooltip][data-placement=top]:before{z-index:99;border-radius:var(--pico-border-radius);background:var(--pico-tooltip-background-color);content:attr(data-tooltip);color:var(--pico-tooltip-color);font-style:normal;font-weight:var(--pico-font-weight);text-overflow:ellipsis;white-space:nowrap;opacity:0;pointer-events:none;padding:.25rem .5rem;font-size:.875rem;text-decoration:none;display:block;position:absolute;bottom:100%;left:50%;overflow:hidden;transform:translate(-50%,-.25rem)}[data-tooltip]:after,[data-tooltip][data-placement=top]:after{content:\"\";color:var(--pico-tooltip-background-color);background-color:#0000;border-top:.3rem solid;border-left:.3rem solid #0000;border-right:.3rem solid #0000;border-radius:0;padding:0;transform:translate(-50%)}[data-tooltip][data-placement=bottom]:after,[data-tooltip][data-placement=bottom]:before{top:100%;bottom:auto;transform:translate(-50%,.25rem)}[data-tooltip][data-placement=bottom]:after{border:.3rem solid #0000;border-bottom-color:currentColor;transform:translate(-50%,-.3rem)}[data-tooltip][data-placement=left]:after,[data-tooltip][data-placement=left]:before{inset:50% 100% auto auto;transform:translate(-.25rem,-50%)}[data-tooltip][data-placement=left]:after{border:.3rem solid #0000;border-left-color:currentColor;transform:translate(.3rem,-50%)}[data-tooltip][data-placement=right]:after,[data-tooltip][data-placement=right]:before{inset:50% auto auto 100%;transform:translate(.25rem,-50%)}[data-tooltip][data-placement=right]:after{border:.3rem solid #0000;border-right-color:currentColor;transform:translate(-.3rem,-50%)}[data-tooltip]:focus:after,[data-tooltip]:focus:before,[data-tooltip]:hover:after,[data-tooltip]:hover:before{opacity:1}@media (hover:hover) and (pointer:fine){[data-tooltip]:focus:after,[data-tooltip]:focus:before,[data-tooltip]:hover:after,[data-tooltip]:hover:before{--pico-tooltip-slide-to:translate(-50%, -.25rem);opacity:0;animation-name:tooltip-slide;animation-duration:.2s;animation-fill-mode:forwards;transform:translate(-50%,.75rem)}[data-tooltip]:focus:after,[data-tooltip]:hover:after{--pico-tooltip-caret-slide-to:translate(-50%, 0rem);animation-name:tooltip-caret-slide;transform:translate(-50%,-.25rem)}[data-tooltip][data-placement=bottom]:focus:after,[data-tooltip][data-placement=bottom]:focus:before,[data-tooltip][data-placement=bottom]:hover:after,[data-tooltip][data-placement=bottom]:hover:before{--pico-tooltip-slide-to:translate(-50%, .25rem);animation-name:tooltip-slide;transform:translate(-50%,-.75rem)}[data-tooltip][data-placement=bottom]:focus:after,[data-tooltip][data-placement=bottom]:hover:after{--pico-tooltip-caret-slide-to:translate(-50%, -.3rem);animation-name:tooltip-caret-slide;transform:translate(-50%,-.5rem)}[data-tooltip][data-placement=left]:focus:after,[data-tooltip][data-placement=left]:focus:before,[data-tooltip][data-placement=left]:hover:after,[data-tooltip][data-placement=left]:hover:before{--pico-tooltip-slide-to:translate(-.25rem, -50%);animation-name:tooltip-slide;transform:translate(.75rem,-50%)}[data-tooltip][data-placement=left]:focus:after,[data-tooltip][data-placement=left]:hover:after{--pico-tooltip-caret-slide-to:translate(.3rem, -50%);animation-name:tooltip-caret-slide;transform:translate(.05rem,-50%)}[data-tooltip][data-placement=right]:focus:after,[data-tooltip][data-placement=right]:focus:before,[data-tooltip][data-placement=right]:hover:after,[data-tooltip][data-placement=right]:hover:before{--pico-tooltip-slide-to:translate(.25rem, -50%);animation-name:tooltip-slide;transform:translate(-.75rem,-50%)}[data-tooltip][data-placement=right]:focus:after,[data-tooltip][data-placement=right]:hover:after{--pico-tooltip-caret-slide-to:translate(-.3rem, -50%);animation-name:tooltip-caret-slide;transform:translate(-.05rem,-50%)}}@keyframes tooltip-slide{to{transform:var(--pico-tooltip-slide-to);opacity:1}}@keyframes tooltip-caret-slide{50%{opacity:0}to{transform:var(--pico-tooltip-caret-slide-to);opacity:1}}[aria-controls]{cursor:pointer}[aria-disabled=true],[disabled]{cursor:not-allowed}[aria-hidden=false][hidden]{display:initial}[aria-hidden=false][hidden]:not(:focus){clip:rect(0,0,0,0);position:absolute}[tabindex],a,area,button,input,label,select,summary,textarea{-ms-touch-action:manipulation}[dir=rtl]{direction:rtl}@media (prefers-reduced-motion:reduce){:not([aria-busy=true]),:not([aria-busy=true]):after,:not([aria-busy=true]):before{background-attachment:initial!important;scroll-behavior:auto!important;transition-duration:0s!important;transition-delay:0s!important;animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:-1ms!important}}:root{--primary-color:#ff6b81;--pico-font-size:100%;--pico-line-height:1.4;--pico-spacing:.75rem;--pico-typography-spacing-vertical:.75rem;--pico-form-element-spacing-vertical:.375rem;--pico-form-element-spacing-horizontal:.625rem;--pico-nav-element-spacing-vertical:.5rem;--toolkit-panel-spacing-vertical:.65rem;--toolkit-panel-spacing-horizontal:.875rem}:root,:root:not([data-theme=dark]),[data-theme]{--pico-primary-background:var(--primary-color);--pico-primary-border:var(--pico-primary-background);--pico-primary-hover-background:color-mix(in oklab, var(--primary-color) 85%, white);--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-underline:color-mix(in srgb, var(--primary-color) 50%, transparent);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:color-mix(in srgb, var(--primary-color) 30%, transparent);--pico-primary-inverse:#24141a;--pico-icon-checkbox:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324141a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E\");--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-focus);--pico-switch-checked-background-color:var(--pico-primary-background);--pico-range-thumb-color:var(--pico-primary-background);--pico-range-thumb-active-color:var(--pico-primary-hover-background);--pico-progress-color:var(--pico-primary-background);--pico-text-selection-color:color-mix(in srgb, var(--primary-color) 25%, transparent)}:root,:root:not([data-theme=dark]),[data-theme=light]{--pico-primary:color-mix(in oklab, var(--primary-color) 65%, black);--pico-primary-hover:color-mix(in oklab, var(--primary-color) 50%, black)}@media (prefers-color-scheme:dark){:root:not([data-theme]){--pico-primary:var(--primary-color);--pico-primary-hover:color-mix(in oklab, var(--primary-color) 80%, white)}}[data-theme=dark]{--pico-primary:var(--primary-color);--pico-primary-hover:color-mix(in oklab, var(--primary-color) 80%, white)}[small] :is(button,select,textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file])){--pico-form-element-spacing-vertical:.25rem;--pico-form-element-spacing-horizontal:.5rem;min-height:2rem;font-size:.8125rem}body{padding:.5rem 1.5rem 2rem}#dropzone{border:3px dashed var(--pico-muted-border-color);text-align:center;background-color:var(--pico-card-background-color);cursor:pointer;border-radius:12px;margin-bottom:2rem;padding:40px 20px;transition:all .3s}#dropzone.dragging{border-color:var(--pico-primary-background);background-color:#ff6b810d;box-shadow:0 0 15px #ff6b8126}#dropzone.dragging svg{color:var(--pico-primary-background)}.supported-formats{opacity:.7;gap:.25rem;font-size:.8rem;display:grid}#dropzone-status{margin:0;font-weight:600;display:none}#dropzone.loading{cursor:progress;border-color:var(--pico-primary-background)}#dropzone.loading svg{color:var(--pico-primary-background)}#dropzone.loading #dropzone-status{display:block}#dropzone.loading h3,#dropzone.loading .dropzone-hint,#dropzone.loading small{display:none}.toolkit-main{container-type:inline-size}.entry-grid{--entry-text-color:var(--pico-color);grid-template-columns:minmax(0,1fr);justify-items:center;gap:.75rem;margin-bottom:2rem;display:grid}.entry-grid #dropzone{color:var(--entry-text-color);flex-direction:column;justify-content:center;align-items:center;gap:.75rem;margin-bottom:0;display:flex}.entry-grid #dropzone,.entry-grid .capture-card{width:100%;min-width:0;max-width:760px}@container (width>=1100px){.entry-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}.entry-grid #dropzone,.entry-grid .capture-card{max-width:none}}.capture-card{text-align:center;border:2px dashed var(--pico-muted-border-color);background-color:var(--pico-card-background-color);border-radius:12px;flex-direction:column;justify-content:center;align-items:center;gap:.75rem;padding:16px 20px;transition:all .3s;display:flex}.entry-intro{flex-direction:column;align-items:center;gap:.5rem;display:flex}.entry-intro svg{width:2.5rem;height:2.5rem;color:var(--pico-muted-color);flex-shrink:0;margin:0;transition:color .3s}.entry-intro h3{margin:0 0 .25rem;font-size:1.125rem}.entry-intro p{color:var(--pico-muted-color);margin:0;font-size:.8rem}.capture-actions{flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 1rem;display:flex}.capture-card button{margin:0;padding:.4rem 1rem;font-size:.9rem}.capture-card.is-recording{background-color:#e5484d0d;border-color:#e5484d;box-shadow:0 0 15px #e5484d26}.capture-card.is-recording .entry-intro svg{color:#e5484d;animation:1.4s ease-in-out infinite capture-pulse}@keyframes capture-pulse{50%{opacity:.45}}.capture-options{flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem 1rem;font-size:.85rem;display:flex}.capture-options label{align-items:center;gap:.35rem;margin:0;display:inline-flex}.capture-options input[type=checkbox]{margin:0}.capture-device-row{align-items:center;gap:.5rem;display:inline-flex}.capture-device-row select{max-width:14rem}.capture-meter{background:var(--pico-muted-border-color);border-radius:4px;width:90px;height:8px;overflow:hidden}.capture-meter>span{background:#30a46c;width:0;height:100%;display:block}.capture-cam-source{opacity:0;pointer-events:none;width:1px;height:1px;position:absolute}.capture-layout-preview{border:1px solid var(--pico-muted-border-color);background:#000;border-radius:6px;width:260px;height:auto}.capture-options select,.capture-shot select{width:auto;height:auto;margin:0;padding:.25rem 2rem .25rem .6rem;font-size:.85rem}.capture-shot{align-items:center;gap:.4rem;display:inline-flex}.screen-capture-panel,.screen-capture-options,.screen-record-actions,.screen-cam-device{flex-direction:column;align-items:stretch;gap:.75rem;width:100%;display:flex}.capture-settings-group{border-bottom:1px solid var(--pico-muted-border-color);text-align:left;min-width:0;margin:0;padding:0 0 .75rem}.capture-settings-group legend{color:var(--pico-muted-color);margin-bottom:.5rem;font-size:.75rem;font-weight:600}.capture-source-options{flex-direction:column;align-items:stretch;gap:.5rem;display:flex}.capture-field-grid,.screen-shot-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;display:grid}.capture-field{text-align:left;flex-direction:column;gap:.25rem;min-width:0;font-size:.8rem;display:flex}.capture-field>label{margin:0;display:block}#screen-capture-bar .capture-field select{width:100%;min-width:0}.screen-mic-device{grid-template-columns:minmax(0,1fr) 60px;align-items:center;gap:.75rem;display:grid}.screen-mic-device .capture-meter{width:100%}.screen-cam-device{margin-top:.75rem}#screen-capture-bar .capture-layout-preview{align-self:center;max-width:100%}.screen-record-actions button{width:100%}.screen-shot-actions{align-items:end;width:100%}.screen-shot-actions button{padding-inline:.4rem}.capture-status{color:var(--pico-muted-color);font-size:.85rem}.capture-status:empty{display:none}.capture-card.is-recording .capture-status{color:#e5484d;font-variant-numeric:tabular-nums;font-weight:600}.camera-panel{flex-direction:column;align-items:center;gap:.75rem;width:100%;display:flex}.camera-stage{--camera-aspect:1.7778;width:min(100%, calc(55vh * var(--camera-aspect)));aspect-ratio:var(--camera-aspect);background:#000;border-radius:10px;position:relative;overflow:hidden}.camera-stage video{object-fit:cover;width:100%;height:100%;display:block}.camera-stage.is-mirrored video{transform:scaleX(-1)}.camera-rec-badge{color:#fff;font-variant-numeric:tabular-nums;background:#e5484de6;border-radius:4px;padding:.15rem .5rem;font-size:.8rem;font-weight:700;position:absolute;top:.5rem;left:.5rem}.capture-card.is-recording .camera-stage{box-shadow:0 0 0 2px #e5484d}.camera-panel .capture-options.is-locked{opacity:.6}#video-file-input{display:none}.video-container{border-radius:8px;width:100%;display:block;position:relative;overflow:hidden;box-shadow:0 4px 12px #00000040}.video-container video{width:100%;height:auto;display:block}.crop-overlay{z-index:2;pointer-events:none;position:absolute;inset:0;overflow:hidden}.crop-box{box-sizing:border-box;border:2px solid var(--primary-color,#ff6b81);pointer-events:none;position:absolute;box-shadow:0 0 0 9999px #00000073}.crop-handle,.crop-move{box-sizing:border-box;background:var(--primary-color,#ff6b81);pointer-events:auto;touch-action:none;border:2px solid #fff;border-radius:50%;position:absolute}.crop-handle{border-radius:3px;width:16px;height:16px}.crop-handle:before,.crop-move:before{content:\"\";position:absolute;inset:-8px}.crop-move{cursor:move;background:#00000059;width:18px;height:18px;margin:-9px 0 0 -9px;top:50%;left:50%}.crop-overlay.is-passive .crop-handle,.crop-overlay.is-passive .crop-move{display:none}.crop-loupe{z-index:1000;pointer-events:none;border:2px solid var(--primary-color,#ff6b81);background:#111;border-radius:6px;width:168px;position:fixed;overflow:hidden;box-shadow:0 6px 18px #00000073}.crop-overlay .crop-loupe canvas{width:168px;height:168px;display:block;position:static}.crop-loupe-label{color:#fff;white-space:pre;background:#000000bf;padding:2px 6px;font-family:monospace;font-size:.7rem;line-height:1.35}.crop-handle[data-handle=nw]{cursor:nwse-resize;top:-2px;left:-2px}.crop-handle[data-handle=ne]{cursor:nesw-resize;top:-2px;right:-2px}.crop-handle[data-handle=sw]{cursor:nesw-resize;bottom:-2px;left:-2px}.crop-handle[data-handle=se]{cursor:nwse-resize;bottom:-2px;right:-2px}.meta-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin-bottom:1.5rem;display:grid}.meta-item{background:var(--pico-card-background-color);border:1px solid var(--pico-muted-border-color);border-radius:6px;padding:.5rem .75rem;font-size:.85rem}.meta-label{color:var(--pico-muted-color);text-transform:uppercase;letter-spacing:.5px;font-size:.75rem;font-weight:700;display:block}.slider-group{margin-bottom:1.5rem}.slider-group label{justify-content:space-between;align-items:center;font-weight:500;display:flex}.time-val{background:var(--pico-code-background-color);border-radius:4px;padding:2px 6px;font-family:monospace;font-size:.85rem;display:inline-block}.time-val-primary{background:var(--pico-primary-background);color:var(--pico-primary-inverse)}.trim-visualizer{background-color:var(--pico-muted-border-color);border:1px solid var(--pico-muted-border-color);border-radius:10px;height:20px;margin:1.5rem 0;position:relative;overflow:hidden}.trim-selection{border-left:2px solid var(--pico-primary-background);border-right:2px solid var(--pico-primary-background);background-color:#ff6b8159;height:100%;transition:all .1s;position:absolute;top:0}.trim-ghost{background-color:#ff6b812e;border-left:1px solid #ff6b8199;border-right:1px solid #ff6b8199;height:100%;position:absolute;top:0}.range-slider-wrapper{cursor:ew-resize;touch-action:none}.trim-playhead{background:var(--pico-color);pointer-events:none;z-index:1;border-radius:1px;width:2px;height:26px;margin-left:-1px;position:absolute;top:7px}.range-slider-wrapper.is-scrubbing .trim-playhead{background:var(--pico-primary-background)}.range-slider-wrapper.is-fine .trim-playhead{width:4px;margin-left:-2px}.trim-scrub-bar{flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem;margin-bottom:.5rem;display:flex}.trim-scrub-bar button{width:auto;margin:0;padding:.2rem .55rem;font-size:.8rem}.trim-scrub-bar .time-val{text-align:center;min-width:5.5em}.trim-sections-header{justify-content:space-between;align-items:center;margin-bottom:.5rem;font-size:.85rem;display:flex}.trim-section-list{--trim-row-color:var(--pico-color);margin:0 0 .75rem;padding:0;list-style:none}.trim-section-row{gap:.4rem;margin-bottom:.35rem;list-style:none;display:flex}.trim-section-row button{border:1px solid var(--pico-muted-border-color);color:var(--trim-row-color);background:0 0;margin:0;padding:.3rem .6rem;font-size:.8rem}.trim-section-pick{text-align:left;flex:1;font-family:monospace}.trim-section-row.active .trim-section-pick{border-color:var(--pico-primary-background);background:#ff6b8126}.trim-section-remove:disabled{opacity:.35}#trim-add-section{width:100%;margin-bottom:.5rem;padding:.4rem .75rem;font-size:.9rem}.trim-sections-help{color:var(--pico-muted-color);font-size:.75rem;display:block}header.card-header{margin:-1rem -1rem var(--pico-spacing) -1rem;padding:var(--toolkit-panel-spacing-vertical) var(--toolkit-panel-spacing-horizontal);background-color:var(--pico-card-sectioning-background-color);border-bottom:1px solid var(--pico-muted-border-color);font-weight:700}header.card-header.success{color:#2ecc71;background:#2ecc710d}.info-card{margin-bottom:0;padding:1rem}.result-card{border:1px solid #2ecc71;margin-bottom:2rem;padding:1rem}#result-section>.result-card{margin-bottom:var(--pico-spacing)}#result-section>.success-note{margin-bottom:0}.success-note{background:#2ecc711a;border:1px solid #2ecc71;border-radius:8px;margin-bottom:2rem;padding:1.5rem;display:block}.success-note h3{color:#2ecc71;margin-bottom:.5rem}.download-btn{border:none;align-items:center;gap:8px;font-weight:700;display:inline-flex}.output-size{opacity:.85;margin-left:1rem;font-size:.9rem;font-weight:700}details.config-card{border:1px solid var(--pico-muted-border-color);background-color:var(--pico-card-background-color);border-radius:12px;margin-bottom:0;padding:0;overflow:hidden}details.config-card>summary.card-header{padding:var(--toolkit-panel-spacing-vertical) var(--toolkit-panel-spacing-horizontal);background-color:var(--pico-card-sectioning-background-color);border-bottom:1px solid var(--pico-muted-border-color);cursor:pointer;justify-content:space-between;align-items:center;gap:.75rem;margin:0;font-weight:700;list-style:none;transition:background-color .15s;display:flex}details.config-card>summary.card-header:hover{background-color:var(--pico-muted-border-color)}details.config-card:not([open])>summary.card-header{border-bottom:none}details.config-card>summary.card-header::-webkit-details-marker{display:none}details.config-card>summary.card-header:after{content:\"\";opacity:.55;background:0 0;border:2px solid;border-top:0;border-left:0;flex:none;width:.5rem;height:.5rem;transition:transform .2s;transform:rotate(45deg)}details.config-card[open]>summary.card-header:after{transform:rotate(-135deg)}.config-card-body{padding:var(--toolkit-panel-spacing-horizontal)}.settings-stack{gap:var(--pico-spacing);flex-direction:column;display:flex}.settings-group{flex-direction:column;gap:.75rem;margin:0;display:flex}.settings-group-heading{color:var(--pico-muted-color);letter-spacing:.08em;text-transform:uppercase;align-items:center;gap:.75rem;margin:0;font-size:.78rem;font-weight:700;line-height:1.2;display:flex}.settings-group-heading:after{content:\"\";background:var(--pico-muted-border-color);flex:1;height:1px}.settings-group+.settings-group{margin-top:.5rem}.export-stack:empty{display:none}.export-group-heading{margin-bottom:-.5rem}.audio-waveform{background:var(--pico-card-sectioning-background-color);border:1px solid var(--pico-muted-border-color);width:100%;height:90px;color:var(--primary-color);cursor:pointer;border-radius:6px;margin-top:.75rem;display:block}.quality-readout{grid-template-columns:1fr 1fr;place-items:center start;gap:.5rem;margin-bottom:.75rem;display:grid}.quality-rate{color:var(--pico-muted-color);font-family:monospace;font-size:.85rem;font-weight:600}.size-estimate{border-top:1px dashed var(--pico-muted-border-color);margin-top:1rem;padding-top:.75rem;font-size:.9rem}.size-estimate strong{color:var(--pico-primary);font-family:monospace}.log-section{margin:0}.log-section pre{color:#a6e22e;background-color:#1a1a1a;border-radius:6px;max-height:200px;margin:0;padding:10px;font-family:Courier New,Courier,monospace;font-size:.8rem;overflow-y:auto}.theme-toggle-btn{cursor:pointer;color:inherit;background:0 0;border:none;border-radius:50%;justify-content:center;align-items:center;width:40px;height:40px;padding:.5rem;transition:background-color .2s;display:inline-flex}.theme-toggle-btn:hover{background-color:var(--pico-muted-border-color)}.theme-toggle-btn svg{width:20px;height:20px}nav.brand-nav{grid-template-columns:1fr auto 1fr;align-items:center;padding:.5rem 0;display:grid}nav.brand-nav>ul{margin:0}nav.brand-nav>ul:first-child{grid-column:2}nav.brand-nav>ul:last-child{grid-column:3;justify-self:end}.home-link{color:inherit;text-decoration:none}.home-link:hover code{color:var(--pico-primary)}.preset-badge{background:var(--pico-primary-background);color:var(--pico-primary-inverse);vertical-align:middle;border-radius:4px;margin-left:.5rem;padding:2px 6px;font-size:.75rem}#loaded-file-section{container-type:inline-size}.workshop-layout{gap:var(--pico-spacing);margin-top:var(--pico-spacing);grid-template-columns:minmax(0,1fr);display:grid}@container (width>=720px) and (width<=1099px){.workshop-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.workshop-output{grid-column:1/-1}}@container (width>=1100px){.workshop-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr) minmax(0,1fr);align-items:start}}.workshop-sidebar,.workshop-main,.workshop-output{gap:var(--pico-spacing);flex-direction:column;display:flex}.rife-source{margin:.25rem 0 .6rem;font-size:.9rem}.rife-presets{flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem;display:flex}.rife-presets button{flex:10rem;width:auto;margin:0;padding:.3rem .8rem;font-size:.85rem}.rife-presets button[aria-pressed=true]{color:var(--pico-primary-inverse);background:var(--pico-primary-background);border-color:var(--pico-primary-border);box-shadow:0 0 0 2px var(--pico-primary-focus);font-weight:700}#panel-video-audio [hidden]{display:none!important}.audio-mix-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:0 .75rem;display:grid}.audio-mix-grid input{margin-bottom:0}.audio-mix-hint{color:var(--pico-muted-color);overflow-wrap:anywhere;font-size:.8rem}.audio-mix-hint:empty{display:none}.audio-mix-error{color:var(--pico-del-color)}.audio-mix-actions{flex-wrap:wrap;gap:.5rem;display:flex}.audio-mix-actions button{flex:8rem;margin:0}.audio-mix-preview video{background:#000;width:100%;max-height:18rem;margin-top:.75rem;display:block}.audio-narration{border-top:1px solid var(--pico-muted-border-color);padding-top:.75rem}.audio-narration h5{margin-bottom:.5rem}.rife-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:.5rem .75rem;display:grid}.rife-grid .rife-audio{grid-column:1/-1}.rife-summary{border-left:3px solid var(--pico-primary-background);background:var(--pico-card-sectioning-background-color);margin:.75rem 0 .5rem;padding:.5rem .75rem;font-size:.85rem;display:block}.rife-summary.warn{border-left-color:#e5a50a}.column-heading{border-bottom:1px solid var(--pico-muted-border-color);align-items:center;gap:.6rem;margin:0 0 -.25rem;padding-bottom:.5rem;font-size:1.1rem;display:flex}.column-step{background:var(--pico-primary-background);width:1.6rem;height:1.6rem;color:var(--pico-primary-inverse);border-radius:50%;justify-content:center;align-items:center;font-size:.85rem;font-weight:700;display:inline-flex}.output-actions{flex-direction:column;gap:.5rem;display:flex}.output-actions button{width:100%;margin:0;padding:.8rem 2rem;font-size:1.1rem;font-weight:700}.batch-thumbs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.4rem;max-height:40vh;display:grid;overflow-y:auto}.batch-thumb{aspect-ratio:1;object-fit:cover;border:1px solid var(--pico-muted-border-color);background:var(--pico-card-sectioning-background-color);border-radius:4px;width:100%}#batch-queue{flex-direction:column;gap:.5rem;max-height:60vh;display:flex;overflow-y:auto}.batch-item{border:1px solid var(--pico-muted-border-color);border-radius:6px;grid-template-columns:1fr auto auto;align-items:center;gap:.75rem;padding:.5rem .75rem;font-size:.85rem;display:grid}.batch-item-name{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.batch-item-status{color:var(--pico-muted-color);font-family:monospace;font-size:.78rem}.batch-item[data-status=done] .batch-item-status{color:#2ecc71}.batch-item[data-status=error] .batch-item-status{color:#f92672}.batch-item-dl{font-size:.78rem;font-weight:600}.sequence-entry,.sequence-actions,.sequence-clip-actions{flex-wrap:wrap;align-items:center;gap:.5rem;display:flex}.sequence-entry{flex-direction:column;align-items:stretch;margin-top:.75rem}.sequence-entry :is(p,button),.sequence-actions button,.sequence-clip-actions button{margin:0}.sequence-list{gap:.75rem;margin:.75rem 0;padding:0;list-style:none;display:grid}.sequence-clip{min-width:0}.sequence-choose{text-align:left;align-items:center;gap:.5rem;width:100%;margin-bottom:.4rem;padding:.5rem;display:flex}.sequence-choose[aria-current=true]{border-color:var(--pico-primary-border);background:var(--pico-primary-focus)}.sequence-choose img{object-fit:contain;background:#000;flex:0 0 64px;width:64px;height:48px}.sequence-choose span{min-width:0}.sequence-choose :is(strong,small){overflow-wrap:anywhere;display:block}.sequence-clip-actions button{padding:.25rem .5rem;font-size:.75rem}#video-sequence-workspace :is(video,a[role=button]){width:100%}#video-sequence-workspace video{background:#000;max-height:45vh}#video-sequence-workspace :is(p,small){overflow-wrap:anywhere}#video-sequence-workspace [hidden]{display:none!important}.sequence-error{color:var(--pico-del-color)}.output-shell{border:2px dashed var(--pico-muted-border-color);min-height:240px;color:var(--pico-muted-color);text-align:center;border-radius:12px;flex-direction:column;justify-content:center;align-items:center;gap:.75rem;padding:2rem;display:flex}.output-shell svg{opacity:.5}.output-shell p{margin:0;font-size:.9rem}.workshop-output>section{margin-top:0!important}.range-slider-wrapper{align-items:center;height:40px;margin-top:.5rem;margin-bottom:.75rem;display:flex;position:relative}.range-slider-wrapper .trim-visualizer{background-color:var(--pico-muted-border-color);z-index:1;border-radius:5px;width:100%;height:10px;margin:0;position:absolute;top:15px;left:0;right:0}.range-slider-wrapper .range-slider-input{pointer-events:none;touch-action:none;appearance:none;width:100%;position:absolute;height:40px!important;box-shadow:none!important;background:0 0!important;border:none!important;margin:0!important;padding:0!important}.range-slider-wrapper .range-slider-input::-webkit-slider-thumb{pointer-events:auto;appearance:none;background:var(--pico-primary-background,#ff6b81);cursor:pointer;border:2.5px solid #fff;border-radius:50%;width:20px;height:20px;margin-top:0;transition:transform .12s;box-shadow:0 1.5px 5px #00000073}.range-slider-wrapper .range-slider-input.is-fine::-webkit-slider-thumb{box-shadow:0 0 0 4px #ff6b8173}.range-slider-wrapper .range-slider-input.is-fine::-moz-range-thumb{box-shadow:0 0 0 4px #ff6b8173}.range-slider-wrapper .range-slider-input::-webkit-slider-thumb:hover{transform:scale(1.22)}.range-slider-wrapper .range-slider-input::-moz-range-thumb{pointer-events:auto;background:var(--pico-primary-background,#ff6b81);cursor:pointer;border:2.5px solid #fff;border-radius:50%;width:20px;height:20px;transition:transform .12s;box-shadow:0 1.5px 5px #00000073}.range-slider-wrapper .range-slider-input::-moz-range-thumb:hover{transform:scale(1.22)}.range-slider-wrapper .range-slider-input::-webkit-slider-runnable-track{background:0 0!important;border:none!important}.range-slider-wrapper .range-slider-input::-moz-range-track{background:0 0!important;border:none!important}.image-canvas-stage{border:1px solid var(--pico-muted-border-color);cursor:crosshair;background-color:#0000;background-image:linear-gradient(45deg,#7878782e 25%,#0000 25%),linear-gradient(-45deg,#7878782e 25%,#0000 25%),linear-gradient(45deg,#0000 75%,#7878782e 75%),linear-gradient(-45deg,#0000 75%,#7878782e 75%);background-position:0 0,0 10px,10px -10px,-10px 0;background-repeat:repeat,repeat,repeat,repeat;background-size:20px 20px;background-attachment:scroll,scroll,scroll,scroll;background-origin:padding-box,padding-box,padding-box,padding-box;background-clip:border-box,border-box,border-box,border-box;border-radius:8px;width:100%;min-height:320px;position:relative;overflow:hidden}.image-toolbar{grid-template-columns:auto minmax(150px,220px) 1fr;align-items:center;gap:.65rem;margin-bottom:.75rem;display:grid}.canvas-tool-picker{flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin-top:.75rem;display:flex}.canvas-tool-picker .canvas-tool-label{text-transform:uppercase;letter-spacing:.5px;color:var(--pico-muted-color);font-size:.75rem;font-weight:700}.canvas-tool-picker label{cursor:pointer;align-items:center;gap:.4rem;margin:0;display:inline-flex}.canvas-tool-picker label:has(input:disabled){opacity:.45;cursor:not-allowed}.tool-badge{border:1px solid #0000;border-radius:999px;justify-self:end;padding:.3rem .55rem;font-size:.8rem;font-weight:600}.tool-badge-crop{color:#fff;background:#ff6b81d9;border-color:#ff6b81}.tool-badge-paint{color:#fff;background:#2ecc71d9;border-color:#2ecc71}@media (width<=640px){.image-toolbar{grid-template-columns:1fr}.tool-badge{justify-self:start}}.trim-mobile-preview{display:none}@media (width<=640px){.trim-mobile-preview{margin-bottom:.75rem;display:block}.trim-mobile-preview canvas{object-fit:contain;background:#000;border-radius:6px;width:100%;max-height:40vh;display:block}}.image-canvas-stage canvas{display:block;position:absolute}#image-mask-canvas{touch-action:none}.image-canvas-stage.is-crop-mode{cursor:move}.image-canvas-stage.is-paint-mode{cursor:crosshair}.caption-overlay{pointer-events:none;width:100%;height:100%;position:absolute;inset:0}.caption-style-grid{margin-bottom:.25rem}.caption-results-header{color:var(--pico-muted-color);justify-content:space-between;align-items:center;gap:.5rem;margin:.5rem 0;font-size:.8rem;display:flex}.caption-results-header button{width:auto;margin:0 0 0 .25rem;padding:.2rem .55rem;font-size:.8rem}.caption-list{border:1px solid var(--pico-muted-border-color);border-radius:6px;max-height:22rem;margin:0;padding:0;overflow-y:auto}.caption-list li{margin:0;list-style:none}.caption-list .caption-row{width:100%;color:var(--pico-color);text-align:left;background:0 0;border:none;border-radius:0;margin:0;padding:.3rem .6rem;font-size:.82rem;display:block}.caption-list .caption-row:hover{background:#ff6b8114}.caption-list li.active .caption-row{background:#ff6b812e}.caption-list .caption-time{color:var(--pico-muted-color);margin-right:.4rem;font-family:monospace}.caption-list li.selected .caption-row{font-weight:600}.caption-edit-toolbar{gap:.35rem;margin-bottom:.4rem;display:flex}.caption-edit-toolbar button,.caption-editor button{border-radius:4px;width:auto;margin:0;padding:.1rem .4rem;font-size:.72rem;line-height:1.3}.caption-editor button{background:var(--pico-secondary-background);border:1px solid var(--pico-secondary-border);color:var(--pico-secondary-inverse);box-shadow:none}.caption-editor button:hover:not(:disabled){background:var(--pico-secondary-hover-background);border-color:var(--pico-secondary-hover-border)}.caption-editor{border-top:1px solid var(--pico-muted-border-color);border-bottom:1px solid var(--pico-muted-border-color);background:#ff6b810f;padding:.5rem .6rem .6rem}.caption-editor .caption-edit-text{height:auto;margin-bottom:.4rem;padding:.35rem .5rem;font-size:.9rem}.caption-edit-times,.caption-edit-actions{flex-wrap:wrap;gap:.35rem 1rem;font-size:.8rem;display:flex}.caption-edit-times{margin-bottom:.4rem}.caption-edit-time{align-items:center;gap:.25rem;display:inline-flex}.caption-edit-time button{min-width:1.4rem}.caption-edit-value{text-align:center;min-width:3.2rem;font-family:monospace}.caption-edit-actions{gap:.35rem}details.config-card#panel-captions{overflow:clip}.caption-preview{z-index:2;cursor:pointer;background:#000;border-radius:6px;justify-content:center;margin-bottom:.5rem;display:flex;position:sticky;top:.5rem}.caption-preview canvas{border-radius:6px;max-width:100%;max-height:35vh;display:block}.caption-preview-state{color:#fff;pointer-events:none;background:#00000073;border-radius:50%;justify-content:center;align-items:center;width:2.6rem;height:2.6rem;padding-left:.2rem;font-size:1.1rem;display:flex;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}.caption-edit-toolbar{flex-wrap:wrap;align-items:center}.caption-shift{color:var(--pico-muted-color);align-items:center;gap:.25rem;margin-left:auto;font-size:.75rem;display:inline-flex}#caption-shift-value{text-align:center;min-width:3.4rem;font-family:monospace}", Zt = (e) => `
+var Yt = ":host,:root{--pico-font-family-emoji:\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\";--pico-font-family-sans-serif:system-ui,\"Segoe UI\",Roboto,Oxygen,Ubuntu,Cantarell,Helvetica,Arial,\"Helvetica Neue\",sans-serif,var(--pico-font-family-emoji);--pico-font-family-monospace:ui-monospace,SFMono-Regular,\"SF Mono\",Menlo,Consolas,\"Liberation Mono\",monospace,var(--pico-font-family-emoji);--pico-font-family:var(--pico-font-family-sans-serif);--pico-line-height:1.5;--pico-font-weight:400;--pico-font-size:100%;--pico-text-underline-offset:.1rem;--pico-border-radius:.25rem;--pico-border-width:.0625rem;--pico-outline-width:.125rem;--pico-transition:.2s ease-in-out;--pico-spacing:1rem;--pico-typography-spacing-vertical:1rem;--pico-block-spacing-vertical:var(--pico-spacing);--pico-block-spacing-horizontal:var(--pico-spacing);--pico-grid-column-gap:var(--pico-spacing);--pico-grid-row-gap:var(--pico-spacing);--pico-form-element-spacing-vertical:.75rem;--pico-form-element-spacing-horizontal:1rem;--pico-group-box-shadow:0 0 0 #0000;--pico-group-box-shadow-focus-with-button:0 0 0 var(--pico-outline-width) var(--pico-primary-focus);--pico-group-box-shadow-focus-with-input:0 0 0 .0625rem var(--pico-form-element-border-color);--pico-modal-overlay-backdrop-filter:blur(.375rem);--pico-nav-element-spacing-vertical:1rem;--pico-nav-element-spacing-horizontal:.5rem;--pico-nav-link-spacing-vertical:.5rem;--pico-nav-link-spacing-horizontal:.5rem;--pico-nav-breadcrumb-divider:\">\";--pico-icon-checkbox:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-minus:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-chevron:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-date:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Cline x1='16' y1='2' x2='16' y2='6'%3E%3C/line%3E%3Cline x1='8' y1='2' x2='8' y2='6'%3E%3C/line%3E%3Cline x1='3' y1='10' x2='21' y2='10'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-time:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpolyline points='12 6 12 12 16 14'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-search:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-close:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E\");--pico-icon-loading:url(\"data:image/svg+xml,%3Csvg fill='none' height='24' width='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' %3E%3Cstyle%3E g %7B animation: rotate 2s linear infinite; transform-origin: center center; %7D circle %7B stroke-dasharray: 75,100; stroke-dashoffset: -5; animation: dash 1.5s ease-in-out infinite; stroke-linecap: round; %7D @keyframes rotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(360deg); %7D %7D @keyframes dash %7B 0%25 %7B stroke-dasharray: 1,100; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -17.5; %7D 100%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -62; %7D %7D %3C/style%3E%3Cg%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='rgb(136, 145, 164)' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E\")}@media (width>=576px){:host,:root{--pico-font-size:106.25%}}@media (width>=768px){:host,:root{--pico-font-size:112.5%}}@media (width>=1024px){:host,:root{--pico-font-size:118.75%}}@media (width>=1280px){:host,:root{--pico-font-size:125%}}@media (width>=1536px){:host,:root{--pico-font-size:131.25%}}a,a.contrast,a.secondary{--pico-text-decoration:underline}small{--pico-font-size:.875em}h1,h2,h3,h4,h5,h6{--pico-font-weight:700}h1{--pico-font-size:2rem;--pico-line-height:1.125;--pico-typography-spacing-top:3rem}h2{--pico-font-size:1.75rem;--pico-line-height:1.15;--pico-typography-spacing-top:2.625rem}h3{--pico-font-size:1.5rem;--pico-line-height:1.175;--pico-typography-spacing-top:2.25rem}h4{--pico-font-size:1.25rem;--pico-line-height:1.2;--pico-typography-spacing-top:1.874rem}h5{--pico-font-size:1.125rem;--pico-line-height:1.225;--pico-typography-spacing-top:1.6875rem}h6{--pico-font-size:1rem;--pico-line-height:1.25;--pico-typography-spacing-top:1.5rem}tfoot td,tfoot th,thead td,thead th{--pico-font-weight:600;--pico-border-width:.1875rem}code,kbd,pre,samp{--pico-font-family:var(--pico-font-family-monospace)}kbd{--pico-font-weight:bolder}:where(select,textarea),input:not([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-outline-width:.0625rem}[type=search]{--pico-border-radius:5rem}[type=checkbox],[type=radio]{--pico-border-width:.125rem}[type=checkbox][role=switch]{--pico-border-width:.1875rem}details.dropdown summary:not([role=button]){--pico-outline-width:.0625rem}nav details.dropdown summary:focus-visible{--pico-outline-width:.125rem}[role=search]{--pico-border-radius:5rem}:is([role=group]:has(button.secondary:focus,[type=submit].secondary:focus,[type=button].secondary:focus,[role=button].secondary:focus),[role=search]:has(button.secondary:focus,[type=submit].secondary:focus,[type=button].secondary:focus,[role=button].secondary:focus)){--pico-group-box-shadow-focus-with-button:0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}:is([role=group]:has(button.contrast:focus,[type=submit].contrast:focus,[type=button].contrast:focus,[role=button].contrast:focus),[role=search]:has(button.contrast:focus,[type=submit].contrast:focus,[type=button].contrast:focus,[role=button].contrast:focus)){--pico-group-box-shadow-focus-with-button:0 0 0 var(--pico-outline-width) var(--pico-contrast-focus)}[role=group] [role=button],[role=group] [type=button],[role=group] [type=submit],[role=group] button,[role=search] [role=button],[role=search] [type=button],[role=search] [type=submit],[role=search] button{--pico-form-element-spacing-horizontal:2rem}details summary[role=button]:not(.outline):after,[aria-busy=true]:not(input,select,textarea):is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before{filter:brightness(0)invert()}:host(:not([data-theme=dark])),:root:not([data-theme=dark]),[data-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;--pico-background-color:#fff;--pico-color:#373c44;--pico-text-selection-color:#029ae840;--pico-muted-color:#646b79;--pico-muted-border-color:#e7eaf0;--pico-primary:#0172ad;--pico-primary-background:#0172ad;--pico-primary-border:var(--pico-primary-background);--pico-primary-underline:#0172ad80;--pico-primary-hover:#015887;--pico-primary-hover-background:#02659a;--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:#029ae880;--pico-primary-inverse:#fff;--pico-secondary:#5d6b89;--pico-secondary-background:#525f7a;--pico-secondary-border:var(--pico-secondary-background);--pico-secondary-underline:#5d6b8980;--pico-secondary-hover:#48536b;--pico-secondary-hover-background:#48536b;--pico-secondary-hover-border:var(--pico-secondary-hover-background);--pico-secondary-hover-underline:var(--pico-secondary-hover);--pico-secondary-focus:#5d6b8940;--pico-secondary-inverse:#fff;--pico-contrast:#181c25;--pico-contrast-background:#181c25;--pico-contrast-border:var(--pico-contrast-background);--pico-contrast-underline:#181c2580;--pico-contrast-hover:#000;--pico-contrast-hover-background:#000;--pico-contrast-hover-border:var(--pico-contrast-hover-background);--pico-contrast-hover-underline:var(--pico-secondary-hover);--pico-contrast-focus:#5d6b8940;--pico-contrast-inverse:#fff;--pico-box-shadow:.0145rem .029rem .174rem #8191b504,.0335rem .067rem .402rem #8191b506,.0625rem .125rem .75rem #8191b508,.1125rem .225rem 1.35rem #8191b509,.2085rem .417rem 2.502rem #8191b50b,.5rem 1rem 6rem #8191b50f,0 0 0 .0625rem #8191b504;--pico-h1-color:#2d3138;--pico-h2-color:#373c44;--pico-h3-color:#424751;--pico-h4-color:#4d535e;--pico-h5-color:#5c6370;--pico-h6-color:#646b79;--pico-mark-background-color:#fde7c0;--pico-mark-color:#0f1114;--pico-ins-color:#1d6a54;--pico-del-color:#883935;--pico-blockquote-border-color:var(--pico-muted-border-color);--pico-blockquote-footer-color:var(--pico-muted-color);--pico-button-box-shadow:0 0 0 #0000;--pico-button-hover-box-shadow:0 0 0 #0000;--pico-table-border-color:var(--pico-muted-border-color);--pico-table-row-stripped-background-color:#6f78870a;--pico-code-background-color:#f3f5f7;--pico-code-color:#646b79;--pico-code-kbd-background-color:var(--pico-color);--pico-code-kbd-color:var(--pico-background-color);--pico-form-element-background-color:#fbfcfc;--pico-form-element-selected-background-color:#dfe3eb;--pico-form-element-border-color:#cfd5e2;--pico-form-element-color:#23262c;--pico-form-element-placeholder-color:var(--pico-muted-color);--pico-form-element-active-background-color:#fff;--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-border);--pico-form-element-disabled-opacity:.5;--pico-form-element-invalid-border-color:#b86a6b;--pico-form-element-invalid-active-border-color:#c84f48;--pico-form-element-invalid-focus-color:var(--pico-form-element-invalid-active-border-color);--pico-form-element-valid-border-color:#4c9b8a;--pico-form-element-valid-active-border-color:#279977;--pico-form-element-valid-focus-color:var(--pico-form-element-valid-active-border-color);--pico-switch-background-color:#bfc7d9;--pico-switch-checked-background-color:var(--pico-primary-background);--pico-switch-color:#fff;--pico-switch-thumb-box-shadow:0 0 0 #0000;--pico-range-border-color:#dfe3eb;--pico-range-active-border-color:#bfc7d9;--pico-range-thumb-border-color:var(--pico-background-color);--pico-range-thumb-color:var(--pico-secondary-background);--pico-range-thumb-active-color:var(--pico-primary-background);--pico-accordion-border-color:var(--pico-muted-border-color);--pico-accordion-active-summary-color:var(--pico-primary-hover);--pico-accordion-close-summary-color:var(--pico-color);--pico-accordion-open-summary-color:var(--pico-muted-color);--pico-card-background-color:var(--pico-background-color);--pico-card-border-color:var(--pico-muted-border-color);--pico-card-box-shadow:var(--pico-box-shadow);--pico-card-sectioning-background-color:#fbfcfc;--pico-dropdown-background-color:#fff;--pico-dropdown-border-color:#eff1f4;--pico-dropdown-box-shadow:var(--pico-box-shadow);--pico-dropdown-color:var(--pico-color);--pico-dropdown-hover-background-color:#eff1f4;--pico-loading-spinner-opacity:.5;--pico-modal-overlay-background-color:#e8eaedbf;--pico-progress-background-color:#dfe3eb;--pico-progress-color:var(--pico-primary-background);--pico-tooltip-background-color:var(--pico-contrast-background);--pico-tooltip-color:var(--pico-contrast-inverse);--pico-icon-valid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(76, 154.5, 137.5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-invalid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(200.25, 79.25, 72.25)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E\")}:host(:not([data-theme=dark])) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]),:root:not([data-theme=dark]) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]),[data-theme=light] input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-form-element-focus-color:var(--pico-primary-focus)}@media only screen and (prefers-color-scheme:dark){:host(:not([data-theme])),:root:not([data-theme]){--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--pico-background-color:#13171f;--pico-color:#c2c7d0;--pico-text-selection-color:#01aaff30;--pico-muted-color:#7b8495;--pico-muted-border-color:#202632;--pico-primary:#01aaff;--pico-primary-background:#0172ad;--pico-primary-border:var(--pico-primary-background);--pico-primary-underline:#01aaff80;--pico-primary-hover:#79c0ff;--pico-primary-hover-background:#017fc0;--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:#01aaff60;--pico-primary-inverse:#fff;--pico-secondary:#969eaf;--pico-secondary-background:#525f7a;--pico-secondary-border:var(--pico-secondary-background);--pico-secondary-underline:#969eaf80;--pico-secondary-hover:#b3b9c5;--pico-secondary-hover-background:#5d6b89;--pico-secondary-hover-border:var(--pico-secondary-hover-background);--pico-secondary-hover-underline:var(--pico-secondary-hover);--pico-secondary-focus:#909ebe40;--pico-secondary-inverse:#fff;--pico-contrast:#dfe3eb;--pico-contrast-background:#eff1f4;--pico-contrast-border:var(--pico-contrast-background);--pico-contrast-underline:#dfe3eb80;--pico-contrast-hover:#fff;--pico-contrast-hover-background:#fff;--pico-contrast-hover-border:var(--pico-contrast-hover-background);--pico-contrast-hover-underline:var(--pico-contrast-hover);--pico-contrast-focus:#cfd5e240;--pico-contrast-inverse:#000;--pico-box-shadow:.0145rem .029rem .174rem #07090c04,.0335rem .067rem .402rem #07090c06,.0625rem .125rem .75rem #07090c08,.1125rem .225rem 1.35rem #07090c09,.2085rem .417rem 2.502rem #07090c0b,.5rem 1rem 6rem #07090c0f,0 0 0 .0625rem #07090c04;--pico-h1-color:#f0f1f3;--pico-h2-color:#e0e3e7;--pico-h3-color:#c2c7d0;--pico-h4-color:#b3b9c5;--pico-h5-color:#a4acba;--pico-h6-color:#8891a4;--pico-mark-background-color:#014063;--pico-mark-color:#fff;--pico-ins-color:#62af9a;--pico-del-color:#ce7e7b;--pico-blockquote-border-color:var(--pico-muted-border-color);--pico-blockquote-footer-color:var(--pico-muted-color);--pico-button-box-shadow:0 0 0 #0000;--pico-button-hover-box-shadow:0 0 0 #0000;--pico-table-border-color:var(--pico-muted-border-color);--pico-table-row-stripped-background-color:#6f78870a;--pico-code-background-color:#1a1f28;--pico-code-color:#8891a4;--pico-code-kbd-background-color:var(--pico-color);--pico-code-kbd-color:var(--pico-background-color);--pico-form-element-background-color:#1c212c;--pico-form-element-selected-background-color:#2a3140;--pico-form-element-border-color:#2a3140;--pico-form-element-color:#e0e3e7;--pico-form-element-placeholder-color:#8891a4;--pico-form-element-active-background-color:#1a1f28;--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-border);--pico-form-element-disabled-opacity:.5;--pico-form-element-invalid-border-color:#964a50;--pico-form-element-invalid-active-border-color:#b7403b;--pico-form-element-invalid-focus-color:var(--pico-form-element-invalid-active-border-color);--pico-form-element-valid-border-color:#2a7b6f;--pico-form-element-valid-active-border-color:#16896a;--pico-form-element-valid-focus-color:var(--pico-form-element-valid-active-border-color);--pico-switch-background-color:#333c4e;--pico-switch-checked-background-color:var(--pico-primary-background);--pico-switch-color:#fff;--pico-switch-thumb-box-shadow:0 0 0 #0000;--pico-range-border-color:#202632;--pico-range-active-border-color:#2a3140;--pico-range-thumb-border-color:var(--pico-background-color);--pico-range-thumb-color:var(--pico-secondary-background);--pico-range-thumb-active-color:var(--pico-primary-background);--pico-accordion-border-color:var(--pico-muted-border-color);--pico-accordion-active-summary-color:var(--pico-primary-hover);--pico-accordion-close-summary-color:var(--pico-color);--pico-accordion-open-summary-color:var(--pico-muted-color);--pico-card-background-color:#181c25;--pico-card-border-color:var(--pico-card-background-color);--pico-card-box-shadow:var(--pico-box-shadow);--pico-card-sectioning-background-color:#1a1f28;--pico-dropdown-background-color:#181c25;--pico-dropdown-border-color:#202632;--pico-dropdown-box-shadow:var(--pico-box-shadow);--pico-dropdown-color:var(--pico-color);--pico-dropdown-hover-background-color:#202632;--pico-loading-spinner-opacity:.5;--pico-modal-overlay-background-color:#08090abf;--pico-progress-background-color:#202632;--pico-progress-color:var(--pico-primary-background);--pico-tooltip-background-color:var(--pico-contrast-background);--pico-tooltip-color:var(--pico-contrast-inverse);--pico-icon-valid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(42, 123, 111)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-invalid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(149.5, 74, 80)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E\")}:host(:not([data-theme])) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]),:root:not([data-theme]) input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-form-element-focus-color:var(--pico-primary-focus)}:host(:not([data-theme])) details summary[role=button].contrast:not(.outline):after,:root:not([data-theme]) details summary[role=button].contrast:not(.outline):after,:host(:not([data-theme])) [aria-busy=true]:not(input,select,textarea).contrast:is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before,:root:not([data-theme]) [aria-busy=true]:not(input,select,textarea).contrast:is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before{filter:brightness(0)}}[data-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--pico-background-color:#13171f;--pico-color:#c2c7d0;--pico-text-selection-color:#01aaff30;--pico-muted-color:#7b8495;--pico-muted-border-color:#202632;--pico-primary:#01aaff;--pico-primary-background:#0172ad;--pico-primary-border:var(--pico-primary-background);--pico-primary-underline:#01aaff80;--pico-primary-hover:#79c0ff;--pico-primary-hover-background:#017fc0;--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:#01aaff60;--pico-primary-inverse:#fff;--pico-secondary:#969eaf;--pico-secondary-background:#525f7a;--pico-secondary-border:var(--pico-secondary-background);--pico-secondary-underline:#969eaf80;--pico-secondary-hover:#b3b9c5;--pico-secondary-hover-background:#5d6b89;--pico-secondary-hover-border:var(--pico-secondary-hover-background);--pico-secondary-hover-underline:var(--pico-secondary-hover);--pico-secondary-focus:#909ebe40;--pico-secondary-inverse:#fff;--pico-contrast:#dfe3eb;--pico-contrast-background:#eff1f4;--pico-contrast-border:var(--pico-contrast-background);--pico-contrast-underline:#dfe3eb80;--pico-contrast-hover:#fff;--pico-contrast-hover-background:#fff;--pico-contrast-hover-border:var(--pico-contrast-hover-background);--pico-contrast-hover-underline:var(--pico-contrast-hover);--pico-contrast-focus:#cfd5e240;--pico-contrast-inverse:#000;--pico-box-shadow:.0145rem .029rem .174rem #07090c04,.0335rem .067rem .402rem #07090c06,.0625rem .125rem .75rem #07090c08,.1125rem .225rem 1.35rem #07090c09,.2085rem .417rem 2.502rem #07090c0b,.5rem 1rem 6rem #07090c0f,0 0 0 .0625rem #07090c04;--pico-h1-color:#f0f1f3;--pico-h2-color:#e0e3e7;--pico-h3-color:#c2c7d0;--pico-h4-color:#b3b9c5;--pico-h5-color:#a4acba;--pico-h6-color:#8891a4;--pico-mark-background-color:#014063;--pico-mark-color:#fff;--pico-ins-color:#62af9a;--pico-del-color:#ce7e7b;--pico-blockquote-border-color:var(--pico-muted-border-color);--pico-blockquote-footer-color:var(--pico-muted-color);--pico-button-box-shadow:0 0 0 #0000;--pico-button-hover-box-shadow:0 0 0 #0000;--pico-table-border-color:var(--pico-muted-border-color);--pico-table-row-stripped-background-color:#6f78870a;--pico-code-background-color:#1a1f28;--pico-code-color:#8891a4;--pico-code-kbd-background-color:var(--pico-color);--pico-code-kbd-color:var(--pico-background-color);--pico-form-element-background-color:#1c212c;--pico-form-element-selected-background-color:#2a3140;--pico-form-element-border-color:#2a3140;--pico-form-element-color:#e0e3e7;--pico-form-element-placeholder-color:#8891a4;--pico-form-element-active-background-color:#1a1f28;--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-border);--pico-form-element-disabled-opacity:.5;--pico-form-element-invalid-border-color:#964a50;--pico-form-element-invalid-active-border-color:#b7403b;--pico-form-element-invalid-focus-color:var(--pico-form-element-invalid-active-border-color);--pico-form-element-valid-border-color:#2a7b6f;--pico-form-element-valid-active-border-color:#16896a;--pico-form-element-valid-focus-color:var(--pico-form-element-valid-active-border-color);--pico-switch-background-color:#333c4e;--pico-switch-checked-background-color:var(--pico-primary-background);--pico-switch-color:#fff;--pico-switch-thumb-box-shadow:0 0 0 #0000;--pico-range-border-color:#202632;--pico-range-active-border-color:#2a3140;--pico-range-thumb-border-color:var(--pico-background-color);--pico-range-thumb-color:var(--pico-secondary-background);--pico-range-thumb-active-color:var(--pico-primary-background);--pico-accordion-border-color:var(--pico-muted-border-color);--pico-accordion-active-summary-color:var(--pico-primary-hover);--pico-accordion-close-summary-color:var(--pico-color);--pico-accordion-open-summary-color:var(--pico-muted-color);--pico-card-background-color:#181c25;--pico-card-border-color:var(--pico-card-background-color);--pico-card-box-shadow:var(--pico-box-shadow);--pico-card-sectioning-background-color:#1a1f28;--pico-dropdown-background-color:#181c25;--pico-dropdown-border-color:#202632;--pico-dropdown-box-shadow:var(--pico-box-shadow);--pico-dropdown-color:var(--pico-color);--pico-dropdown-hover-background-color:#202632;--pico-loading-spinner-opacity:.5;--pico-modal-overlay-background-color:#08090abf;--pico-progress-background-color:#202632;--pico-progress-color:var(--pico-primary-background);--pico-tooltip-background-color:var(--pico-contrast-background);--pico-tooltip-color:var(--pico-contrast-inverse);--pico-icon-valid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(42, 123, 111)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E\");--pico-icon-invalid:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(149.5, 74, 80)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' y1='8' x2='12' y2='12'%3E%3C/line%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'%3E%3C/line%3E%3C/svg%3E\")}[data-theme=dark] input:is([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[type=file]){--pico-form-element-focus-color:var(--pico-primary-focus)}[data-theme=dark] details summary[role=button].contrast:not(.outline):after,[data-theme=dark] [aria-busy=true]:not(input,select,textarea).contrast:is(button,[type=submit],[type=button],[type=reset],[role=button]):not(.outline):before{filter:brightness(0)}[type=checkbox],[type=radio],[type=range],progress{accent-color:var(--pico-primary)}*,:after,:before{box-sizing:border-box;background-repeat:no-repeat}:after,:before{-webkit-text-decoration:inherit;text-decoration:inherit;vertical-align:inherit}:where(:host),:where(:root){-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%;background-color:var(--pico-background-color);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:var(--pico-font-size);line-height:var(--pico-line-height);font-family:var(--pico-font-family);text-underline-offset:var(--pico-text-underline-offset);text-rendering:optimizelegibility;overflow-wrap:break-word;tab-size:4}body{width:100%;margin:0}main{display:block}body>footer,body>header,body>main{padding-block:var(--pico-block-spacing-vertical)}section{margin-bottom:var(--pico-block-spacing-vertical)}.container,.container-fluid{width:100%;padding-right:var(--pico-spacing);padding-left:var(--pico-spacing);margin-left:auto;margin-right:auto}@media (width>=576px){.container{max-width:510px;padding-left:0;padding-right:0}}@media (width>=768px){.container{max-width:700px}}@media (width>=1024px){.container{max-width:950px}}@media (width>=1280px){.container{max-width:1200px}}@media (width>=1536px){.container{max-width:1450px}}.grid{grid-column-gap:var(--pico-grid-column-gap);grid-row-gap:var(--pico-grid-row-gap);grid-template-columns:1fr;display:grid}@media (width>=768px){.grid{grid-template-columns:repeat(auto-fit,minmax(0%,1fr))}}.grid>*{min-width:0}.overflow-auto{overflow:auto}b,strong{font-weight:bolder}sub,sup{vertical-align:baseline;font-size:.75em;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}address,blockquote,dl,ol,p,pre,table,ul{margin-top:0;margin-bottom:var(--pico-typography-spacing-vertical);color:var(--pico-color);font-style:normal;font-weight:var(--pico-font-weight)}h1,h2,h3,h4,h5,h6{margin-top:0;margin-bottom:var(--pico-typography-spacing-vertical);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:var(--pico-font-size);line-height:var(--pico-line-height);font-family:var(--pico-font-family)}h1{--pico-color:var(--pico-h1-color)}h2{--pico-color:var(--pico-h2-color)}h3{--pico-color:var(--pico-h3-color)}h4{--pico-color:var(--pico-h4-color)}h5{--pico-color:var(--pico-h5-color)}h6{--pico-color:var(--pico-h6-color)}:where(article,address,blockquote,dl,figure,form,ol,p,pre,table,ul)~:is(h1,h2,h3,h4,h5,h6){margin-top:var(--pico-typography-spacing-top)}p,hgroup{margin-bottom:var(--pico-typography-spacing-vertical)}hgroup>*{margin-top:0;margin-bottom:0}hgroup>:not(:first-child):last-child{--pico-color:var(--pico-muted-color);--pico-font-weight:unset;font-size:1rem}:where(ol,ul) li{margin-bottom:calc(var(--pico-typography-spacing-vertical) * .25)}:where(dl,ol,ul) :where(dl,ol,ul){margin:0;margin-top:calc(var(--pico-typography-spacing-vertical) * .25)}ul li{list-style:square}mark{background-color:var(--pico-mark-background-color);color:var(--pico-mark-color);vertical-align:baseline;padding:.125rem .25rem}blockquote{margin:var(--pico-typography-spacing-vertical) 0;padding:var(--pico-spacing);border-right:none;border-left:.25rem solid var(--pico-blockquote-border-color);border-inline-start:.25rem solid var(--pico-blockquote-border-color);border-inline-end:none;display:block}blockquote footer{margin-top:calc(var(--pico-typography-spacing-vertical) * .5);color:var(--pico-blockquote-footer-color)}abbr[title]{cursor:help;border-bottom:1px dotted;text-decoration:none}ins{color:var(--pico-ins-color);text-decoration:none}del{color:var(--pico-del-color)}::selection{background-color:var(--pico-text-selection-color)}:where(a:not([role=button])),[role=link]{--pico-color:var(--pico-primary);--pico-background-color:transparent;--pico-underline:var(--pico-primary-underline);background-color:var(--pico-background-color);color:var(--pico-color);-webkit-text-decoration:var(--pico-text-decoration);-webkit-text-decoration:var(--pico-text-decoration);text-decoration:var(--pico-text-decoration);-webkit-text-decoration-color:var(--pico-underline);text-decoration-color:var(--pico-underline);text-underline-offset:.125em;transition:background-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition),-webkit-text-decoration var(--pico-transition);transition:background-color var(--pico-transition),color var(--pico-transition),text-decoration var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),color var(--pico-transition),text-decoration var(--pico-transition),box-shadow var(--pico-transition),-webkit-text-decoration var(--pico-transition);outline:0}:where(a:not([role=button])):is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[role=link]:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-primary-hover);--pico-underline:var(--pico-primary-hover-underline);--pico-text-decoration:underline}:where(a:not([role=button])):focus-visible,[role=link]:focus-visible{box-shadow:0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}:where(a:not([role=button])).secondary,[role=link].secondary{--pico-color:var(--pico-secondary);--pico-underline:var(--pico-secondary-underline)}:where(a:not([role=button])).secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[role=link].secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-secondary-hover);--pico-underline:var(--pico-secondary-hover-underline)}:where(a:not([role=button])).contrast,[role=link].contrast{--pico-color:var(--pico-contrast);--pico-underline:var(--pico-contrast-underline)}:where(a:not([role=button])).contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[role=link].contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-contrast-hover);--pico-underline:var(--pico-contrast-hover-underline)}a[role=button]{display:inline-block}button{text-transform:none;margin:0;font-family:inherit;overflow:visible}[type=button],[type=reset],[type=submit],button{-webkit-appearance:button}[role=button],[type=button],[type=reset],[type=submit],button{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);--pico-color:var(--pico-primary-inverse);--pico-box-shadow:var(--pico-button-box-shadow,0 0 0 #0000);padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);border:var(--pico-border-width) solid var(--pico-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-background-color);box-shadow:var(--pico-box-shadow);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:1rem;line-height:var(--pico-line-height);text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition);outline:0;text-decoration:none}[type=file]::file-selector-button{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);--pico-color:var(--pico-primary-inverse);--pico-box-shadow:var(--pico-button-box-shadow,0 0 0 #0000);padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);border:var(--pico-border-width) solid var(--pico-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-background-color);box-shadow:var(--pico-box-shadow);color:var(--pico-color);font-weight:var(--pico-font-weight);font-size:1rem;line-height:var(--pico-line-height);text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition);outline:0;text-decoration:none}[role=button]:is(:hover,:active,:focus),[role=button][aria-current]:not([aria-current=false]),[type=button]:is(:hover,:active,:focus),[type=button][aria-current]:not([aria-current=false]),[type=reset]:is(:hover,:active,:focus),[type=reset][aria-current]:not([aria-current=false]),[type=submit]:is(:hover,:active,:focus),[type=submit][aria-current]:not([aria-current=false]),button:is(:hover,:active,:focus),button[aria-current]:not([aria-current=false]){--pico-background-color:var(--pico-primary-hover-background);--pico-border-color:var(--pico-primary-hover-border);--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000);--pico-color:var(--pico-primary-inverse)}[type=file]::file-selector-button:is(:hover,:active,:focus){--pico-background-color:var(--pico-primary-hover-background);--pico-border-color:var(--pico-primary-hover-border);--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000);--pico-color:var(--pico-primary-inverse)}[type=file]::file-selector-button:is(){--pico-background-color:var(--pico-primary-hover-background);--pico-border-color:var(--pico-primary-hover-border);--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000);--pico-color:var(--pico-primary-inverse)}[role=button]:focus,[role=button][aria-current]:not([aria-current=false]):focus,[type=button]:focus,[type=button][aria-current]:not([aria-current=false]):focus,[type=reset]:focus,[type=reset][aria-current]:not([aria-current=false]):focus,[type=submit]:focus,[type=submit][aria-current]:not([aria-current=false]):focus,button:focus,button[aria-current]:not([aria-current=false]):focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}[type=file]::file-selector-button:focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}[type=file]::file-selector-button:is():focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}[type=button],[type=reset],[type=submit]{margin-bottom:var(--pico-spacing)}:is(button,[type=submit],[type=button],[role=button]).secondary,[type=reset]{--pico-background-color:var(--pico-secondary-background);--pico-border-color:var(--pico-secondary-border);--pico-color:var(--pico-secondary-inverse);cursor:pointer}[type=file]::file-selector-button{--pico-background-color:var(--pico-secondary-background);--pico-border-color:var(--pico-secondary-border);--pico-color:var(--pico-secondary-inverse);cursor:pointer}:is(button,[type=submit],[type=button],[role=button]).secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[type=reset]:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-background-color:var(--pico-secondary-hover-background);--pico-border-color:var(--pico-secondary-hover-border);--pico-color:var(--pico-secondary-inverse)}[type=file]::file-selector-button:is(:hover,:active,:focus){--pico-background-color:var(--pico-secondary-hover-background);--pico-border-color:var(--pico-secondary-hover-border);--pico-color:var(--pico-secondary-inverse)}:is(button,[type=submit],[type=button],[role=button]).secondary:focus,:is(button,[type=submit],[type=button],[role=button]).secondary[aria-current]:not([aria-current=false]):focus,[type=reset]:focus,[type=reset][aria-current]:not([aria-current=false]):focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}[type=file]::file-selector-button:focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}[type=file]::file-selector-button:is():focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}:is(button,[type=submit],[type=button],[role=button]).contrast{--pico-background-color:var(--pico-contrast-background);--pico-border-color:var(--pico-contrast-border);--pico-color:var(--pico-contrast-inverse)}:is(button,[type=submit],[type=button],[role=button]).contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-background-color:var(--pico-contrast-hover-background);--pico-border-color:var(--pico-contrast-hover-border);--pico-color:var(--pico-contrast-inverse)}:is(button,[type=submit],[type=button],[role=button]).contrast:focus,:is(button,[type=submit],[type=button],[role=button]).contrast[aria-current]:not([aria-current=false]):focus{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-contrast-focus)}:is(button,[type=submit],[type=button],[role=button]).outline,[type=reset].outline{--pico-background-color:transparent;--pico-color:var(--pico-primary);--pico-border-color:var(--pico-primary)}:is(button,[type=submit],[type=button],[role=button]).outline:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[type=reset].outline:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-background-color:transparent;--pico-color:var(--pico-primary-hover);--pico-border-color:var(--pico-primary-hover)}:is(button,[type=submit],[type=button],[role=button]).outline.secondary,[type=reset].outline{--pico-color:var(--pico-secondary);--pico-border-color:var(--pico-secondary)}:is(button,[type=submit],[type=button],[role=button]).outline.secondary:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),[type=reset].outline:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-secondary-hover);--pico-border-color:var(--pico-secondary-hover)}:is(button,[type=submit],[type=button],[role=button]).outline.contrast{--pico-color:var(--pico-contrast);--pico-border-color:var(--pico-contrast)}:is(button,[type=submit],[type=button],[role=button]).outline.contrast:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){--pico-color:var(--pico-contrast-hover);--pico-border-color:var(--pico-contrast-hover)}:where(button,[type=submit],[type=reset],[type=button],[role=button])[disabled],:where(fieldset[disabled]) :is(button,[type=submit],[type=button],[type=reset],[role=button]){opacity:.5;pointer-events:none}:where(table){border-collapse:collapse;border-spacing:0;text-indent:0;width:100%}td,th{padding:calc(var(--pico-spacing)/ 2) var(--pico-spacing);border-bottom:var(--pico-border-width) solid var(--pico-table-border-color);background-color:var(--pico-background-color);color:var(--pico-color);font-weight:var(--pico-font-weight);text-align:left;text-align:start}tfoot td,tfoot th{border-top:var(--pico-border-width) solid var(--pico-table-border-color);border-bottom:0}table.striped tbody tr:nth-child(odd) td,table.striped tbody tr:nth-child(odd) th{background-color:var(--pico-table-row-stripped-background-color)}:where(audio,canvas,iframe,img,svg,video){vertical-align:middle}audio,video{display:inline-block}audio:not([controls]){height:0;display:none}:where(iframe){border-style:none}img{border-style:none;max-width:100%;height:auto}:where(svg:not([fill])){fill:currentColor}svg:not(:host),svg:not(:root){overflow:hidden}code,kbd,pre,samp{font-size:.875em;font-family:var(--pico-font-family)}pre code,pre samp{font-size:inherit;font-family:inherit}pre{-ms-overflow-style:scrollbar;overflow:auto}code,kbd,pre,samp{border-radius:var(--pico-border-radius);background:var(--pico-code-background-color);color:var(--pico-code-color);font-weight:var(--pico-font-weight);line-height:initial}code,kbd,samp{padding:.375rem;display:inline-block}pre{margin-bottom:var(--pico-spacing);display:block;overflow-x:auto}pre>code,pre>samp{padding:var(--pico-spacing);line-height:var(--pico-line-height);background:0 0;display:block}kbd{background-color:var(--pico-code-kbd-background-color);color:var(--pico-code-kbd-color);vertical-align:baseline}figure{margin:0;padding:0;display:block}figure figcaption{padding:calc(var(--pico-spacing) * .5) 0;color:var(--pico-muted-color)}hr{height:0;margin:var(--pico-typography-spacing-vertical) 0;border:0;border-top:1px solid var(--pico-muted-border-color);color:inherit}[hidden],template{display:none!important}canvas{display:inline-block}input,optgroup,select,textarea{font-size:1rem;line-height:var(--pico-line-height);letter-spacing:inherit;margin:0;font-family:inherit}input{overflow:visible}select{text-transform:none}legend{max-width:100%;color:inherit;white-space:normal;padding:0}textarea{overflow:auto}[type=checkbox],[type=radio]{padding:0}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}::-moz-focus-inner{border-style:none;padding:0}:-moz-focusring{outline:0}:-moz-ui-invalid{box-shadow:none}::-ms-expand{display:none}[type=file],[type=range]{border-width:0;padding:0}input:not([type=checkbox],[type=radio],[type=range]){height:calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2)}fieldset{width:100%;margin:0;margin-bottom:var(--pico-spacing);border:0;padding:0}fieldset legend,label{margin-bottom:calc(var(--pico-spacing) * .375);color:var(--pico-color);font-weight:var(--pico-form-label-font-weight,var(--pico-font-weight));display:block}fieldset legend{margin-bottom:calc(var(--pico-spacing) * .5)}button[type=submit],input:not([type=checkbox],[type=radio]),select,textarea{width:100%}input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea{appearance:none;padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal)}input,select,textarea{--pico-background-color:var(--pico-form-element-background-color);--pico-border-color:var(--pico-form-element-border-color);--pico-color:var(--pico-form-element-color);--pico-box-shadow:none;border:var(--pico-border-width) solid var(--pico-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-background-color);box-shadow:var(--pico-box-shadow);color:var(--pico-color);font-weight:var(--pico-font-weight);transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition);outline:0}:where(select,textarea):not([readonly]):is(:active,:focus),input:not([type=submit],[type=button],[type=reset],[type=checkbox],[type=radio],[readonly]):is(:active,:focus){--pico-background-color:var(--pico-form-element-active-background-color)}:where(select,textarea):not([readonly]):is(:active,:focus),input:not([type=submit],[type=button],[type=reset],[role=switch],[readonly]):is(:active,:focus){--pico-border-color:var(--pico-form-element-active-border-color)}:where(select,textarea):not([readonly]):focus,input:not([type=submit],[type=button],[type=reset],[type=range],[type=file],[readonly]):focus{--pico-box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-focus-color)}:where(fieldset[disabled]) :is(input:not([type=submit],[type=button],[type=reset]),select,textarea),input:not([type=submit],[type=button],[type=reset])[disabled],label[aria-disabled=true],select[disabled],textarea[disabled]{opacity:var(--pico-form-element-disabled-opacity);pointer-events:none}label[aria-disabled=true] input[disabled]{opacity:1}:where(input,select,textarea):not([type=checkbox],[type=radio],[type=date],[type=datetime-local],[type=month],[type=time],[type=week],[type=range])[aria-invalid]{padding-left:var(--pico-form-element-spacing-horizontal);background-position:right .75rem center;background-repeat:no-repeat;background-size:1rem;padding-right:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem)!important;padding-inline-start:var(--pico-form-element-spacing-horizontal)!important;padding-inline-end:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem)!important}:where(input,select,textarea):not([type=checkbox],[type=radio],[type=date],[type=datetime-local],[type=month],[type=time],[type=week],[type=range])[aria-invalid=false]:not(select){background-image:var(--pico-icon-valid)}:where(input,select,textarea):not([type=checkbox],[type=radio],[type=date],[type=datetime-local],[type=month],[type=time],[type=week],[type=range])[aria-invalid=true]:not(select){background-image:var(--pico-icon-invalid)}:where(input,select,textarea)[aria-invalid=false]{--pico-border-color:var(--pico-form-element-valid-border-color)}:where(input,select,textarea)[aria-invalid=false]:is(:active,:focus){--pico-border-color:var(--pico-form-element-valid-active-border-color)!important}:where(input,select,textarea)[aria-invalid=false]:is(:active,:focus):not([type=checkbox],[type=radio]){--pico-box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-valid-focus-color)!important}:where(input,select,textarea)[aria-invalid=true]{--pico-border-color:var(--pico-form-element-invalid-border-color)}:where(input,select,textarea)[aria-invalid=true]:is(:active,:focus){--pico-border-color:var(--pico-form-element-invalid-active-border-color)!important}:where(input,select,textarea)[aria-invalid=true]:is(:active,:focus):not([type=checkbox],[type=radio]){--pico-box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-invalid-focus-color)!important}[dir=rtl] :where(input,select,textarea):not([type=checkbox],[type=radio]):is([aria-invalid],[aria-invalid=true],[aria-invalid=false]){background-position:.75rem}input::placeholder,select:invalid,textarea::placeholder{color:var(--pico-form-element-placeholder-color);opacity:1}input::-webkit-input-placeholder{color:var(--pico-form-element-placeholder-color);opacity:1}textarea::-webkit-input-placeholder{color:var(--pico-form-element-placeholder-color);opacity:1}input:not([type=checkbox],[type=radio]),select,textarea{margin-bottom:var(--pico-spacing)}select::-ms-expand{background-color:#0000;border:0}select:not([multiple],[size]){padding-right:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem);padding-left:var(--pico-form-element-spacing-horizontal);background-image:var(--pico-icon-chevron);background-position:right .75rem center;background-repeat:no-repeat;background-size:1rem;padding-inline-start:var(--pico-form-element-spacing-horizontal);padding-inline-end:calc(var(--pico-form-element-spacing-horizontal) + 1.5rem)}select[multiple] option:checked{background:var(--pico-form-element-selected-background-color);color:var(--pico-form-element-color)}[dir=rtl] select:not([multiple],[size]){background-position:.75rem}textarea{resize:vertical;display:block}textarea[aria-invalid]{--pico-icon-height:calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2);background-position:right .75rem top!important;background-size:1rem var(--pico-icon-height)!important}:where(input,select,textarea,fieldset,.grid)+small{width:100%;margin-top:calc(var(--pico-spacing) * -.75);margin-bottom:var(--pico-spacing);color:var(--pico-muted-color);display:block}:where(input,select,textarea,fieldset,.grid)[aria-invalid=false]+small{color:var(--pico-ins-color)}:where(input,select,textarea,fieldset,.grid)[aria-invalid=true]+small{color:var(--pico-del-color)}label>:where(input,select,textarea){margin-top:calc(var(--pico-spacing) * .25)}label:has([type=checkbox],[type=radio]){cursor:pointer;width:fit-content}[type=checkbox],[type=radio]{appearance:none;margin-top:-.125em;border-width:var(--pico-border-width);vertical-align:middle;cursor:pointer;width:1.25em;height:1.25em;margin-inline-end:.5em}[type=checkbox]::-ms-check{display:none}[type=radio]::-ms-check{display:none}[type=checkbox]:checked,[type=checkbox]:checked:active,[type=checkbox]:checked:focus,[type=radio]:checked,[type=radio]:checked:active,[type=radio]:checked:focus{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);background-image:var(--pico-icon-checkbox);background-position:50%;background-repeat:no-repeat;background-size:.75em}[type=checkbox]~label,[type=radio]~label{cursor:pointer;margin-bottom:0;display:inline-block}[type=checkbox]~label:not(:last-of-type),[type=radio]~label:not(:last-of-type){margin-inline-end:1em}[type=checkbox]:indeterminate{--pico-background-color:var(--pico-primary-background);--pico-border-color:var(--pico-primary-border);background-image:var(--pico-icon-minus);background-position:50%;background-repeat:no-repeat;background-size:.75em}[type=radio]{border-radius:50%}[type=radio]:checked,[type=radio]:checked:active,[type=radio]:checked:focus{--pico-background-color:var(--pico-primary-inverse);background-image:none;border-width:.35em}[type=checkbox][role=switch]{--pico-background-color:var(--pico-switch-background-color);--pico-color:var(--pico-switch-color);border:var(--pico-border-width) solid var(--pico-border-color);background-color:var(--pico-background-color);border-radius:1.25em;width:2.25em;height:1.25em;line-height:1.25em}[type=checkbox][role=switch]:not([aria-invalid]){--pico-border-color:var(--pico-switch-background-color)}[type=checkbox][role=switch]:before{aspect-ratio:1;background-color:var(--pico-color);height:100%;box-shadow:var(--pico-switch-thumb-box-shadow);content:\"\";border-radius:50%;transition:margin .1s ease-in-out;display:block}[type=checkbox][role=switch]:focus{--pico-background-color:var(--pico-switch-background-color);--pico-border-color:var(--pico-switch-background-color)}[type=checkbox][role=switch]:checked{--pico-background-color:var(--pico-switch-checked-background-color);--pico-border-color:var(--pico-switch-checked-background-color);background-image:none}[type=checkbox][role=switch]:checked:before{margin-inline-start:1em}[type=checkbox][role=switch][disabled]{--pico-background-color:var(--pico-border-color)}[type=checkbox][aria-invalid=false]:checked,[type=checkbox][aria-invalid=false]:checked:active,[type=checkbox][aria-invalid=false]:checked:focus,[type=checkbox][role=switch][aria-invalid=false]:checked,[type=checkbox][role=switch][aria-invalid=false]:checked:active,[type=checkbox][role=switch][aria-invalid=false]:checked:focus{--pico-background-color:var(--pico-form-element-valid-border-color)}[type=checkbox]:checked:active[aria-invalid=true],[type=checkbox]:checked:focus[aria-invalid=true],[type=checkbox]:checked[aria-invalid=true],[type=checkbox][role=switch]:checked:active[aria-invalid=true],[type=checkbox][role=switch]:checked:focus[aria-invalid=true],[type=checkbox][role=switch]:checked[aria-invalid=true]{--pico-background-color:var(--pico-form-element-invalid-border-color)}[type=checkbox][aria-invalid=false]:checked,[type=checkbox][aria-invalid=false]:checked:active,[type=checkbox][aria-invalid=false]:checked:focus,[type=checkbox][role=switch][aria-invalid=false]:checked,[type=checkbox][role=switch][aria-invalid=false]:checked:active,[type=checkbox][role=switch][aria-invalid=false]:checked:focus,[type=radio][aria-invalid=false]:checked,[type=radio][aria-invalid=false]:checked:active,[type=radio][aria-invalid=false]:checked:focus{--pico-border-color:var(--pico-form-element-valid-border-color)}[type=checkbox]:checked:active[aria-invalid=true],[type=checkbox]:checked:focus[aria-invalid=true],[type=checkbox]:checked[aria-invalid=true],[type=checkbox][role=switch]:checked:active[aria-invalid=true],[type=checkbox][role=switch]:checked:focus[aria-invalid=true],[type=checkbox][role=switch]:checked[aria-invalid=true],[type=radio]:checked:active[aria-invalid=true],[type=radio]:checked:focus[aria-invalid=true],[type=radio]:checked[aria-invalid=true]{--pico-border-color:var(--pico-form-element-invalid-border-color)}[type=color]::-webkit-color-swatch-wrapper{padding:0}[type=color]::-moz-focus-inner{padding:0}[type=color]::-webkit-color-swatch{border-radius:calc(var(--pico-border-radius) * .5);border:0}[type=color]::-moz-color-swatch{border-radius:calc(var(--pico-border-radius) * .5);border:0}input:not([type=checkbox],[type=radio],[type=range],[type=file]):is([type=date],[type=datetime-local],[type=month],[type=time],[type=week]){--pico-icon-position:.75rem;--pico-icon-width:1rem;padding-right:calc(var(--pico-icon-width) + var(--pico-icon-position));background-image:var(--pico-icon-date);background-position:center right var(--pico-icon-position);background-size:var(--pico-icon-width) auto;background-repeat:no-repeat}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=time]{background-image:var(--pico-icon-time)}[type=date]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=datetime-local]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=month]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=time]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}[type=week]::-webkit-calendar-picker-indicator{width:var(--pico-icon-width);margin-right:calc(var(--pico-icon-width) * -1);margin-left:var(--pico-icon-position);opacity:0}@-moz-document url-prefix(){[type=date],[type=datetime-local],[type=month],[type=time],[type=week]{padding-right:var(--pico-form-element-spacing-horizontal)!important;background-image:none!important}}[dir=rtl] :is([type=date],[type=datetime-local],[type=month],[type=time],[type=week]){text-align:right}[type=file]{--pico-color:var(--pico-muted-color);margin-left:calc(var(--pico-outline-width) * -1);padding:calc(var(--pico-form-element-spacing-vertical) * .5) 0;padding-left:var(--pico-outline-width);background:0 0;border:0;border-radius:0}[type=file]::file-selector-button{margin-right:calc(var(--pico-spacing)/ 2);padding:calc(var(--pico-form-element-spacing-vertical) * .5) var(--pico-form-element-spacing-horizontal)}[type=file]:is(:hover,:active,:focus)::file-selector-button{--pico-background-color:var(--pico-secondary-hover-background);--pico-border-color:var(--pico-secondary-hover-border)}[type=file]:focus::file-selector-button{--pico-box-shadow:var(--pico-button-hover-box-shadow,0 0 0 #0000),0 0 0 var(--pico-outline-width) var(--pico-secondary-focus)}[type=range]{appearance:none;background:0 0;width:100%;height:1.25rem}[type=range]::-webkit-slider-runnable-track{border-radius:var(--pico-border-radius);background-color:var(--pico-range-border-color);width:100%;height:.375rem;-webkit-transition:background-color var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),box-shadow var(--pico-transition)}[type=range]::-moz-range-track{border-radius:var(--pico-border-radius);background-color:var(--pico-range-border-color);width:100%;height:.375rem;-moz-transition:background-color var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),box-shadow var(--pico-transition)}[type=range]::-ms-track{border-radius:var(--pico-border-radius);background-color:var(--pico-range-border-color);width:100%;height:.375rem;-ms-transition:background-color var(--pico-transition),box-shadow var(--pico-transition);transition:background-color var(--pico-transition),box-shadow var(--pico-transition)}[type=range]::-webkit-slider-thumb{-webkit-appearance:none;border:2px solid var(--pico-range-thumb-border-color);background-color:var(--pico-range-thumb-color);cursor:pointer;width:1.25rem;height:1.25rem;-webkit-transition:background-color var(--pico-transition),transform var(--pico-transition);transition:background-color var(--pico-transition),transform var(--pico-transition);border-radius:50%;margin-top:-.4375rem}[type=range]::-moz-range-thumb{-webkit-appearance:none;border:2px solid var(--pico-range-thumb-border-color);background-color:var(--pico-range-thumb-color);cursor:pointer;width:1.25rem;height:1.25rem;-moz-transition:background-color var(--pico-transition),transform var(--pico-transition);transition:background-color var(--pico-transition),transform var(--pico-transition);border-radius:50%;margin-top:-.4375rem}[type=range]::-ms-thumb{-webkit-appearance:none;border:2px solid var(--pico-range-thumb-border-color);background-color:var(--pico-range-thumb-color);cursor:pointer;width:1.25rem;height:1.25rem;-ms-transition:background-color var(--pico-transition),transform var(--pico-transition);transition:background-color var(--pico-transition),transform var(--pico-transition);border-radius:50%;margin-top:-.4375rem}[type=range]:active,[type=range]:focus-within{--pico-range-border-color:var(--pico-range-active-border-color);--pico-range-thumb-color:var(--pico-range-thumb-active-color)}[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}[type=range]:active::-moz-range-thumb{transform:scale(1.25)}[type=range]:active::-ms-thumb{transform:scale(1.25)}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search]{background-image:var(--pico-icon-search);background-position:center left calc(var(--pico-form-element-spacing-horizontal) + .125rem);background-repeat:no-repeat;background-size:1rem;padding-inline-start:calc(var(--pico-form-element-spacing-horizontal) + 1.75rem)}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid]{background-position:1.125rem,right .75rem center;padding-inline-start:calc(var(--pico-form-element-spacing-horizontal) + 1.75rem)!important}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid=false]{background-image:var(--pico-icon-search),var(--pico-icon-valid)}input:not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid=true]{background-image:var(--pico-icon-search),var(--pico-icon-invalid)}[dir=rtl] :where(input):not([type=checkbox],[type=radio],[type=range],[type=file])[type=search]{background-position:right 1.125rem center}[dir=rtl] :where(input):not([type=checkbox],[type=radio],[type=range],[type=file])[type=search][aria-invalid]{background-position:right 1.125rem center,.75rem}details{margin-bottom:var(--pico-spacing);display:block}details summary{cursor:pointer;transition:color var(--pico-transition);line-height:1rem;list-style-type:none}details summary:not([role]){color:var(--pico-accordion-close-summary-color)}details summary::-webkit-details-marker{display:none}details summary::marker{display:none}details summary::-moz-list-bullet{list-style-type:none}details summary:after{width:1rem;height:1rem;float:right;background-image:var(--pico-icon-chevron);content:\"\";transition:transform var(--pico-transition);background-position:100%;background-repeat:no-repeat;background-size:1rem;margin-inline-start:calc(var(--pico-spacing,1rem) * .5);display:block;transform:rotate(-90deg)}details summary:focus{outline:0}details summary:focus:not([role]){color:var(--pico-accordion-active-summary-color)}details summary:focus-visible:not([role]){outline:var(--pico-outline-width) solid var(--pico-primary-focus);outline-offset:calc(var(--pico-spacing,1rem) * .5);color:var(--pico-primary)}details summary[role=button]{text-align:left;width:100%}details summary[role=button]:after{height:calc(1rem * var(--pico-line-height,1.5))}details[open]>summary{margin-bottom:var(--pico-spacing)}details[open]>summary:not([role]):not(:focus){color:var(--pico-accordion-open-summary-color)}details[open]>summary:after{transform:rotate(0)}[dir=rtl] details summary{text-align:right}[dir=rtl] details summary:after{float:left;background-position:0}article{margin-bottom:var(--pico-block-spacing-vertical);padding:var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);border-radius:var(--pico-border-radius);background:var(--pico-card-background-color);box-shadow:var(--pico-card-box-shadow)}article>footer,article>header{margin-right:calc(var(--pico-block-spacing-horizontal) * -1);margin-left:calc(var(--pico-block-spacing-horizontal) * -1);padding:calc(var(--pico-block-spacing-vertical) * .66) var(--pico-block-spacing-horizontal);background-color:var(--pico-card-sectioning-background-color)}article>header{margin-top:calc(var(--pico-block-spacing-vertical) * -1);margin-bottom:var(--pico-block-spacing-vertical);border-bottom:var(--pico-border-width) solid var(--pico-card-border-color);border-top-right-radius:var(--pico-border-radius);border-top-left-radius:var(--pico-border-radius)}article>footer{margin-top:var(--pico-block-spacing-vertical);margin-bottom:calc(var(--pico-block-spacing-vertical) * -1);border-top:var(--pico-border-width) solid var(--pico-card-border-color);border-bottom-right-radius:var(--pico-border-radius);border-bottom-left-radius:var(--pico-border-radius)}details.dropdown{border-bottom:none;position:relative}details.dropdown>a:after,details.dropdown>button:after,details.dropdown>summary:after{width:1rem;height:calc(1rem * var(--pico-line-height,1.5));float:right;background-image:var(--pico-icon-chevron);content:\"\";background-position:100%;background-repeat:no-repeat;background-size:1rem;margin-inline-start:.25rem;display:block;transform:rotate(0)translate(.2rem)}nav details.dropdown{margin-bottom:0}details.dropdown>summary:not([role]){height:calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2);padding:var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);border:var(--pico-border-width) solid var(--pico-form-element-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-form-element-background-color);color:var(--pico-form-element-placeholder-color);line-height:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--pico-transition),border-color var(--pico-transition),color var(--pico-transition),box-shadow var(--pico-transition)}details.dropdown>summary:not([role]):active,details.dropdown>summary:not([role]):focus{border-color:var(--pico-form-element-active-border-color);background-color:var(--pico-form-element-active-background-color)}details.dropdown>summary:not([role]):focus{box-shadow:0 0 0 var(--pico-outline-width) var(--pico-form-element-focus-color)}details.dropdown>summary:not([role]):focus-visible{outline:0}details.dropdown>summary:not([role])[aria-invalid=false]{--pico-form-element-border-color:var(--pico-form-element-valid-border-color);--pico-form-element-active-border-color:var(--pico-form-element-valid-focus-color);--pico-form-element-focus-color:var(--pico-form-element-valid-focus-color)}details.dropdown>summary:not([role])[aria-invalid=true]{--pico-form-element-border-color:var(--pico-form-element-invalid-border-color);--pico-form-element-active-border-color:var(--pico-form-element-invalid-focus-color);--pico-form-element-focus-color:var(--pico-form-element-invalid-focus-color)}nav details.dropdown{margin:calc(var(--pico-nav-element-spacing-vertical) * -1) 0;display:inline}nav details.dropdown>summary:after{transform:rotate(0)translate(0)}nav details.dropdown>summary:not([role]){height:calc(1rem * var(--pico-line-height) + var(--pico-nav-link-spacing-vertical) * 2);padding:calc(var(--pico-nav-link-spacing-vertical) - var(--pico-border-width) * 2) var(--pico-nav-link-spacing-horizontal)}nav details.dropdown>summary:not([role]):focus-visible{box-shadow:0 0 0 var(--pico-outline-width) var(--pico-primary-focus)}details.dropdown>summary+ul{z-index:99;width:100%;min-width:fit-content;margin:0;margin-top:var(--pico-outline-width);border:var(--pico-border-width) solid var(--pico-dropdown-border-color);border-radius:var(--pico-border-radius);background-color:var(--pico-dropdown-background-color);box-shadow:var(--pico-dropdown-box-shadow);color:var(--pico-dropdown-color);white-space:nowrap;opacity:0;transition:opacity var(--pico-transition),transform 0s ease-in-out 1s;flex-direction:column;padding:0;display:flex;position:absolute;left:0}details.dropdown>summary+ul[dir=rtl]{left:auto;right:0}details.dropdown>summary+ul li{width:100%;padding:calc(var(--pico-form-element-spacing-vertical) * .5) var(--pico-form-element-spacing-horizontal);margin-bottom:0;list-style:none}details.dropdown>summary+ul li:first-of-type{margin-top:calc(var(--pico-form-element-spacing-vertical) * .5)}details.dropdown>summary+ul li:last-of-type{margin-bottom:calc(var(--pico-form-element-spacing-vertical) * .5)}details.dropdown>summary+ul li a{margin:calc(var(--pico-form-element-spacing-vertical) * -.5) calc(var(--pico-form-element-spacing-horizontal) * -1);padding:calc(var(--pico-form-element-spacing-vertical) * .5) var(--pico-form-element-spacing-horizontal);color:var(--pico-dropdown-color);text-overflow:ellipsis;border-radius:0;text-decoration:none;display:block;overflow:hidden}details.dropdown>summary+ul li a:active,details.dropdown>summary+ul li a:focus,details.dropdown>summary+ul li a:focus-visible,details.dropdown>summary+ul li a:hover,details.dropdown>summary+ul li a[aria-current]:not([aria-current=false]){background-color:var(--pico-dropdown-hover-background-color)}details.dropdown>summary+ul li label{width:100%}details.dropdown>summary+ul li:has(label):hover{background-color:var(--pico-dropdown-hover-background-color)}details.dropdown[open]>summary{margin-bottom:0}details.dropdown[open]>summary+ul{opacity:1;transition:opacity var(--pico-transition),transform 0s ease-in-out 0s;transform:scaleY(1)}details.dropdown[open]>summary:before{z-index:1;content:\"\";cursor:default;background:0 0;width:100vw;height:100vh;display:block;position:fixed;inset:0}label>details.dropdown{margin-top:calc(var(--pico-spacing) * .25)}[role=group],[role=search]{width:100%;margin-bottom:var(--pico-spacing);border-radius:var(--pico-border-radius);box-shadow:var(--pico-group-box-shadow,0 0 0 transparent);vertical-align:middle;transition:box-shadow var(--pico-transition);display:inline-flex;position:relative}[role=group] input:not([type=checkbox],[type=radio]),[role=group] select,[role=group]>*,[role=search] input:not([type=checkbox],[type=radio]),[role=search] select,[role=search]>*{flex:auto;margin-bottom:0;position:relative}[role=group] input:not([type=checkbox],[type=radio]):not(:first-child),[role=group] select:not(:first-child),[role=group]>:not(:first-child),[role=search] input:not([type=checkbox],[type=radio]):not(:first-child),[role=search] select:not(:first-child),[role=search]>:not(:first-child){border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}[role=group] input:not([type=checkbox],[type=radio]):not(:last-child),[role=group] select:not(:last-child),[role=group]>:not(:last-child),[role=search] input:not([type=checkbox],[type=radio]):not(:last-child),[role=search] select:not(:last-child),[role=search]>:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}[role=group] input:not([type=checkbox],[type=radio]):focus,[role=group] select:focus,[role=group]>:focus,[role=search] input:not([type=checkbox],[type=radio]):focus,[role=search] select:focus,[role=search]>:focus{z-index:2}[role=group] [role=button]:not(:first-child),[role=group] [type=button]:not(:first-child),[role=group] [type=reset]:not(:first-child),[role=group] [type=submit]:not(:first-child),[role=group] button:not(:first-child),[role=group] input:not([type=checkbox],[type=radio]):not(:first-child),[role=group] select:not(:first-child),[role=search] [role=button]:not(:first-child),[role=search] [type=button]:not(:first-child),[role=search] [type=reset]:not(:first-child),[role=search] [type=submit]:not(:first-child),[role=search] button:not(:first-child),[role=search] input:not([type=checkbox],[type=radio]):not(:first-child),[role=search] select:not(:first-child){margin-left:calc(var(--pico-border-width) * -1)}[role=group] [role=button],[role=group] [type=button],[role=group] [type=reset],[role=group] [type=submit],[role=group] button,[role=search] [role=button],[role=search] [type=button],[role=search] [type=reset],[role=search] [type=submit],[role=search] button{width:auto}@supports selector(:has(*)){:is([role=group]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus),[role=search]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus)){--pico-group-box-shadow:var(--pico-group-box-shadow-focus-with-button)}[role=group]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) input:not([type=checkbox],[type=radio]){border-color:#0000}[role=group]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) select{border-color:#0000}[role=search]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) input:not([type=checkbox],[type=radio]){border-color:#0000}[role=search]:has(button:focus,[type=submit]:focus,[type=button]:focus,[role=button]:focus) select{border-color:#0000}:is([role=group]:has(input:not([type=submit],[type=button]):focus,select:focus),[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus)){--pico-group-box-shadow:var(--pico-group-box-shadow-focus-with-input)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) [role=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=submit]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group]:has(input:not([type=submit],[type=button]):focus,select:focus) button{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) [role=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=button]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) [type=submit]{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=search]:has(input:not([type=submit],[type=button]):focus,select:focus) button{--pico-button-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-border);--pico-button-hover-box-shadow:0 0 0 var(--pico-border-width) var(--pico-primary-hover-border)}[role=group] [role=button]:focus,[role=group] [type=button]:focus,[role=group] [type=reset]:focus,[role=group] [type=submit]:focus,[role=group] button:focus,[role=search] [role=button]:focus,[role=search] [type=button]:focus,[role=search] [type=reset]:focus,[role=search] [type=submit]:focus,[role=search] button:focus{box-shadow:none}}[role=search]>:first-child{border-top-left-radius:5rem;border-bottom-left-radius:5rem}[role=search]>:last-child{border-top-right-radius:5rem;border-bottom-right-radius:5rem}[aria-busy=true]:not(input,select,textarea,html,form){white-space:nowrap}[aria-busy=true]:not(input,select,textarea,html,form):before{background-image:var(--pico-icon-loading);content:\"\";vertical-align:-.125em;background-repeat:no-repeat;background-size:1em;width:1em;height:1em;display:inline-block}[aria-busy=true]:not(input,select,textarea,html,form):not(:empty):before{margin-inline-end:calc(var(--pico-spacing) * .5)}[aria-busy=true]:not(input,select,textarea,html,form):empty{text-align:center}[role=button][aria-busy=true],[type=button][aria-busy=true],[type=reset][aria-busy=true],[type=submit][aria-busy=true],a[aria-busy=true],button[aria-busy=true]{pointer-events:none}:host,:root{--pico-scrollbar-width:0px}dialog{z-index:999;width:inherit;min-width:100%;height:inherit;min-height:100%;-webkit-backdrop-filter:var(--pico-modal-overlay-backdrop-filter);backdrop-filter:var(--pico-modal-overlay-backdrop-filter);background-color:var(--pico-modal-overlay-background-color);color:var(--pico-color);border:0;justify-content:center;align-items:center;padding:0;display:flex;position:fixed;inset:0}dialog>article{width:100%;max-height:calc(100vh - var(--pico-spacing) * 2);margin:var(--pico-spacing);overflow:auto}@media (width>=576px){dialog>article{max-width:510px}}@media (width>=768px){dialog>article{max-width:700px}}dialog>article>header>*{margin-bottom:0}dialog>article>header .close,dialog>article>header :is(a,button)[rel=prev]{margin:0;margin-left:var(--pico-spacing);float:right;padding:0}dialog>article>footer{text-align:right}dialog>article>footer [role=button],dialog>article>footer button{margin-bottom:0}dialog>article>footer [role=button]:not(:first-of-type),dialog>article>footer button:not(:first-of-type){margin-left:calc(var(--pico-spacing) * .5)}dialog>article .close,dialog>article :is(a,button)[rel=prev]{width:1rem;height:1rem;margin-top:calc(var(--pico-spacing) * -1);margin-bottom:var(--pico-spacing);background-image:var(--pico-icon-close);opacity:.5;transition:opacity var(--pico-transition);background-color:#0000;background-position:50%;background-repeat:no-repeat;background-size:auto 1rem;border:none;margin-left:auto;display:block}dialog>article .close:is([aria-current]:not([aria-current=false]),:hover,:active,:focus),dialog>article :is(a,button)[rel=prev]:is([aria-current]:not([aria-current=false]),:hover,:active,:focus){opacity:1}dialog:not([open]),dialog[open=false]{display:none}.modal-is-open{padding-right:var(--pico-scrollbar-width,0);pointer-events:none;touch-action:none;overflow:hidden}.modal-is-open dialog{pointer-events:auto;touch-action:auto}:where(.modal-is-opening,.modal-is-closing) dialog,:where(.modal-is-opening,.modal-is-closing) dialog>article{animation-duration:.2s;animation-timing-function:ease-in-out;animation-fill-mode:both}:where(.modal-is-opening,.modal-is-closing) dialog{animation-name:modal-overlay;animation-duration:.8s}:where(.modal-is-opening,.modal-is-closing) dialog>article{animation-name:modal;animation-delay:.2s}.modal-is-closing dialog,.modal-is-closing dialog>article{animation-direction:reverse;animation-delay:0s}@keyframes modal-overlay{0%{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#0000}}@keyframes modal{0%{opacity:0;transform:translateY(-100%)}}:where(nav li):before{float:left;content:\"​\"}nav,nav ul{display:flex}nav{justify-content:space-between;overflow:visible}nav ol,nav ul{align-items:center;margin-bottom:0;padding:0;list-style:none}nav ol:first-of-type,nav ul:first-of-type{margin-left:calc(var(--pico-nav-element-spacing-horizontal) * -1)}nav ol:last-of-type,nav ul:last-of-type{margin-right:calc(var(--pico-nav-element-spacing-horizontal) * -1)}nav li{padding:var(--pico-nav-element-spacing-vertical) var(--pico-nav-element-spacing-horizontal);margin:0;display:inline-block}nav li :where(a,[role=link]){margin:calc(var(--pico-nav-link-spacing-vertical) * -1) calc(var(--pico-nav-link-spacing-horizontal) * -1);padding:var(--pico-nav-link-spacing-vertical) var(--pico-nav-link-spacing-horizontal);border-radius:var(--pico-border-radius);display:inline-block}nav li :where(a,[role=link]):not(:hover){text-decoration:none}nav li [role=button],nav li [type=button],nav li button,nav li input:not([type=checkbox],[type=radio],[type=range],[type=file]),nav li select{height:auto;margin-right:inherit;margin-bottom:0;margin-left:inherit;padding:calc(var(--pico-nav-link-spacing-vertical) - var(--pico-border-width) * 2) var(--pico-nav-link-spacing-horizontal)}nav[aria-label=breadcrumb]{justify-content:start;align-items:center}nav[aria-label=breadcrumb] ul li:not(:first-child){margin-inline-start:var(--pico-nav-link-spacing-horizontal)}nav[aria-label=breadcrumb] ul li a{margin:calc(var(--pico-nav-link-spacing-vertical) * -1) 0;margin-inline-start:calc(var(--pico-nav-link-spacing-horizontal) * -1)}nav[aria-label=breadcrumb] ul li:not(:last-child):after{width:calc(var(--pico-nav-link-spacing-horizontal) * 4);margin:0 calc(var(--pico-nav-link-spacing-horizontal) * -1);content:var(--pico-nav-breadcrumb-divider);color:var(--pico-muted-color);text-align:center;white-space:nowrap;text-decoration:none;display:inline-block;position:absolute}nav[aria-label=breadcrumb] a[aria-current]:not([aria-current=false]){color:inherit;pointer-events:none;background-color:#0000;text-decoration:none}aside li,aside nav,aside ol,aside ul{display:block}aside li{padding:calc(var(--pico-nav-element-spacing-vertical) * .5) var(--pico-nav-element-spacing-horizontal)}aside li a{display:block}aside li [role=button]{margin:inherit}[dir=rtl] nav[aria-label=breadcrumb] ul li:not(:last-child) :after{content:\"\\\\\"}progress{vertical-align:baseline;appearance:none;width:100%;height:.5rem;margin-bottom:calc(var(--pico-spacing) * .5);border-radius:var(--pico-border-radius);background-color:var(--pico-progress-background-color);color:var(--pico-progress-color);border:0;display:inline-block;overflow:hidden}progress::-webkit-progress-bar{border-radius:var(--pico-border-radius);background:0 0}progress[value]::-webkit-progress-value{background-color:var(--pico-progress-color);-webkit-transition:inline-size var(--pico-transition);transition:inline-size var(--pico-transition)}progress::-moz-progress-bar{background-color:var(--pico-progress-color)}@media (prefers-reduced-motion:no-preference){progress:indeterminate{background:var(--pico-progress-background-color) linear-gradient(to right,var(--pico-progress-color) 30%,var(--pico-progress-background-color) 30%) top left/150% 150% no-repeat;animation:1s linear infinite progress-indeterminate}progress:indeterminate[value]::-webkit-progress-value{background-color:#0000}progress:indeterminate::-moz-progress-bar{background-color:#0000}[dir=rtl] progress:indeterminate{animation-direction:reverse}}@keyframes progress-indeterminate{0%{background-position:200% 0}to{background-position:-200% 0}}[data-tooltip]{position:relative}[data-tooltip]:not(a,button,input,[role=button]){cursor:help;border-bottom:1px dotted;text-decoration:none}[data-tooltip]:after,[data-tooltip]:before,[data-tooltip][data-placement=top]:after,[data-tooltip][data-placement=top]:before{z-index:99;border-radius:var(--pico-border-radius);background:var(--pico-tooltip-background-color);content:attr(data-tooltip);color:var(--pico-tooltip-color);font-style:normal;font-weight:var(--pico-font-weight);text-overflow:ellipsis;white-space:nowrap;opacity:0;pointer-events:none;padding:.25rem .5rem;font-size:.875rem;text-decoration:none;display:block;position:absolute;bottom:100%;left:50%;overflow:hidden;transform:translate(-50%,-.25rem)}[data-tooltip]:after,[data-tooltip][data-placement=top]:after{content:\"\";color:var(--pico-tooltip-background-color);background-color:#0000;border-top:.3rem solid;border-left:.3rem solid #0000;border-right:.3rem solid #0000;border-radius:0;padding:0;transform:translate(-50%)}[data-tooltip][data-placement=bottom]:after,[data-tooltip][data-placement=bottom]:before{top:100%;bottom:auto;transform:translate(-50%,.25rem)}[data-tooltip][data-placement=bottom]:after{border:.3rem solid #0000;border-bottom-color:currentColor;transform:translate(-50%,-.3rem)}[data-tooltip][data-placement=left]:after,[data-tooltip][data-placement=left]:before{inset:50% 100% auto auto;transform:translate(-.25rem,-50%)}[data-tooltip][data-placement=left]:after{border:.3rem solid #0000;border-left-color:currentColor;transform:translate(.3rem,-50%)}[data-tooltip][data-placement=right]:after,[data-tooltip][data-placement=right]:before{inset:50% auto auto 100%;transform:translate(.25rem,-50%)}[data-tooltip][data-placement=right]:after{border:.3rem solid #0000;border-right-color:currentColor;transform:translate(-.3rem,-50%)}[data-tooltip]:focus:after,[data-tooltip]:focus:before,[data-tooltip]:hover:after,[data-tooltip]:hover:before{opacity:1}@media (hover:hover) and (pointer:fine){[data-tooltip]:focus:after,[data-tooltip]:focus:before,[data-tooltip]:hover:after,[data-tooltip]:hover:before{--pico-tooltip-slide-to:translate(-50%, -.25rem);opacity:0;animation-name:tooltip-slide;animation-duration:.2s;animation-fill-mode:forwards;transform:translate(-50%,.75rem)}[data-tooltip]:focus:after,[data-tooltip]:hover:after{--pico-tooltip-caret-slide-to:translate(-50%, 0rem);animation-name:tooltip-caret-slide;transform:translate(-50%,-.25rem)}[data-tooltip][data-placement=bottom]:focus:after,[data-tooltip][data-placement=bottom]:focus:before,[data-tooltip][data-placement=bottom]:hover:after,[data-tooltip][data-placement=bottom]:hover:before{--pico-tooltip-slide-to:translate(-50%, .25rem);animation-name:tooltip-slide;transform:translate(-50%,-.75rem)}[data-tooltip][data-placement=bottom]:focus:after,[data-tooltip][data-placement=bottom]:hover:after{--pico-tooltip-caret-slide-to:translate(-50%, -.3rem);animation-name:tooltip-caret-slide;transform:translate(-50%,-.5rem)}[data-tooltip][data-placement=left]:focus:after,[data-tooltip][data-placement=left]:focus:before,[data-tooltip][data-placement=left]:hover:after,[data-tooltip][data-placement=left]:hover:before{--pico-tooltip-slide-to:translate(-.25rem, -50%);animation-name:tooltip-slide;transform:translate(.75rem,-50%)}[data-tooltip][data-placement=left]:focus:after,[data-tooltip][data-placement=left]:hover:after{--pico-tooltip-caret-slide-to:translate(.3rem, -50%);animation-name:tooltip-caret-slide;transform:translate(.05rem,-50%)}[data-tooltip][data-placement=right]:focus:after,[data-tooltip][data-placement=right]:focus:before,[data-tooltip][data-placement=right]:hover:after,[data-tooltip][data-placement=right]:hover:before{--pico-tooltip-slide-to:translate(.25rem, -50%);animation-name:tooltip-slide;transform:translate(-.75rem,-50%)}[data-tooltip][data-placement=right]:focus:after,[data-tooltip][data-placement=right]:hover:after{--pico-tooltip-caret-slide-to:translate(-.3rem, -50%);animation-name:tooltip-caret-slide;transform:translate(-.05rem,-50%)}}@keyframes tooltip-slide{to{transform:var(--pico-tooltip-slide-to);opacity:1}}@keyframes tooltip-caret-slide{50%{opacity:0}to{transform:var(--pico-tooltip-caret-slide-to);opacity:1}}[aria-controls]{cursor:pointer}[aria-disabled=true],[disabled]{cursor:not-allowed}[aria-hidden=false][hidden]{display:initial}[aria-hidden=false][hidden]:not(:focus){clip:rect(0,0,0,0);position:absolute}[tabindex],a,area,button,input,label,select,summary,textarea{-ms-touch-action:manipulation}[dir=rtl]{direction:rtl}@media (prefers-reduced-motion:reduce){:not([aria-busy=true]),:not([aria-busy=true]):after,:not([aria-busy=true]):before{background-attachment:initial!important;scroll-behavior:auto!important;transition-duration:0s!important;transition-delay:0s!important;animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:-1ms!important}}:root{--primary-color:#ff6b81;--pico-font-size:100%;--pico-line-height:1.4;--pico-spacing:.75rem;--pico-typography-spacing-vertical:.75rem;--pico-form-element-spacing-vertical:.375rem;--pico-form-element-spacing-horizontal:.625rem;--pico-nav-element-spacing-vertical:.5rem;--toolkit-panel-spacing-vertical:.65rem;--toolkit-panel-spacing-horizontal:.875rem}:root,:root:not([data-theme=dark]),[data-theme]{--pico-primary-background:var(--primary-color);--pico-primary-border:var(--pico-primary-background);--pico-primary-hover-background:color-mix(in oklab, var(--primary-color) 85%, white);--pico-primary-hover-border:var(--pico-primary-hover-background);--pico-primary-underline:color-mix(in srgb, var(--primary-color) 50%, transparent);--pico-primary-hover-underline:var(--pico-primary-hover);--pico-primary-focus:color-mix(in srgb, var(--primary-color) 30%, transparent);--pico-primary-inverse:#24141a;--pico-icon-checkbox:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324141a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E\");--pico-form-element-active-border-color:var(--pico-primary-border);--pico-form-element-focus-color:var(--pico-primary-focus);--pico-switch-checked-background-color:var(--pico-primary-background);--pico-range-thumb-color:var(--pico-primary-background);--pico-range-thumb-active-color:var(--pico-primary-hover-background);--pico-progress-color:var(--pico-primary-background);--pico-text-selection-color:color-mix(in srgb, var(--primary-color) 25%, transparent)}:root,:root:not([data-theme=dark]),[data-theme=light]{--pico-primary:color-mix(in oklab, var(--primary-color) 65%, black);--pico-primary-hover:color-mix(in oklab, var(--primary-color) 50%, black)}@media (prefers-color-scheme:dark){:root:not([data-theme]){--pico-primary:var(--primary-color);--pico-primary-hover:color-mix(in oklab, var(--primary-color) 80%, white)}}[data-theme=dark]{--pico-primary:var(--primary-color);--pico-primary-hover:color-mix(in oklab, var(--primary-color) 80%, white)}[small] :is(button,select,textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file])){--pico-form-element-spacing-vertical:.25rem;--pico-form-element-spacing-horizontal:.5rem;min-height:2rem;font-size:.8125rem}body{padding:.5rem 1.5rem 2rem}#dropzone{border:3px dashed var(--pico-muted-border-color);text-align:center;background-color:var(--pico-card-background-color);cursor:pointer;border-radius:12px;margin-bottom:2rem;padding:40px 20px;transition:all .3s}#dropzone.dragging{border-color:var(--pico-primary-background);background-color:#ff6b810d;box-shadow:0 0 15px #ff6b8126}#dropzone.dragging svg{color:var(--pico-primary-background)}.supported-formats{opacity:.7;gap:.25rem;font-size:.8rem;display:grid}#dropzone-status{margin:0;font-weight:600;display:none}#dropzone.loading{cursor:progress;border-color:var(--pico-primary-background)}#dropzone.loading svg{color:var(--pico-primary-background)}#dropzone.loading #dropzone-status{display:block}#dropzone.loading h3,#dropzone.loading .dropzone-hint,#dropzone.loading small{display:none}.toolkit-main{container-type:inline-size}.entry-grid{--entry-text-color:var(--pico-color);grid-template-columns:minmax(0,1fr);justify-items:center;gap:.75rem;margin-bottom:2rem;display:grid}.entry-grid #dropzone{color:var(--entry-text-color);flex-direction:column;justify-content:center;align-items:center;gap:.75rem;margin-bottom:0;display:flex}.entry-grid #dropzone,.entry-grid .capture-card{width:100%;min-width:0;max-width:760px}@container (width>=720px) and (width<=1099px){.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@container (width>=1100px){.entry-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}.entry-grid #dropzone,.entry-grid .capture-card{max-width:none}}.capture-card{text-align:center;border:2px dashed var(--pico-muted-border-color);background-color:var(--pico-card-background-color);border-radius:12px;flex-direction:column;justify-content:center;align-items:center;gap:.75rem;padding:16px 20px;transition:all .3s;display:flex}.entry-intro{flex-direction:column;align-items:center;gap:.5rem;display:flex}.entry-intro svg{width:2.5rem;height:2.5rem;color:var(--pico-muted-color);flex-shrink:0;margin:0;transition:color .3s}.entry-intro h3{margin:0 0 .25rem;font-size:1.125rem}.entry-intro p{color:var(--pico-muted-color);margin:0;font-size:.8rem}.capture-actions{flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 1rem;display:flex}.capture-card button{margin:0;padding:.4rem 1rem;font-size:.9rem}.capture-card.is-recording{background-color:#e5484d0d;border-color:#e5484d;box-shadow:0 0 15px #e5484d26}.capture-card.is-recording .entry-intro svg{color:#e5484d;animation:1.4s ease-in-out infinite capture-pulse}@keyframes capture-pulse{50%{opacity:.45}}.capture-options{flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem 1rem;font-size:.85rem;display:flex}.capture-options label{align-items:center;gap:.35rem;margin:0;display:inline-flex}.capture-options input[type=checkbox]{margin:0}.capture-device-row{align-items:center;gap:.5rem;display:inline-flex}.capture-device-row select{max-width:14rem}.capture-meter{background:var(--pico-muted-border-color);border-radius:4px;width:90px;height:8px;overflow:hidden}.capture-meter>span{background:#30a46c;width:0;height:100%;display:block}.capture-cam-source{opacity:0;pointer-events:none;width:1px;height:1px;position:absolute}.capture-layout-preview{border:1px solid var(--pico-muted-border-color);background:#000;border-radius:6px;width:260px;height:auto}.capture-options select,.capture-shot select{width:auto;height:auto;margin:0;padding:.25rem 2rem .25rem .6rem;font-size:.85rem}.capture-shot{align-items:center;gap:.4rem;display:inline-flex}.screen-capture-panel,.screen-capture-options,.screen-record-actions,.screen-cam-device{flex-direction:column;align-items:stretch;gap:.75rem;width:100%;display:flex}.capture-settings-group{border-bottom:1px solid var(--pico-muted-border-color);text-align:left;min-width:0;margin:0;padding:0 0 .75rem}.capture-settings-group legend{color:var(--pico-muted-color);margin-bottom:.5rem;font-size:.75rem;font-weight:600}.capture-source-options{flex-direction:column;align-items:stretch;gap:.5rem;display:flex}.capture-field-grid,.screen-shot-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;display:grid}.capture-field{text-align:left;flex-direction:column;gap:.25rem;min-width:0;font-size:.8rem;display:flex}.capture-field>label{margin:0;display:block}#screen-capture-bar .capture-field select{width:100%;min-width:0}.screen-mic-device{grid-template-columns:minmax(0,1fr) 60px;align-items:center;gap:.75rem;display:grid}.screen-mic-device .capture-meter{width:100%}.screen-cam-device{margin-top:.75rem}#screen-capture-bar .capture-layout-preview{align-self:center;max-width:100%}.screen-record-actions button{width:100%}.screen-shot-actions{align-items:end;width:100%}.screen-shot-actions button{padding-inline:.4rem}.capture-status{color:var(--pico-muted-color);font-size:.85rem}.capture-status:empty{display:none}.capture-card.is-recording .capture-status{color:#e5484d;font-variant-numeric:tabular-nums;font-weight:600}.camera-panel{flex-direction:column;align-items:center;gap:.75rem;width:100%;display:flex}.camera-stage{--camera-aspect:1.7778;width:min(100%, calc(55vh * var(--camera-aspect)));aspect-ratio:var(--camera-aspect);background:#000;border-radius:10px;position:relative;overflow:hidden}.camera-stage video{object-fit:cover;width:100%;height:100%;display:block}.camera-stage.is-mirrored #camera-preview{transform:scaleX(-1)}.camera-stage video[hidden],#camera-secondary-row[hidden]{display:none}.camera-stage[data-layout=split] video{width:50%;position:absolute;top:0}.camera-stage[data-layout=split] #camera-secondary-preview{left:50%}.camera-stage[data-layout=pip] #camera-secondary-preview{border:2px solid #fff;border-radius:6px;width:30%;height:30%;position:absolute;bottom:3%;right:3%}.camera-rec-badge{color:#fff;font-variant-numeric:tabular-nums;background:#e5484de6;border-radius:4px;padding:.15rem .5rem;font-size:.8rem;font-weight:700;position:absolute;top:.5rem;left:.5rem}.capture-card.is-recording .camera-stage{box-shadow:0 0 0 2px #e5484d}.camera-panel .capture-options.is-locked{opacity:.6}#video-file-input{display:none}.video-container{border-radius:8px;width:100%;display:block;position:relative;overflow:hidden;box-shadow:0 4px 12px #00000040}.video-container video{width:100%;height:auto;display:block}.crop-overlay{z-index:2;pointer-events:none;position:absolute;inset:0;overflow:hidden}.crop-box{box-sizing:border-box;border:2px solid var(--primary-color,#ff6b81);pointer-events:none;position:absolute;box-shadow:0 0 0 9999px #00000073}.crop-handle,.crop-move{box-sizing:border-box;background:var(--primary-color,#ff6b81);pointer-events:auto;touch-action:none;border:2px solid #fff;border-radius:50%;position:absolute}.crop-handle{border-radius:3px;width:16px;height:16px}.crop-handle:before,.crop-move:before{content:\"\";position:absolute;inset:-8px}.crop-move{cursor:move;background:#00000059;width:18px;height:18px;margin:-9px 0 0 -9px;top:50%;left:50%}.crop-overlay.is-passive .crop-handle,.crop-overlay.is-passive .crop-move{display:none}.crop-loupe{z-index:1000;pointer-events:none;border:2px solid var(--primary-color,#ff6b81);background:#111;border-radius:6px;width:168px;position:fixed;overflow:hidden;box-shadow:0 6px 18px #00000073}.crop-overlay .crop-loupe canvas{width:168px;height:168px;display:block;position:static}.crop-loupe-label{color:#fff;white-space:pre;background:#000000bf;padding:2px 6px;font-family:monospace;font-size:.7rem;line-height:1.35}.crop-handle[data-handle=nw]{cursor:nwse-resize;top:-2px;left:-2px}.crop-handle[data-handle=ne]{cursor:nesw-resize;top:-2px;right:-2px}.crop-handle[data-handle=sw]{cursor:nesw-resize;bottom:-2px;left:-2px}.crop-handle[data-handle=se]{cursor:nwse-resize;bottom:-2px;right:-2px}.meta-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin-bottom:1.5rem;display:grid}.meta-item{background:var(--pico-card-background-color);border:1px solid var(--pico-muted-border-color);border-radius:6px;padding:.5rem .75rem;font-size:.85rem}.meta-label{color:var(--pico-muted-color);text-transform:uppercase;letter-spacing:.5px;font-size:.75rem;font-weight:700;display:block}.slider-group{margin-bottom:1.5rem}.slider-group label{justify-content:space-between;align-items:center;font-weight:500;display:flex}.time-val{background:var(--pico-code-background-color);border-radius:4px;padding:2px 6px;font-family:monospace;font-size:.85rem;display:inline-block}.time-val-primary{background:var(--pico-primary-background);color:var(--pico-primary-inverse)}.trim-visualizer{background-color:var(--pico-muted-border-color);border:1px solid var(--pico-muted-border-color);border-radius:10px;height:20px;margin:1.5rem 0;position:relative;overflow:hidden}.trim-selection{border-left:2px solid var(--pico-primary-background);border-right:2px solid var(--pico-primary-background);background-color:#ff6b8159;height:100%;transition:all .1s;position:absolute;top:0}.trim-ghost{background-color:#ff6b812e;border-left:1px solid #ff6b8199;border-right:1px solid #ff6b8199;height:100%;position:absolute;top:0}.range-slider-wrapper{cursor:ew-resize;touch-action:none}.trim-playhead{background:var(--pico-color);pointer-events:none;z-index:1;border-radius:1px;width:2px;height:26px;margin-left:-1px;position:absolute;top:7px}.range-slider-wrapper.is-scrubbing .trim-playhead{background:var(--pico-primary-background)}.range-slider-wrapper.is-fine .trim-playhead{width:4px;margin-left:-2px}.trim-scrub-bar{flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem;margin-bottom:.5rem;display:flex}.trim-scrub-bar button{width:auto;margin:0;padding:.2rem .55rem;font-size:.8rem}.trim-scrub-bar .time-val{text-align:center;min-width:5.5em}.trim-sections-header{justify-content:space-between;align-items:center;margin-bottom:.5rem;font-size:.85rem;display:flex}.trim-section-list{--trim-row-color:var(--pico-color);margin:0 0 .75rem;padding:0;list-style:none}.trim-section-row{gap:.4rem;margin-bottom:.35rem;list-style:none;display:flex}.trim-section-row button{border:1px solid var(--pico-muted-border-color);color:var(--trim-row-color);background:0 0;margin:0;padding:.3rem .6rem;font-size:.8rem}.trim-section-pick{text-align:left;flex:1;font-family:monospace}.trim-section-row.active .trim-section-pick{border-color:var(--pico-primary-background);background:#ff6b8126}.trim-section-remove:disabled{opacity:.35}#trim-add-section{width:100%;margin-bottom:.5rem;padding:.4rem .75rem;font-size:.9rem}.trim-sections-help{color:var(--pico-muted-color);font-size:.75rem;display:block}header.card-header{margin:-1rem -1rem var(--pico-spacing) -1rem;padding:var(--toolkit-panel-spacing-vertical) var(--toolkit-panel-spacing-horizontal);background-color:var(--pico-card-sectioning-background-color);border-bottom:1px solid var(--pico-muted-border-color);font-weight:700}header.card-header.success{color:#2ecc71;background:#2ecc710d}.info-card{margin-bottom:0;padding:1rem}.result-card{border:1px solid #2ecc71;margin-bottom:2rem;padding:1rem}#result-section>.result-card{margin-bottom:var(--pico-spacing)}#result-section>.success-note{margin-bottom:0}.success-note{background:#2ecc711a;border:1px solid #2ecc71;border-radius:8px;margin-bottom:2rem;padding:1.5rem;display:block}.success-note h3{color:#2ecc71;margin-bottom:.5rem}.download-btn{border:none;align-items:center;gap:8px;font-weight:700;display:inline-flex}.output-size{opacity:.85;margin-left:1rem;font-size:.9rem;font-weight:700}details.config-card{border:1px solid var(--pico-muted-border-color);background-color:var(--pico-card-background-color);border-radius:12px;margin-bottom:0;padding:0;overflow:hidden}details.config-card>summary.card-header{padding:var(--toolkit-panel-spacing-vertical) var(--toolkit-panel-spacing-horizontal);background-color:var(--pico-card-sectioning-background-color);border-bottom:1px solid var(--pico-muted-border-color);cursor:pointer;justify-content:space-between;align-items:center;gap:.75rem;margin:0;font-weight:700;list-style:none;transition:background-color .15s;display:flex}details.config-card>summary.card-header:hover{background-color:var(--pico-muted-border-color)}details.config-card:not([open])>summary.card-header{border-bottom:none}details.config-card>summary.card-header::-webkit-details-marker{display:none}details.config-card>summary.card-header:after{content:\"\";opacity:.55;background:0 0;border:2px solid;border-top:0;border-left:0;flex:none;width:.5rem;height:.5rem;transition:transform .2s;transform:rotate(45deg)}details.config-card[open]>summary.card-header:after{transform:rotate(-135deg)}.config-card-body{padding:var(--toolkit-panel-spacing-horizontal)}.settings-stack{gap:var(--pico-spacing);flex-direction:column;display:flex}.settings-group{flex-direction:column;gap:.75rem;margin:0;display:flex}.settings-group-heading{color:var(--pico-muted-color);letter-spacing:.08em;text-transform:uppercase;align-items:center;gap:.75rem;margin:0;font-size:.78rem;font-weight:700;line-height:1.2;display:flex}.settings-group-heading:after{content:\"\";background:var(--pico-muted-border-color);flex:1;height:1px}.settings-group+.settings-group{margin-top:.5rem}.export-stack:empty{display:none}.export-group-heading{margin-bottom:-.5rem}.audio-waveform{background:var(--pico-card-sectioning-background-color);border:1px solid var(--pico-muted-border-color);width:100%;height:90px;color:var(--primary-color);cursor:pointer;border-radius:6px;margin-top:.75rem;display:block}.quality-readout{grid-template-columns:1fr 1fr;place-items:center start;gap:.5rem;margin-bottom:.75rem;display:grid}.quality-rate{color:var(--pico-muted-color);font-family:monospace;font-size:.85rem;font-weight:600}.size-estimate{border-top:1px dashed var(--pico-muted-border-color);margin-top:1rem;padding-top:.75rem;font-size:.9rem}.size-estimate strong{color:var(--pico-primary);font-family:monospace}.log-section{margin:0}.log-section pre{color:#a6e22e;background-color:#1a1a1a;border-radius:6px;max-height:200px;margin:0;padding:10px;font-family:Courier New,Courier,monospace;font-size:.8rem;overflow-y:auto}.theme-toggle-btn{cursor:pointer;color:inherit;background:0 0;border:none;border-radius:50%;justify-content:center;align-items:center;width:40px;height:40px;padding:.5rem;transition:background-color .2s;display:inline-flex}.theme-toggle-btn:hover{background-color:var(--pico-muted-border-color)}.theme-toggle-btn svg{width:20px;height:20px}nav.brand-nav{grid-template-columns:1fr auto 1fr;align-items:center;padding:.5rem 0;display:grid}nav.brand-nav>ul{margin:0}nav.brand-nav>ul:first-child{grid-column:2}nav.brand-nav>ul:last-child{grid-column:3;justify-self:end}.home-link{color:inherit;text-decoration:none}.home-link:hover code{color:var(--pico-primary)}.preset-badge{background:var(--pico-primary-background);color:var(--pico-primary-inverse);vertical-align:middle;border-radius:4px;margin-left:.5rem;padding:2px 6px;font-size:.75rem}#loaded-file-section{container-type:inline-size}.workshop-layout{gap:var(--pico-spacing);margin-top:var(--pico-spacing);grid-template-columns:minmax(0,1fr);display:grid}@container (width>=720px) and (width<=1099px){.workshop-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.workshop-output{grid-column:1/-1}}@container (width>=1100px){.workshop-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr) minmax(0,1fr);align-items:start}}.workshop-sidebar,.workshop-main,.workshop-output{gap:var(--pico-spacing);flex-direction:column;display:flex}.organizer-hint{color:var(--pico-muted-color);font-size:.8rem}#organizer-workspace :is(fieldset,article,button){min-width:0}#organizer-workspace fieldset{margin:0}#organizer-workspace{overflow-anchor:none}.organizer-wide{width:100%}.organizer-path,#organizer-preview-name,.organizer-history,#organizer-status{overflow-wrap:anywhere}.organizer-path{font-size:.85rem;font-weight:600}.organizer-actions,.organizer-feedback,.organizer-create{flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.75rem;display:flex}.organizer-actions button{flex:1}.organizer-feedback p,.organizer-feedback button,.organizer-actions button,.organizer-create :is(input,button){margin:0}.organizer-feedback p{flex:1}.organizer-feedback{min-height:3rem}.organizer-progress{height:1rem;margin-bottom:.75rem}.organizer-progress progress{margin:0}.organizer-create input{flex:8rem;min-width:0}.organizer-source-folders{flex-wrap:wrap;gap:.35rem;max-height:8rem;margin-bottom:.75rem;display:flex;overflow:auto}.organizer-source-folders button{overflow-wrap:anywhere;margin:0;padding:.25rem .5rem;font-size:.75rem}.organizer-files{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:.5rem;max-height:35rem;padding:.2rem;display:grid;overflow:auto}.organizer-view-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;display:grid}.organizer-view-options select{min-width:0}.organizer-files[data-thumbnail-size=small]{grid-template-columns:repeat(3,minmax(0,1fr))}.organizer-files[data-thumbnail-size=large]{grid-template-columns:minmax(0,1fr)}.organizer-hover-video{z-index:1;aspect-ratio:16/10;object-fit:cover;pointer-events:none;border-radius:4px;width:calc(100% - .9rem);position:absolute;top:.45rem;left:.45rem}.organizer-hover-status{color:var(--pico-muted-color);font-size:.7rem}button.organizer-file{overflow-wrap:anywhere;text-align:left;flex-direction:column;justify-content:start;align-items:stretch;gap:.35rem;margin:0;padding:.45rem;font-size:.75rem;display:flex;position:relative}.organizer-file[aria-pressed=true]{border-color:var(--pico-primary-background);box-shadow:0 0 0 2px var(--pico-primary-focus);color:var(--pico-primary)}.organizer-file-preview{outline:1px dashed var(--pico-primary);outline-offset:-5px}.organizer-file img,.organizer-file-badge{aspect-ratio:16/10;object-fit:cover;background:var(--pico-card-sectioning-background-color);border-radius:4px;width:100%}.organizer-file-badge{letter-spacing:.08em;place-items:center;font-size:.7rem;font-weight:700;display:grid}.organizer-file-badge.organizer-video-label{z-index:2;aspect-ratio:auto;color:#fff;background:#000b;width:auto;padding:.15rem .3rem;position:absolute;top:.7rem;left:.7rem}.organizer-preview{background:var(--pico-card-sectioning-background-color);border-radius:6px;place-items:center;min-height:12rem;padding:.5rem;display:grid}.organizer-preview :is(img,video,audio){object-fit:contain;width:100%;max-height:26rem;display:block}.organizer-preview p{text-align:center;color:var(--pico-muted-color);margin:0;font-size:.85rem}.organizer-notice{border-left:3px solid var(--pico-primary-background);background:var(--pico-card-sectioning-background-color);padding:.5rem .75rem;font-size:.8rem}.organizer-consent{margin-bottom:.75rem;font-size:.85rem}.organizer-destinations{gap:.5rem;max-height:24rem;margin-bottom:1rem;display:grid;overflow:auto}.organizer-saved{border-top:1px solid var(--pico-muted-border-color);border-bottom:1px solid var(--pico-muted-border-color);margin-bottom:.75rem;padding:.75rem 0}.organizer-saved h4{margin-bottom:.5rem;font-size:.95rem}#organizer-saved-list .organizer-destination{grid-template-columns:minmax(0,1fr) auto auto;align-items:stretch;display:grid}.organizer-destination{gap:.35rem;display:flex}.organizer-destination button{margin:0;padding:.5rem;font-size:.85rem}button.organizer-project{text-align:left;overflow-wrap:anywhere;flex:1;align-items:center;gap:.5rem;display:flex}.organizer-project span{min-width:0}.organizer-project kbd{font-size:.7rem}.organizer-history{padding-left:1.25rem;font-size:.8rem}.organizer-error{color:var(--pico-del-color)}.rife-source{margin:.25rem 0 .6rem;font-size:.9rem}:is(.rife-presets,.batch-mode-toggle){flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem;display:flex}:is(.rife-presets,.batch-mode-toggle) button{flex:10rem;width:auto;margin:0;padding:.3rem .8rem;font-size:.85rem}:is(.rife-presets,.batch-mode-toggle) button[aria-pressed=true]{color:var(--pico-primary-inverse);background:var(--pico-primary-background);border-color:var(--pico-primary-border);box-shadow:0 0 0 2px var(--pico-primary-focus);font-weight:700}.batch-mode-toggle button{flex:1 1 0;min-width:0}#panel-video-audio [hidden]{display:none!important}.audio-mix-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:0 .75rem;display:grid}.audio-mix-grid input{margin-bottom:0}.audio-mix-hint{color:var(--pico-muted-color);overflow-wrap:anywhere;font-size:.8rem}.audio-mix-hint:empty{display:none}.audio-mix-error{color:var(--pico-del-color)}.audio-mix-actions{flex-wrap:wrap;gap:.5rem;display:flex}.audio-mix-actions button{flex:8rem;margin:0}.audio-mix-preview video{background:#000;width:100%;max-height:18rem;margin-top:.75rem;display:block}.audio-narration{border-top:1px solid var(--pico-muted-border-color);padding-top:.75rem}.audio-narration h5{margin-bottom:.5rem}.rife-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:.5rem .75rem;display:grid}.rife-grid .rife-audio{grid-column:1/-1}.rife-summary{border-left:3px solid var(--pico-primary-background);background:var(--pico-card-sectioning-background-color);margin:.75rem 0 .5rem;padding:.5rem .75rem;font-size:.85rem;display:block}.rife-summary.warn{border-left-color:#e5a50a}.column-heading{border-bottom:1px solid var(--pico-muted-border-color);align-items:center;gap:.6rem;margin:0 0 -.25rem;padding-bottom:.5rem;font-size:1.1rem;display:flex}.column-step{background:var(--pico-primary-background);width:1.6rem;height:1.6rem;color:var(--pico-primary-inverse);border-radius:50%;justify-content:center;align-items:center;font-size:.85rem;font-weight:700;display:inline-flex}.output-actions{flex-direction:column;gap:.5rem;display:flex}.output-actions button{width:100%;margin:0;padding:.8rem 2rem;font-size:1.1rem;font-weight:700}.batch-thumbs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.4rem;max-height:40vh;display:grid;overflow-y:auto}.batch-thumb{aspect-ratio:1;object-fit:cover;border:1px solid var(--pico-muted-border-color);background:var(--pico-card-sectioning-background-color);border-radius:4px;width:100%}#batch-queue{flex-direction:column;gap:.5rem;max-height:60vh;display:flex;overflow-y:auto}.batch-item{border:1px solid var(--pico-muted-border-color);border-radius:6px;grid-template-columns:1fr auto auto;align-items:center;gap:.75rem;padding:.5rem .75rem;font-size:.85rem;display:grid}.batch-item-name{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.batch-item-status{color:var(--pico-muted-color);font-family:monospace;font-size:.78rem}.batch-item[data-status=done] .batch-item-status{color:#2ecc71}.batch-item[data-status=error] .batch-item-status{color:#f92672}.batch-item-dl{font-size:.78rem;font-weight:600}.sequence-actions,.sequence-clip-actions{flex-wrap:wrap;align-items:center;gap:.5rem;display:flex}.sequence-actions button,.sequence-clip-actions button{margin:0}.sequence-list{gap:.75rem;margin:.75rem 0;padding:0;list-style:none;display:grid}.sequence-clip{min-width:0}.sequence-choose{text-align:left;align-items:center;gap:.5rem;width:100%;margin-bottom:.4rem;padding:.5rem;display:flex}.sequence-choose[aria-current=true]{border-color:var(--pico-primary-border);background:var(--pico-primary-focus)}.sequence-choose img{object-fit:contain;background:#000;flex:0 0 64px;width:64px;height:48px}.sequence-choose span{min-width:0}.sequence-choose :is(strong,small){overflow-wrap:anywhere;display:block}.sequence-clip-actions button{padding:.25rem .5rem;font-size:.75rem}#video-sequence-workspace :is(video,a[role=button]){width:100%}#video-sequence-workspace video{background:#000;max-height:45vh}#video-sequence-workspace :is(p,small){overflow-wrap:anywhere}#video-sequence-workspace [hidden]{display:none!important}.sequence-error{color:var(--pico-del-color)}.output-shell{border:2px dashed var(--pico-muted-border-color);min-height:240px;color:var(--pico-muted-color);text-align:center;border-radius:12px;flex-direction:column;justify-content:center;align-items:center;gap:.75rem;padding:2rem;display:flex}.output-shell svg{opacity:.5}.output-shell p{margin:0;font-size:.9rem}.workshop-output>section{margin-top:0!important}.range-slider-wrapper{align-items:center;height:40px;margin-top:.5rem;margin-bottom:.75rem;display:flex;position:relative}.range-slider-wrapper .trim-visualizer{background-color:var(--pico-muted-border-color);z-index:1;border-radius:5px;width:100%;height:10px;margin:0;position:absolute;top:15px;left:0;right:0}.range-slider-wrapper .range-slider-input{pointer-events:none;touch-action:none;appearance:none;width:100%;position:absolute;height:40px!important;box-shadow:none!important;background:0 0!important;border:none!important;margin:0!important;padding:0!important}.range-slider-wrapper .range-slider-input::-webkit-slider-thumb{pointer-events:auto;appearance:none;background:var(--pico-primary-background,#ff6b81);cursor:pointer;border:2.5px solid #fff;border-radius:50%;width:20px;height:20px;margin-top:0;transition:transform .12s;box-shadow:0 1.5px 5px #00000073}.range-slider-wrapper .range-slider-input.is-fine::-webkit-slider-thumb{box-shadow:0 0 0 4px #ff6b8173}.range-slider-wrapper .range-slider-input.is-fine::-moz-range-thumb{box-shadow:0 0 0 4px #ff6b8173}.range-slider-wrapper .range-slider-input::-webkit-slider-thumb:hover{transform:scale(1.22)}.range-slider-wrapper .range-slider-input::-moz-range-thumb{pointer-events:auto;background:var(--pico-primary-background,#ff6b81);cursor:pointer;border:2.5px solid #fff;border-radius:50%;width:20px;height:20px;transition:transform .12s;box-shadow:0 1.5px 5px #00000073}.range-slider-wrapper .range-slider-input::-moz-range-thumb:hover{transform:scale(1.22)}.range-slider-wrapper .range-slider-input::-webkit-slider-runnable-track{background:0 0!important;border:none!important}.range-slider-wrapper .range-slider-input::-moz-range-track{background:0 0!important;border:none!important}.image-canvas-stage{border:1px solid var(--pico-muted-border-color);cursor:crosshair;background-color:#0000;background-image:linear-gradient(45deg,#7878782e 25%,#0000 25%),linear-gradient(-45deg,#7878782e 25%,#0000 25%),linear-gradient(45deg,#0000 75%,#7878782e 75%),linear-gradient(-45deg,#0000 75%,#7878782e 75%);background-position:0 0,0 10px,10px -10px,-10px 0;background-repeat:repeat,repeat,repeat,repeat;background-size:20px 20px;background-attachment:scroll,scroll,scroll,scroll;background-origin:padding-box,padding-box,padding-box,padding-box;background-clip:border-box,border-box,border-box,border-box;border-radius:8px;width:100%;min-height:320px;position:relative;overflow:hidden}.image-toolbar{grid-template-columns:auto minmax(150px,220px) 1fr;align-items:center;gap:.65rem;margin-bottom:.75rem;display:grid}.canvas-tool-picker{flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin-top:.75rem;display:flex}.canvas-tool-picker .canvas-tool-label{text-transform:uppercase;letter-spacing:.5px;color:var(--pico-muted-color);font-size:.75rem;font-weight:700}.canvas-tool-picker label{cursor:pointer;align-items:center;gap:.4rem;margin:0;display:inline-flex}.canvas-tool-picker label:has(input:disabled){opacity:.45;cursor:not-allowed}.tool-badge{border:1px solid #0000;border-radius:999px;justify-self:end;padding:.3rem .55rem;font-size:.8rem;font-weight:600}.tool-badge-crop{color:#fff;background:#ff6b81d9;border-color:#ff6b81}.tool-badge-paint{color:#fff;background:#2ecc71d9;border-color:#2ecc71}@media (width<=640px){.image-toolbar{grid-template-columns:1fr}.tool-badge{justify-self:start}}.trim-mobile-preview{display:none}@media (width<=640px){.trim-mobile-preview{margin-bottom:.75rem;display:block}.trim-mobile-preview canvas{object-fit:contain;background:#000;border-radius:6px;width:100%;max-height:40vh;display:block}}.image-canvas-stage canvas{display:block;position:absolute}#image-mask-canvas{touch-action:none}.image-canvas-stage.is-crop-mode{cursor:move}.image-canvas-stage.is-paint-mode{cursor:crosshair}.caption-overlay{pointer-events:none;width:100%;height:100%;position:absolute;inset:0}.caption-style-grid{margin-bottom:.25rem}.caption-results-header{color:var(--pico-muted-color);justify-content:space-between;align-items:center;gap:.5rem;margin:.5rem 0;font-size:.8rem;display:flex}.caption-results-header button{width:auto;margin:0 0 0 .25rem;padding:.2rem .55rem;font-size:.8rem}.caption-list{border:1px solid var(--pico-muted-border-color);border-radius:6px;max-height:22rem;margin:0;padding:0;overflow-y:auto}.caption-list li{margin:0;list-style:none}.caption-list .caption-row{width:100%;color:var(--pico-color);text-align:left;background:0 0;border:none;border-radius:0;margin:0;padding:.3rem .6rem;font-size:.82rem;display:block}.caption-list .caption-row:hover{background:#ff6b8114}.caption-list li.active .caption-row{background:#ff6b812e}.caption-list .caption-time{color:var(--pico-muted-color);margin-right:.4rem;font-family:monospace}.caption-list li.selected .caption-row{font-weight:600}.caption-edit-toolbar{gap:.35rem;margin-bottom:.4rem;display:flex}.caption-edit-toolbar button,.caption-editor button{border-radius:4px;width:auto;margin:0;padding:.1rem .4rem;font-size:.72rem;line-height:1.3}.caption-editor button{background:var(--pico-secondary-background);border:1px solid var(--pico-secondary-border);color:var(--pico-secondary-inverse);box-shadow:none}.caption-editor button:hover:not(:disabled){background:var(--pico-secondary-hover-background);border-color:var(--pico-secondary-hover-border)}.caption-editor{border-top:1px solid var(--pico-muted-border-color);border-bottom:1px solid var(--pico-muted-border-color);background:#ff6b810f;padding:.5rem .6rem .6rem}.caption-editor .caption-edit-text{height:auto;margin-bottom:.4rem;padding:.35rem .5rem;font-size:.9rem}.caption-edit-times,.caption-edit-actions{flex-wrap:wrap;gap:.35rem 1rem;font-size:.8rem;display:flex}.caption-edit-times{margin-bottom:.4rem}.caption-edit-time{align-items:center;gap:.25rem;display:inline-flex}.caption-edit-time button{min-width:1.4rem}.caption-edit-value{text-align:center;min-width:3.2rem;font-family:monospace}.caption-edit-actions{gap:.35rem}details.config-card#panel-captions{overflow:clip}.caption-preview{z-index:2;cursor:pointer;background:#000;border-radius:6px;justify-content:center;margin-bottom:.5rem;display:flex;position:sticky;top:.5rem}.caption-preview canvas{border-radius:6px;max-width:100%;max-height:35vh;display:block}.caption-preview-state{color:#fff;pointer-events:none;background:#00000073;border-radius:50%;justify-content:center;align-items:center;width:2.6rem;height:2.6rem;padding-left:.2rem;font-size:1.1rem;display:flex;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}.caption-edit-toolbar{flex-wrap:wrap;align-items:center}.caption-shift{color:var(--pico-muted-color);align-items:center;gap:.25rem;margin-left:auto;font-size:.75rem;display:inline-flex}#caption-shift-value{text-align:center;min-width:3.4rem;font-family:monospace}", Xt = (e) => `
 <details class="config-card" id="panel-${e}-enhance">
                 <summary class="card-header">🎙️ Enhance Voice</summary>
                 <div class="config-card-body">
@@ -52,7 +52,7 @@ var Xt = ":host,:root{--pico-font-family-emoji:\"Apple Color Emoji\",\"Segoe UI 
                     </small>
                   </div>
                 </div>
-              </details>`, Qt = `
+              </details>`, Zt = `
 <nav class="brand-nav">
       <ul>
         <li>
@@ -101,7 +101,7 @@ var Xt = ":host,:root{--pico-font-family-emoji:\"Apple Color Emoji\",\"Segoe UI 
     </nav>
 
     <main class="toolkit-main">
-      <!-- Starting points: convert media, capture a screen, or record a camera -->
+      <!-- Starting points: convert, capture, record, or organize media -->
       <div class="entry-grid">
       <div id="dropzone" role="button" tabindex="0">
         <div class="entry-intro">
@@ -299,12 +299,22 @@ var Xt = ":host,:root{--pico-font-family-emoji:\"Apple Color Emoji\",\"Segoe UI 
           <!-- The live camera, cropped by CSS to the framing the recording will use -->
           <div id="camera-stage" class="camera-stage">
             <video id="camera-preview" muted playsinline autoplay aria-label="Camera preview"></video>
+            <video id="camera-secondary-preview" muted playsinline autoplay hidden aria-label="Second camera preview"></video>
             <span id="camera-rec-badge" class="camera-rec-badge" style="display: none">● REC</span>
           </div>
           <div id="camera-options" class="capture-options">
+            <select id="camera-layout" aria-label="Camera layout">
+              <option value="single">One camera</option>
+              <option value="pip">Two cameras: picture-in-picture</option>
+              <option value="split">Two cameras: split screen</option>
+            </select>
             <span class="capture-device-row">
               <span class="capture-device-label">📷</span>
-              <select id="camera-device" aria-label="Camera"></select>
+              <select id="camera-device" aria-label="Main camera"></select>
+            </span>
+            <span id="camera-secondary-row" class="capture-device-row" hidden>
+              <span class="capture-device-label">📷</span>
+              <select id="camera-secondary-device" aria-label="Second camera"></select>
             </span>
             <select id="camera-framing" aria-label="Framing" title="Crop the recording">
               <option value="original" selected>Camera's framing</option>
@@ -318,6 +328,7 @@ var Xt = ":host,:root{--pico-font-family-emoji:\"Apple Color Emoji\",\"Segoe UI 
               <span class="capture-meter" title="Microphone level"><span id="camera-mic-level"></span></span>
             </span>
           </div>
+          <small class="capture-subtitle">Two cameras require compatible hardware and browser support; iPhone browsers may only allow one at a time. Choose the main and second camera after opening.</small>
           <div class="capture-actions">
             <button type="button" id="camera-start" class="secondary">⏺ Start Recording</button>
             <button type="button" id="camera-stop" class="contrast" style="display: none">⏹ Stop Recording</button>
@@ -326,10 +337,165 @@ var Xt = ":host,:root{--pico-font-family-emoji:\"Apple Color Emoji\",\"Segoe UI 
         </div>
         <div id="camera-status" class="capture-status" aria-live="polite"></div>
       </div>
+      <div class="capture-card" role="region" aria-labelledby="organizer-entry-title">
+        <div class="entry-intro">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="40"
+            aria-hidden="true"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm5 7h8m-3-3l3 3-3 3"
+            />
+          </svg>
+          <div>
+            <h3 id="organizer-entry-title">Organize your files</h3>
+            <p class="capture-subtitle">Sort a disorganized folder into projects for your portfolio or social posts. Files stay on your device. Requires desktop Chrome or Edge.</p>
+          </div>
+        </div>
+        <button type="button" id="organizer-open" class="secondary">Organize files</button>
+      </div>
       </div>
 
       <!-- Loaded media: 3-column workflow (info | settings | output) -->
       <section id="loaded-file-section" style="display: none">
+        <section id="organizer-workspace" style="display: none" aria-labelledby="organizer-title">
+          <h2 id="organizer-title">Organize files</h2>
+          <p class="organizer-hint">Pick a source folder and a destination with project subfolders. Preview a file, then click its new home.</p>
+          <p id="organizer-unsupported" class="organizer-notice" hidden>
+            Folder access requires desktop Chrome or Edge over HTTPS or localhost.
+            If folder access is blocked in an embed, open the standalone app instead.
+          </p>
+          <div class="organizer-feedback">
+            <p id="organizer-status" role="status" aria-live="polite">Choose your source and destination folders to get started.</p>
+            <button type="button" id="organizer-cancel" class="secondary outline" hidden>Cancel</button>
+          </div>
+          <div class="organizer-progress"><progress id="organizer-progress" max="1" hidden aria-label="File move progress"></progress></div>
+          <div class="workshop-layout organizer-columns">
+            <div class="workshop-sidebar">
+              <h3 class="column-heading"><span class="column-step">1</span>Source folder</h3>
+              <article class="info-card">
+                <header class="card-header">Files to sort</header>
+                <fieldset id="organizer-source-fields">
+                  <button type="button" id="organizer-source" class="secondary organizer-wide">Choose source folder</button>
+                  <p id="organizer-source-path" class="organizer-path"></p>
+                  <div class="organizer-actions">
+                    <button type="button" id="organizer-source-up" class="secondary outline">Up a folder</button>
+                    <button type="button" id="organizer-refresh" class="secondary outline">Refresh files</button>
+                  </div>
+                  <div id="organizer-source-folders" class="organizer-source-folders" aria-label="Source subfolders"></div>
+                  <div class="organizer-view-options">
+                    <div>
+                      <label for="organizer-filter">Show files</label>
+                      <select id="organizer-filter">
+                        <option value="media" selected>Images, video &amp; audio</option>
+                        <option value="image">Images</option>
+                        <option value="video">Video</option>
+                        <option value="audio">Audio</option>
+                        <option value="all">All files</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="organizer-thumbnail-size">Thumbnail size</label>
+                      <select id="organizer-thumbnail-size">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p id="organizer-summary" class="organizer-hint"></p>
+                  <label class="organizer-consent"><input type="checkbox" id="organizer-multiple" /> Select multiple files</label>
+                  <div class="organizer-actions">
+                    <button type="button" id="organizer-select-all" class="secondary outline">Select all shown</button>
+                    <button type="button" id="organizer-clear-selection" class="secondary outline">Clear selection</button>
+                  </div>
+                  <div id="organizer-files" class="organizer-files" data-thumbnail-size="medium" role="group" aria-label="Source files"></div>
+                  <small class="organizer-hint">Click to select and preview. Ctrl/Cmd-click toggles selection; Shift-click selects a range. Enable Select multiple files to toggle with ordinary clicks. Hover or keyboard-focus videos for muted playback.</small>
+                </fieldset>
+              </article>
+            </div>
+            <div class="workshop-main">
+              <h3 class="column-heading"><span class="column-step">2</span>Preview &amp; choose</h3>
+              <article class="info-card">
+                <header class="card-header" id="organizer-preview-name">Select a file</header>
+                <div class="organizer-preview">
+                  <img id="organizer-image" alt="Selected file preview" hidden />
+                  <video id="organizer-video" controls playsinline preload="metadata" hidden aria-label="Selected video preview"></video>
+                  <audio id="organizer-audio" controls preload="metadata" hidden aria-label="Selected audio preview"></audio>
+                  <p id="organizer-preview-fallback">Choose a file on the left to preview it.</p>
+                </div>
+                <p id="organizer-preview-info" class="organizer-hint"></p>
+                <fieldset id="organizer-preview-fields">
+                  <div class="organizer-actions">
+                    <button type="button" id="organizer-previous" class="secondary outline">Previous</button>
+                    <button type="button" id="organizer-next" class="secondary outline">Next / skip</button>
+                  </div>
+                  <label for="organizer-filename">Destination filename</label>
+                  <input type="text" id="organizer-filename" autocomplete="off" spellcheck="false" />
+                  <small class="organizer-hint">Rename when one file is selected. Multiple files keep their original names.</small>
+                </fieldset>
+                <small class="organizer-hint">Use left/right arrows to browse. Keys 1-9 move to the numbered project folders when focus is in this workspace, outside text fields and players.</small>
+              </article>
+              <details class="config-card">
+                <summary class="card-header">Recent moves (this session)</summary>
+                <div class="config-card-body">
+                  <ol id="organizer-history" class="organizer-history"></ol>
+                  <small class="organizer-hint">Last 10 completed moves. There is no automatic undo.</small>
+                </div>
+              </details>
+            </div>
+            <div class="workshop-output">
+              <h3 class="column-heading"><span class="column-step">3</span>Project destinations</h3>
+              <article class="info-card">
+                <header class="card-header">Move into a project</header>
+                <fieldset id="organizer-destination-fields">
+                  <button type="button" id="organizer-destination" class="secondary organizer-wide">Choose destination folder</button>
+                  <p id="organizer-destination-path" class="organizer-path"></p>
+                  <button type="button" id="organizer-destination-up" class="secondary outline organizer-wide">Up a folder</button>
+                  <p id="organizer-safety" class="organizer-notice">
+                    Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin.
+                    Existing filenames are blocked, not overwritten. Keep this tab open and avoid editing either folder during a move.
+                    Canceled or failed moves may leave a destination copy.
+                  </p>
+                  <label class="organizer-consent">
+                    <input type="checkbox" id="organizer-consent" aria-describedby="organizer-safety" />
+                    Enable moves: I understand that source deletion is permanent.
+                  </label>
+                  <section class="organizer-saved" aria-labelledby="organizer-saved-title">
+                    <h4 id="organizer-saved-title">Saved destinations</h4>
+                    <div class="organizer-actions">
+                      <button type="button" id="organizer-saved-add" class="secondary outline">Add folder...</button>
+                      <button type="button" id="organizer-saved-current" class="secondary outline">Save this folder</button>
+                    </div>
+                    <p id="organizer-saved-status" class="organizer-hint" role="status"></p>
+                    <button type="button" id="organizer-saved-retry" class="secondary outline" hidden>Retry saved folders</button>
+                    <div id="organizer-saved-list" class="organizer-destinations" role="group" aria-label="Saved destinations"></div>
+                    <small class="organizer-hint">Saved folders survive reloads on this browser. Open reconnects or browses; Remove only removes the bookmark. Numbered shortcuts apply to the current subfolders below, not this list.</small>
+                  </section>
+                  <button type="button" id="organizer-move-here" class="secondary outline organizer-wide">Move into this folder</button>
+                  <label for="organizer-search">Find a project in this folder</label>
+                  <input type="search" id="organizer-search" placeholder="Filter project folders..." />
+                  <div id="organizer-destinations" class="organizer-destinations" role="group" aria-label="Project destinations"></div>
+                  <label for="organizer-project-name">New project folder</label>
+                  <div class="organizer-create">
+                    <input type="text" id="organizer-project-name" placeholder="Project name" autocomplete="off" />
+                    <button type="button" id="organizer-create-project" class="secondary outline">Create</button>
+                  </div>
+                  <small class="organizer-hint">Click a project name to move all selected files. Moves run one at a time and stop on the first failure or cancellation; remaining files stay selected. Use Open to browse or Save this folder for future visits.</small>
+                </fieldset>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <div id="video-workspace" class="workshop-layout">
           <!-- Column 1: input / info -->
           <div class="workshop-sidebar">
@@ -1057,7 +1223,7 @@ None detected</pre
                   </div>
                 </details>
 
-                ${Zt("video")}
+                ${Xt("video")}
 
                 <!-- Speech-to-text captions (src/captionPanel.ts): transcribe, export subtitles, burn in -->
                 <details class="config-card" id="panel-captions">
@@ -1896,7 +2062,7 @@ None detected</pre
                 </div>
               </details>
 
-              ${Zt("audio")}
+              ${Xt("audio")}
 
               <details class="config-card" id="panel-audio-output">
                 <summary class="card-header">🎧 Output Format & Encoding</summary>
@@ -2129,14 +2295,15 @@ None detected</pre
                 <header class="card-header">
                   Batch Input (<span id="vbatch-input-count">0</span>)
                 </header>
+                <div class="batch-mode-toggle" role="group" aria-label="Video processing mode">
+                  <button type="button" class="outline secondary" id="vbatch-mode-batch" aria-pressed="true">Batch</button>
+                  <button type="button" class="outline secondary" id="vbatch-join" aria-pressed="false">Join</button>
+                </div>
+                <small class="help-text">Batch converts each video separately. Join combines trimmed clips into one video.</small>
                 <div id="vbatch-thumbs" class="batch-thumbs"></div>
                 <small style="display: block; margin-top: 0.75rem; color: var(--pico-muted-color)">
                   Total input size: <strong id="vbatch-total-size">-</strong>
                 </small>
-                <div class="sequence-entry">
-                  <p>Convert these videos separately, or join them into one video with per-clip trims.</p>
-                  <button type="button" id="vbatch-join" class="outline">Join these clips</button>
-                </div>
               </article>
             </div>
             <!-- Column 2: shared settings applied to every video -->
@@ -2256,16 +2423,19 @@ None detected</pre
               <h3 class="column-heading"><span class="column-step">1</span>Clip sequence</h3>
               <article class="info-card">
                 <header class="card-header">Join video clips</header>
-                <p id="sequence-summary">Add clips to get started.</p>
                 <fieldset id="sequence-queue-fields">
+                  <div class="batch-mode-toggle" role="group" aria-label="Video processing mode">
+                    <button type="button" id="sequence-batch" class="outline secondary" aria-pressed="false">Batch</button>
+                    <button type="button" id="sequence-mode-join" class="outline secondary" aria-pressed="true">Join</button>
+                  </div>
+                  <p id="sequence-summary">Add clips to get started.</p>
                   <div class="sequence-actions">
                     <button type="button" id="sequence-add" class="outline">Add clips</button>
-                    <button type="button" id="sequence-batch" class="outline secondary">Convert separately</button>
                   </div>
                   <input type="file" id="sequence-files" accept="video/*,.mp4,.mov,.webm,.mkv,.avi" multiple hidden />
                   <ol id="sequence-list" class="sequence-list" aria-label="Video clip order"></ol>
                 </fieldset>
-                <small class="help-text">Use Move up / Move down to set the order. Simple cuts only; no transitions or overlapping tracks.</small>
+                <small class="help-text">Use Move up / Move down to set the order. Simple cuts only; no transitions or overlapping tracks. Switching to Batch uses full files and clears clip trims.</small>
               </article>
             </div>
             <div class="workshop-main settings-stack">
@@ -2359,16 +2529,16 @@ None detected</pre
     >
       <p>Powered by <strong>WebCodecs</strong> & <strong>MediaBunny</strong>. Built by Cacheflowe 👋</p>
     </footer>
-`, $t = /<(?:(\d{2}):)?(\d{2}):(\d{2}).(\d{3})>/g, en = /(?:(\d{2}):)?(\d{2}):(\d{2}).(\d{3})/, tn = (e) => {
-	let t = en.exec(e);
+`, Qt = /<(?:(\d{2}):)?(\d{2}):(\d{2}).(\d{3})>/g, $t = /(?:(\d{2}):)?(\d{2}):(\d{2}).(\d{3})/, en = (e) => {
+	let t = $t.exec(e);
 	if (!t) throw Error("Expected match.");
 	return 36e5 * Number(t[1] || "0") + 6e4 * Number(t[2]) + 1e3 * Number(t[3]) + Number(t[4]);
-}, nn = (e) => {
+}, tn = (e) => {
 	let t = Math.floor(e / 36e5), n = Math.floor(e % 36e5 / 6e4), r = Math.floor(e % 6e4 / 1e3), i = e % 1e3;
 	return t.toString().padStart(2, "0") + ":" + n.toString().padStart(2, "0") + ":" + r.toString().padStart(2, "0") + "." + i.toString().padStart(3, "0");
-}, rn = class {
+}, nn = class {
 	constructor(e) {
-		this.mutex = new _t(), this.trackTimestampInfo = /* @__PURE__ */ new WeakMap(), this.output = e;
+		this.mutex = new gt(), this.trackTimestampInfo = /* @__PURE__ */ new WeakMap(), this.output = e;
 	}
 	onTrackClose(e) {}
 	validateTimestamp(e, t, n) {
@@ -2384,23 +2554,23 @@ None detected</pre
 			}, this.trackTimestampInfo.set(e, r);
 		}
 	}
-}, an = /* #__PURE__ */ new Uint8Array([
+}, rn = /* #__PURE__ */ new Uint8Array([
 	102,
 	76,
 	97,
 	67
-]), on = 38, sn = 34, cn = class extends rn {
+]), an = 38, on = 34, sn = class extends nn {
 	constructor(e, t) {
 		super(e), this.metadataWritten = !1, this.blockSizes = [], this.frameSizes = [], this.sampleRate = null, this.channels = null, this.bitsPerSample = null, this.format = t;
 	}
 	async start() {
 		let e = await this.mutex.acquire();
-		this.writer = await this.output._getRootWriter(!!this.format._options.appendOnly), this.writer.write(an);
+		this.writer = await this.output._getRootWriter(!!this.format._options.appendOnly), this.writer.write(rn);
 		let t = this.output.tracks[0];
-		X(t?.isAudioTrack()), t.metadata.decoderConfig && (Ye({ decoderConfig: t.metadata.decoderConfig }, t.source._codec), this.applyDecoderConfig(t.metadata.decoderConfig)), e();
+		Z(t?.isAudioTrack()), t.metadata.decoderConfig && (Je({ decoderConfig: t.metadata.decoderConfig }, t.source._codec), this.applyDecoderConfig(t.metadata.decoderConfig)), e();
 	}
 	applyDecoderConfig(e) {
-		X(e.description), this.sampleRate = e.sampleRate, this.channels = e.numberOfChannels;
+		Z(e.description), this.sampleRate = e.sampleRate, this.channels = e.numberOfChannels;
 		let t = new i(E(e.description));
 		t.skipBits(167), this.bitsPerSample = t.readBits(5) + 1, this.format._options.appendOnly && this.writeHeader({
 			minimumBlockSize: 16,
@@ -2414,28 +2584,28 @@ None detected</pre
 		});
 	}
 	writeHeader({ bitsPerSample: e, minimumBlockSize: t, maximumBlockSize: n, minimumFrameSize: r, maximumFrameSize: a, sampleRate: o, channels: s, totalSamples: c }) {
-		X(this.writer.getPos() === 4);
-		let l = !mt(this.output._metadataTags), u = new i(/* @__PURE__ */ new Uint8Array(4));
-		u.writeBits(1, Number(!l)), u.writeBits(7, G.STREAMINFO), u.writeBits(24, sn), this.writer.write(u.bytes);
+		Z(this.writer.getPos() === 4);
+		let l = !pt(this.output._metadataTags), u = new i(/* @__PURE__ */ new Uint8Array(4));
+		u.writeBits(1, Number(!l)), u.writeBits(7, K.STREAMINFO), u.writeBits(24, on), this.writer.write(u.bytes);
 		let d = new i(/* @__PURE__ */ new Uint8Array(18));
 		if (d.writeBits(16, t), d.writeBits(16, n), d.writeBits(24, r), d.writeBits(24, a), d.writeBits(20, o), d.writeBits(3, s - 1), d.writeBits(5, e - 1), c >= 2 ** 32) throw Error("This muxer only supports writing up to 2 ** 32 samples");
 		d.writeBits(4, 0), d.writeBits(32, c), this.writer.write(d.bytes), this.writer.write(/* @__PURE__ */ new Uint8Array(16));
 	}
 	writePictureBlock(e) {
-		let t = 32 + e.mimeType.length + (e.description?.length ?? 0) + e.data.length, n = new Uint8Array(t), r = 0, a = _e(n);
-		a.setUint32(r, e.kind === "coverFront" ? 3 : e.kind === "coverBack" ? 4 : 0), r += 4, a.setUint32(r, e.mimeType.length), r += 4, n.set(Jt.encode(e.mimeType), 8), r += e.mimeType.length, a.setUint32(r, e.description?.length ?? 0), r += 4, n.set(Jt.encode(e.description ?? ""), r), r += e.description?.length ?? 0, r += 16, a.setUint32(r, e.data.length), r += 4, n.set(e.data, r), r += e.data.length, X(r === t);
+		let t = 32 + e.mimeType.length + (e.description?.length ?? 0) + e.data.length, n = new Uint8Array(t), r = 0, a = ge(n);
+		a.setUint32(r, e.kind === "coverFront" ? 3 : e.kind === "coverBack" ? 4 : 0), r += 4, a.setUint32(r, e.mimeType.length), r += 4, n.set(qt.encode(e.mimeType), 8), r += e.mimeType.length, a.setUint32(r, e.description?.length ?? 0), r += 4, n.set(qt.encode(e.description ?? ""), r), r += e.description?.length ?? 0, r += 16, a.setUint32(r, e.data.length), r += 4, n.set(e.data, r), r += e.data.length, Z(r === t);
 		let o = new i(/* @__PURE__ */ new Uint8Array(4));
-		o.writeBits(1, 0), o.writeBits(7, G.PICTURE), o.writeBits(24, t), this.writer.write(o.bytes), this.writer.write(n);
+		o.writeBits(1, 0), o.writeBits(7, K.PICTURE), o.writeBits(24, t), this.writer.write(o.bytes), this.writer.write(n);
 	}
 	writeVorbisCommentAndPictureBlock() {
-		if (this.format._options.appendOnly || this.writer.seek(on + an.byteLength), mt(this.output._metadataTags)) {
+		if (this.format._options.appendOnly || this.writer.seek(an + rn.byteLength), pt(this.output._metadataTags)) {
 			this.metadataWritten = !0;
 			return;
 		}
 		let e = this.output._metadataTags.images ?? [];
 		for (let t of e) this.writePictureBlock(t);
-		let t = ae(/* @__PURE__ */ new Uint8Array(), this.output._metadataTags, !1), n = new i(/* @__PURE__ */ new Uint8Array(4));
-		n.writeBits(1, 1), n.writeBits(7, G.VORBIS_COMMENT), n.writeBits(24, t.length), this.writer.write(n.bytes), this.writer.write(t), this.metadataWritten = !0;
+		let t = oe(/* @__PURE__ */ new Uint8Array(), this.output._metadataTags, !1), n = new i(/* @__PURE__ */ new Uint8Array(4));
+		n.writeBits(1, 1), n.writeBits(7, K.VORBIS_COMMENT), n.writeBits(24, t.length), this.writer.write(n.bytes), this.writer.write(t), this.metadataWritten = !0;
 	}
 	async getMimeType() {
 		return "audio/flac";
@@ -2446,12 +2616,12 @@ None detected</pre
 	async addEncodedAudioPacket(e, t, n) {
 		let r = await this.mutex.acquire();
 		try {
-			this.validateTimestamp(e, t.timestamp, t.type === "key"), this.sampleRate === null && (Ye(n, e.source._codec), X(n), X(n.decoderConfig), this.applyDecoderConfig(n.decoderConfig)), this.metadataWritten || this.writeVorbisCommentAndPictureBlock();
-			let r = it.tempFromBytes(t.data);
+			this.validateTimestamp(e, t.timestamp, t.type === "key"), this.sampleRate === null && (Je(n, e.source._codec), Z(n), Z(n.decoderConfig), this.applyDecoderConfig(n.decoderConfig)), this.metadataWritten || this.writeVorbisCommentAndPictureBlock();
+			let r = rt.tempFromBytes(t.data);
 			r.skip(2);
-			let o = a(r, 2), s = new i(o), l = qt(s.readBits(4));
+			let o = a(r, 2), s = new i(o), l = Kt(s.readBits(4));
 			if (l === null) throw Error("Invalid FLAC frame: Invalid block size.");
-			ge(r);
+			he(r);
 			let u = c(r, l);
 			this.format._options.appendOnly || (this.blockSizes.push(u), this.frameSizes.push(t.data.length));
 			let d = this.writer.getPos();
@@ -2469,7 +2639,7 @@ None detected</pre
 		if (this.metadataWritten || this.writeVorbisCommentAndPictureBlock(), !this.format._options.appendOnly) {
 			let e = Infinity, t = 0, n = Infinity, r = 0, i = 0;
 			for (let a = 0; a < this.blockSizes.length; a++) n = Math.min(n, this.frameSizes[a]), r = Math.max(r, this.frameSizes[a]), t = Math.max(t, this.blockSizes[a]), i += this.blockSizes[a], a !== this.blockSizes.length - 1 && (e = Math.min(e, this.blockSizes[a]));
-			this.blockSizes.length === 0 && (e = 16, t = 65535, n = 0, r = 0), X(this.channels !== null), X(this.bitsPerSample !== null), this.writer.seek(4), this.writeHeader({
+			this.blockSizes.length === 0 && (e = 16, t = 65535, n = 0, r = 0), Z(this.channels !== null), Z(this.bitsPerSample !== null), this.writer.seek(4), this.writeHeader({
 				minimumBlockSize: e,
 				maximumBlockSize: t,
 				minimumFrameSize: n,
@@ -2482,7 +2652,7 @@ None detected</pre
 		}
 		e();
 	}
-}, ln = class {
+}, cn = class {
 	constructor(e) {
 		this.writer = e, this.helper = /* @__PURE__ */ new Uint8Array(8), this.helperView = new DataView(this.helper.buffer), this.offsets = /* @__PURE__ */ new WeakMap();
 	}
@@ -2513,7 +2683,7 @@ None detected</pre
 	}
 	patchBox(e) {
 		let t = this.offsets.get(e);
-		X(t !== void 0);
+		Z(t !== void 0);
 		let n = this.writer.getPos();
 		this.writer.seek(t), this.writeBox(e), this.writer.seek(n);
 	}
@@ -2525,48 +2695,48 @@ None detected</pre
 			return t;
 		}
 	}
-}, un = /* #__PURE__ */ new Uint8Array(8), dn = /* #__PURE__ */ new DataView(un.buffer), fn = (e) => [(e % 256 + 256) % 256], Z = (e) => (dn.setUint16(0, e, !1), [un[0], un[1]]), pn = (e) => (dn.setInt16(0, e, !1), [un[0], un[1]]), mn = (e) => (dn.setUint32(0, e, !1), [
-	un[1],
-	un[2],
-	un[3]
-]), Q = (e) => (dn.setUint32(0, e, !1), [
-	un[0],
-	un[1],
-	un[2],
-	un[3]
-]), hn = (e) => (dn.setInt32(0, e, !1), [
-	un[0],
-	un[1],
-	un[2],
-	un[3]
-]), gn = (e) => (dn.setUint32(0, Math.floor(e / 2 ** 32), !1), dn.setUint32(4, e, !1), [
-	un[0],
-	un[1],
-	un[2],
-	un[3],
-	un[4],
-	un[5],
-	un[6],
-	un[7]
-]), _n = (e) => (dn.setInt32(0, Math.floor(e / 2 ** 32), !1), dn.setUint32(4, e, !1), [
-	un[0],
-	un[1],
-	un[2],
-	un[3],
-	un[4],
-	un[5],
-	un[6],
-	un[7]
-]), vn = (e) => (dn.setInt16(0, 256 * e, !1), [un[0], un[1]]), yn = (e) => (dn.setInt32(0, 2 ** 16 * e, !1), [
-	un[0],
-	un[1],
-	un[2],
-	un[3]
-]), bn = (e) => (dn.setInt32(0, 2 ** 30 * e, !1), [
-	un[0],
-	un[1],
-	un[2],
-	un[3]
+}, ln = /* #__PURE__ */ new Uint8Array(8), un = /* #__PURE__ */ new DataView(ln.buffer), dn = (e) => [(e % 256 + 256) % 256], fn = (e) => (un.setUint16(0, e, !1), [ln[0], ln[1]]), pn = (e) => (un.setInt16(0, e, !1), [ln[0], ln[1]]), mn = (e) => (un.setUint32(0, e, !1), [
+	ln[1],
+	ln[2],
+	ln[3]
+]), Q = (e) => (un.setUint32(0, e, !1), [
+	ln[0],
+	ln[1],
+	ln[2],
+	ln[3]
+]), hn = (e) => (un.setInt32(0, e, !1), [
+	ln[0],
+	ln[1],
+	ln[2],
+	ln[3]
+]), gn = (e) => (un.setUint32(0, Math.floor(e / 2 ** 32), !1), un.setUint32(4, e, !1), [
+	ln[0],
+	ln[1],
+	ln[2],
+	ln[3],
+	ln[4],
+	ln[5],
+	ln[6],
+	ln[7]
+]), _n = (e) => (un.setInt32(0, Math.floor(e / 2 ** 32), !1), un.setUint32(4, e, !1), [
+	ln[0],
+	ln[1],
+	ln[2],
+	ln[3],
+	ln[4],
+	ln[5],
+	ln[6],
+	ln[7]
+]), vn = (e) => (un.setInt16(0, 256 * e, !1), [ln[0], ln[1]]), yn = (e) => (un.setInt32(0, 2 ** 16 * e, !1), [
+	ln[0],
+	ln[1],
+	ln[2],
+	ln[3]
+]), bn = (e) => (un.setInt32(0, 2 ** 30 * e, !1), [
+	ln[0],
+	ln[1],
+	ln[2],
+	ln[3]
 ]), xn = (e, t) => {
 	let n = [], r = e;
 	do {
@@ -2592,7 +2762,7 @@ None detected</pre
 	contents: t && new Uint8Array(t.flat(10)),
 	children: n
 }), wn = (e, t, n, r, i) => $(e, [
-	fn(t),
+	dn(t),
 	mn(n),
 	r ?? []
 ], i), Tn = (e) => e.isQuickTime ? $("ftyp", [
@@ -2634,8 +2804,8 @@ None detected</pre
 		Q(ci),
 		gn(di(n, ci)),
 		gn(0),
-		Z(0),
-		Z(1),
+		fn(0),
+		fn(1),
 		Q(t & 2147483647),
 		Q(di(r, ci)),
 		Q(0)
@@ -2652,7 +2822,7 @@ None detected</pre
 	e.isFragmented ? Cr(e.trackDatas) : null,
 	Rr(e)
 ]), jn = (e, t) => {
-	let n = Math.max(0, ...t.map((e) => Math.max(0, di(fi(e), ci) + di(e.startTimestampOffset ?? 0, ci)))), r = Math.max(0, ...t.map((e) => e.track.id)) + 1, i = !ie(e) || !ie(n), a = i ? gn : Q;
+	let n = Math.max(0, ...t.map((e) => Math.max(0, di(fi(e), ci) + di(e.startTimestampOffset ?? 0, ci)))), r = Math.max(0, ...t.map((e) => e.track.id)) + 1, i = !ae(e) || !ae(n), a = i ? gn : Q;
 	return wn("mvhd", +i, 0, [
 		a(e),
 		a(e),
@@ -2661,7 +2831,7 @@ None detected</pre
 		yn(1),
 		vn(1),
 		Array(10).fill(0),
-		Cn(ct),
+		Cn(st),
 		Array(24).fill(0),
 		Q(r)
 	]);
@@ -2671,18 +2841,18 @@ None detected</pre
 		Nn(e, t),
 		r ? Pn(e) : null,
 		Fn(e, t),
-		n.name === void 0 ? null : $("udta", void 0, [$("name", [...Jt.encode(n.name)])])
+		n.name === void 0 ? null : $("udta", void 0, [$("name", [...qt.encode(n.name)])])
 	]);
 }, Nn = (e, t) => {
-	let n = Math.max(0, di(fi(e), ci) + di(e.startTimestampOffset ?? 0, ci)), r = !ie(t) || !ie(n), i = r ? gn : Q, a;
+	let n = Math.max(0, di(fi(e), ci) + di(e.startTimestampOffset ?? 0, ci)), r = !ae(t) || !ae(n), i = r ? gn : Q, a;
 	if (e.type === "video" && e.track.metadata.transformationMatrix) a = e.track.metadata.transformationMatrix;
 	else if (e.type === "video") {
-		let { rotation: t, flip: n } = e.track.metadata, r = nt(se(t ?? 0), k(n ? -1 : 1, 1));
-		a = qe(r, e.info.width, e.info.height);
-	} else a = ct;
+		let { rotation: t, flip: n } = e.track.metadata, r = tt(ce(t ?? 0), k(n ? -1 : 1, 1));
+		a = Ke(r, e.info.width, e.info.height);
+	} else a = st;
 	let o = 2;
 	e.track.metadata.disposition?.default !== !1 && (o |= 1);
-	let s = e.type === "video" ? 0 : e.type === "audio" ? 1 : e.type === "subtitle" ? 2 : dt(e);
+	let s = e.type === "video" ? 0 : e.type === "audio" ? 1 : e.type === "subtitle" ? 2 : ut(e);
 	return wn("tkhd", +r, o, [
 		i(t),
 		i(t),
@@ -2690,18 +2860,18 @@ None detected</pre
 		Q(0),
 		i(n),
 		Array(8).fill(0),
-		Z(0),
-		Z(s),
+		fn(0),
+		fn(s),
 		vn(+(e.type === "audio")),
-		Z(0),
+		fn(0),
 		Cn(a),
 		yn(e.type === "video" ? e.info.width : 0),
 		yn(e.type === "video" ? e.info.height : 0)
 	]);
 }, Pn = (e) => {
 	let t = e.startTimestampOffset;
-	if (X(t !== null), t > 0) {
-		let n = di(t, ci), r = di(fi(e), ci), i = !ie(n) || !ie(r), a = i ? gn : Q, o = i ? _n : hn;
+	if (Z(t !== null), t > 0) {
+		let n = di(t, ci), r = di(fi(e), ci), i = !ae(n) || !ae(r), a = i ? gn : Q, o = i ? _n : hn;
 		return $("edts", void 0, [wn("elst", +!!i, 0, [
 			Q(2),
 			a(n),
@@ -2713,7 +2883,7 @@ None detected</pre
 		])]);
 	}
 	{
-		let n = di(-t, e.timescale), r = Math.max(0, di(fi(e), ci) + di(t, ci)), i = !f(n) || !ie(r), a = i ? gn : Q, o = i ? _n : hn;
+		let n = di(-t, e.timescale), r = Math.max(0, di(fi(e), ci) + di(t, ci)), i = !f(n) || !ae(r), a = i ? gn : Q, o = i ? _n : hn;
 		return $("edts", void 0, [wn("elst", +!!i, 0, [
 			Q(1),
 			a(r),
@@ -2726,14 +2896,14 @@ None detected</pre
 	zn(!0, Ln[e.type], Rn[e.type]),
 	Bn(e)
 ]), In = (e, t) => {
-	let n = di(fi(e), e.timescale), r = !ie(t) || !ie(n), i = r ? gn : Q;
+	let n = di(fi(e), e.timescale), r = !ae(t) || !ae(n), i = r ? gn : Q;
 	return wn("mdhd", +r, 0, [
 		i(t),
 		i(t),
 		Q(e.timescale),
 		i(n),
-		Z($r(e.track.metadata.languageCode ?? "und")),
-		Z(0)
+		fn($r(e.track.metadata.languageCode ?? "und")),
+		fn(0)
 	]);
 }, Ln = {
 	video: "vide",
@@ -2756,12 +2926,12 @@ None detected</pre
 	Gn(e)
 ]), Vn = {
 	video: () => wn("vmhd", 0, 1, [
-		Z(0),
-		Z(0),
-		Z(0),
-		Z(0)
+		fn(0),
+		fn(0),
+		fn(0),
+		fn(0)
 	]),
-	audio: () => wn("smhd", 0, 0, [Z(0), Z(0)]),
+	audio: () => wn("smhd", 0, 0, [fn(0), fn(0)]),
 	subtitle: () => wn("nmhd", 0, 0)
 }, Hn = () => $("dinf", void 0, [Un()]), Un = () => wn("dref", 0, 0, [Q(1)], [Wn()]), Wn = () => wn("url ", 0, 1), Gn = (e) => {
 	let t = e.compositionTimeOffsetTable.length > 1 || e.compositionTimeOffsetTable.some((e) => e.sampleCompositionTimeOffset !== 0);
@@ -2781,9 +2951,9 @@ None detected</pre
 	if (e.type === "video") t = qn(qr(e.track.source._codec, e.info.decoderConfig.codec), e);
 	else if (e.type === "audio") {
 		let n = Yr(e.track.source._codec, e.info.decoderConfig.codec, e.muxer.isQuickTime);
-		X(n), t = tr(n, e);
+		Z(n), t = tr(n, e);
 	} else e.type === "subtitle" && (t = pr(Zr[e.track.source._codec], e));
-	return X(t), wn("stsd", 0, 0, [Q(1)], [t]);
+	return Z(t), wn("stsd", 0, 0, [Q(1)], [t]);
 }, qn = (e, t) => $(e, [
 	[
 		,
@@ -2793,25 +2963,25 @@ None detected</pre
 		,
 		,
 	].fill(0),
-	Z(1),
-	Z(0),
-	Z(0),
+	fn(1),
+	fn(0),
+	fn(0),
 	Array(12).fill(0),
-	Z(t.info.width),
-	Z(t.info.height),
+	fn(t.info.width),
+	fn(t.info.height),
 	Q(4718592),
 	Q(4718592),
 	Q(0),
-	Z(1),
-	fn(ve.length),
-	Sn(ve),
-	Array(31 - ve.length).fill(0),
-	Z(t.info.hasAlphaChannel ? 32 : 24),
+	fn(1),
+	dn(_e.length),
+	Sn(_e),
+	Array(31 - _e.length).fill(0),
+	fn(t.info.hasAlphaChannel ? 32 : 24),
 	pn(65535)
 ], [
 	Jr[t.track.source._codec]?.(t) ?? null,
 	Yn(t),
-	It(t.info.decoderConfig.colorSpace) ? null : Xn(t),
+	Ft(t.info.decoderConfig.colorSpace) ? null : Xn(t),
 	Jn(t)
 ]), Jn = (e) => e.avgBitrate === 0 && e.maxBitrate === 0 ? null : $("btrt", [
 	Q(0),
@@ -2821,27 +2991,27 @@ None detected</pre
 	let t = e.info.decoderConfig.colorSpace;
 	return $("colr", [
 		Sn(e.muxer.isQuickTime ? "nclc" : "nclx"),
-		Z(t?.primaries == null ? 2 : Dt[t.primaries]),
-		Z(t?.transfer == null ? 2 : We[t.transfer]),
-		Z(t?.matrix == null ? 2 : Nt[t.matrix]),
-		e.muxer.isQuickTime ? [] : fn(!!t?.fullRange << 7)
+		fn(t?.primaries == null ? 2 : Et[t.primaries]),
+		fn(t?.transfer == null ? 2 : Ue[t.transfer]),
+		fn(t?.matrix == null ? 2 : Mt[t.matrix]),
+		e.muxer.isQuickTime ? [] : dn(!!t?.fullRange << 7)
 	]);
 }, Zn = (e) => e.info.decoderConfig && $("avcC", [...E(e.info.decoderConfig.description)]), Qn = (e) => e.info.decoderConfig && $("hvcC", [...E(e.info.decoderConfig.description)]), $n = (e) => {
 	if (!e.info.decoderConfig) return null;
-	let t = e.info.decoderConfig, n = t.codec.split("."), r = Number(n[1]), i = Number(n[2]), a = Number(n[3]), o = n[4] ? Number(n[4]) : 1, s = n[8] ? Number(n[8]) : Number(t.colorSpace?.fullRange ?? 0), c = (a << 4) + (o << 1) + s, l = n[5] ? Number(n[5]) : t.colorSpace?.primaries ? Dt[t.colorSpace.primaries] : 1, u = n[6] ? Number(n[6]) : t.colorSpace?.transfer ? We[t.colorSpace.transfer] : 1, d = n[7] ? Number(n[7]) : t.colorSpace?.matrix ? Nt[t.colorSpace.matrix] : 1;
+	let t = e.info.decoderConfig, n = t.codec.split("."), r = Number(n[1]), i = Number(n[2]), a = Number(n[3]), o = n[4] ? Number(n[4]) : 1, s = n[8] ? Number(n[8]) : Number(t.colorSpace?.fullRange ?? 0), c = (a << 4) + (o << 1) + s, l = n[5] ? Number(n[5]) : t.colorSpace?.primaries ? Et[t.colorSpace.primaries] : 1, u = n[6] ? Number(n[6]) : t.colorSpace?.transfer ? Ue[t.colorSpace.transfer] : 1, d = n[7] ? Number(n[7]) : t.colorSpace?.matrix ? Mt[t.colorSpace.matrix] : 1;
 	return wn("vpcC", 1, 0, [
-		fn(r),
-		fn(i),
-		fn(c),
-		fn(l),
-		fn(u),
-		fn(d),
-		Z(0)
+		dn(r),
+		dn(i),
+		dn(c),
+		dn(l),
+		dn(u),
+		dn(d),
+		fn(0)
 	]);
-}, er = (e) => $("av1C", Mt(e.info.decoderConfig.codec)), tr = (e, t) => {
-	let n = 0, r, i = 16, a = Et.includes(t.track.source._codec);
+}, er = (e) => $("av1C", jt(e.info.decoderConfig.codec)), tr = (e, t) => {
+	let n = 0, r, i = 16, a = Tt.includes(t.track.source._codec);
 	if (a) {
-		let e = t.track.source._codec, { sampleSize: r } = ut(e);
+		let e = t.track.source._codec, { sampleSize: r } = lt(e);
 		i = 8 * r, i > 16 && (n = 1);
 	}
 	if (t.muxer.isQuickTime && t.track.source._codec !== "truehd" && (n = 1), n === 0) r = [
@@ -2853,15 +3023,15 @@ None detected</pre
 			,
 			,
 		].fill(0),
-		Z(1),
-		Z(n),
-		Z(0),
+		fn(1),
+		fn(n),
+		fn(0),
 		Q(0),
-		Z(t.info.numberOfChannels),
-		Z(i),
-		Z(0),
-		Z(0),
-		t.track.source._codec === "truehd" ? Q(t.info.sampleRate) : [Z(t.info.sampleRate < 2 ** 16 ? t.info.sampleRate : 0), Z(0)]
+		fn(t.info.numberOfChannels),
+		fn(i),
+		fn(0),
+		fn(0),
+		t.track.source._codec === "truehd" ? Q(t.info.sampleRate) : [fn(t.info.sampleRate < 2 ** 16 ? t.info.sampleRate : 0), fn(0)]
 	];
 	else {
 		let e = a ? 0 : -2;
@@ -2874,16 +3044,16 @@ None detected</pre
 				,
 				,
 			].fill(0),
-			Z(1),
-			Z(n),
-			Z(0),
+			fn(1),
+			fn(n),
+			fn(0),
 			Q(0),
-			Z(t.info.numberOfChannels),
-			Z(Math.min(i, 16)),
+			fn(t.info.numberOfChannels),
+			fn(Math.min(i, 16)),
 			pn(e),
-			Z(0),
-			Z(t.info.sampleRate < 2 ** 16 ? t.info.sampleRate : 0),
-			Z(0),
+			fn(0),
+			fn(t.info.sampleRate < 2 ** 16 ? t.info.sampleRate : 0),
+			fn(0),
 			a ? [
 				Q(1),
 				Q(i / 8),
@@ -2912,8 +3082,8 @@ None detected</pre
 		default: throw Error(`Unhandled audio codec: ${e.track.source._codec}`);
 	}
 	let n = [
-		...fn(t),
-		...fn(21),
+		...dn(t),
+		...dn(21),
 		...mn(0),
 		...Q(e.maxBitrate),
 		...Q(e.avgBitrate)
@@ -2922,22 +3092,22 @@ None detected</pre
 		let t = E(e.info.decoderConfig.description);
 		n = [
 			...n,
-			...fn(5),
+			...dn(5),
 			...xn(t.byteLength),
 			...t
 		];
 	}
 	return n = [
-		...Z(1),
-		...fn(0),
-		...fn(4),
+		...fn(1),
+		...dn(0),
+		...dn(4),
 		...xn(n.length),
 		...n,
-		...fn(6),
-		...fn(1),
-		...fn(2)
+		...dn(6),
+		...dn(1),
+		...dn(2)
 	], n = [
-		...fn(3),
+		...dn(3),
 		...xn(n.length),
 		...n
 	], wn("esds", 0, 0, n);
@@ -2946,38 +3116,38 @@ None detected</pre
 	ar(e),
 	$("\0\0\0\0")
 ]), ir = (e) => $("frma", [Sn(Yr(e.track.source._codec, e.info.decoderConfig.codec, e.muxer.isQuickTime))]), ar = (e) => {
-	let { littleEndian: t } = ut(e.track.source._codec);
-	return $("enda", [Z(+t)]);
+	let { littleEndian: t } = lt(e.track.source._codec);
+	return $("enda", [fn(+t)]);
 }, or = (e) => {
 	let t = e.info.numberOfChannels, n = 312, r = e.info.sampleRate, i = 0, a = 0, o = /* @__PURE__ */ new Uint8Array(), s = e.info.decoderConfig?.description;
 	if (s) {
-		X(s.byteLength >= 18);
+		Z(s.byteLength >= 18);
 		let e = E(s), c = ne(e);
 		t = c.outputChannelCount, n = c.preSkip, r = c.inputSampleRate, i = c.outputGain, a = c.channelMappingFamily, c.channelMappingTable && (o = c.channelMappingTable);
 	}
 	return $("dOps", [
-		fn(0),
-		fn(t),
-		Z(n),
+		dn(0),
+		dn(t),
+		fn(n),
 		Q(r),
 		pn(i),
-		fn(a),
+		dn(a),
 		...o
 	]);
 }, sr = (e) => {
 	let t = e.info.decoderConfig?.description;
-	return X(t), wn("dfLa", 0, 0, [...E(t).subarray(4)]);
+	return Z(t), wn("dfLa", 0, 0, [...E(t).subarray(4)]);
 }, cr = (e) => {
-	let { littleEndian: t, sampleSize: n } = ut(e.track.source._codec);
-	return wn("pcmC", 0, 0, [fn(+t), fn(8 * n)]);
+	let { littleEndian: t, sampleSize: n } = lt(e.track.source._codec);
+	return wn("pcmC", 0, 0, [dn(+t), dn(8 * n)]);
 }, lr = (e) => {
-	X(e.info.primingPacket);
-	let t = z(e.info.primingPacket.data);
+	Z(e.info.primingPacket);
+	let t = R(e.info.primingPacket.data);
 	if (!t) throw Error("Couldn't extract AC-3 frame info from the audio packet. Ensure the packets contain valid AC-3 sync frames (as specified in ETSI TS 102 366).");
 	let n = /* @__PURE__ */ new Uint8Array(3), r = new i(n);
 	return r.writeBits(2, t.fscod), r.writeBits(5, t.bsid), r.writeBits(3, t.bsmod), r.writeBits(3, t.acmod), r.writeBits(1, t.lfeon), r.writeBits(5, t.bitRateCode), r.writeBits(5, 0), $("dac3", [...n]);
 }, ur = (e) => {
-	X(e.info.primingPacket);
+	Z(e.info.primingPacket);
 	let t = S(e.info.primingPacket.data);
 	if (!t) throw Error("Couldn't extract E-AC-3 frame info from the audio packet. Ensure the packets contain valid E-AC-3 sync frames (as specified in ETSI TS 102 366).");
 	let n = 16;
@@ -2987,18 +3157,18 @@ None detected</pre
 	for (let e of t.substreams) o.writeBits(2, e.fscod), o.writeBits(5, e.bsid), o.writeBits(1, 0), o.writeBits(1, 0), o.writeBits(3, e.bsmod), o.writeBits(3, e.acmod), o.writeBits(1, e.lfeon), o.writeBits(3, 0), o.writeBits(4, e.numDepSub), e.numDepSub > 0 ? o.writeBits(9, e.chanLoc) : o.writeBits(1, 0);
 	return $("dec3", [...a]);
 }, dr = (e) => {
-	X(e.info.primingPacket);
-	let t = ce(e.info.primingPacket.data);
+	Z(e.info.primingPacket);
+	let t = le(e.info.primingPacket.data);
 	if (!t) throw Error("Couldn't extract DTS frame info from the audio packet. Ensure the packets contain valid DTS frames as specified in ETSI TS 102 114.");
 	return $("ddts", [...y(t)]);
 }, fr = (e) => {
-	X(e.info.primingPacket);
+	Z(e.info.primingPacket);
 	let t = e.info.primingPacket.data;
-	if (ot("truehd", t) !== "key") throw Error("Couldn't extract TrueHD stream info from the audio packet. Ensure the first packet is an access unit carrying a major sync.");
-	let n = _e(t), r = n.getUint32(8), i = n.getUint16(18) & 32767;
+	if (at("truehd", t) !== "key") throw Error("Couldn't extract TrueHD stream info from the audio packet. Ensure the first packet is an access unit carrying a major sync.");
+	let n = ge(t), r = n.getUint32(8), i = n.getUint16(18) & 32767;
 	return $("dmlp", [
 		Q(r),
-		Z(i << 1),
+		fn(i << 1),
 		Q(0)
 	]);
 }, pr = (e, t) => $(e, [[
@@ -3008,7 +3178,7 @@ None detected</pre
 	,
 	,
 	,
-].fill(0), Z(1)], [Qr[t.track.source._codec](t), Jn(t)]), mr = (e) => $("vttC", [...Jt.encode(e.info.config.description)]), hr = (e) => wn("stts", 0, 0, [Q(e.timeToSampleTable.length), e.timeToSampleTable.map((e) => [Q(e.sampleCount), Q(e.sampleDelta)])]), gr = (e) => {
+].fill(0), fn(1)], [Qr[t.track.source._codec](t), Jn(t)]), mr = (e) => $("vttC", [...qt.encode(e.info.config.description)]), hr = (e) => wn("stts", 0, 0, [Q(e.timeToSampleTable.length), e.timeToSampleTable.map((e) => [Q(e.sampleCount), Q(e.sampleDelta)])]), gr = (e) => {
 	if (e.samples.every((e) => e.type === "key")) return null;
 	let t = [...e.samples.entries()].filter(([, e]) => e.type === "key");
 	return wn("stss", 0, 0, [Q(t.length), t.map(([e]) => Q(e + 1))]);
@@ -3018,7 +3188,7 @@ None detected</pre
 	Q(1)
 ])]), vr = (e) => {
 	if (e.type === "audio" && e.info.requiresPcmTransformation) {
-		let { sampleSize: t } = ut(e.track.source._codec);
+		let { sampleSize: t } = lt(e.track.source._codec);
 		return wn("stsz", 0, 0, [Q(t * e.info.numberOfChannels), Q(e.samples.reduce((t, n) => t + di(n.duration, e.timescale), 0))]);
 	}
 	return wn("stsz", 0, 0, [
@@ -3027,7 +3197,7 @@ None detected</pre
 		e.samples.map((e) => Q(e.size))
 	]);
 }, yr = (e) => e.finalizedChunks.length > 0 && o(e.finalizedChunks).offset >= 2 ** 32 ? wn("co64", 0, 0, [Q(e.finalizedChunks.length), e.finalizedChunks.map((e) => gn(e.offset))]) : wn("stco", 0, 0, [Q(e.finalizedChunks.length), e.finalizedChunks.map((e) => Q(e.offset))]), br = (e) => wn("ctts", 1, 0, [Q(e.compositionTimeOffsetTable.length), e.compositionTimeOffsetTable.map((e) => [Q(e.sampleCount), hn(e.sampleCompositionTimeOffset)])]), xr = (e) => {
-	if (X(e.compositionTimeOffsetTable.length > 0), e.samples.length === 0) return null;
+	if (Z(e.compositionTimeOffsetTable.length > 0), e.samples.length === 0) return null;
 	let t = Infinity, n = -Infinity, r = Infinity, i = -Infinity;
 	for (let r = 0; r < e.compositionTimeOffsetTable.length; r++) {
 		let i = e.compositionTimeOffsetTable[r];
@@ -3086,7 +3256,7 @@ None detected</pre
 	jr(e),
 	...Sr(e.currentChunk.samples, !0)
 ]), kr = (e) => {
-	X(e.currentChunk);
+	Z(e.currentChunk);
 	let t = 0;
 	t |= 8, t |= 16, t |= 32, t |= 131072;
 	let n = e.currentChunk.samples[1] ?? e.currentChunk.samples[0], r = {
@@ -3100,8 +3270,8 @@ None detected</pre
 		Q(r.size),
 		Q(r.flags)
 	]);
-}, Ar = (e) => (X(e.currentChunk), wn("tfdt", 1, 0, [gn(di(e.currentChunk.startTimestamp, e.timescale))])), jr = (e) => {
-	X(e.currentChunk);
+}, Ar = (e) => (Z(e.currentChunk), wn("tfdt", 1, 0, [gn(di(e.currentChunk.startTimestamp, e.timescale))])), jr = (e) => {
+	Z(e.currentChunk);
 	let t = e.currentChunk.samples.map((e) => e.timescaleUnitsToNextSample), n = e.currentChunk.samples.map((e) => e.size), r = e.currentChunk.samples.map(Dr), i = e.currentChunk.samples.map((t) => di(t.timestamp - t.decodeTimestamp, e.timescale)), a = new Set(t), o = new Set(n), s = new Set(r), c = new Set(i), l = s.size === 2 && r[0] !== r[1], u = a.size > 1, d = o.size > 1, f = !l && s.size > 1, p = c.size > 1 || [...c].some((e) => e !== 0), m = 0;
 	return m |= 1, m |= 4 * l, m |= 256 * u, m |= 512 * d, m |= 1024 * f, m |= 2048 * p, wn("trun", 1, m, [
 		Q(e.currentChunk.samples.length),
@@ -3136,11 +3306,11 @@ None detected</pre
 	]);
 }, Pr = () => wn("mfro", 0, 0, [Q(0)]), Fr = () => $("vtte"), Ir = (e, t, n, r, i) => $("vttc", void 0, [
 	i === null ? null : $("vsid", [hn(i)]),
-	n === null ? null : $("iden", [...Jt.encode(n)]),
-	t === null ? null : $("ctim", [...Jt.encode(nn(t))]),
-	r === null ? null : $("sttg", [...Jt.encode(r)]),
-	$("payl", [...Jt.encode(e)])
-]), Lr = (e) => $("vtta", [...Jt.encode(e)]), Rr = (e) => {
+	n === null ? null : $("iden", [...qt.encode(n)]),
+	t === null ? null : $("ctim", [...qt.encode(tn(t))]),
+	r === null ? null : $("sttg", [...qt.encode(r)]),
+	$("payl", [...qt.encode(e)])
+]), Lr = (e) => $("vtta", [...qt.encode(e)]), Rr = (e) => {
 	let t = [], n = e.format._options.metadataFormat ?? "auto", r = e.output._metadataTags;
 	if (n === "mdir" || n === "auto" && !e.isQuickTime) {
 		let e = Wr(r);
@@ -3151,7 +3321,7 @@ None detected</pre
 	} else (n === "udta" || n === "auto" && e.isQuickTime) && zr(t, e.output._metadataTags);
 	return t.length === 0 ? null : $("udta", void 0, t);
 }, zr = (e, t) => {
-	for (let { key: n, value: r } of at(t)) switch (n) {
+	for (let { key: n, value: r } of it(t)) switch (n) {
 		case "title":
 			e.push(Br("©nam", r));
 			break;
@@ -3187,17 +3357,17 @@ None detected</pre
 		case "tracksTotal":
 		case "beatsPerMinute":
 		case "images": break;
-		default: dt(n);
+		default: ut(n);
 	}
 	if (t.raw) for (let n in t.raw) {
 		let r = t.raw[n];
 		r == null || n.length !== 4 || e.some((e) => e.type === n) || (typeof r == "string" ? e.push(Br(n, r)) : r instanceof Uint8Array && e.push($(n, Array.from(r))));
 	}
 }, Br = (e, t) => {
-	let n = Jt.encode(t);
+	let n = qt.encode(t);
 	return $(e, [
-		Z(n.length),
-		Z($r("und")),
+		fn(n.length),
+		fn($r("und")),
 		Array.from(n)
 	]);
 }, Vr = {
@@ -3210,7 +3380,7 @@ None detected</pre
 	"chpl"
 ]), Ur = (e, t) => {
 	let n = [];
-	for (let { key: r, value: i } of at(e)) switch (r) {
+	for (let { key: r, value: i } of it(e)) switch (r) {
 		case "title":
 			n.push({
 				key: t ? "title" : "©nam",
@@ -3259,7 +3429,7 @@ None detected</pre
 				value: $("data", [
 					Q(21),
 					Q(0),
-					Z(i)
+					fn(i)
 				])
 			});
 			break;
@@ -3297,10 +3467,10 @@ None detected</pre
 				value: $("data", [
 					Q(0),
 					Q(0),
-					Z(0),
-					Z(i),
-					Z(e.tracksTotal ?? 0),
-					Z(0)
+					fn(0),
+					fn(i),
+					fn(e.tracksTotal ?? 0),
+					fn(0)
 				])
 			});
 			break;
@@ -3310,10 +3480,10 @@ None detected</pre
 				value: $("data", [
 					Q(0),
 					Q(0),
-					Z(0),
-					Z(i),
-					Z(e.discsTotal ?? 0),
-					Z(0)
+					fn(0),
+					fn(i),
+					fn(e.discsTotal ?? 0),
+					fn(0)
 				])
 			});
 			break;
@@ -3321,7 +3491,7 @@ None detected</pre
 		case "discsTotal": break;
 		case "raw": break;
 		case "creationTime": break;
-		default: dt(r);
+		default: ut(r);
 	}
 	if (e.raw) for (let r in e.raw) {
 		let i = e.raw[r];
@@ -3335,7 +3505,7 @@ None detected</pre
 				Q(0),
 				Array.from(i)
 			])
-		}) : i instanceof At && n.push({
+		}) : i instanceof kt && n.push({
 			key: r,
 			value: $("data", [
 				Q(Vr[i.mimeType] ?? 0),
@@ -3352,13 +3522,13 @@ None detected</pre
 	let t = Ur(e, !0);
 	return t.length === 0 ? null : $("meta", void 0, [
 		zn(!1, "mdta", ""),
-		wn("keys", 0, 0, [Q(t.length)], t.map((e) => $("mdta", [...Jt.encode(e.key)]))),
+		wn("keys", 0, 0, [Q(t.length)], t.map((e) => $("mdta", [...qt.encode(e.key)]))),
 		$("ilst", void 0, t.map((e, t) => $(String.fromCharCode(...Q(t + 1)), void 0, [e.value])))
 	]);
 }, Kr = (e) => $("data", [
 	Q(1),
 	Q(0),
-	...Jt.encode(e)
+	...qt.encode(e)
 ]), qr = (e, t) => {
 	switch (e) {
 		case "avc": return t.startsWith("avc3") ? "avc3" : "avc1";
@@ -3451,7 +3621,7 @@ None detected</pre
 	}
 	return null;
 }, Zr = { webvtt: "wvtt" }, Qr = { webvtt: mr }, $r = (e) => {
-	X(e.length === 3);
+	Z(e.length === 3);
 	let t = 0;
 	for (let n = 0; n < 3; n++) t <<= 5, t += e.charCodeAt(n) - 96;
 	return t;
@@ -3461,10 +3631,10 @@ None detected</pre
 		this.target = e, e._setMonotonicity(t), e._writerAcquired = !0;
 	}
 	start() {
-		X(!this.started), this.target._start(), this.started = !0;
+		Z(!this.started), this.target._start(), this.started = !0;
 	}
 	write(e) {
-		X(this.started && !this.finalized), this.maybeTrackWrites(e), this.target._write(e, this.pos), this.pos += e.byteLength;
+		Z(this.started && !this.finalized), this.maybeTrackWrites(e), this.target._write(e, this.pos), this.pos += e.byteLength;
 	}
 	seek(e) {
 		this.pos = e;
@@ -3473,10 +3643,10 @@ None detected</pre
 		return this.pos;
 	}
 	async flush() {
-		return X(this.started && !this.finalized), this.target._flush();
+		return Z(this.started && !this.finalized), this.target._flush();
 	}
 	async finalize() {
-		X(this.started && !this.finalized), await this.target._finalize(), this.finalized = !0;
+		Z(this.started && !this.finalized), await this.target._finalize(), this.finalized = !0;
 	}
 	maybeTrackWrites(e) {
 		if (!this.trackedWrites) return;
@@ -3506,8 +3676,8 @@ None detected</pre
 		return this.trackedWrites = null, e;
 	}
 };
-de();
-var ti = class extends Le {
+fe();
+var ti = class extends Ie {
 	constructor() {
 		super(...arguments), this._writerAcquired = !1, this._monotonicity = null, this.onwrite = null;
 	}
@@ -3537,7 +3707,7 @@ var ti = class extends Le {
 		this._bytes = new Uint8Array(this._buffer);
 	}
 	_ensureSize(e) {
-		X(this._buffer), X(this._bytes);
+		Z(this._buffer), Z(this._bytes);
 		let t = this._buffer.byteLength;
 		for (; t < e;) t *= 2;
 		if (t !== this._buffer.byteLength) {
@@ -3551,15 +3721,15 @@ var ti = class extends Le {
 	}
 	_start() {}
 	_write(e, t) {
-		X(this._bytes), this._ensureSize(t + e.byteLength), this._bytes.set(e, t), this._maxPos = Math.max(this._maxPos, t + e.byteLength), this._dispatchWrite(t, t + e.byteLength);
+		Z(this._bytes), this._ensureSize(t + e.byteLength), this._bytes.set(e, t), this._maxPos = Math.max(this._maxPos, t + e.byteLength), this._dispatchWrite(t, t + e.byteLength);
 	}
 	async _flush() {}
 	async _finalize() {
-		X(this._buffer), this.buffer = "transferToFixedLength" in this._buffer ? this._buffer.transferToFixedLength(this._maxPos) : this._buffer.slice(0, this._maxPos), this._buffer = null, this._bytes = null, this._options.onFinalize && await this._options.onFinalize(this.buffer), this._emit("finalized");
+		Z(this._buffer), this.buffer = "transferToFixedLength" in this._buffer ? this._buffer.transferToFixedLength(this._maxPos) : this._buffer.slice(0, this._maxPos), this._buffer = null, this._bytes = null, this._options.onFinalize && await this._options.onFinalize(this.buffer), this._emit("finalized");
 	}
 	async _close() {}
 	_getSlice(e, t) {
-		return X(this._bytes), this._bytes.slice(e, t);
+		return Z(this._bytes), this._bytes.slice(e, t);
 	}
 }, ai = class extends ti {
 	_start() {}
@@ -3608,22 +3778,22 @@ var ti = class extends Le {
 		i.timestamp < t && (t = i.timestamp), i.timestamp + i.duration > n && (n = i.timestamp + i.duration);
 	}
 	return t === Infinity ? 0 : n - t;
-}, pi = class extends rn {
+}, pi = class extends nn {
 	constructor(e, t) {
-		super(e), this.writer = null, this.boxWriter = null, this.initWriter = null, this.initBoxWriter = null, this.auxTarget = new ii(), this.auxWriter = new ei(this.auxTarget, !1), this.auxBoxWriter = new ln(this.auxWriter), this.mdat = null, this.ftypSize = null, this.trackDatas = [], this.allTracksKnown = R(), this.finalizedChunks = [], this.wroteFragmentedHeader = !1, this.nextFragmentNumber = 1, this.maxWrittenTimestamp = -Infinity, this.minWrittenTimestamp = Infinity, this.maxWrittenEndTimestamp = -Infinity, this.segmentHeaderSize = null, this.format = t, this.formatOptions = { ...t._options }, this.isQuickTime = t instanceof Ai, this.isCmaf = t instanceof ki, this.minimumFragmentDuration = this.formatOptions.minimumFragmentDuration ?? (t instanceof ki ? Infinity : 1), this.auxWriter.start();
+		super(e), this.writer = null, this.boxWriter = null, this.initWriter = null, this.initBoxWriter = null, this.auxTarget = new ii(), this.auxWriter = new ei(this.auxTarget, !1), this.auxBoxWriter = new cn(this.auxWriter), this.mdat = null, this.ftypSize = null, this.trackDatas = [], this.allTracksKnown = L(), this.finalizedChunks = [], this.wroteFragmentedHeader = !1, this.nextFragmentNumber = 1, this.maxWrittenTimestamp = -Infinity, this.minWrittenTimestamp = Infinity, this.maxWrittenEndTimestamp = -Infinity, this.segmentHeaderSize = null, this.format = t, this.formatOptions = { ...t._options }, this.isQuickTime = t instanceof Ai, this.isCmaf = t instanceof ki, this.minimumFragmentDuration = this.formatOptions.minimumFragmentDuration ?? (t instanceof ki ? Infinity : 1), this.auxWriter.start();
 	}
 	async start() {
 		let e = await this.mutex.acquire(), t = this.output._metadataTags.creationTime === void 0 ? /* @__PURE__ */ new Date() : this.output._metadataTags.creationTime;
-		if (this.creationTime = t ? Math.floor(t.getTime() / 1e3) + Me : 0, t && this.creationTime <= 0) throw Error("creationTime must be after 1904-01-01T00:00:00Z for MP4/QuickTime files.");
-		if (this.isCmaf ? (this.fastStart = "fragmented", this.isFragmented = !0) : (this.writer = await this.output._getRootWriter((e) => this.formatOptions.fastStart === void 0 ? e instanceof ii : this.formatOptions.fastStart === "fragmented"), this.boxWriter = new ln(this.writer), this.fastStart = this.formatOptions.fastStart ?? (this.writer.target instanceof ii && "in-memory"), this.isFragmented = this.fastStart === "fragmented"), this.isCmaf) {
+		if (this.creationTime = t ? Math.floor(t.getTime() / 1e3) + je : 0, t && this.creationTime <= 0) throw Error("creationTime must be after 1904-01-01T00:00:00Z for MP4/QuickTime files.");
+		if (this.isCmaf ? (this.fastStart = "fragmented", this.isFragmented = !0) : (this.writer = await this.output._getRootWriter((e) => this.formatOptions.fastStart === void 0 ? e instanceof ii : this.formatOptions.fastStart === "fragmented"), this.boxWriter = new cn(this.writer), this.fastStart = this.formatOptions.fastStart ?? (this.writer.target instanceof ii && "in-memory"), this.isFragmented = this.fastStart === "fragmented"), this.isCmaf) {
 			if (!this.output._hasInitTarget()) throw Error("CMAF outputs require the initTarget field in OutputOptions to be set; the init segment will be written to it.");
 			let e = new ei(await this.output._getInitTarget(), !0);
-			e.start(), this.initWriter = e, this.initBoxWriter = new ln(e);
+			e.start(), this.initWriter = e, this.initBoxWriter = new cn(e);
 		}
 		let n = this.output.tracks.some((e) => e.isVideoTrack() && e.source._codec === "avc");
 		{
 			let e = this.initBoxWriter ?? this.boxWriter;
-			if (X(e), this.formatOptions.onFtyp && e.writer.startTrackingWrites(), e.writeBox(Tn({
+			if (Z(e), this.formatOptions.onFtyp && e.writer.startTrackingWrites(), e.writeBox(Tn({
 				isQuickTime: this.isQuickTime,
 				holdsAvc: n,
 				fragmented: this.isFragmented,
@@ -3639,7 +3809,7 @@ var ti = class extends Le {
 				if (e.metadata.maximumPacketCount === void 0) throw Error("All tracks must specify maximumPacketCount in their metadata when using fastStart: 'reserve'.");
 				if (e.metadata.maximumPacketCount > 2 ** 32 - 1) throw Error(`Track #${e.id} has a maximumPacketCount of ${e.metadata.maximumPacketCount}, which exceeds the maximum of ${2 ** 32 - 1} packets per track that a non-fragmented file can hold.`);
 			}
-			else this.isFragmented || (X(this.writer), X(this.boxWriter), this.formatOptions.onMdat && this.writer.startTrackingWrites(), this.mdat = On(!0), this.boxWriter.writeBox(this.mdat));
+			else this.isFragmented || (Z(this.writer), Z(this.boxWriter), this.formatOptions.onMdat && this.writer.startTrackingWrites(), this.mdat = On(!0), this.boxWriter.writeBox(this.mdat));
 		}
 		await this.writer?.flush();
 		for (let e of this.output.tracks) e.isVideoTrack() && e.metadata.decoderConfig ? this.getVideoTrackData(e, e.metadata.primingPacket ?? null, { decoderConfig: e.metadata.decoderConfig }) : e.isAudioTrack() && e.metadata.decoderConfig && this.getAudioTrackData(e, e.metadata.primingPacket ?? null, { decoderConfig: e.metadata.decoderConfig });
@@ -3652,7 +3822,7 @@ var ti = class extends Le {
 	async getMimeType() {
 		await this.allTracksKnown.promise;
 		let e = this.trackDatas.map((e) => e.type === "video" || e.type === "audio" ? e.info.decoderConfig.codec : { webvtt: "wvtt" }[e.track.source._codec]);
-		return vt({
+		return _t({
 			isQuickTime: this.isQuickTime,
 			hasVideo: this.trackDatas.some((e) => e.type === "video"),
 			hasAudio: this.trackDatas.some((e) => e.type === "audio"),
@@ -3662,25 +3832,25 @@ var ti = class extends Le {
 	getVideoTrackData(e, t, n) {
 		let r = this.trackDatas.find((t) => t.track === e);
 		if (r) return r;
-		De(n, e.source._codec), X(n), X(n.decoderConfig);
+		Ee(n, e.source._codec), Z(n), Z(n.decoderConfig);
 		let i = { ...n.decoderConfig };
-		X(i.codedWidth !== void 0), X(i.codedHeight !== void 0);
+		Z(i.codedWidth !== void 0), Z(i.codedHeight !== void 0);
 		let a = !1;
 		if (e.source._codec === "avc" && !i.description) {
 			if (!t) throw Error("No AVC description provided; you must therefore provide a priming packet.");
 			let e = s(t.data);
 			if (!e) throw Error("Couldn't extract an AVCDecoderConfigurationRecord from the AVC packet. Make sure the packets are in Annex B format (as specified in ITU-T-REC-H.264) when not providing a description, or provide a description (must be an AVCDecoderConfigurationRecord as specified in ISO 14496-15) and ensure the packets are in AVCC format.");
-			i.description = Yt(e), a = !0;
+			i.description = Jt(e), a = !0;
 		} else if (e.source._codec === "hevc" && !i.description) {
 			if (!t) throw Error("No HEVC description provided; you must therefore provide a priming packet.");
-			let e = rt(t.data);
+			let e = nt(t.data);
 			if (!e) throw Error("Couldn't extract an HEVCDecoderConfigurationRecord from the HEVC packet. Make sure the packets are in Annex B format (as specified in ITU-T-REC-H.265) when not providing a description, or provide a description (must be an HEVCDecoderConfigurationRecord as specified in ISO 14496-15) and ensure the packets are in HEVC format.");
 			i.description = u(e), a = !0;
 		}
-		let o = Pe(1 / (e.metadata.frameRate ?? 57600), 1e6).den, c = i.displayAspectWidth, l = i.displayAspectHeight, d = c === void 0 || l === void 0 ? {
+		let o = Ne(1 / (e.metadata.frameRate ?? 57600), 1e6).den, c = i.displayAspectWidth, l = i.displayAspectHeight, d = c === void 0 || l === void 0 ? {
 			num: 1,
 			den: 1
-		} : V({
+		} : B({
 			num: c * i.codedHeight,
 			den: l * i.codedWidth
 		}), f = i.codec === "ap4h" || i.codec === "ap4x", p = {
@@ -3716,15 +3886,15 @@ var ti = class extends Le {
 	getAudioTrackData(e, t, n) {
 		let r = this.trackDatas.find((t) => t.track === e);
 		if (r) return r;
-		Ye(n, e.source._codec), X(n), X(n.decoderConfig);
+		Je(n, e.source._codec), Z(n), Z(n.decoderConfig);
 		let i = { ...n.decoderConfig }, a = !1;
 		if (e.source._codec === "aac" && !i.description) {
 			if (!t) throw Error("No AAC description provided; you must therefore provide a priming packet.");
-			let e = T(it.tempFromBytes(t.data));
+			let e = T(rt.tempFromBytes(t.data));
 			if (!e) throw Error("Couldn't parse ADTS header from the AAC packet. Make sure the packets are in ADTS format (as specified in ISO 13818-7) when not providing a description, or provide a description (must be an AudioSpecificConfig as specified in ISO 14496-3) and ensure the packets are raw AAC data.");
-			let n = Ee[e.samplingFrequencyIndex], r = Se[e.channelConfiguration];
+			let n = Te[e.samplingFrequencyIndex], r = xe[e.channelConfiguration];
 			if (n === void 0 || r === void 0) throw Error("Invalid ADTS frame header.");
-			i.description = ue({
+			i.description = de({
 				objectType: e.objectType,
 				outputSampleRate: n,
 				outputNumberOfChannels: r
@@ -3743,7 +3913,7 @@ var ti = class extends Le {
 				numberOfChannels: n.decoderConfig.numberOfChannels,
 				sampleRate: n.decoderConfig.sampleRate,
 				decoderConfig: i,
-				requiresPcmTransformation: !this.isFragmented && Et.includes(e.source._codec),
+				requiresPcmTransformation: !this.isFragmented && Tt.includes(e.source._codec),
 				expectedNextPcmPacketTimestamp: null,
 				requiresAdtsStripping: a,
 				primingPacket: t,
@@ -3774,7 +3944,7 @@ var ti = class extends Le {
 	getSubtitleTrackData(e, t) {
 		let n = this.trackDatas.find((t) => t.track === e);
 		if (n) return n;
-		Ke(t), X(t), X(t.config);
+		Ge(t), Z(t), Z(t.config);
 		let r = {
 			muxer: this,
 			track: e,
@@ -3807,7 +3977,7 @@ var ti = class extends Le {
 		try {
 			let r = this.getVideoTrackData(e, t, n), i = t.data;
 			if (r.info.requiresAnnexBTransformation) {
-				let e = [...I(i)].map((e) => i.subarray(e.offset, e.offset + e.length));
+				let e = [...ie(i)].map((e) => i.subarray(e.offset, e.offset + e.length));
 				if (e.length === 0) throw Error("Failed to transform packet data. Make sure all packets are provided in Annex B format, as specified in ITU-T-REC-H.264 and ITU-T-REC-H.265.");
 				i = g(e, 4);
 			}
@@ -3823,7 +3993,7 @@ var ti = class extends Le {
 		try {
 			let r = this.getAudioTrackData(e, t, n), i = t.data;
 			if (r.info.requiresAdtsStripping) {
-				let e = T(it.tempFromBytes(i));
+				let e = T(rt.tempFromBytes(i));
 				if (!e) throw Error("Expected ADTS frame, didn't get one.");
 				let t = e.crcCheck === null ? 7 : 9;
 				i = i.subarray(t);
@@ -3831,7 +4001,7 @@ var ti = class extends Le {
 			this.validateTimestamp(r.track, t.timestamp, t.type === "key");
 			let a = t.timestamp, o = t.duration;
 			if (r.info.requiresPcmTransformation) {
-				let e = ut(r.info.decoderConfig.codec).sampleSize * r.info.numberOfChannels;
+				let e = lt(r.info.decoderConfig.codec).sampleSize * r.info.numberOfChannels;
 				if (o = i.byteLength / e / r.info.sampleRate, r.info.expectedNextPcmPacketTimestamp !== null) {
 					let e = a - r.info.expectedNextPcmPacketTimestamp;
 					if (e < .01) a = r.info.expectedNextPcmPacketTimestamp;
@@ -3846,10 +4016,10 @@ var ti = class extends Le {
 			if (e.source._codec === "aac" || e.source._codec === "vorbis") c = -Math.min(1, s.packetCount);
 			else if (e.source._codec === "mp3") c = -Math.min(2, s.packetCount);
 			else if (e.source._codec === "opus") {
-				let e = Math.round(Ae * gt);
+				let e = Math.round(ke * ht);
 				c = -s.audioSampleDurationHistory.length;
-				let t = H(i);
-				for (s.accumulatedAudioSamples += t.durationInSamples, s.audioSampleDurationHistory.push(t.durationInSamples); s.accumulatedAudioSamples - s.audioSampleDurationHistory[0] >= e;) s.accumulatedAudioSamples -= s.audioSampleDurationHistory.shift(), X(s.audioSampleDurationHistory.length > 0);
+				let t = V(i);
+				for (s.accumulatedAudioSamples += t.durationInSamples, s.audioSampleDurationHistory.push(t.durationInSamples); s.accumulatedAudioSamples - s.audioSampleDurationHistory[0] >= e;) s.accumulatedAudioSamples -= s.audioSampleDurationHistory.shift(), Z(s.audioSampleDurationHistory.length > 0);
 			}
 			s.packetCount++;
 			let l = this.createSampleForTrack(r, i, a, o, t.type, c);
@@ -3861,7 +4031,7 @@ var ti = class extends Le {
 	async padWithSilence(e, t, n) {
 		let r = di(n, e.timescale);
 		if (n = r / e.timescale, r > 0) {
-			let { sampleSize: i, silentValue: a } = ut(e.info.decoderConfig.codec), o = r * e.info.numberOfChannels, s = new Uint8Array(i * o).fill(a), c = this.createSampleForTrack(e, new Uint8Array(s.buffer), t, n, "key", 0);
+			let { sampleSize: i, silentValue: a } = lt(e.info.decoderConfig.codec), o = r * e.info.numberOfChannels, s = new Uint8Array(i * o).fill(a), c = this.createSampleForTrack(e, new Uint8Array(s.buffer), t, n, "key", 0);
 			await this.registerSample(e, c);
 		}
 		return n;
@@ -3879,7 +4049,7 @@ var ti = class extends Le {
 		for (; e.cueQueue.length > 0;) {
 			e.lastCueEndTimestamp ??= Math.min(0, e.cueQueue[0].timestamp);
 			let n = /* @__PURE__ */ new Set([]);
-			for (let r of e.cueQueue) X(r.timestamp <= t), X(e.lastCueEndTimestamp <= r.timestamp + r.duration), n.add(Math.max(r.timestamp, e.lastCueEndTimestamp)), n.add(r.timestamp + r.duration);
+			for (let r of e.cueQueue) Z(r.timestamp <= t), Z(e.lastCueEndTimestamp <= r.timestamp + r.duration), n.add(Math.max(r.timestamp, e.lastCueEndTimestamp)), n.add(r.timestamp + r.duration);
 			let r = [...n].sort((e, t) => e - t), i = r[0], a = r[1] ?? i;
 			if (t < a) break;
 			if (e.lastCueEndTimestamp < i) {
@@ -3893,8 +4063,8 @@ var ti = class extends Le {
 			for (let t = 0; t < e.cueQueue.length; t++) {
 				let n = e.cueQueue[t];
 				if (n.timestamp >= a) break;
-				$t.lastIndex = 0;
-				let r = $t.test(n.text), o = n.timestamp + n.duration, s = e.cueToSourceId.get(n);
+				Qt.lastIndex = 0;
+				let r = Qt.test(n.text), o = n.timestamp + n.duration, s = e.cueToSourceId.get(n);
 				if (s === void 0 && a < o && (s = e.nextSourceId++, e.cueToSourceId.set(n, s)), n.notes) {
 					let e = Lr(n.notes);
 					this.auxBoxWriter.writeBox(e);
@@ -3921,7 +4091,7 @@ var ti = class extends Le {
 	processTimestamps(e, t) {
 		if (e.timestampProcessingQueue.length === 0) return;
 		if (e.type === "audio" && e.info.requiresPcmTransformation) {
-			X(!this.isFragmented), e.startTimestampOffset ??= e.timestampProcessingQueue[0].timestamp;
+			Z(!this.isFragmented), e.startTimestampOffset ??= e.timestampProcessingQueue[0].timestamp;
 			let t = 0;
 			for (let n = 0; n < e.timestampProcessingQueue.length; n++) {
 				let r = e.timestampProcessingQueue[n], i = di(r.duration, e.timescale);
@@ -3945,11 +4115,11 @@ var ti = class extends Le {
 			r.decodeTimestamp = n[t];
 			let i = di(r.timestamp - r.decodeTimestamp, e.timescale), a = di(r.duration, e.timescale);
 			if (e.lastTimescaleUnits !== null) {
-				X(e.lastSample);
+				Z(e.lastSample);
 				let t = di(r.decodeTimestamp, e.timescale, !1), n = Math.round(t - e.lastTimescaleUnits);
-				if (X(n >= 0), e.lastTimescaleUnits += n, e.lastSample.timescaleUnitsToNextSample = n, !this.isFragmented) {
+				if (Z(n >= 0), e.lastTimescaleUnits += n, e.lastSample.timescaleUnitsToNextSample = n, !this.isFragmented) {
 					let t = o(e.timeToSampleTable);
-					if (X(t), t.sampleCount === 1) {
+					if (Z(t), t.sampleCount === 1) {
 						t.sampleDelta = n;
 						let r = e.timeToSampleTable[e.timeToSampleTable.length - 2];
 						r && r.sampleDelta === n && (r.sampleCount++, e.timeToSampleTable.pop(), t = r);
@@ -3962,7 +4132,7 @@ var ti = class extends Le {
 						sampleDelta: a
 					});
 					let r = o(e.compositionTimeOffsetTable);
-					X(r), r.sampleCompositionTimeOffset === i ? r.sampleCount++ : e.compositionTimeOffsetTable.push({
+					Z(r), r.sampleCompositionTimeOffset === i ? r.sampleCount++ : e.compositionTimeOffsetTable.push({
 						sampleCount: 1,
 						sampleCompositionTimeOffset: i
 					});
@@ -3976,8 +4146,8 @@ var ti = class extends Le {
 			}));
 			e.lastSample = r;
 		}
-		if (e.timestampProcessingQueue.length = 0, X(e.lastSample), X(e.lastTimescaleUnits !== null), t !== void 0 && e.lastSample.timescaleUnitsToNextSample === 0) {
-			X(t.type === "key");
+		if (e.timestampProcessingQueue.length = 0, Z(e.lastSample), Z(e.lastTimescaleUnits !== null), t !== void 0 && e.lastSample.timescaleUnitsToNextSample === 0) {
+			Z(t.type === "key");
 			let n = di(t.timestamp, e.timescale, !1), r = Math.round(n - e.lastTimescaleUnits);
 			e.lastSample.timescaleUnitsToNextSample = r;
 		}
@@ -3988,7 +4158,7 @@ var ti = class extends Le {
 	async addSampleToTrack(e, t) {
 		if (!this.isFragmented && (e.samples.push(t), this.fastStart === "reserve")) {
 			let t = e.track.metadata.maximumPacketCount;
-			if (X(t !== void 0), e.samples.length > t) throw Error(`Track #${e.track.id} has already reached the maximum packet count (${t}). Either add less packets or increase the maximum packet count.`);
+			if (Z(t !== void 0), e.samples.length > t) throw Error(`Track #${e.track.id} has already reached the maximum packet count (${t}). Either add less packets or increase the maximum packet count.`);
 		}
 		let n = !1;
 		if (!e.currentChunk) n = !0;
@@ -4017,12 +4187,12 @@ var ti = class extends Le {
 				trafIndex: null
 			};
 		}
-		X(e.currentChunk), e.currentChunk.samples.push(t), this.isFragmented && (this.maxWrittenTimestamp = Math.max(this.maxWrittenTimestamp, t.timestamp), this.maxWrittenEndTimestamp = Math.max(this.maxWrittenEndTimestamp, t.timestamp + t.duration), this.minWrittenTimestamp = Math.min(this.minWrittenTimestamp, t.timestamp));
+		Z(e.currentChunk), e.currentChunk.samples.push(t), this.isFragmented && (this.maxWrittenTimestamp = Math.max(this.maxWrittenTimestamp, t.timestamp), this.maxWrittenEndTimestamp = Math.max(this.maxWrittenEndTimestamp, t.timestamp + t.duration), this.minWrittenTimestamp = Math.min(this.minWrittenTimestamp, t.timestamp));
 	}
 	async finalizeCurrentChunk(e) {
-		X(!this.isFragmented), X(this.writer);
+		Z(!this.isFragmented), Z(this.writer);
 		let t = e.currentChunk;
-		X(t), e.currentChunk = null, e.finalizedChunks.push(t), this.finalizedChunks.push(t);
+		Z(t), e.currentChunk = null, e.finalizedChunks.push(t), this.finalizedChunks.push(t);
 		let n = t.samples.length;
 		if (e.type === "audio" && e.info.requiresPcmTransformation && (n = t.samples.reduce((t, n) => t + di(n.duration, e.timescale), 0)), (e.compactlyCodedChunkTable.length === 0 || o(e.compactlyCodedChunkTable).samplesPerChunk !== n) && e.compactlyCodedChunkTable.push({
 			firstChunk: e.finalizedChunks.length,
@@ -4030,7 +4200,7 @@ var ti = class extends Le {
 		}), this.fastStart === "in-memory") t.offset = 0;
 		else {
 			t.offset = this.writer.getPos();
-			for (let e of t.samples) X(e.data), this.writer.write(e.data), e.data = null;
+			for (let e of t.samples) Z(e.data), this.writer.write(e.data), e.data = null;
 			await this.writer.flush();
 		}
 	}
@@ -4050,22 +4220,22 @@ var ti = class extends Le {
 		}
 	}
 	async finalizeFragment(e = !this.isCmaf) {
-		if (X(this.isFragmented), !this.wroteFragmentedHeader) {
+		if (Z(this.isFragmented), !this.wroteFragmentedHeader) {
 			this.wroteFragmentedHeader = !0;
 			let e = this.initBoxWriter ?? this.boxWriter;
-			X(e), this.formatOptions.onMoov && e.writer.startTrackingWrites(), this.ensureOneEnabledTrack();
+			Z(e), this.formatOptions.onMoov && e.writer.startTrackingWrites(), this.ensureOneEnabledTrack();
 			let t = An(this);
 			if (e.writeBox(t), this.formatOptions.onMoov) {
 				let { data: t, start: n } = e.writer.stopTrackingWrites();
 				this.formatOptions.onMoov(t, n);
 			}
 			if (this.isCmaf) {
-				X(this.initWriter), await this.initWriter.flush(), await this.initWriter.finalize(), this.writer = await this.output._getRootWriter(!0), this.boxWriter = new ln(this.writer);
+				Z(this.initWriter), await this.initWriter.flush(), await this.initWriter.finalize(), this.writer = await this.output._getRootWriter(!0), this.boxWriter = new cn(this.writer);
 				let e = this.boxWriter.measureBox(En()), t = this.boxWriter.measureBox(Dn(this, 0));
 				this.segmentHeaderSize = e + t, this.writer.seek(this.segmentHeaderSize);
 			}
 		}
-		X(this.writer), X(this.boxWriter);
+		Z(this.writer), Z(this.boxWriter);
 		let t = this.trackDatas.filter((e) => e.currentChunk);
 		if (t.length === 0) {
 			e && await this.writer.flush();
@@ -4074,7 +4244,7 @@ var ti = class extends Le {
 		let n = this.nextFragmentNumber++, r = Tr(n, t), i = this.writer.getPos(), a = i + this.boxWriter.measureBox(r), o = a + 8, s = Infinity;
 		for (let e = 0; e < t.length; e++) {
 			let n = t[e];
-			X(n.currentChunk), X(n.startTimestampOffset !== null), n.currentChunk.offset = o, n.currentChunk.moofOffset = i, n.currentChunk.trafIndex = e, n.currentChunk.startTimestamp -= n.startTimestampOffset;
+			Z(n.currentChunk), Z(n.startTimestampOffset !== null), n.currentChunk.offset = o, n.currentChunk.moofOffset = i, n.currentChunk.trafIndex = e, n.currentChunk.startTimestamp -= n.startTimestampOffset;
 			for (let e of n.currentChunk.samples) o += e.size, e.timestamp -= n.startTimestampOffset, e.decodeTimestamp -= n.startTimestampOffset;
 			s = Math.min(s, n.currentChunk.startTimestamp);
 		}
@@ -4086,7 +4256,7 @@ var ti = class extends Le {
 			let { data: e, start: t } = this.writer.stopTrackingWrites();
 			this.formatOptions.onMoof(e, t, s);
 		}
-		X(this.writer.getPos() === a), this.formatOptions.onMdat && this.writer.startTrackingWrites();
+		Z(this.writer.getPos() === a), this.formatOptions.onMdat && this.writer.startTrackingWrites();
 		let d = On(l);
 		d.size = c, this.boxWriter.writeBox(d), this.writer.seek(a + (l ? 16 : 8));
 		for (let e of t) for (let t of e.currentChunk.samples) this.writer.write(t.data), t.data = null;
@@ -4098,16 +4268,16 @@ var ti = class extends Le {
 		e && await this.writer.flush();
 	}
 	async createFastStartReserveMdat() {
-		X(this.writer), X(this.boxWriter), this.ensureOneEnabledTrack();
+		Z(this.writer), Z(this.boxWriter), this.ensureOneEnabledTrack();
 		let e = An(this), t = this.boxWriter.measureBox(e) + this.computeSampleTableSizeUpperBound() + 4096;
-		X(this.ftypSize !== null), this.writer.seek(this.ftypSize + t), this.formatOptions.onMdat && this.writer.startTrackingWrites(), this.mdat = On(!0), this.boxWriter.writeBox(this.mdat);
+		Z(this.ftypSize !== null), this.writer.seek(this.ftypSize + t), this.formatOptions.onMdat && this.writer.startTrackingWrites(), this.mdat = On(!0), this.boxWriter.writeBox(this.mdat);
 	}
 	computeSampleTableSizeUpperBound() {
-		X(this.fastStart === "reserve");
+		Z(this.fastStart === "reserve");
 		let e = 0;
 		for (let t of this.trackDatas) {
 			let n = t.track.metadata.maximumPacketCount;
-			X(n !== void 0), e += 8 * Math.ceil(2 / 3 * n), e += 4 * n, e += 8 * Math.ceil(2 / 3 * n), e += 12 * Math.ceil(2 / 3 * n), e += 4 * n, e += 8 * n, t.type === "audio" && (e += 2 * n, e += 8 * n);
+			Z(n !== void 0), e += 8 * Math.ceil(2 / 3 * n), e += 4 * n, e += 8 * Math.ceil(2 / 3 * n), e += 12 * Math.ceil(2 / 3 * n), e += 4 * n, e += 8 * n, t.type === "audio" && (e += 2 * n, e += 8 * n);
 		}
 		return e;
 	}
@@ -4132,7 +4302,7 @@ var ti = class extends Le {
 		}
 	}
 	async forceFragmentFinalization() {
-		X(this.isFragmented);
+		Z(this.isFragmented);
 		let e = await this.mutex.acquire();
 		try {
 			for (let e of this.trackDatas) e.type === "subtitle" && e.track.source._codec === "webvtt" && await this.processWebVTTCues(e, Infinity), this.processTimestamps(e);
@@ -4168,7 +4338,7 @@ var ti = class extends Le {
 				}
 			}
 		}
-		if (X(this.writer), X(this.boxWriter), this.fastStart === "in-memory") {
+		if (Z(this.writer), Z(this.boxWriter), this.fastStart === "in-memory") {
 			this.mdat = On(!1);
 			let e;
 			for (let t = 0; t < 2; t++) {
@@ -4177,7 +4347,7 @@ var ti = class extends Le {
 				let r = this.writer.getPos() + n + e;
 				for (let t of this.finalizedChunks) {
 					t.offset = r;
-					for (let { data: n } of t.samples) X(n), r += n.byteLength, e += n.byteLength;
+					for (let { data: n } of t.samples) Z(n), r += n.byteLength, e += n.byteLength;
 				}
 				if (r < 2 ** 32) break;
 				e >= 2 ** 32 && (this.mdat.largeSize = !0);
@@ -4189,7 +4359,7 @@ var ti = class extends Le {
 				this.formatOptions.onMoov(e, t);
 			}
 			this.formatOptions.onMdat && this.writer.startTrackingWrites(), this.mdat.size = e, this.boxWriter.writeBox(this.mdat);
-			for (let e of this.finalizedChunks) for (let t of e.samples) X(t.data), this.writer.write(t.data), t.data = null;
+			for (let e of this.finalizedChunks) for (let t of e.samples) Z(t.data), this.writer.write(t.data), t.data = null;
 			if (this.formatOptions.onMdat) {
 				let { data: e, start: t } = this.writer.stopTrackingWrites();
 				this.formatOptions.onMdat(e, t);
@@ -4205,9 +4375,9 @@ var ti = class extends Le {
 				this.writer.seek(this.writer.getPos() - 4), this.boxWriter.writeU32(n);
 			}
 		} else {
-			X(this.mdat);
+			Z(this.mdat);
 			let e = this.boxWriter.offsets.get(this.mdat);
-			X(e !== void 0);
+			Z(e !== void 0);
 			let t = this.writer.getPos() - e;
 			if (this.mdat.size = t, this.mdat.largeSize = t >= 2 ** 32, this.boxWriter.patchBox(this.mdat), this.formatOptions.onMdat) {
 				let { data: e, start: t } = this.writer.stopTrackingWrites();
@@ -4215,7 +4385,7 @@ var ti = class extends Le {
 			}
 			let n = An(this);
 			if (this.fastStart === "reserve") {
-				X(this.ftypSize !== null);
+				Z(this.ftypSize !== null);
 				let e = this.boxWriter.offsets.get(this.mdat) - this.ftypSize, t = this.boxWriter.measureBox(n);
 				if (t + 8 > e) throw Error(`The moov box (${t} bytes) plus a free box (8 bytes) exceed the space reserved for them (${e} bytes) with fastStart: 'reserve'. This is a bug; please report it.`);
 				this.writer.seek(this.ftypSize), this.formatOptions.onMoov && this.writer.startTrackingWrites(), this.boxWriter.writeBox(n), this.boxWriter.writeBox(kn(e - t));
@@ -4231,47 +4401,47 @@ var ti = class extends Le {
 	video: 1,
 	audio: 2,
 	subtitle: 17
-}, yi = class extends rn {
+}, yi = class extends nn {
 	constructor(e, t) {
-		super(e), this.trackDatas = [], this.allTracksKnown = R(), this.segment = null, this.segmentInfo = null, this.seekHead = null, this.tracksElement = null, this.tagsElement = null, this.attachmentsElement = null, this.segmentDuration = null, this.cues = null, this.currentClusterBlocks = [], this.currentClusterStartMsTimestamp = null, this.currentClusterMaxMsTimestamp = null, this.startTimestamp = Infinity, this.endTimestamp = -Infinity, this.warnedAboutTooNegativeTimestamp = !1, this.format = t;
+		super(e), this.trackDatas = [], this.allTracksKnown = L(), this.segment = null, this.segmentInfo = null, this.seekHead = null, this.tracksElement = null, this.tagsElement = null, this.attachmentsElement = null, this.segmentDuration = null, this.cues = null, this.currentClusterBlocks = [], this.currentClusterStartMsTimestamp = null, this.currentClusterMaxMsTimestamp = null, this.startTimestamp = Infinity, this.endTimestamp = -Infinity, this.warnedAboutTooNegativeTimestamp = !1, this.format = t;
 	}
 	async start() {
 		let e = await this.mutex.acquire();
-		this.writer = await this.output._getRootWriter(!!this.format._options.appendOnly), this.ebmlWriter = new Tt(this.writer), this.writeEBMLHeader(), this.createSegmentInfo(), this.createCues(), await this.writer.flush();
+		this.writer = await this.output._getRootWriter(!!this.format._options.appendOnly), this.ebmlWriter = new wt(this.writer), this.writeEBMLHeader(), this.createSegmentInfo(), this.createCues(), await this.writer.flush();
 		for (let e of this.output.tracks) e.isVideoTrack() && e.metadata.decoderConfig ? this.getVideoTrackData(e, e.metadata.primingPacket ?? null, { decoderConfig: e.metadata.decoderConfig }) : e.isAudioTrack() && e.metadata.decoderConfig && this.getAudioTrackData(e, e.metadata.primingPacket ?? null, { decoderConfig: e.metadata.decoderConfig });
 		e();
 	}
 	writeEBMLHeader() {
 		this.format._options.onEbmlHeader && this.writer.startTrackingWrites();
 		let e = {
-			id: Y.EBML,
+			id: X.EBML,
 			data: [
 				{
-					id: Y.EBMLVersion,
+					id: X.EBMLVersion,
 					data: 1
 				},
 				{
-					id: Y.EBMLReadVersion,
+					id: X.EBMLReadVersion,
 					data: 1
 				},
 				{
-					id: Y.EBMLMaxIDLength,
+					id: X.EBMLMaxIDLength,
 					data: 4
 				},
 				{
-					id: Y.EBMLMaxSizeLength,
+					id: X.EBMLMaxSizeLength,
 					data: 8
 				},
 				{
-					id: Y.DocType,
+					id: X.DocType,
 					data: this.format instanceof Mi ? "webm" : "matroska"
 				},
 				{
-					id: Y.DocTypeVersion,
+					id: X.DocTypeVersion,
 					data: 4
 				},
 				{
-					id: Y.DocTypeReadVersion,
+					id: X.DocTypeReadVersion,
 					data: 2
 				}
 			]
@@ -4309,59 +4479,59 @@ var ti = class extends Le {
 			195,
 			103
 		]), o = {
-			id: Y.SeekHead,
+			id: X.SeekHead,
 			data: [
 				{
-					id: Y.Seek,
+					id: X.Seek,
 					data: [{
-						id: Y.SeekID,
+						id: X.SeekID,
 						data: n
 					}, {
-						id: Y.SeekPosition,
+						id: X.SeekPosition,
 						size: 5,
 						data: e ? this.ebmlWriter.offsets.get(this.segmentInfo) - this.segmentDataOffset : 0
 					}]
 				},
 				{
-					id: Y.Seek,
+					id: X.Seek,
 					data: [{
-						id: Y.SeekID,
+						id: X.SeekID,
 						data: r
 					}, {
-						id: Y.SeekPosition,
+						id: X.SeekPosition,
 						size: 5,
 						data: e ? this.ebmlWriter.offsets.get(this.tracksElement) - this.segmentDataOffset : 0
 					}]
 				},
 				this.attachmentsElement ? {
-					id: Y.Seek,
+					id: X.Seek,
 					data: [{
-						id: Y.SeekID,
+						id: X.SeekID,
 						data: i
 					}, {
-						id: Y.SeekPosition,
+						id: X.SeekPosition,
 						size: 5,
 						data: e ? this.ebmlWriter.offsets.get(this.attachmentsElement) - this.segmentDataOffset : 0
 					}]
 				} : null,
 				this.tagsElement ? {
-					id: Y.Seek,
+					id: X.Seek,
 					data: [{
-						id: Y.SeekID,
+						id: X.SeekID,
 						data: a
 					}, {
-						id: Y.SeekPosition,
+						id: X.SeekPosition,
 						size: 5,
 						data: e ? this.ebmlWriter.offsets.get(this.tagsElement) - this.segmentDataOffset : 0
 					}]
 				} : null,
 				{
-					id: Y.Seek,
+					id: X.Seek,
 					data: [{
-						id: Y.SeekID,
+						id: X.SeekID,
 						data: t
 					}, {
-						id: Y.SeekPosition,
+						id: X.SeekPosition,
 						size: 5,
 						data: e ? this.ebmlWriter.offsets.get(this.cues) - this.segmentDataOffset : 0
 					}]
@@ -4372,36 +4542,36 @@ var ti = class extends Le {
 	}
 	createSegmentInfo() {
 		let e = {
-			id: Y.Duration,
+			id: X.Duration,
 			data: new r(0)
 		};
 		this.segmentDuration = e;
 		let t = this.output._metadataTags.creationTime === void 0 ? /* @__PURE__ */ new Date() : this.output._metadataTags.creationTime, n = null;
 		if (t) {
-			let e = 1000000n * BigInt(t.getTime() - et);
+			let e = 1000000n * BigInt(t.getTime() - $e);
 			if (BigInt.asIntN(64, e) !== e) throw Error("creationTime is out of the range representable by Matroska files.");
 			n = {
-				id: Y.DateUTC,
+				id: X.DateUTC,
 				size: 8,
 				data: BigInt.asUintN(64, e)
 			};
 		}
 		let i = {
-			id: Y.Info,
+			id: X.Info,
 			data: [
 				{
-					id: Y.TimestampScale,
+					id: X.TimestampScale,
 					data: 1e6
 				},
 				this.format._options.appendOnly ? null : e,
 				n,
 				{
-					id: Y.MuxingApp,
-					data: ve
+					id: X.MuxingApp,
+					data: _e
 				},
 				{
-					id: Y.WritingApp,
-					data: ve
+					id: X.WritingApp,
+					data: _e
 				}
 			]
 		};
@@ -4409,84 +4579,84 @@ var ti = class extends Le {
 	}
 	createTracks() {
 		let e = {
-			id: Y.Tracks,
+			id: X.Tracks,
 			data: []
 		};
 		this.tracksElement = e;
 		for (let t of this.trackDatas) {
-			let n = Te[t.track.source._codec];
-			X(n), t.type === "audio" && t.track.source._codec === "dts" && (t.info.decoderConfig.codec === "dtse" ? n = "A_DTS/EXPRESS" : t.info.decoderConfig.codec === "dtsl" && (n = "A_DTS/LOSSLESS"));
+			let n = we[t.track.source._codec];
+			Z(n), t.type === "audio" && t.track.source._codec === "dts" && (t.info.decoderConfig.codec === "dtse" ? n = "A_DTS/EXPRESS" : t.info.decoderConfig.codec === "dtsl" && (n = "A_DTS/LOSSLESS"));
 			let r = 0;
 			if (t.type === "audio") {
-				let e = Ue(t.track.source._codec, t.info.decoderConfig);
+				let e = He(t.track.source._codec, t.info.decoderConfig);
 				r = Math.round(1e9 * e);
 			}
 			e.data.push({
-				id: Y.TrackEntry,
+				id: X.TrackEntry,
 				data: [
 					{
-						id: Y.TrackNumber,
+						id: X.TrackNumber,
 						data: t.track.id
 					},
 					{
-						id: Y.TrackUID,
+						id: X.TrackUID,
 						data: t.track.id
 					},
 					{
-						id: Y.TrackType,
+						id: X.TrackType,
 						data: vi[t.type]
 					},
 					t.track.metadata.disposition?.default === !1 ? {
-						id: Y.FlagDefault,
+						id: X.FlagDefault,
 						data: 0
 					} : null,
 					t.track.metadata.disposition?.forced ? {
-						id: Y.FlagForced,
+						id: X.FlagForced,
 						data: 1
 					} : null,
 					t.track.metadata.disposition?.hearingImpaired ? {
-						id: Y.FlagHearingImpaired,
+						id: X.FlagHearingImpaired,
 						data: 1
 					} : null,
 					t.track.metadata.disposition?.visuallyImpaired ? {
-						id: Y.FlagVisualImpaired,
+						id: X.FlagVisualImpaired,
 						data: 1
 					} : null,
 					t.track.metadata.disposition?.original ? {
-						id: Y.FlagOriginal,
+						id: X.FlagOriginal,
 						data: 1
 					} : null,
 					t.track.metadata.disposition?.commentary ? {
-						id: Y.FlagCommentary,
+						id: X.FlagCommentary,
 						data: 1
 					} : null,
 					{
-						id: Y.FlagLacing,
+						id: X.FlagLacing,
 						data: 0
 					},
 					{
-						id: Y.Language,
+						id: X.Language,
 						data: t.track.metadata.languageCode ?? "und"
 					},
 					{
-						id: Y.CodecID,
+						id: X.CodecID,
 						data: n
 					},
 					t.codecPrivate ? {
-						id: Y.CodecPrivate,
+						id: X.CodecPrivate,
 						data: E(t.codecPrivate)
 					} : null,
 					t.type === "audio" && t.info.codecDelay ? {
-						id: Y.CodecDelay,
+						id: X.CodecDelay,
 						data: Math.round(1e9 * t.info.codecDelay)
 					} : null,
 					r > 0 ? {
-						id: Y.SeekPreRoll,
+						id: X.SeekPreRoll,
 						data: r
 					} : null,
 					t.track.metadata.name === void 0 ? null : {
-						id: Y.Name,
-						data: new ht(t.track.metadata.name)
+						id: X.Name,
+						data: new mt(t.track.metadata.name)
 					},
 					t.type === "video" ? this.videoSpecificTrackInfo(t) : null,
 					t.type === "audio" ? this.audioSpecificTrackInfo(t) : null,
@@ -4497,80 +4667,80 @@ var ti = class extends Le {
 	}
 	videoSpecificTrackInfo(e) {
 		let { frameRate: t, transformationMatrix: n } = e.track.metadata, r = [t ? {
-			id: Y.DefaultDuration,
+			id: X.DefaultDuration,
 			data: 1e9 / t
 		} : null], i, a, o;
 		if (n) {
-			i = Ht(n);
-			let e = nt(se(-i), n);
+			i = Vt(n);
+			let e = tt(ce(-i), n);
 			a = Math.sign(e[0]), o = Math.sign(e[4]), o === -1 && (o = 1, a = -a, i = re(i + 180));
 		} else i = e.track.metadata.rotation ?? 0, a = e.track.metadata.flip ? -1 : 1, o = 1;
-		let s = i ? re(a === -1 ? i : -i) : 0, c = Math.round(Math.acos(a) * Be), l = Math.round(Math.acos(o) * Be), u = !!e.info.aspectRatio && e.info.aspectRatio.num * e.info.height !== e.info.aspectRatio.den * e.info.width, d = e.info.decoderConfig.colorSpace, f = {
-			id: Y.Video,
+		let s = i ? re(a === -1 ? i : -i) : 0, c = Math.round(Math.acos(a) * ze), l = Math.round(Math.acos(o) * ze), u = !!e.info.aspectRatio && e.info.aspectRatio.num * e.info.height !== e.info.aspectRatio.den * e.info.width, d = e.info.decoderConfig.colorSpace, f = {
+			id: X.Video,
 			data: [
 				{
-					id: Y.PixelWidth,
+					id: X.PixelWidth,
 					data: e.info.width
 				},
 				{
-					id: Y.PixelHeight,
+					id: X.PixelHeight,
 					data: e.info.height
 				},
 				u ? {
-					id: Y.DisplayWidth,
+					id: X.DisplayWidth,
 					data: e.info.aspectRatio.num
 				} : null,
 				u ? {
-					id: Y.DisplayHeight,
+					id: X.DisplayHeight,
 					data: e.info.aspectRatio.den
 				} : null,
 				u ? {
-					id: Y.DisplayUnit,
+					id: X.DisplayUnit,
 					data: 3
 				} : null,
 				e.info.alphaMode ? {
-					id: Y.AlphaMode,
+					id: X.AlphaMode,
 					data: 1
 				} : null,
-				It(d) ? null : {
-					id: Y.Colour,
+				Ft(d) ? null : {
+					id: X.Colour,
 					data: [
 						{
-							id: Y.MatrixCoefficients,
-							data: d?.matrix == null ? 2 : Nt[d.matrix]
+							id: X.MatrixCoefficients,
+							data: d?.matrix == null ? 2 : Mt[d.matrix]
 						},
 						{
-							id: Y.TransferCharacteristics,
-							data: d?.transfer == null ? 2 : We[d.transfer]
+							id: X.TransferCharacteristics,
+							data: d?.transfer == null ? 2 : Ue[d.transfer]
 						},
 						{
-							id: Y.Primaries,
-							data: d?.primaries == null ? 2 : Dt[d.primaries]
+							id: X.Primaries,
+							data: d?.primaries == null ? 2 : Et[d.primaries]
 						},
 						{
-							id: Y.Range,
+							id: X.Range,
 							data: d?.fullRange == null ? 0 : d.fullRange ? 2 : 1
 						}
 					]
 				},
 				s || c || l ? {
-					id: Y.Projection,
+					id: X.Projection,
 					data: [
 						{
-							id: Y.ProjectionType,
+							id: X.ProjectionType,
 							data: 0
 						},
 						c ? {
-							id: Y.ProjectionPoseYaw,
-							data: new le(c)
+							id: X.ProjectionPoseYaw,
+							data: new ue(c)
 						} : null,
 						l ? {
-							id: Y.ProjectionPosePitch,
-							data: new le(l)
+							id: X.ProjectionPosePitch,
+							data: new ue(l)
 						} : null,
 						s ? {
-							id: Y.ProjectionPoseRoll,
-							data: new le((s + 180) % 360 - 180)
+							id: X.ProjectionPoseRoll,
+							data: new ue((s + 180) % 360 - 180)
 						} : null
 					]
 				} : null
@@ -4579,20 +4749,20 @@ var ti = class extends Le {
 		return r.push(f), r;
 	}
 	audioSpecificTrackInfo(e) {
-		let t = Et.includes(e.track.source._codec) ? ut(e.track.source._codec) : null;
+		let t = Tt.includes(e.track.source._codec) ? lt(e.track.source._codec) : null;
 		return [{
-			id: Y.Audio,
+			id: X.Audio,
 			data: [
 				{
-					id: Y.SamplingFrequency,
-					data: new le(e.info.sampleRate)
+					id: X.SamplingFrequency,
+					data: new ue(e.info.sampleRate)
 				},
 				{
-					id: Y.Channels,
+					id: X.Channels,
 					data: e.info.numberOfChannels
 				},
 				t ? {
-					id: Y.BitDepth,
+					id: X.BitDepth,
 					data: 8 * t.sampleSize
 				} : null
 			]
@@ -4604,20 +4774,20 @@ var ti = class extends Le {
 	maybeCreateTags() {
 		let e = [], t = (t, n) => {
 			e.push({
-				id: Y.SimpleTag,
+				id: X.SimpleTag,
 				data: [{
-					id: Y.TagName,
-					data: new ht(t)
+					id: X.TagName,
+					data: new mt(t)
 				}, typeof n == "string" ? {
-					id: Y.TagString,
-					data: new ht(n)
+					id: X.TagString,
+					data: new mt(n)
 				} : {
-					id: Y.TagBinary,
+					id: X.TagBinary,
 					data: n
 				}]
 			});
 		}, n = this.output._metadataTags, r = /* @__PURE__ */ new Set();
-		for (let { key: e, value: i } of at(n)) switch (e) {
+		for (let { key: e, value: i } of it(n)) switch (e) {
 			case "title":
 				t("TITLE", i), r.add("TITLE");
 				break;
@@ -4659,23 +4829,23 @@ var ti = class extends Le {
 			case "images":
 			case "raw":
 			case "creationTime": break;
-			default: dt(e);
+			default: ut(e);
 		}
 		if (n.raw) for (let e in n.raw) {
 			let i = n.raw[e];
 			i == null || r.has(e) || (typeof i == "string" || i instanceof Uint8Array) && t(e, i);
 		}
 		e.length !== 0 && (this.tagsElement = {
-			id: Y.Tags,
+			id: X.Tags,
 			data: [{
-				id: Y.Tag,
+				id: X.Tag,
 				data: [{
-					id: Y.Targets,
+					id: X.Targets,
 					data: [{
-						id: Y.TargetTypeValue,
+						id: X.TargetTypeValue,
 						data: 50
 					}, {
-						id: Y.TargetType,
+						id: X.TargetType,
 						data: "MOVIE"
 					}]
 				}, ...e]
@@ -4686,7 +4856,7 @@ var ti = class extends Le {
 		let e = this.output._metadataTags, t = [], n = /* @__PURE__ */ new Set(), r = e.images ?? [];
 		for (let e of r) {
 			let r = e.name;
-			r === void 0 && (r = (e.kind === "coverFront" ? "cover" : e.kind === "coverBack" ? "back" : "image") + (pe(e.mimeType) ?? ""));
+			r === void 0 && (r = (e.kind === "coverFront" ? "cover" : e.kind === "coverBack" ? "back" : "image") + (H(e.mimeType) ?? ""));
 			let i;
 			for (;;) {
 				i = 0n;
@@ -4694,65 +4864,65 @@ var ti = class extends Le {
 				if (i !== 0n && !n.has(i)) break;
 			}
 			n.add(i), t.push({
-				id: Y.AttachedFile,
+				id: X.AttachedFile,
 				data: [
 					e.description === void 0 ? null : {
-						id: Y.FileDescription,
-						data: new ht(e.description)
+						id: X.FileDescription,
+						data: new mt(e.description)
 					},
 					{
-						id: Y.FileName,
-						data: new ht(r)
+						id: X.FileName,
+						data: new mt(r)
 					},
 					{
-						id: Y.FileMediaType,
+						id: X.FileMediaType,
 						data: e.mimeType
 					},
 					{
-						id: Y.FileData,
+						id: X.FileData,
 						data: e.data
 					},
 					{
-						id: Y.FileUID,
+						id: X.FileUID,
 						data: i
 					}
 				]
 			});
 		}
-		for (let [n, i] of Object.entries(e.raw ?? {})) i instanceof He && /^\d+$/.test(n) && (r.find((e) => e.mimeType === i.mimeType && q(e.data, i.data)) || t.push({
-			id: Y.AttachedFile,
+		for (let [n, i] of Object.entries(e.raw ?? {})) i instanceof Ve && /^\d+$/.test(n) && (r.find((e) => e.mimeType === i.mimeType && J(e.data, i.data)) || t.push({
+			id: X.AttachedFile,
 			data: [
 				i.description === void 0 ? null : {
-					id: Y.FileDescription,
-					data: new ht(i.description)
+					id: X.FileDescription,
+					data: new mt(i.description)
 				},
 				{
-					id: Y.FileName,
-					data: new ht(i.name ?? "")
+					id: X.FileName,
+					data: new mt(i.name ?? "")
 				},
 				{
-					id: Y.FileMediaType,
+					id: X.FileMediaType,
 					data: i.mimeType ?? ""
 				},
 				{
-					id: Y.FileData,
+					id: X.FileData,
 					data: i.data
 				},
 				{
-					id: Y.FileUID,
+					id: X.FileUID,
 					data: BigInt(n)
 				}
 			]
 		}));
 		t.length !== 0 && (this.attachmentsElement = {
-			id: Y.Attachments,
+			id: X.Attachments,
 			data: t
 		});
 	}
 	createSegment() {
 		this.createTracks(), this.maybeCreateTags(), this.maybeCreateAttachments(), this.maybeCreateSeekHead(!1);
 		let e = {
-			id: Y.Segment,
+			id: X.Segment,
 			size: this.format._options.appendOnly ? -1 : gi,
 			data: [
 				this.seekHead,
@@ -4769,12 +4939,12 @@ var ti = class extends Le {
 	}
 	createCues() {
 		this.cues = {
-			id: Y.Cues,
+			id: X.Cues,
 			data: []
 		};
 	}
 	get segmentDataOffset() {
-		return X(this.segment), this.ebmlWriter.dataOffsets.get(this.segment);
+		return Z(this.segment), this.ebmlWriter.dataOffsets.get(this.segment);
 	}
 	allTracksAreKnown() {
 		for (let e of this.output.tracks) if (!e.source._closed && !this.trackDatas.some((t) => t.track === e)) return !1;
@@ -4783,7 +4953,7 @@ var ti = class extends Le {
 	async getMimeType() {
 		await this.allTracksKnown.promise;
 		let e = this.trackDatas.map((e) => e.type === "video" || e.type === "audio" ? e.info.decoderConfig.codec : { webvtt: "wvtt" }[e.track.source._codec]);
-		return xe({
+		return be({
 			isWebM: this.format instanceof Mi,
 			hasVideo: this.trackDatas.some((e) => e.type === "video"),
 			hasAudio: this.trackDatas.some((e) => e.type === "audio"),
@@ -4793,8 +4963,8 @@ var ti = class extends Le {
 	getVideoTrackData(e, t, n) {
 		let r = this.trackDatas.find((t) => t.track === e);
 		if (r) return r;
-		De(n, e.source._codec), X(n), X(n.decoderConfig), X(n.decoderConfig.codedWidth !== void 0), X(n.decoderConfig.codedHeight !== void 0);
-		let i = n.decoderConfig.displayAspectWidth, a = n.decoderConfig.displayAspectHeight, o = i === void 0 || a === void 0 ? null : V({
+		Ee(n, e.source._codec), Z(n), Z(n.decoderConfig), Z(n.decoderConfig.codedWidth !== void 0), Z(n.decoderConfig.codedHeight !== void 0);
+		let i = n.decoderConfig.displayAspectWidth, a = n.decoderConfig.displayAspectHeight, o = i === void 0 || a === void 0 ? null : B({
 			num: i,
 			den: a
 		}), s = {
@@ -4812,20 +4982,20 @@ var ti = class extends Le {
 			codecPrivate: n.decoderConfig.description ?? null,
 			closed: !1
 		};
-		return e.source._codec === "vp9" ? s.codecPrivate = new Uint8Array(ze(s.info.decoderConfig.codec)) : e.source._codec === "av1" ? s.codecPrivate = new Uint8Array(Mt(s.info.decoderConfig.codec)) : e.source._codec === "prores" && (s.codecPrivate = Jt.encode(n.decoderConfig.codec)), this.trackDatas.push(s), this.trackDatas.sort((e, t) => e.track.id - t.track.id), this.allTracksAreKnown() && this.allTracksKnown.resolve(), s;
+		return e.source._codec === "vp9" ? s.codecPrivate = new Uint8Array(Re(s.info.decoderConfig.codec)) : e.source._codec === "av1" ? s.codecPrivate = new Uint8Array(jt(s.info.decoderConfig.codec)) : e.source._codec === "prores" && (s.codecPrivate = qt.encode(n.decoderConfig.codec)), this.trackDatas.push(s), this.trackDatas.sort((e, t) => e.track.id - t.track.id), this.allTracksAreKnown() && this.allTracksKnown.resolve(), s;
 	}
 	getAudioTrackData(e, t, n) {
 		let r = this.trackDatas.find((t) => t.track === e);
 		if (r) return r;
-		Ye(n, e.source._codec), X(n), X(n.decoderConfig);
+		Je(n, e.source._codec), Z(n), Z(n.decoderConfig);
 		let i = { ...n.decoderConfig }, a = !1;
 		if (e.source._codec === "aac" && !i.description) {
 			if (!t) throw Error("No AAC description provided; you must therefore provide a priming packet.");
-			let e = T(it.tempFromBytes(t.data));
+			let e = T(rt.tempFromBytes(t.data));
 			if (!e) throw Error("Couldn't parse ADTS header from the AAC packet. Make sure the packets are in ADTS format (as specified in ISO 13818-7) when not providing a description, or provide a description (must be an AudioSpecificConfig as specified in ISO 14496-3) and ensure the packets are raw AAC data.");
-			let n = Ee[e.samplingFrequencyIndex], r = Se[e.channelConfiguration];
+			let n = Te[e.samplingFrequencyIndex], r = xe[e.channelConfiguration];
 			if (n === void 0 || r === void 0) throw Error("Invalid ADTS frame header.");
-			i.description = ue({
+			i.description = de({
 				objectType: e.objectType,
 				outputSampleRate: n,
 				outputNumberOfChannels: r
@@ -4851,14 +5021,14 @@ var ti = class extends Le {
 	getSubtitleTrackData(e, t) {
 		let n = this.trackDatas.find((t) => t.track === e);
 		if (n) return n;
-		Ke(t), X(t), X(t.config);
+		Ge(t), Z(t), Z(t.config);
 		let r = {
 			track: e,
 			type: "subtitle",
 			info: { config: t.config },
 			chunkQueue: [],
 			lastWrittenMsTimestamp: null,
-			codecPrivate: Jt.encode(t.config.description),
+			codecPrivate: qt.encode(t.config.description),
 			closed: !1
 		};
 		return this.trackDatas.push(r), this.trackDatas.sort((e, t) => e.track.id - t.track.id), this.allTracksAreKnown() && this.allTracksKnown.resolve(), r;
@@ -4888,7 +5058,7 @@ var ti = class extends Le {
 		try {
 			let r = this.getAudioTrackData(e, t, n), i = t.data;
 			if (r.info.requiresAdtsStripping) {
-				let e = T(it.tempFromBytes(i));
+				let e = T(rt.tempFromBytes(i));
 				if (!e) throw Error("Expected ADTS frame, didn't get one.");
 				let t = e.crcCheck === null ? 7 : 9;
 				i = i.subarray(t);
@@ -4907,8 +5077,8 @@ var ti = class extends Le {
 			let r = this.getSubtitleTrackData(e, n);
 			this.validateTimestamp(r.track, t.timestamp, !0);
 			let i = t.text, a = Math.round(t.timestamp * 1e3);
-			$t.lastIndex = 0, i = i.replace($t, (e) => `<${nn(tn(e.slice(1, -1)) - a)}>`);
-			let o = Jt.encode(i), s = `${t.settings ?? ""}\n${t.identifier ?? ""}\n${t.notes ?? ""}`, c = this.createInternalChunk(o, t.timestamp, t.duration, "key", s.trim() ? Jt.encode(s) : null);
+			Qt.lastIndex = 0, i = i.replace(Qt, (e) => `<${tn(en(e.slice(1, -1)) - a)}>`);
+			let o = qt.encode(i), s = `${t.settings ?? ""}\n${t.identifier ?? ""}\n${t.notes ?? ""}`, c = this.createInternalChunk(o, t.timestamp, t.duration, "key", s.trim() ? qt.encode(s) : null);
 			r.chunkQueue.push(c), await this.interleaveChunks();
 		} finally {
 			r();
@@ -4942,7 +5112,7 @@ var ti = class extends Le {
 			bt470bg: 1,
 			smpte170m: 3
 		}[e.info.decoderConfig.colorSpace.matrix];
-		ye(t.data, n.pos, n.pos + 3, o);
+		ve(t.data, n.pos, n.pos + 3, o);
 	}
 	createInternalChunk(e, t, n, r, i = null) {
 		return {
@@ -4962,14 +5132,14 @@ var ti = class extends Le {
 		}), i = !1;
 		if (this.currentClusterStartMsTimestamp === null) i = !0;
 		else {
-			X(this.currentClusterMaxMsTimestamp !== null);
+			Z(this.currentClusterMaxMsTimestamp !== null);
 			let e = n - this.currentClusterStartMsTimestamp;
 			i = r && n > this.currentClusterMaxMsTimestamp && e >= 1e3 * (this.format._options.minimumClusterDuration ?? 1) || e > hi;
 		}
 		if (i && this.startNewCluster(n), n - this.currentClusterStartMsTimestamp < mi) {
 			if (!this.warnedAboutTooNegativeTimestamp) {
 				let e = this.format instanceof Mi ? "WebM" : "Matroska";
-				je._warn(`Packets had to be discarded because their timestamp is too negative to represent in ${e}.`), this.warnedAboutTooNegativeTimestamp = !0;
+				Ae._warn(`Packets had to be discarded because their timestamp is too negative to represent in ${e}.`), this.warnedAboutTooNegativeTimestamp = !0;
 			}
 		} else this.currentClusterBlocks.push({
 			trackData: e,
@@ -4984,16 +5154,16 @@ var ti = class extends Le {
 		this.currentClusterStartMsTimestamp = t, this.currentClusterMaxMsTimestamp = t;
 	}
 	writeCurrentCluster() {
-		X(this.currentClusterStartMsTimestamp !== null);
+		Z(this.currentClusterStartMsTimestamp !== null);
 		let e = this.currentClusterStartMsTimestamp, t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map();
 		for (let e of this.currentClusterBlocks) e.chunk.type === "key" && !t.has(e.trackData) && t.set(e.trackData, e), n.set(e.trackData, e);
 		let r = /* @__PURE__ */ new Map();
 		for (let t of this.currentClusterBlocks) r.set(t, this.createBlockElement(t, e, n.get(t.trackData) === t));
 		let i = {
-			id: Y.Cluster,
+			id: X.Cluster,
 			size: this.format._options.appendOnly ? -1 : _i,
 			data: [{
-				id: Y.Timestamp,
+				id: X.Timestamp,
 				data: e
 			}, ...r.values()]
 		};
@@ -5004,26 +5174,26 @@ var ti = class extends Le {
 		let a = this.ebmlWriter.offsets.get(i) - this.segmentDataOffset, o = this.ebmlWriter.dataOffsets.get(i), s = /* @__PURE__ */ new Map();
 		for (let e of t.values()) s.has(e.msTimestamp) || s.set(e.msTimestamp, []), s.get(e.msTimestamp).push(e);
 		let c = [...s.entries()].sort((e, t) => e[0] - t[0]);
-		for (let [e, t] of c) X(this.cues), this.cues.data.push({
-			id: Y.CuePoint,
+		for (let [e, t] of c) Z(this.cues), this.cues.data.push({
+			id: X.CuePoint,
 			data: [{
-				id: Y.CueTime,
+				id: X.CueTime,
 				data: Math.max(0, e)
 			}, ...t.map((e) => {
 				let t = this.ebmlWriter.offsets.get(r.get(e));
 				return {
-					id: Y.CueTrackPositions,
+					id: X.CueTrackPositions,
 					data: [
 						{
-							id: Y.CueTrack,
+							id: X.CueTrack,
 							data: e.trackData.track.id
 						},
 						{
-							id: Y.CueClusterPosition,
+							id: X.CueClusterPosition,
 							data: a
 						},
 						{
-							id: Y.CueRelativePosition,
+							id: X.CueRelativePosition,
 							data: t - o
 						}
 					]
@@ -5036,36 +5206,36 @@ var ti = class extends Le {
 		s.setUint8(0, 128 | r.track.id), s.setInt16(1, a - t, !1);
 		let c = Math.round(1e3 * i.duration);
 		return i.additions || r.type === "subtitle" || n && c > 0 ? {
-			id: Y.BlockGroup,
+			id: X.BlockGroup,
 			data: [
 				{
-					id: Y.Block,
+					id: X.Block,
 					data: [o, i.data]
 				},
 				i.type === "delta" ? {
-					id: Y.ReferenceBlock,
-					data: new jt(e.previousMsTimestamp - a)
+					id: X.ReferenceBlock,
+					data: new At(e.previousMsTimestamp - a)
 				} : null,
 				i.additions ? {
-					id: Y.BlockAdditions,
+					id: X.BlockAdditions,
 					data: [{
-						id: Y.BlockMore,
+						id: X.BlockMore,
 						data: [{
-							id: Y.BlockAddID,
+							id: X.BlockAddID,
 							data: 1
 						}, {
-							id: Y.BlockAdditional,
+							id: X.BlockAdditional,
 							data: i.additions
 						}]
 					}]
 				} : null,
 				c > 0 ? {
-					id: Y.BlockDuration,
+					id: X.BlockDuration,
 					data: c
 				} : null
 			]
 		} : (s.setUint8(3, Number(i.type === "key") << 7), {
-			id: Y.SimpleBlock,
+			id: X.SimpleBlock,
 			data: [o, i.data]
 		});
 	}
@@ -5077,11 +5247,11 @@ var ti = class extends Le {
 		let e = await this.mutex.acquire();
 		this.allTracksKnown.resolve();
 		for (let e of this.trackDatas) e.closed = !0;
-		if (this.segment || this.createSegment(), await this.interleaveChunks(!0), this.currentClusterStartMsTimestamp !== null && this.writeCurrentCluster(), X(this.cues), this.ebmlWriter.writeEBML(this.cues), !this.format._options.appendOnly) {
+		if (this.segment || this.createSegment(), await this.interleaveChunks(!0), this.currentClusterStartMsTimestamp !== null && this.writeCurrentCluster(), Z(this.cues), this.ebmlWriter.writeEBML(this.cues), !this.format._options.appendOnly) {
 			let e = this.writer.getPos() - this.segmentDataOffset;
 			this.writer.seek(this.ebmlWriter.offsets.get(this.segment) + 4), this.ebmlWriter.writeVarInt(e, gi);
 			let t = this.startTimestamp === Infinity ? 0 : this.endTimestamp;
-			this.segmentDuration.data = new r(t), this.writer.seek(this.ebmlWriter.offsets.get(this.segmentDuration)), this.ebmlWriter.writeEBML(this.segmentDuration), X(this.seekHead), this.writer.seek(this.ebmlWriter.offsets.get(this.seekHead)), this.maybeCreateSeekHead(!0), this.ebmlWriter.writeEBML(this.seekHead);
+			this.segmentDuration.data = new r(t), this.writer.seek(this.ebmlWriter.offsets.get(this.segmentDuration)), this.ebmlWriter.writeEBML(this.segmentDuration), Z(this.seekHead), this.writer.seek(this.ebmlWriter.offsets.get(this.seekHead)), this.maybeCreateSeekHead(!0), this.ebmlWriter.writeEBML(this.seekHead);
 		}
 		e();
 	}
@@ -5106,8 +5276,8 @@ var ti = class extends Le {
 		r = e.mpegVersionId & 2 && e.mpegVersionId & 1 ? 0 : 1;
 		let i = M(e.mpegVersionId, e.channel), a = e.encoderDelayInSamples === null ? 155 : i + 8 + 4 + 4 + 100 + 36, o = -1, s = r * 16 * 4 + e.layer * 16;
 		for (let t = 0; t < 16; t++) {
-			let n = he[s + t];
-			if (St(r, e.layer, 1e3 * n, e.sampleRate, 0) >= a) {
+			let n = me[s + t];
+			if (xt(r, e.layer, 1e3 * n, e.sampleRate, 0) >= a) {
 				o = t;
 				break;
 			}
@@ -5125,16 +5295,16 @@ var ti = class extends Le {
 				69
 			]), t[21] = e.encoderDelayInSamples >> 4, t[22] = (e.encoderDelayInSamples & 15) << 4 | 2, t[23] = 17, this.writeAndUpdateCrc(t.subarray(0, 34)), new DataView(t.buffer).setUint16(34, this.crc), this.writer.write(t.subarray(34));
 		}
-		let d = he[s + o], f = St(r, e.layer, 1e3 * d, e.sampleRate, 0);
+		let d = me[s + o], f = xt(r, e.layer, 1e3 * d, e.sampleRate, 0);
 		this.writer.write(new Uint8Array(t + f - this.writer.getPos()));
 	}
-}, xi = class extends rn {
+}, xi = class extends nn {
 	constructor(e, t) {
 		super(e), this.xingFrameData = null, this.frameCount = 0, this.frameBitrate = null, this.hasVariableBitrate = !1, this.framePositions = [], this.xingFramePos = null, this.format = t, this.writeXingHeader = t._options.xingHeader !== !1;
 	}
 	async start() {
 		let e = await this.mutex.acquire();
-		this.writer = await this.output._getRootWriter(!this.writeXingHeader), this.mp3Writer = new bi(this.writer), mt(this.output._metadataTags) || new Ce(this.writer).writeId3V2Tag(this.output._metadataTags), e();
+		this.writer = await this.output._getRootWriter(!this.writeXingHeader), this.mp3Writer = new bi(this.writer), pt(this.output._metadataTags) || new Se(this.writer).writeId3V2Tag(this.output._metadataTags), e();
 	}
 	async getMimeType() {
 		return "audio/mpeg";
@@ -5146,9 +5316,9 @@ var ti = class extends Le {
 		let n = await this.mutex.acquire();
 		try {
 			if (this.writeXingHeader) {
-				let e = _e(t.data);
+				let e = ge(t.data);
 				if (e.byteLength < 4) throw Error("Invalid MP3 header in sample.");
-				let n = e.getUint32(0, !1), r = we(n, null).header;
+				let n = e.getUint32(0, !1), r = Ce(n, null).header;
 				if (!r) throw Error("Invalid MP3 header in sample.");
 				if (!this.xingFrameData) {
 					let n = M(r.mpegVersionId, r.channel);
@@ -5189,12 +5359,12 @@ var ti = class extends Le {
 		if (this.frameCount === 0) {
 			if (!this.writeXingHeader) throw Error("Cannot finalize an empty MP3 file: not a single packet was added and the Xing header is disabled, so there's no frame we could write.");
 			let e = this.output.tracks[0];
-			X(e?.isAudioTrack());
+			Z(e?.isAudioTrack());
 			let t = e.metadata.primingPacket;
 			if (t) {
-				let e = _e(t.data);
+				let e = ge(t.data);
 				if (e.byteLength < 4) throw Error("Invalid MP3 header in priming packet.");
-				let n = e.getUint32(0, !1), r = we(n, null).header;
+				let n = e.getUint32(0, !1), r = Ce(n, null).header;
 				if (!r) throw Error("Invalid MP3 header in priming packet.");
 				this.xingFrameData = {
 					mpegVersionId: r.mpegVersionId,
@@ -5218,7 +5388,7 @@ var ti = class extends Le {
 					2,
 					0
 				], i = null, a = -1;
-				for (let e = 0; e < r.length; e++) if (a = be.indexOf(t << e), a !== -1) {
+				for (let e = 0; e < r.length; e++) if (a = ye.indexOf(t << e), a !== -1) {
 					i = r[e];
 					break;
 				}
@@ -5243,7 +5413,7 @@ var ti = class extends Le {
 			this.xingFramePos = this.writer.getPos(), this.mp3Writer.writeXingFrame(this.xingFrameData), this.frameCount++;
 		}
 		if (this.writeXingHeader) {
-			X(this.xingFrameData), X(this.xingFramePos !== null);
+			Z(this.xingFrameData), Z(this.xingFramePos !== null);
 			let e = this.writer.getPos() - this.xingFramePos;
 			if (this.writer.seek(this.xingFramePos), this.framePositions.length > 0) {
 				let t = /* @__PURE__ */ new Uint8Array(100);
@@ -5260,14 +5430,14 @@ var ti = class extends Le {
 		}
 		e();
 	}
-}, Si = 8192, Ci = class extends rn {
+}, Si = 8192, Ci = class extends nn {
 	constructor(e, t) {
-		super(e), this.trackDatas = [], this.bosPagesWritten = !1, this.allTracksKnown = R(), this.pageBytes = new Uint8Array(J), this.pageView = new DataView(this.pageBytes.buffer), this.format = t;
+		super(e), this.trackDatas = [], this.bosPagesWritten = !1, this.allTracksKnown = L(), this.pageBytes = new Uint8Array(Y), this.pageView = new DataView(this.pageBytes.buffer), this.format = t;
 	}
 	async start() {
 		let e = await this.mutex.acquire();
 		this.writer = await this.output._getRootWriter(!0);
-		for (let e of this.output.tracks) X(e.isAudioTrack()), e.metadata.decoderConfig && this.getTrackData(e, { decoderConfig: e.metadata.decoderConfig });
+		for (let e of this.output.tracks) Z(e.isAudioTrack()), e.metadata.decoderConfig && this.getTrackData(e, { decoderConfig: e.metadata.decoderConfig });
 		e();
 	}
 	async getMimeType() {
@@ -5283,11 +5453,11 @@ var ti = class extends Le {
 		do
 			r = Math.floor(2 ** 32 * Math.random());
 		while (this.trackDatas.some((e) => e.serialNumber === r));
-		X(e.source._codec === "vorbis" || e.source._codec === "opus"), Ye(t, e.source._codec), X(t), X(t.decoderConfig);
+		Z(e.source._codec === "vorbis" || e.source._codec === "opus"), Je(t, e.source._codec), Z(t), Z(t.decoderConfig);
 		let i = {
 			track: e,
 			serialNumber: r,
-			internalSampleRate: e.source._codec === "opus" ? gt : t.decoderConfig.sampleRate,
+			internalSampleRate: e.source._codec === "opus" ? ht : t.decoderConfig.sampleRate,
 			codecInfo: {
 				codec: e.source._codec,
 				vorbisInfo: null,
@@ -5310,8 +5480,8 @@ var ti = class extends Le {
 		return this.queueHeaderPackets(i, t), this.trackDatas.push(i), this.allTracksAreKnown() && this.allTracksKnown.resolve(), i;
 	}
 	queueHeaderPackets(e, t) {
-		if (X(t.decoderConfig), e.track.source._codec === "vorbis") {
-			X(t.decoderConfig.description);
+		if (Z(t.decoderConfig), e.track.source._codec === "vorbis") {
+			Z(t.decoderConfig.description);
 			let n = E(t.decoderConfig.description);
 			if (n[0] !== 2) throw TypeError("First byte of Vorbis decoder description must be 2.");
 			let r = 1, i = () => {
@@ -5327,7 +5497,7 @@ var ti = class extends Le {
 			r += o;
 			let c = n.subarray(r), l = /* @__PURE__ */ new Uint8Array(7);
 			l[0] = 3, l[1] = 118, l[2] = 111, l[3] = 114, l[4] = 98, l[5] = 105, l[6] = 115;
-			let u = ae(l, this.output._metadataTags, !0);
+			let u = oe(l, this.output._metadataTags, !0);
 			e.packetQueue.push({
 				data: s,
 				timestampInSamples: 0,
@@ -5347,16 +5517,16 @@ var ti = class extends Le {
 				trimmedDurationInSamples: 0,
 				forcePageFlush: !0
 			});
-			let d = _e(s).getUint8(28);
+			let d = ge(s).getUint8(28);
 			e.codecInfo.vorbisInfo = {
 				blocksizes: [1 << (d & 15), 1 << (d >> 4)],
 				modeBlockflags: A(c).modeBlockflags
 			};
 		} else if (e.track.source._codec === "opus") {
 			if (!t.decoderConfig.description) throw TypeError("For Ogg, Opus decoder description is required.");
-			let n = E(t.decoderConfig.description), r = /* @__PURE__ */ new Uint8Array(8), i = _e(r);
+			let n = E(t.decoderConfig.description), r = /* @__PURE__ */ new Uint8Array(8), i = ge(r);
 			i.setUint32(0, 1332770163, !1), i.setUint32(4, 1415669619, !1);
-			let a = ae(r, this.output._metadataTags, !0);
+			let a = oe(r, this.output._metadataTags, !0);
 			e.packetQueue.push({
 				data: n,
 				timestampInSamples: 0,
@@ -5384,7 +5554,7 @@ var ti = class extends Le {
 			}
 			let o = r.currentTimestampInSamples;
 			r.currentTimestampInSamples += i, r.vorbisLastBlocksize = a;
-			let s = t.duration > 0 ? Oe(Math.round(t.duration * r.internalSampleRate), 0, i) : i, c = r.startOffsetInSamples > 0 && r.audioPacketCount === 1;
+			let s = t.duration > 0 ? De(Math.round(t.duration * r.internalSampleRate), 0, i) : i, c = r.startOffsetInSamples > 0 && r.audioPacketCount === 1;
 			r.audioPacketCount++, r.packetQueue.push({
 				data: t.data,
 				timestampInSamples: o,
@@ -5454,7 +5624,7 @@ var ti = class extends Le {
 		te(this.pageView, 6, r, !0), this.pageView.setUint32(14, e.serialNumber, !0), this.pageView.setUint32(18, e.pagesWritten, !0), this.pageView.setUint32(22, 0, !0), this.pageView.setUint8(26, e.currentLacingValues.length), this.pageBytes.set(e.currentLacingValues, 27);
 		let i = 27 + e.currentLacingValues.length;
 		for (let t of e.currentPageData) this.pageBytes.set(t, i), i += t.length;
-		let a = this.pageBytes.subarray(0, i), o = xt(a);
+		let a = this.pageBytes.subarray(0, i), o = bt(a);
 		if (this.pageView.setUint32(22, o, !0), e.pagesWritten++, e.currentLacingValues.length = 0, e.currentPageData.length = 0, e.currentPageSize = 27, e.currentPageStartsWithFreshPacket = !0, e.currentPageStartTimestampInSamples = e.currentGranulePosition, this.format._options.onPage && this.writer.startTrackingWrites(), this.writer.write(a), this.format._options.onPage) {
 			let { data: t, start: n } = this.writer.stopTrackingWrites();
 			this.format._options.onPage(t, n, e.track.source);
@@ -5486,9 +5656,9 @@ var ti = class extends Le {
 		this.helperView.setUint32(0, e, !0), this.helperView.setUint32(4, Math.floor(e / 2 ** 32), !0), this.writer.write(this.helper);
 	}
 	writeAscii(e) {
-		this.writer.write(Jt.encode(e));
+		this.writer.write(qt.encode(e));
 	}
-}, Ti = class extends rn {
+}, Ti = class extends nn {
 	constructor(e, t) {
 		super(e), this.headerWritten = !1, this.dataSize = 0, this.sampleRate = null, this.sampleCount = 0, this.riffSizePos = null, this.dataSizePos = null, this.ds64RiffSizePos = null, this.ds64DataSizePos = null, this.ds64SampleCountPos = null, this.format = t, this.isRf64 = !!t._options.large;
 	}
@@ -5496,7 +5666,7 @@ var ti = class extends Le {
 		let e = await this.mutex.acquire();
 		this.writer = await this.output._getRootWriter(!1), this.riffWriter = new wi(this.writer);
 		let t = this.output.tracks[0];
-		X(t?.isAudioTrack()), t.metadata.decoderConfig && (Ye({ decoderConfig: t.metadata.decoderConfig }, t.source._codec), this.writeHeader(t, t.metadata.decoderConfig), this.sampleRate = t.metadata.decoderConfig.sampleRate, this.headerWritten = !0), e();
+		Z(t?.isAudioTrack()), t.metadata.decoderConfig && (Je({ decoderConfig: t.metadata.decoderConfig }, t.source._codec), this.writeHeader(t, t.metadata.decoderConfig), this.sampleRate = t.metadata.decoderConfig.sampleRate, this.headerWritten = !0), e();
 	}
 	async getMimeType() {
 		return "audio/wav";
@@ -5507,7 +5677,7 @@ var ti = class extends Le {
 	async addEncodedAudioPacket(e, t, n) {
 		let r = await this.mutex.acquire();
 		try {
-			if (this.headerWritten ||= (Ye(n, e.source._codec), X(n), X(n.decoderConfig), this.writeHeader(e, n.decoderConfig), this.sampleRate = n.decoderConfig.sampleRate, !0), this.validateTimestamp(e, t.timestamp, t.type === "key"), !this.isRf64 && this.writer.getPos() + t.data.byteLength >= 2 ** 32) throw Error("Adding more audio data would exceed the maximum RIFF size of 4 GiB. To write larger files, use RF64 by setting `large: true` in the WavOutputFormatOptions.");
+			if (this.headerWritten ||= (Je(n, e.source._codec), Z(n), Z(n.decoderConfig), this.writeHeader(e, n.decoderConfig), this.sampleRate = n.decoderConfig.sampleRate, !0), this.validateTimestamp(e, t.timestamp, t.type === "key"), !this.isRf64 && this.writer.getPos() + t.data.byteLength >= 2 ** 32) throw Error("Adding more audio data would exceed the maximum RIFF size of 4 GiB. To write larger files, use RF64 by setting `large: true` in the WavOutputFormatOptions.");
 			this.writer.write(t.data), this.dataSize += t.data.byteLength, this.sampleCount += Math.round(t.duration * this.sampleRate), await this.writer.flush();
 		} finally {
 			r();
@@ -5518,12 +5688,12 @@ var ti = class extends Le {
 	}
 	writeHeader(e, t) {
 		this.format._options.onHeader && this.writer.startTrackingWrites();
-		let n, r = e.source._codec, i = ut(r);
-		n = i.dataType === "ulaw" ? K.MULAW : i.dataType === "alaw" ? K.ALAW : i.dataType === "float" ? K.IEEE_FLOAT : K.PCM;
+		let n, r = e.source._codec, i = lt(r);
+		n = i.dataType === "ulaw" ? q.MULAW : i.dataType === "alaw" ? q.ALAW : i.dataType === "float" ? q.IEEE_FLOAT : q.PCM;
 		let a = t.numberOfChannels, o = t.sampleRate, s = i.sampleSize * a;
-		if (this.riffWriter.writeAscii(this.isRf64 ? "RF64" : "RIFF"), this.isRf64 ? this.riffWriter.writeU32(4294967295) : (this.riffSizePos = this.writer.getPos(), this.riffWriter.writeU32(0)), this.riffWriter.writeAscii("WAVE"), this.isRf64 && (this.riffWriter.writeAscii("ds64"), this.riffWriter.writeU32(28), this.ds64RiffSizePos = this.writer.getPos(), this.riffWriter.writeU64(0), this.ds64DataSizePos = this.writer.getPos(), this.riffWriter.writeU64(0), this.ds64SampleCountPos = this.writer.getPos(), this.riffWriter.writeU64(0), this.riffWriter.writeU32(0)), this.riffWriter.writeAscii("fmt "), this.riffWriter.writeU32(16), this.riffWriter.writeU16(n), this.riffWriter.writeU16(a), this.riffWriter.writeU32(o), this.riffWriter.writeU32(o * s), this.riffWriter.writeU16(s), this.riffWriter.writeU16(8 * i.sampleSize), !mt(this.output._metadataTags)) {
+		if (this.riffWriter.writeAscii(this.isRf64 ? "RF64" : "RIFF"), this.isRf64 ? this.riffWriter.writeU32(4294967295) : (this.riffSizePos = this.writer.getPos(), this.riffWriter.writeU32(0)), this.riffWriter.writeAscii("WAVE"), this.isRf64 && (this.riffWriter.writeAscii("ds64"), this.riffWriter.writeU32(28), this.ds64RiffSizePos = this.writer.getPos(), this.riffWriter.writeU64(0), this.ds64DataSizePos = this.writer.getPos(), this.riffWriter.writeU64(0), this.ds64SampleCountPos = this.writer.getPos(), this.riffWriter.writeU64(0), this.riffWriter.writeU32(0)), this.riffWriter.writeAscii("fmt "), this.riffWriter.writeU32(16), this.riffWriter.writeU16(n), this.riffWriter.writeU16(a), this.riffWriter.writeU32(o), this.riffWriter.writeU32(o * s), this.riffWriter.writeU16(s), this.riffWriter.writeU16(8 * i.sampleSize), !pt(this.output._metadataTags)) {
 			let e = this.format._options.metadataFormat ?? "info";
-			e === "info" ? this.writeInfoChunk(this.output._metadataTags) : e === "id3" ? this.writeId3Chunk(this.output._metadataTags) : dt(e);
+			e === "info" ? this.writeInfoChunk(this.output._metadataTags) : e === "id3" ? this.writeId3Chunk(this.output._metadataTags) : ut(e);
 		}
 		if (this.riffWriter.writeAscii("data"), this.isRf64 ? this.riffWriter.writeU32(4294967295) : (this.dataSizePos = this.writer.getPos(), this.riffWriter.writeU32(0)), this.format._options.onHeader) {
 			let { data: e, start: t } = this.writer.stopTrackingWrites();
@@ -5534,15 +5704,15 @@ var ti = class extends Le {
 		let t = this.writer.getPos();
 		this.riffWriter.writeAscii("LIST"), this.riffWriter.writeU32(0), this.riffWriter.writeAscii("INFO");
 		let n = /* @__PURE__ */ new Set(), r = (e, t) => {
-			if (!W(t)) {
-				je._warn(`Didn't write tag '${e}' because '${t}' is not ISO 8859-1-compatible.`);
+			if (!G(t)) {
+				Ae._warn(`Didn't write tag '${e}' because '${t}' is not ISO 8859-1-compatible.`);
 				return;
 			}
 			let r = t.length + 1, i = new Uint8Array(r);
 			for (let e = 0; e < t.length; e++) i[e] = t.charCodeAt(e);
 			this.riffWriter.writeAscii(e), this.riffWriter.writeU32(r), this.writer.write(i), r & 1 && this.writer.write(/* @__PURE__ */ new Uint8Array(1)), n.add(e);
 		};
-		for (let { key: t, value: i } of at(e)) switch (t) {
+		for (let { key: t, value: i } of it(e)) switch (t) {
 			case "title":
 				r("INAM", i), n.add("INAM");
 				break;
@@ -5574,7 +5744,7 @@ var ti = class extends Le {
 			case "images":
 			case "creationTime": break;
 			case "raw": break;
-			default: dt(t);
+			default: ut(t);
 		}
 		if (e.raw) for (let t in e.raw) {
 			let i = e.raw[t];
@@ -5586,14 +5756,14 @@ var ti = class extends Le {
 	writeId3Chunk(e) {
 		let t = this.writer.getPos();
 		this.riffWriter.writeAscii("ID3 "), this.riffWriter.writeU32(0);
-		let n = new Ce(this.writer).writeId3V2Tag(e), r = this.writer.getPos();
+		let n = new Se(this.writer).writeId3V2Tag(e), r = this.writer.getPos();
 		this.writer.seek(t + 4), this.riffWriter.writeU32(n), this.writer.seek(r), n & 1 && this.writer.write(/* @__PURE__ */ new Uint8Array(1));
 	}
 	async finalize() {
 		let e = await this.mutex.acquire();
 		if (!this.headerWritten) throw Error("Cannot finalize an empty WAVE file: no packets were added and the track specified no decoderConfig in its metadata, so there's no telling what the file should look like.");
 		let t = this.writer.getPos();
-		this.isRf64 ? (X(this.ds64RiffSizePos !== null), this.writer.seek(this.ds64RiffSizePos), this.riffWriter.writeU64(t - 8), X(this.ds64DataSizePos !== null), this.writer.seek(this.ds64DataSizePos), this.riffWriter.writeU64(this.dataSize), X(this.ds64SampleCountPos !== null), this.writer.seek(this.ds64SampleCountPos), this.riffWriter.writeU64(this.sampleCount)) : (X(this.riffSizePos !== null), this.writer.seek(this.riffSizePos), this.riffWriter.writeU32(t - 8), X(this.dataSizePos !== null), this.writer.seek(this.dataSizePos), this.riffWriter.writeU32(this.dataSize)), e();
+		this.isRf64 ? (Z(this.ds64RiffSizePos !== null), this.writer.seek(this.ds64RiffSizePos), this.riffWriter.writeU64(t - 8), Z(this.ds64DataSizePos !== null), this.writer.seek(this.ds64DataSizePos), this.riffWriter.writeU64(this.dataSize), Z(this.ds64SampleCountPos !== null), this.writer.seek(this.ds64SampleCountPos), this.riffWriter.writeU64(this.sampleCount)) : (Z(this.riffSizePos !== null), this.writer.seek(this.riffSizePos), this.riffWriter.writeU32(t - 8), Z(this.dataSizePos !== null), this.writer.seek(this.dataSizePos), this.riffWriter.writeU32(this.dataSize)), e();
 	}
 }, Ei = class {
 	get supportsVideoRotationMetadata() {
@@ -5603,13 +5773,13 @@ var ti = class extends Le {
 		return !1;
 	}
 	getSupportedVideoCodecs() {
-		return this.getSupportedCodecs().filter((e) => st.includes(e));
+		return this.getSupportedCodecs().filter((e) => ot.includes(e));
 	}
 	getSupportedAudioCodecs() {
-		return this.getSupportedCodecs().filter((e) => Ct.includes(e));
+		return this.getSupportedCodecs().filter((e) => St.includes(e));
 	}
 	getSupportedSubtitleCodecs() {
-		return this.getSupportedCodecs().filter((e) => Ie.includes(e));
+		return this.getSupportedCodecs().filter((e) => Fe.includes(e));
 	}
 	_codecUnsupportedHint(e) {
 		return "";
@@ -5693,8 +5863,8 @@ var ti = class extends Le {
 	}
 	getSupportedCodecs() {
 		return [
-			...st,
-			...Qe,
+			...ot,
+			...Ze,
 			"pcm-s16",
 			"pcm-s16be",
 			"pcm-s24",
@@ -5705,7 +5875,7 @@ var ti = class extends Le {
 			"pcm-f32be",
 			"pcm-f64",
 			"pcm-f64be",
-			...Ie
+			...Fe
 		];
 	}
 	_codecUnsupportedHint(e) {
@@ -5726,8 +5896,8 @@ var ti = class extends Le {
 	}
 	getSupportedCodecs() {
 		return [
-			...st,
-			...Qe,
+			...ot,
+			...Ze,
 			"pcm-s16",
 			"pcm-s16be",
 			"pcm-s24",
@@ -5738,7 +5908,7 @@ var ti = class extends Le {
 			"pcm-f32be",
 			"pcm-f64",
 			"pcm-f64be",
-			...Ie
+			...Fe
 		];
 	}
 }, Ai = class extends Di {
@@ -5755,7 +5925,7 @@ var ti = class extends Le {
 		return "video/quicktime";
 	}
 	getSupportedCodecs() {
-		return [...st, ...Ct];
+		return [...ot, ...St];
 	}
 	_codecUnsupportedHint(e) {
 		return new Oi().getSupportedCodecs().includes(e) ? " Switching to MP4 will grant support for this codec." : "";
@@ -5804,16 +5974,16 @@ var ti = class extends Le {
 	}
 	getSupportedCodecs() {
 		return [
-			...st,
-			...Qe,
-			...Et.filter((e) => ![
+			...ot,
+			...Ze,
+			...Tt.filter((e) => ![
 				"pcm-s8",
 				"pcm-f32be",
 				"pcm-f64be",
 				"ulaw",
 				"alaw"
 			].includes(e)),
-			...Ie
+			...Fe
 		];
 	}
 	get supportsVideoTransformationMetadata() {
@@ -5831,13 +6001,13 @@ var ti = class extends Le {
 	}
 	getSupportedCodecs() {
 		return [
-			...st.filter((e) => [
+			...ot.filter((e) => [
 				"vp8",
 				"vp9",
 				"av1"
 			].includes(e)),
-			...Ct.filter((e) => ["opus", "vorbis"].includes(e)),
-			...Ie
+			...St.filter((e) => ["opus", "vorbis"].includes(e)),
+			...Fe
 		];
 	}
 	get _name() {
@@ -5944,7 +6114,7 @@ var ti = class extends Le {
 		return "audio/wav";
 	}
 	getSupportedCodecs() {
-		return [...Et.filter((e) => [
+		return [...Tt.filter((e) => [
 			"pcm-s16",
 			"pcm-s24",
 			"pcm-s32",
@@ -6005,7 +6175,7 @@ var ti = class extends Le {
 		return "application/ogg";
 	}
 	getSupportedCodecs() {
-		return [...Ct.filter((e) => ["vorbis", "opus"].includes(e))];
+		return [...St.filter((e) => ["vorbis", "opus"].includes(e))];
 	}
 	get supportsVideoTransformationMetadata() {
 		return !1;
@@ -6023,7 +6193,7 @@ var ti = class extends Le {
 		super(), this._options = e;
 	}
 	_createMuxer(e) {
-		return new cn(e, this);
+		return new sn(e, this);
 	}
 	get _name() {
 		return "FLAC";
@@ -6113,13 +6283,13 @@ var ti = class extends Le {
 	}
 }, Ui = (e) => {
 	if (!e || typeof e != "object") throw TypeError("metadata must be an object.");
-	if (e.languageCode !== void 0 && !zt(e.languageCode)) throw TypeError("metadata.languageCode, when provided, must be a three-letter, ISO 639-2/T language code.");
+	if (e.languageCode !== void 0 && !Rt(e.languageCode)) throw TypeError("metadata.languageCode, when provided, must be a three-letter, ISO 639-2/T language code.");
 	if (e.name !== void 0 && typeof e.name != "string") throw TypeError("metadata.name, when provided, must be a string.");
-	if (e.disposition !== void 0 && $e(e.disposition), e.maximumPacketCount !== void 0 && (!Number.isInteger(e.maximumPacketCount) || e.maximumPacketCount < 0)) throw TypeError("metadata.maximumPacketCount, when provided, must be a non-negative integer.");
+	if (e.disposition !== void 0 && Qe(e.disposition), e.maximumPacketCount !== void 0 && (!Number.isInteger(e.maximumPacketCount) || e.maximumPacketCount < 0)) throw TypeError("metadata.maximumPacketCount, when provided, must be a non-negative integer.");
 	if (e.bitrate !== void 0 && (!Number.isFinite(e.bitrate) || e.bitrate < 0)) throw TypeError("metadata.bitrate, when provided, must be a non-negative number.");
 	if (e.averageBitrate !== void 0 && (!Number.isFinite(e.averageBitrate) || e.averageBitrate < 0)) throw TypeError("metadata.averageBitrate, when provided, must be a non-negative number.");
 	if (e.group !== void 0 && !(e.group instanceof Hi) && (!Array.isArray(e.group) || e.group.some((e) => !(e instanceof Hi)))) throw TypeError("metadata.group, when provided, must be an OutputTrackGroup instance or an array of OutputTrackGroup instances.");
-}, Wi = class extends Le {
+}, Wi = class extends Ie {
 	get target() {
 		let e = "Output.target cannot be used when using PathedTarget with an async callback. Use the 'target' event instead.";
 		if (this._rootTargetPromise) throw TypeError(e);
@@ -6128,7 +6298,7 @@ var ti = class extends Le {
 		return t;
 	}
 	constructor(e) {
-		if (super(), this.state = "pending", this.defaultTrackGroup = new Hi(), this.tracks = [], this._onFinalize = null, this._unfinalizedTargets = /* @__PURE__ */ new Set(), this._rootWriterPromise = null, this._startPromise = null, this._cancelPromise = null, this._finalizePromise = null, this._mutex = new _t(), this._metadataTags = {}, this._rootTarget = null, this._rootTargetPromise = null, this._firstMediaStreamTimestamp = null, !e || typeof e != "object") throw TypeError("options must be an object.");
+		if (super(), this.state = "pending", this.defaultTrackGroup = new Hi(), this.tracks = [], this._onFinalize = null, this._unfinalizedTargets = /* @__PURE__ */ new Set(), this._rootWriterPromise = null, this._startPromise = null, this._cancelPromise = null, this._finalizePromise = null, this._mutex = new gt(), this._metadataTags = {}, this._rootTarget = null, this._rootTargetPromise = null, this._firstMediaStreamTimestamp = null, !e || typeof e != "object") throw TypeError("options must be an object.");
 		if (!(e.format instanceof Ei)) throw TypeError("options.format must be an OutputFormat.");
 		if (!(e.target instanceof ti || e.target instanceof si)) throw TypeError("options.target must be a Target or a PathedTarget.");
 		if (e.target instanceof ti && this._rememberTarget(e.target), e.initTarget !== void 0 && !(e.initTarget instanceof ti) && typeof e.initTarget != "function") throw Error("options.initTarget, when provided, must be a Target or a function that returns or resolves to a Target.");
@@ -6136,7 +6306,7 @@ var ti = class extends Le {
 		this.format = e.format, this._target = e.target, this._onFinalize = e.onFinalize ?? null, this._initTarget = e.initTarget ?? null, this._initTarget instanceof ti && this._rememberTarget(this._initTarget), this._muxer = e.format._createMuxer(this);
 	}
 	_getTargetValidated(e) {
-		X(this._target instanceof si);
+		Z(this._target instanceof si);
 		let t = this._target.getTarget(e), n = (e) => {
 			if (!(e instanceof ti)) throw TypeError("getTarget must return a Target.");
 			return e;
@@ -6144,7 +6314,7 @@ var ti = class extends Le {
 		return h(t) ? t.then(n) : n(t);
 	}
 	async _getTarget(e) {
-		X(this._target instanceof si);
+		Z(this._target instanceof si);
 		let t = await this._getTargetValidated(e);
 		return this._emit("target", {
 			target: t,
@@ -6156,7 +6326,7 @@ var ti = class extends Le {
 		this._unfinalizedTargets.add(e), e.on("finalized", () => this._unfinalizedTargets.delete(e), { once: !0 });
 	}
 	async _getInitTarget() {
-		if (X(this._initTarget !== null), this._initTarget instanceof ti) return this._initTarget;
+		if (Z(this._initTarget !== null), this._initTarget instanceof ti) return this._initTarget;
 		let e = await this._initTarget();
 		return this.state === "canceled" ? await e._close() : this._rememberTarget(e), e;
 	}
@@ -6189,7 +6359,7 @@ var ti = class extends Le {
 		})();
 	}
 	addVideoTrack(e, t = {}) {
-		if (!(e instanceof B)) throw TypeError("source must be a VideoSource.");
+		if (!(e instanceof z)) throw TypeError("source must be a VideoSource.");
 		if (Ui(t), t.rotation !== void 0 && ![
 			0,
 			90,
@@ -6201,17 +6371,17 @@ var ti = class extends Le {
 		if (t.frameRate !== void 0 && (!Number.isFinite(t.frameRate) || t.frameRate <= 0)) throw TypeError(`Invalid video frame rate: ${t.frameRate}. Must be a positive number.`);
 		if (t.hasOnlyKeyPackets !== void 0 && typeof t.hasOnlyKeyPackets != "boolean") throw TypeError("metadata.hasOnlyKeyPackets, when provided, must be a boolean.");
 		if (t.canBeTransparent !== void 0 && typeof t.canBeTransparent != "boolean") throw TypeError("metadata.canBeTransparent, when provided, must be a boolean.");
-		if (t.decoderConfig !== void 0 && De({ decoderConfig: t.decoderConfig }, e._codec), t.primingPacket !== void 0) {
-			if (!(t.primingPacket instanceof Ot)) throw TypeError("metadata.primingPacket, when provided, must be an EncodedPacket.");
+		if (t.decoderConfig !== void 0 && Ee({ decoderConfig: t.decoderConfig }, e._codec), t.primingPacket !== void 0) {
+			if (!(t.primingPacket instanceof Dt)) throw TypeError("metadata.primingPacket, when provided, must be an EncodedPacket.");
 			if (t.decoderConfig === void 0) throw TypeError("metadata.primingPacket can only be provided alongside metadata.decoderConfig.");
 		}
 		let n = { ...t };
 		return n.group ??= this.defaultTrackGroup, this._addTrack(new zi(this.tracks.length + 1, this, e, n));
 	}
 	addAudioTrack(e, t = {}) {
-		if (!(e instanceof Ne)) throw TypeError("source must be an AudioSource.");
-		if (Ui(t), t.decoderConfig !== void 0 && Ye({ decoderConfig: t.decoderConfig }, e._codec), t.primingPacket !== void 0) {
-			if (!(t.primingPacket instanceof Ot)) throw TypeError("metadata.primingPacket, when provided, must be an EncodedPacket.");
+		if (!(e instanceof Me)) throw TypeError("source must be an AudioSource.");
+		if (Ui(t), t.decoderConfig !== void 0 && Je({ decoderConfig: t.decoderConfig }, e._codec), t.primingPacket !== void 0) {
+			if (!(t.primingPacket instanceof Dt)) throw TypeError("metadata.primingPacket, when provided, must be an EncodedPacket.");
 			if (t.decoderConfig === void 0) throw TypeError("metadata.primingPacket can only be provided alongside metadata.decoderConfig.");
 		}
 		let n = { ...t };
@@ -6224,7 +6394,7 @@ var ti = class extends Le {
 		return n.group ??= this.defaultTrackGroup, this._addTrack(new Vi(this.tracks.length + 1, this, e, n));
 	}
 	setMetadataTags(e) {
-		if (wt(e), this.state !== "pending") throw Error("Cannot set metadata tags after output has been started or canceled.");
+		if (Ct(e), this.state !== "pending") throw Error("Cannot set metadata tags after output has been started or canceled.");
 		this._metadataTags = e;
 	}
 	_addTrack(e) {
@@ -6264,7 +6434,7 @@ var ti = class extends Le {
 		let t = e.total.min;
 		if (this.tracks.length < t) throw Error(t === e.total.max ? `${this.format._name} requires exactly ${t} track${t === 1 ? "" : "s"}.` : `${this.format._name} requires at least ${t} track${t === 1 ? "" : "s"}.`);
 		if (this.state === "canceled") throw Error("Output has been canceled.");
-		return this._startPromise ? (je._warn("Output has already been started."), this._startPromise) : this._startPromise = (async () => {
+		return this._startPromise ? (Ae._warn("Output has already been started."), this._startPromise) : this._startPromise = (async () => {
 			this.state = "started";
 			let e = this._mutex.acquire();
 			try {
@@ -6281,7 +6451,7 @@ var ti = class extends Le {
 	}
 	async cancel() {
 		if (this.state === "canceled") return this._cancelPromise ?? void 0;
-		if (this.state === "finalizing" || this.state === "finalized") this.state === "finalized" && je._warn("Output has already been finalized.");
+		if (this.state === "finalizing" || this.state === "finalized") this.state === "finalized" && Ae._warn("Output has already been finalized.");
 		else return this._cancelPromise = (async () => {
 			this.state = "canceled";
 			let e = await this._mutex.acquire();
@@ -6296,7 +6466,7 @@ var ti = class extends Le {
 	async finalize() {
 		if (this.state === "pending") throw Error("Cannot finalize before starting.");
 		if (this.state === "canceled") throw Error("Cannot finalize after canceling.");
-		return this._finalizePromise ? (je._warn("Output has already been finalized."), this._finalizePromise) : this._finalizePromise = (async () => {
+		return this._finalizePromise ? (Ae._warn("Output has already been finalized."), this._finalizePromise) : this._finalizePromise = (async () => {
 			this.state = "finalizing";
 			let e = await this._mutex.acquire();
 			try {
@@ -6369,11 +6539,11 @@ var ti = class extends Le {
 	if (!e || typeof e != "object") throw TypeError("options.video, when provided, must be an object.");
 	if (e?.discard !== void 0 && typeof e.discard != "boolean") throw TypeError("options.video.discard, when provided, must be a boolean.");
 	if (e?.forceTranscode !== void 0 && typeof e.forceTranscode != "boolean") throw TypeError("options.video.forceTranscode, when provided, must be a boolean.");
-	if (e?.codec !== void 0 && !st.includes(e.codec)) throw TypeError(`options.video.codec, when provided, must be one of: ${st.join(", ")}.`);
+	if (e?.codec !== void 0 && !ot.includes(e.codec)) throw TypeError(`options.video.codec, when provided, must be one of: ${ot.join(", ")}.`);
 	let t = e?.bitrate;
-	if (e?.quality !== void 0 && !(e.quality instanceof bt)) throw TypeError("options.video.quality, when provided, must be a Quality.");
+	if (e?.quality !== void 0 && !(e.quality instanceof yt)) throw TypeError("options.video.quality, when provided, must be a Quality.");
 	if (e?.quality !== void 0 && t !== void 0) throw TypeError("options.video.quality and options.video.bitrate cannot both be provided.");
-	if (t !== void 0 && !(t instanceof bt) && (!Number.isInteger(t) || t <= 0)) throw TypeError("options.video.bitrate, when provided, must be a positive integer or a quality.");
+	if (t !== void 0 && !(t instanceof yt) && (!Number.isInteger(t) || t <= 0)) throw TypeError("options.video.bitrate, when provided, must be a positive integer or a quality.");
 	if (e?.width !== void 0 && (!Number.isInteger(e.width) || e.width <= 0)) throw TypeError("options.video.width, when provided, must be a positive integer.");
 	if (e?.height !== void 0 && (!Number.isInteger(e.height) || e.height <= 0)) throw TypeError("options.video.height, when provided, must be a positive integer.");
 	if (e?.fit !== void 0 && ![
@@ -6391,7 +6561,7 @@ var ti = class extends Le {
 	if (e?.flip !== void 0 && typeof e.flip != "boolean") throw TypeError("options.video.flip, when provided, must be a boolean.");
 	if (e?.allowTransformationMetadata !== void 0 && typeof e.allowTransformationMetadata != "boolean") throw TypeError("options.video.allowTransformationMetadata, when provided, must be a boolean.");
 	if (e?.allowRotationMetadata !== void 0 && typeof e.allowRotationMetadata != "boolean") throw TypeError("options.video.allowRotationMetadata, when provided, must be a boolean.");
-	if (e?.crop !== void 0 && Bt(e.crop, "options.video."), e?.frameRate !== void 0 && (!Number.isFinite(e.frameRate) || e.frameRate <= 0)) throw TypeError("options.video.frameRate, when provided, must be a finite positive number.");
+	if (e?.crop !== void 0 && zt(e.crop, "options.video."), e?.frameRate !== void 0 && (!Number.isFinite(e.frameRate) || e.frameRate <= 0)) throw TypeError("options.video.frameRate, when provided, must be a finite positive number.");
 	if (e?.alpha !== void 0 && !["discard", "keep"].includes(e.alpha)) throw TypeError("options.video.alpha, when provided, must be either 'discard' or 'keep'.");
 	if (e?.keyFrameInterval !== void 0 && (!Number.isFinite(e.keyFrameInterval) || e.keyFrameInterval < 0)) throw TypeError("options.video.keyFrameInterval, when provided, must be a non-negative number.");
 	if (e?.process !== void 0 && typeof e.process != "function") throw TypeError("options.video.process, when provided, must be a function.");
@@ -6408,11 +6578,11 @@ var ti = class extends Le {
 	if (!e || typeof e != "object") throw TypeError("options.audio, when provided, must be an object.");
 	if (e?.discard !== void 0 && typeof e.discard != "boolean") throw TypeError("options.audio.discard, when provided, must be a boolean.");
 	if (e?.forceTranscode !== void 0 && typeof e.forceTranscode != "boolean") throw TypeError("options.audio.forceTranscode, when provided, must be a boolean.");
-	if (e?.codec !== void 0 && !Ct.includes(e.codec)) throw TypeError(`options.audio.codec, when provided, must be one of: ${Ct.join(", ")}.`);
+	if (e?.codec !== void 0 && !St.includes(e.codec)) throw TypeError(`options.audio.codec, when provided, must be one of: ${St.join(", ")}.`);
 	let t = e?.bitrate;
-	if (e?.quality !== void 0 && !(e.quality instanceof bt)) throw TypeError("options.audio.quality, when provided, must be a Quality.");
+	if (e?.quality !== void 0 && !(e.quality instanceof yt)) throw TypeError("options.audio.quality, when provided, must be a Quality.");
 	if (e?.quality !== void 0 && t !== void 0) throw TypeError("options.audio.quality and options.audio.bitrate cannot both be provided.");
-	if (t !== void 0 && !(t instanceof bt) && (!Number.isInteger(t) || t <= 0)) throw TypeError("options.audio.bitrate, when provided, must be a positive integer or a quality.");
+	if (t !== void 0 && !(t instanceof yt) && (!Number.isInteger(t) || t <= 0)) throw TypeError("options.audio.bitrate, when provided, must be a positive integer or a quality.");
 	if (e?.numberOfChannels !== void 0 && (!Number.isInteger(e.numberOfChannels) || e.numberOfChannels <= 0)) throw TypeError("options.audio.numberOfChannels, when provided, must be a positive integer.");
 	if (e?.sampleRate !== void 0 && (!Number.isInteger(e.sampleRate) || e.sampleRate <= 0)) throw TypeError("options.audio.sampleRate, when provided, must be a positive integer.");
 	if (e?.sampleFormat !== void 0 && ![
@@ -6436,7 +6606,7 @@ var ti = class extends Le {
 	}
 	constructor(e) {
 		if (this._state = "idle", this._timestampOffset = 0, this._timestampOffsetAdjusted = !1, this._copyTimestampPossible = /* @__PURE__ */ new Map(), this._copyStartPackets = /* @__PURE__ */ new Map(), this._trackDurations = /* @__PURE__ */ new Map(), this._nextOutputTrackId = 0, this._outputTrackIds = [], this._outputOwnTrackGroups = [], this._trackPumps = [], this._composable = !1, this._executed = !1, this._executionUntil = Infinity, this._pauseRequested = !1, this._synchronizer = new ta(this), this._totalDuration = null, this._maxTimestamps = /* @__PURE__ */ new Map(), this.onProgress = void 0, this._computeProgress = !1, this._lastProgress = 0, this._lastProcessedTime = 0, this.isValid = !1, this.utilizedTracks = [], this.discardedTracks = [], !e || typeof e != "object") throw TypeError("options must be an object.");
-		if (!(e.input instanceof tt)) throw TypeError("options.input must be an Input.");
+		if (!(e.input instanceof et)) throw TypeError("options.input must be an Input.");
 		if (!(e.output instanceof Wi)) throw TypeError("options.output must be an Output.");
 		if (e.tracks !== void 0 && e.tracks !== "all" && e.tracks !== "primary") throw TypeError("options.tracks, when provided, must be either 'all' or 'primary'.");
 		if (e.composable !== void 0 && typeof e.composable != "boolean") throw TypeError("options.composable, when provided, must be a boolean.");
@@ -6465,12 +6635,12 @@ var ti = class extends Le {
 		if (e.trim?.end !== void 0 && !v(e.trim.end)) throw TypeError("options.trim.end, when provided, must be a number.");
 		if (e.trim?.start !== void 0 && e.trim.end !== void 0 && e.trim.start >= e.trim.end) throw TypeError("options.trim.start must be less than options.trim.end.");
 		if (e.tags !== void 0 && (typeof e.tags != "object" || !e.tags) && typeof e.tags != "function") throw TypeError("options.tags, when provided, must be an object or a function.");
-		if (typeof e.tags == "object" && wt(e.tags), e.showWarnings !== void 0 && typeof e.showWarnings != "boolean") throw TypeError("options.showWarnings, when provided, must be a boolean.");
+		if (typeof e.tags == "object" && Ct(e.tags), e.showWarnings !== void 0 && typeof e.showWarnings != "boolean") throw TypeError("options.showWarnings, when provided, must be a boolean.");
 		this._options = e, this._copyMode = e.copy === !1 ? !1 : e.copy?.mode ?? "preferred", this._copyTimestampShiftTolerance = e.copy === !1 ? 0 : e.copy?.shiftTolerance ?? 0, this._copyBoundaryPolicy = e.copy === !1 ? "expand" : e.copy?.boundaryPolicy ?? "expand", this._copyBoundaryTolerance = e.copy === !1 ? Infinity : e.copy?.boundaryTolerance ?? Infinity, this._composable = t, this.input = e.input, this.output = e.output;
 	}
 	async _init() {
 		let e = await this.input.getFormat(), t, n = this._options.tracks;
-		n === void 0 && (n = e.name.includes("(HLS)") ? "primary" : "all"), n === "all" ? t = await this.input.getTracks() : n === "primary" ? t = [await this.input.getPrimaryVideoTrack(), await this.input.getPrimaryAudioTrack()].filter((e) => e !== null) : (dt(n), X(!1));
+		n === void 0 && (n = e.name.includes("(HLS)") ? "primary" : "all"), n === "all" ? t = await this.input.getTracks() : n === "primary" ? t = [await this.input.getPrimaryVideoTrack(), await this.input.getPrimaryAudioTrack()].filter((e) => e !== null) : (ut(n), Z(!1));
 		let r = this.output.format.getSupportedTrackCounts(), i = 1, a = 1, o = [], s = [];
 		for (let e of t) {
 			let t;
@@ -6492,7 +6662,7 @@ var ti = class extends Le {
 						t = Array.isArray(n) ? n : [n], a++;
 					} else t = Array.isArray(this._options.audio) ? this._options.audio : [this._options.audio];
 				} else t = [{}];
-			} else X(!1);
+			} else Z(!1);
 			let n = t.filter((e) => e.discard);
 			for (let t of n) this.discardedTracks.push({
 				track: e,
@@ -6531,12 +6701,12 @@ var ti = class extends Le {
 					continue;
 				}
 				let n = this._nextOutputTrackId++;
-				t.isVideoTrack() ? await this._processVideoTrack(t, e, n) : t.isAudioTrack() ? await this._processAudioTrack(t, e, n) : X(!1);
+				t.isVideoTrack() ? await this._processVideoTrack(t, e, n) : t.isAudioTrack() ? await this._processAudioTrack(t, e, n) : Z(!1);
 			}
 		}
 		for (let e = 0; e < this.utilizedTracks.length - 1; e++) for (let t = e + 1; t < this.utilizedTracks.length; t++) {
 			let n = this.utilizedTracks[e], r = this.utilizedTracks[t], i = this._outputOwnTrackGroups[e], a = this._outputOwnTrackGroups[t];
-			X(i !== void 0), X(a !== void 0), i && a && n.canBePairedWith(r) && i.pairWith(a);
+			Z(i !== void 0), Z(a !== void 0), i && a && n.canBePairedWith(r) && i.pairWith(a);
 		}
 		if (!this._composable) {
 			let t = { ...await this.input.getMetadataTags() };
@@ -6544,14 +6714,14 @@ var ti = class extends Le {
 			let n;
 			if (this._options.tags) {
 				let e = typeof this._options.tags == "function" ? await this._options.tags(t) : this._options.tags;
-				wt(e), n = e;
+				Ct(e), n = e;
 			} else n = t;
 			let r = e.mimeType === this.output.format.mimeType;
 			t.raw === n.raw && !r && delete n.raw, this.output.setMetadataTags(n);
 		}
 		if (this.isValid = this._composable ? !0 : this.output.hasEnoughTracks() && this.output.tracks.length > 0, this._options.showWarnings ?? !0) {
 			let e = [], t = this.discardedTracks.filter((e) => e.reason !== "discarded_by_user");
-			t.length > 0 && e.push("Some tracks had to be discarded from the conversion:", t), this.isValid || (e.length > 0 && e.push("\n\n"), e.push(this._getInvalidityExplanation().join(""))), e.length > 0 && je._warn(...e);
+			t.length > 0 && e.push("Some tracks had to be discarded from the conversion:", t), this.isValid || (e.length > 0 && e.push("\n\n"), e.push(this._getInvalidityExplanation().join(""))), e.length > 0 && Ae._warn(...e);
 		}
 	}
 	_getInvalidityExplanation() {
@@ -6585,7 +6755,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 			this._state === "executing" && (this._pauseRequested = !0, this._synchronizer.resolveAll());
 		};
 		e.pauseSignal?.addEventListener("abort", t);
-		for (let e of this._trackPumps) e.done || (e.resolvers = R());
+		for (let e of this._trackPumps) e.done || (e.resolvers = L());
 		if (this._executed) for (let e of this._trackPumps) e.wake?.();
 		else {
 			this._executed = !0;
@@ -6612,7 +6782,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 	}
 	async cancel() {
 		if (this._state !== "done") {
-			if (this._state === "canceled") je._warn("Conversion already canceled.");
+			if (this._state === "canceled") Ae._warn("Conversion already canceled.");
 			else {
 				this._state = "canceled";
 				for (let e of this._trackPumps) e.wake?.();
@@ -6638,20 +6808,20 @@ Tracks were discarded because your environment is not able to encode any of the 
 			});
 			return;
 		}
-		let i, a = await e.getRotation(), o = await e.getFlip(), { rotation: s, flip: c } = Gt(a, o, t.rotate ?? 0, t.flip ?? !1), l = s, u = c, f = t.rotate || t.flip ? null : await e.getTransformationMatrix(), p = this.output.format.supportsVideoTransformationMetadata && (t.allowTransformationMetadata ?? t.allowRotationMetadata ?? !0), h = await e.getSquarePixelWidth(), g = await e.getSquarePixelHeight(), [_, v] = s % 180 == 0 ? [h, g] : [g, h], y = t.crop;
+		let i, a = await e.getRotation(), o = await e.getFlip(), { rotation: s, flip: c } = Wt(a, o, t.rotate ?? 0, t.flip ?? !1), l = s, u = c, f = t.rotate || t.flip ? null : await e.getTransformationMatrix(), p = this.output.format.supportsVideoTransformationMetadata && (t.allowTransformationMetadata ?? t.allowRotationMetadata ?? !0), h = await e.getSquarePixelWidth(), g = await e.getSquarePixelHeight(), [_, v] = s % 180 == 0 ? [h, g] : [g, h], y = t.crop;
 		y &&= U(y, _, v);
 		let [x, S] = y ? [y.width, y.height] : [_, v], C = x, w = S, T = C / w;
-		t.width !== void 0 && t.height === void 0 ? (C = Xe(t.width), w = Xe(Math.round(C / T))) : t.width === void 0 && t.height !== void 0 ? (w = Xe(t.height), C = Xe(Math.round(w * T))) : t.width !== void 0 && t.height !== void 0 && (C = Xe(t.width), w = Xe(t.height));
+		t.width !== void 0 && t.height === void 0 ? (C = Ye(t.width), w = Ye(Math.round(C / T))) : t.width === void 0 && t.height !== void 0 ? (w = Ye(t.height), C = Ye(Math.round(w * T))) : t.width !== void 0 && t.height !== void 0 && (C = Ye(t.width), w = Ye(t.height));
 		let E = this.output.format.getSupportedVideoCodecs(), D = t.alpha ?? "discard", O = !this._copyMode || !!t.forceTranscode || !!t.frameRate || t.keyFrameInterval !== void 0 || t.process !== void 0 || t.quality !== void 0 || t.bitrate !== void 0 || !E.includes(r) || t.codec && t.codec !== r || C !== x || w !== S || s !== 0 && !p || c && !p || !!y, k = null;
 		if (!O) {
-			let t = new oe(e), n = await t.getKeyPacket(this._startTimestamp, { verifyKeyPackets: !0 }) ?? await t.getFirstKeyPacket({ verifyKeyPackets: !0 });
+			let t = new se(e), n = await t.getKeyPacket(this._startTimestamp, { verifyKeyPackets: !0 }) ?? await t.getFirstKeyPacket({ verifyKeyPackets: !0 });
 			if (n && n.timestamp < this._startTimestamp && n.timestamp + n.duration <= this._startTimestamp && this._copyBoundaryPolicy === "shrink" && (n = await t.getNextKeyPacket(n, { verifyKeyPackets: !0 })), k = n, n) {
 				let e = this._copyBoundaryPolicy === "shrink" ? Math.max(n.timestamp, this._startTimestamp) : n.timestamp;
 				if ((this._copyBoundaryPolicy === "shrink" ? e - this._startTimestamp : Math.max(this._startTimestamp - e, 0)) > this._copyBoundaryTolerance) O = !0;
 				else if (!this.output.format.supportsTimestampedMediaData) {
 					if (this._timestampOffsetAdjusted) e + this._timestampOffset !== 0 && (O = !0);
 					else {
-						let t = Oe(this._startTimestamp - e, -this._copyTimestampShiftTolerance, this._copyTimestampShiftTolerance);
+						let t = De(this._startTimestamp - e, -this._copyTimestampShiftTolerance, this._copyTimestampShiftTolerance);
 						e + t === this._startTimestamp ? (this._timestampOffset = -this._startTimestamp + t, this._timestampOffsetAdjusted = !0) : O = !0;
 					}
 				} else if (this.output.format.negativeTimestampSupport !== "full" && e < this._startTimestamp) {
@@ -6678,7 +6848,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 				return;
 			}
 			t.codec && (E = E.filter((e) => e === t.codec));
-			let r = Kt(t.quality, t.bitrate) ?? new bt("high"), a = await Lt(E, {
+			let r = Gt(t.quality, t.bitrate) ?? new yt("high"), a = await It(E, {
 				width: t.process && t.processedWidth ? t.processedWidth : C,
 				height: t.process && t.processedHeight ? t.processedHeight : w,
 				quality: r
@@ -6700,7 +6870,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 				hardwareAcceleration: t.hardwareAcceleration,
 				transform: {}
 			};
-			X(o.transform);
+			Z(o.transform);
 			let d = C !== x || w !== S || s !== 0 && (!p || t.process !== void 0) || c && (!p || t.process !== void 0) || !!y || h !== await e.getCodedWidth() || g !== await e.getCodedHeight();
 			if (!d) {
 				let n = {
@@ -6718,7 +6888,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 					if (a) try {
 						await i.add(a), a.close(), await r.finalize();
 					} catch (e) {
-						je._warn("An error occurred when probing encoder support. Falling back to rerender path.", e), r.cancel(), d = !0, o.transform.force = !0;
+						Ae._warn("An error occurred when probing encoder support. Falling back to rerender path.", e), r.cancel(), d = !0, o.transform.force = !0;
 					}
 					else await r.cancel();
 				} catch (e) {
@@ -6758,7 +6928,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 		} else {
 			let t = new d(r);
 			i = t, this._registerTrackPump(async (r) => {
-				let i = new oe(e), a = { decoderConfig: await e.getDecoderConfig() ?? void 0 }, o = null;
+				let i = new se(e), a = { decoderConfig: await e.getDecoderConfig() ?? void 0 }, o = null;
 				if (k) for await (let e of i.packets(k, void 0, { verifyKeyPackets: !0 })) {
 					if (this._state === "canceled") break;
 					if (e.timestamp >= this._endTimestamp) {
@@ -6801,7 +6971,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 		}
 		this.output.addVideoTrack(i, {
 			frameRate: t.frameRate,
-			languageCode: zt(j) ? j : void 0,
+			languageCode: Rt(j) ? j : void 0,
 			name: M ?? void 0,
 			disposition: N,
 			rotation: l,
@@ -6834,15 +7004,15 @@ Tracks were discarded because your environment is not able to encode any of the 
 		}
 		let i, a = await e.getNumberOfChannels(), o = await e.getSampleRate(), s = t.numberOfChannels ?? a, c = t.sampleRate ?? o, l = null, u = this.output.format.getSupportedAudioCodecs(), d = !this._copyMode || !!t.forceTranscode || !!t.quality || !!t.bitrate || s !== a || c !== o || !u.includes(r) || !!t.codec && t.codec !== r || t.process !== void 0 || t.sampleFormat !== void 0, f = null;
 		if (!d) {
-			let t = new oe(e), n = await t.getKeyPacket(this._startTimestamp, { verifyKeyPackets: !0 }) ?? await t.getFirstKeyPacket({ verifyKeyPackets: !0 });
+			let t = new se(e), n = await t.getKeyPacket(this._startTimestamp, { verifyKeyPackets: !0 }) ?? await t.getFirstKeyPacket({ verifyKeyPackets: !0 });
 			n && (this._copyBoundaryPolicy === "shrink" && n.timestamp < this._startTimestamp || this._copyBoundaryPolicy === "expand" && n.timestamp + n.duration <= this._startTimestamp) && (n = await t.getNextKeyPacket(n, { verifyKeyPackets: !0 }));
 			let r = await e.getPreRollDuration();
-			if (X(r !== null), n && this._copyBoundaryPolicy === "expand" && r > 0 && (n = await t.getKeyPacket(n.timestamp - r, { verifyKeyPackets: !0 }) ?? await t.getFirstKeyPacket({ verifyKeyPackets: !0 })), f = n, n) {
+			if (Z(r !== null), n && this._copyBoundaryPolicy === "expand" && r > 0 && (n = await t.getKeyPacket(n.timestamp - r, { verifyKeyPackets: !0 }) ?? await t.getFirstKeyPacket({ verifyKeyPackets: !0 })), f = n, n) {
 				if ((this._copyBoundaryPolicy === "shrink" ? Math.max(n.timestamp - this._startTimestamp, 0) : Math.max(this._startTimestamp - n.timestamp, 0)) > this._copyBoundaryTolerance) d = !0;
 				else if (!this.output.format.supportsTimestampedMediaData) {
 					if (this._timestampOffsetAdjusted) n.timestamp + this._timestampOffset !== 0 && (d = !0);
 					else {
-						let e = Oe(this._startTimestamp - n.timestamp, -this._copyTimestampShiftTolerance, this._copyTimestampShiftTolerance);
+						let e = De(this._startTimestamp - n.timestamp, -this._copyTimestampShiftTolerance, this._copyTimestampShiftTolerance);
 						n.timestamp + e === this._startTimestamp ? (this._timestampOffset = -this._startTimestamp + e, this._timestampOffsetAdjusted = !0) : d = !0;
 					}
 				} else if (this.output.format.negativeTimestampSupport !== "full" && n.timestamp < this._startTimestamp) {
@@ -6869,17 +7039,17 @@ Tracks were discarded because your environment is not able to encode any of the 
 				return;
 			}
 			t.codec && (u = u.filter((e) => e === t.codec));
-			let r = Kt(t.quality, t.bitrate) ?? new bt("high"), d = await Je(u, {
+			let r = Gt(t.quality, t.bitrate) ?? new yt("high"), d = await qe(u, {
 				numberOfChannels: t.process && t.processedNumberOfChannels ? t.processedNumberOfChannels : s,
 				sampleRate: t.process && t.processedSampleRate ? t.processedSampleRate : c,
 				quality: r
 			});
-			if (!d.some((e) => Qe.includes(e)) && u.some((e) => Qe.includes(e)) && (s !== Yi || c !== Xi)) {
-				let e = (await Je(u, {
+			if (!d.some((e) => Ze.includes(e)) && u.some((e) => Ze.includes(e)) && (s !== Yi || c !== Xi)) {
+				let e = (await qe(u, {
 					numberOfChannels: Yi,
 					sampleRate: Xi,
 					quality: r
-				})).find((e) => Qe.includes(e));
+				})).find((e) => Ze.includes(e));
 				e && (l = e, s = Yi, c = Xi);
 			} else l = d[0] ?? null;
 			if (l === null) {
@@ -6898,12 +7068,12 @@ Tracks were discarded because your environment is not able to encode any of the 
 					process: t.process
 				}
 			};
-			X(f.transform), s !== a && (f.transform.numberOfChannels = s), c !== o && (f.transform.sampleRate = c);
+			Z(f.transform), s !== a && (f.transform.numberOfChannels = s), c !== o && (f.transform.sampleRate = c);
 			let m = null;
 			f.onEncodedSample = (e) => {
 				m = e.timestamp;
 			};
-			let h = new Wt(f);
+			let h = new Ut(f);
 			i = h, this._registerTrackPump(async (t) => {
 				let r = null, i = new F(e);
 				for await (let e of i.samples(this._startTimestamp, this._endTimestamp)) {
@@ -6938,7 +7108,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 							try {
 								let i = p(s.format), c = new Uint8Array(i * r * a);
 								(s.format === "u8" || s.format === "u8-planar") && c.fill(128);
-								let l = Gi(e, new Fe({
+								let l = Gi(e, new Pe({
 									data: c,
 									format: s.format,
 									numberOfChannels: a,
@@ -6962,9 +7132,9 @@ Tracks were discarded because your environment is not able to encode any of the 
 				h.close(), this._closeTrack(n);
 			});
 		} else {
-			let t = new fe(r);
+			let t = new pe(r);
 			i = t, this._registerTrackPump(async (r) => {
-				let i = new oe(e), a = { decoderConfig: await e.getDecoderConfig() ?? void 0 }, o = null;
+				let i = new se(e), a = { decoderConfig: await e.getDecoderConfig() ?? void 0 }, o = null;
 				if (f) for await (let e of i.packets(f)) {
 					if (this._state === "canceled" || e.timestamp >= this._endTimestamp || this._copyBoundaryPolicy === "shrink" && e.timestamp + e.duration > this._endTimestamp) break;
 					let i = e.timestamp + this._timestampOffset;
@@ -6984,12 +7154,12 @@ Tracks were discarded because your environment is not able to encode any of the 
 		let h = await e.getLanguageCode(), g = await e.getName(), _ = await e.getDisposition(), v = d ? null : await e.getBitrate(), y = d ? null : await e.getAverageBitrate(), b = t.maximumPacketCount;
 		if (this.output.format.requiresMaximumPacketCount && b === void 0) {
 			let t;
-			d ? (X(l), t = c / yt(l, c)) : t = (await e.computePacketStats(Zi)).averagePacketRate;
+			d ? (Z(l), t = c / vt(l, c)) : t = (await e.computePacketStats(Zi)).averagePacketRate;
 			let n = d ? this._startTimestamp : f?.timestamp ?? this._startTimestamp;
 			b = await this._estimateMaximumPacketCount(e, n, t);
 		}
 		this.output.addAudioTrack(i, {
-			languageCode: zt(h) ? h : void 0,
+			languageCode: Rt(h) ? h : void 0,
 			name: g ?? void 0,
 			disposition: _,
 			group: m ?? t.group,
@@ -7014,7 +7184,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 	_registerTrackPump(e) {
 		let t = {
 			done: !1,
-			resolvers: R(),
+			resolvers: L(),
 			wake: null,
 			start: () => {
 				e(t).then(() => {
@@ -7029,7 +7199,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 	async _checkpoint(e, t) {
 		for (; this._state !== "canceled" && (t >= this._executionUntil || this._pauseRequested);) {
 			e.resolvers.resolve();
-			let { promise: t, resolve: n } = R();
+			let { promise: t, resolve: n } = L();
 			e.wake = n, await t;
 		}
 	}
@@ -7041,8 +7211,8 @@ Tracks were discarded because your environment is not able to encode any of the 
 	}
 	_reportProgress() {
 		if (!this._computeProgress || this._maxTimestamps.size === 0) return;
-		X(this._totalDuration !== null);
-		let e = Math.min(...this._maxTimestamps.values()), t = Oe(e / this._totalDuration, 0, 1);
+		Z(this._totalDuration !== null);
+		let e = Math.min(...this._maxTimestamps.values()), t = De(e / this._totalDuration, 0, 1);
 		this._lastProcessedTime = e, t !== this._lastProgress && (this._lastProgress = t, this.onProgress?.(t, e));
 	}
 }, $i = class extends Error {
@@ -7058,12 +7228,12 @@ Tracks were discarded because your environment is not able to encode any of the 
 	}
 	shouldWait(e, t) {
 		let n = this.maxTimestamps.get(e);
-		X(n !== void 0), this.maxTimestamps.set(e, Math.max(t, n));
+		Z(n !== void 0), this.maxTimestamps.set(e, Math.max(t, n));
 		let r = this.computeMinAndMaybeResolve();
 		return this.conversion._state === "canceled" || this.conversion._pauseRequested || t >= this.conversion._executionUntil ? !1 : t - r > ea;
 	}
 	wait(e) {
-		let { promise: t, resolve: n } = R();
+		let { promise: t, resolve: n } = L();
 		return this.resolvers.push({
 			timestamp: e,
 			resolve: n
@@ -7246,32 +7416,32 @@ Tracks were discarded because your environment is not able to encode any of the 
 		this.static_tree = e, this.extra_bits = t, this.extra_base = n, this.elems = r, this.max_length = i, this.has_stree = e && e.length;
 	}
 	var ne, F, re;
-	function I(e, t) {
+	function ie(e, t) {
 		this.dyn_tree = e, this.max_code = 0, this.stat_desc = t;
 	}
-	function L(e) {
+	function I(e) {
 		return e < 256 ? M[e] : M[256 + (e >>> 7)];
 	}
-	function R(e, t) {
+	function L(e, t) {
 		e.pending_buf[e.pending++] = t & 255, e.pending_buf[e.pending++] = t >>> 8 & 255;
 	}
+	function R(e, t, n) {
+		e.bi_valid > y - n ? (e.bi_buf |= t << e.bi_valid & 65535, L(e, e.bi_buf), e.bi_buf = t >> y - e.bi_valid, e.bi_valid += n - y) : (e.bi_buf |= t << e.bi_valid & 65535, e.bi_valid += n);
+	}
 	function z(e, t, n) {
-		e.bi_valid > y - n ? (e.bi_buf |= t << e.bi_valid & 65535, R(e, e.bi_buf), e.bi_buf = t >> y - e.bi_valid, e.bi_valid += n - y) : (e.bi_buf |= t << e.bi_valid & 65535, e.bi_valid += n);
+		R(e, n[t * 2], n[t * 2 + 1]);
 	}
-	function B(e, t, n) {
-		z(e, n[t * 2], n[t * 2 + 1]);
-	}
-	function ie(e, t) {
+	function ae(e, t) {
 		var n = 0;
 		do
 			n |= e & 1, e >>>= 1, n <<= 1;
 		while (--t > 0);
 		return n >>> 1;
 	}
-	function ae(e) {
-		e.bi_valid === 16 ? (R(e, e.bi_buf), e.bi_buf = 0, e.bi_valid = 0) : e.bi_valid >= 8 && (e.pending_buf[e.pending++] = e.bi_buf & 255, e.bi_buf >>= 8, e.bi_valid -= 8);
+	function oe(e) {
+		e.bi_valid === 16 ? (L(e, e.bi_buf), e.bi_buf = 0, e.bi_valid = 0) : e.bi_valid >= 8 && (e.pending_buf[e.pending++] = e.bi_buf & 255, e.bi_buf >>= 8, e.bi_valid -= 8);
 	}
-	function oe(e, t) {
+	function se(e, t) {
 		var n = t.dyn_tree, r = t.max_code, i = t.stat_desc.static_tree, a = t.stat_desc.has_stree, o = t.stat_desc.extra_bits, s = t.stat_desc.extra_base, c = t.stat_desc.max_length, l, u, d, f, p, m, h = 0;
 		for (f = 0; f <= v; f++) e.bl_count[f] = 0;
 		for (n[e.heap[e.heap_max] * 2 + 1] = 0, l = e.heap_max + 1; l < _; l++) u = e.heap[l], f = n[n[u * 2 + 1] * 2 + 1] + 1, f > c && (f = c, h++), n[u * 2 + 1] = f, u > r || (e.bl_count[f]++, p = 0, u >= s && (p = o[u - s]), m = n[u * 2], e.opt_len += m * (f + p), a && (e.static_len += m * (i[u * 2 + 1] + p)));
@@ -7283,14 +7453,14 @@ Tracks were discarded because your environment is not able to encode any of the 
 			for (f = c; f !== 0; f--) for (u = e.bl_count[f]; u !== 0;) d = e.heap[--l], d > r || (n[d * 2 + 1] !== f && (e.opt_len += (f - n[d * 2 + 1]) * n[d * 2], n[d * 2 + 1] = f), u--);
 		}
 	}
-	function se(e, t, n) {
+	function ce(e, t, n) {
 		for (var r = Array(v + 1), i = 0, a = 1, o; a <= v; a++) r[a] = i = i + n[a - 1] << 1;
 		for (o = 0; o <= t; o++) {
 			var s = e[o * 2 + 1];
-			s !== 0 && (e[o * 2] = ie(r[s]++, s));
+			s !== 0 && (e[o * 2] = ae(r[s]++, s));
 		}
 	}
-	function ce() {
+	function le() {
 		var e, t, n, r, i, a = Array(v + 1);
 		for (n = 0, r = 0; r < f - 1; r++) for (P[r] = n, e = 0; e < 1 << T[r]; e++) N[n++] = r;
 		for (N[n - 1] = r, i = 0, r = 0; r < 16; r++) for (ee[r] = i, e = 0; e < 1 << E[r]; e++) M[i++] = r;
@@ -7300,95 +7470,95 @@ Tracks were discarded because your environment is not able to encode any of the 
 		for (; e <= 255;) A[e * 2 + 1] = 9, e++, a[9]++;
 		for (; e <= 279;) A[e * 2 + 1] = 7, e++, a[7]++;
 		for (; e <= 287;) A[e * 2 + 1] = 8, e++, a[8]++;
-		for (se(A, m + 1, a), e = 0; e < h; e++) j[e * 2 + 1] = 5, j[e * 2] = ie(e, 5);
+		for (ce(A, m + 1, a), e = 0; e < h; e++) j[e * 2 + 1] = 5, j[e * 2] = ae(e, 5);
 		ne = new te(A, T, p + 1, m, v), F = new te(j, E, 0, h, v), re = new te([], D, 0, g, b);
 	}
-	function le(e) {
+	function ue(e) {
 		for (var t = 0; t < m; t++) e.dyn_ltree[t * 2] = 0;
 		for (t = 0; t < h; t++) e.dyn_dtree[t * 2] = 0;
 		for (t = 0; t < g; t++) e.bl_tree[t * 2] = 0;
 		e.dyn_ltree[x * 2] = 1, e.opt_len = e.static_len = 0, e.last_lit = e.matches = 0;
 	}
-	function ue(e) {
-		e.bi_valid > 8 ? R(e, e.bi_buf) : e.bi_valid > 0 && (e.pending_buf[e.pending++] = e.bi_buf), e.bi_buf = 0, e.bi_valid = 0;
+	function de(e) {
+		e.bi_valid > 8 ? L(e, e.bi_buf) : e.bi_valid > 0 && (e.pending_buf[e.pending++] = e.bi_buf), e.bi_buf = 0, e.bi_valid = 0;
 	}
-	function de(e, n, r, i) {
-		ue(e), i && (R(e, r), R(e, ~r)), t.arraySet(e.pending_buf, e.window, n, r, e.pending), e.pending += r;
+	function fe(e, n, r, i) {
+		de(e), i && (L(e, r), L(e, ~r)), t.arraySet(e.pending_buf, e.window, n, r, e.pending), e.pending += r;
 	}
-	function V(e, t, n, r) {
+	function B(e, t, n, r) {
 		var i = t * 2, a = n * 2;
 		return e[i] < e[a] || e[i] === e[a] && r[t] <= r[n];
 	}
-	function H(e, t, n) {
-		for (var r = e.heap[n], i = n << 1; i <= e.heap_len && (i < e.heap_len && V(t, e.heap[i + 1], e.heap[i], e.depth) && i++, !V(t, r, e.heap[i], e.depth));) e.heap[n] = e.heap[i], n = i, i <<= 1;
+	function V(e, t, n) {
+		for (var r = e.heap[n], i = n << 1; i <= e.heap_len && (i < e.heap_len && B(t, e.heap[i + 1], e.heap[i], e.depth) && i++, !B(t, r, e.heap[i], e.depth));) e.heap[n] = e.heap[i], n = i, i <<= 1;
 		e.heap[n] = r;
 	}
-	function fe(e, t, n) {
+	function pe(e, t, n) {
 		var r, i, a = 0, o, s;
 		if (e.last_lit !== 0) do
-			r = e.pending_buf[e.d_buf + a * 2] << 8 | e.pending_buf[e.d_buf + a * 2 + 1], i = e.pending_buf[e.l_buf + a], a++, r === 0 ? B(e, i, t) : (o = N[i], B(e, o + p + 1, t), s = T[o], s !== 0 && (i -= P[o], z(e, i, s)), r--, o = L(r), B(e, o, n), s = E[o], s !== 0 && (r -= ee[o], z(e, r, s)));
+			r = e.pending_buf[e.d_buf + a * 2] << 8 | e.pending_buf[e.d_buf + a * 2 + 1], i = e.pending_buf[e.l_buf + a], a++, r === 0 ? z(e, i, t) : (o = N[i], z(e, o + p + 1, t), s = T[o], s !== 0 && (i -= P[o], R(e, i, s)), r--, o = I(r), z(e, o, n), s = E[o], s !== 0 && (r -= ee[o], R(e, r, s)));
 		while (a < e.last_lit);
-		B(e, x, t);
+		z(e, x, t);
 	}
-	function pe(e, t) {
+	function H(e, t) {
 		var n = t.dyn_tree, r = t.stat_desc.static_tree, i = t.stat_desc.has_stree, a = t.stat_desc.elems, o, s, c = -1, l;
 		for (e.heap_len = 0, e.heap_max = _, o = 0; o < a; o++) n[o * 2] === 0 ? n[o * 2 + 1] = 0 : (e.heap[++e.heap_len] = c = o, e.depth[o] = 0);
 		for (; e.heap_len < 2;) l = e.heap[++e.heap_len] = c < 2 ? ++c : 0, n[l * 2] = 1, e.depth[l] = 0, e.opt_len--, i && (e.static_len -= r[l * 2 + 1]);
-		for (t.max_code = c, o = e.heap_len >> 1; o >= 1; o--) H(e, n, o);
+		for (t.max_code = c, o = e.heap_len >> 1; o >= 1; o--) V(e, n, o);
 		l = a;
 		do
-			o = e.heap[1], e.heap[1] = e.heap[e.heap_len--], H(e, n, 1), s = e.heap[1], e.heap[--e.heap_max] = o, e.heap[--e.heap_max] = s, n[l * 2] = n[o * 2] + n[s * 2], e.depth[l] = (e.depth[o] >= e.depth[s] ? e.depth[o] : e.depth[s]) + 1, n[o * 2 + 1] = n[s * 2 + 1] = l, e.heap[1] = l++, H(e, n, 1);
+			o = e.heap[1], e.heap[1] = e.heap[e.heap_len--], V(e, n, 1), s = e.heap[1], e.heap[--e.heap_max] = o, e.heap[--e.heap_max] = s, n[l * 2] = n[o * 2] + n[s * 2], e.depth[l] = (e.depth[o] >= e.depth[s] ? e.depth[o] : e.depth[s]) + 1, n[o * 2 + 1] = n[s * 2 + 1] = l, e.heap[1] = l++, V(e, n, 1);
 		while (e.heap_len >= 2);
-		e.heap[--e.heap_max] = e.heap[1], oe(e, t), se(n, c, e.bl_count);
+		e.heap[--e.heap_max] = e.heap[1], se(e, t), ce(n, c, e.bl_count);
 	}
 	function U(e, t, n) {
 		var r, i = -1, a, o = t[1], s = 0, c = 7, l = 4;
 		for (o === 0 && (c = 138, l = 3), t[(n + 1) * 2 + 1] = 65535, r = 0; r <= n; r++) a = o, o = t[(r + 1) * 2 + 1], ++s < c && a === o || (s < l ? e.bl_tree[a * 2] += s : a === 0 ? s <= 10 ? e.bl_tree[C * 2]++ : e.bl_tree[w * 2]++ : (a !== i && e.bl_tree[a * 2]++, e.bl_tree[S * 2]++), s = 0, i = a, o === 0 ? (c = 138, l = 3) : a === o ? (c = 6, l = 3) : (c = 7, l = 4));
 	}
-	function me(e, t, n) {
+	function W(e, t, n) {
 		var r, i = -1, a, o = t[1], s = 0, c = 7, l = 4;
 		for (o === 0 && (c = 138, l = 3), r = 0; r <= n; r++) if (a = o, o = t[(r + 1) * 2 + 1], !(++s < c && a === o)) {
 			if (s < l) do
-				B(e, a, e.bl_tree);
+				z(e, a, e.bl_tree);
 			while (--s !== 0);
-			else a === 0 ? s <= 10 ? (B(e, C, e.bl_tree), z(e, s - 3, 3)) : (B(e, w, e.bl_tree), z(e, s - 11, 7)) : (a !== i && (B(e, a, e.bl_tree), s--), B(e, S, e.bl_tree), z(e, s - 3, 2));
+			else a === 0 ? s <= 10 ? (z(e, C, e.bl_tree), R(e, s - 3, 3)) : (z(e, w, e.bl_tree), R(e, s - 11, 7)) : (a !== i && (z(e, a, e.bl_tree), s--), z(e, S, e.bl_tree), R(e, s - 3, 2));
 			s = 0, i = a, o === 0 ? (c = 138, l = 3) : a === o ? (c = 6, l = 3) : (c = 7, l = 4);
 		}
 	}
-	function W(e) {
+	function G(e) {
 		var t;
-		for (U(e, e.dyn_ltree, e.l_desc.max_code), U(e, e.dyn_dtree, e.d_desc.max_code), pe(e, e.bl_desc), t = g - 1; t >= 3 && e.bl_tree[O[t] * 2 + 1] === 0; t--);
+		for (U(e, e.dyn_ltree, e.l_desc.max_code), U(e, e.dyn_dtree, e.d_desc.max_code), H(e, e.bl_desc), t = g - 1; t >= 3 && e.bl_tree[O[t] * 2 + 1] === 0; t--);
 		return e.opt_len += 3 * (t + 1) + 5 + 5 + 4, t;
 	}
-	function G(e, t, n, r) {
+	function K(e, t, n, r) {
 		var i;
-		for (z(e, t - 257, 5), z(e, n - 1, 5), z(e, r - 4, 4), i = 0; i < r; i++) z(e, e.bl_tree[O[i] * 2 + 1], 3);
-		me(e, e.dyn_ltree, t - 1), me(e, e.dyn_dtree, n - 1);
+		for (R(e, t - 257, 5), R(e, n - 1, 5), R(e, r - 4, 4), i = 0; i < r; i++) R(e, e.bl_tree[O[i] * 2 + 1], 3);
+		W(e, e.dyn_ltree, t - 1), W(e, e.dyn_dtree, n - 1);
 	}
-	function K(e) {
+	function q(e) {
 		for (var t = 4093624447, n = 0; n <= 31; n++, t >>>= 1) if (t & 1 && e.dyn_ltree[n * 2] !== 0) return r;
 		if (e.dyn_ltree[18] !== 0 || e.dyn_ltree[20] !== 0 || e.dyn_ltree[26] !== 0) return i;
 		for (n = 32; n < p; n++) if (e.dyn_ltree[n * 2] !== 0) return i;
 		return r;
 	}
-	var q = !1;
-	function he(e) {
-		q ||= (ce(), !0), e.l_desc = new I(e.dyn_ltree, ne), e.d_desc = new I(e.dyn_dtree, F), e.bl_desc = new I(e.bl_tree, re), e.bi_buf = 0, e.bi_valid = 0, le(e);
+	var J = !1;
+	function me(e) {
+		J ||= (le(), !0), e.l_desc = new ie(e.dyn_ltree, ne), e.d_desc = new ie(e.dyn_dtree, F), e.bl_desc = new ie(e.bl_tree, re), e.bi_buf = 0, e.bi_valid = 0, ue(e);
 	}
-	function ge(e, t, n, r) {
-		z(e, (s << 1) + +!!r, 3), de(e, t, n, !0);
+	function he(e, t, n, r) {
+		R(e, (s << 1) + +!!r, 3), fe(e, t, n, !0);
 	}
-	function _e(e) {
-		z(e, c << 1, 3), B(e, x, A), ae(e);
+	function ge(e) {
+		R(e, c << 1, 3), z(e, x, A), oe(e);
 	}
-	function ve(e, t, r, i) {
+	function _e(e, t, r, i) {
 		var o, s, u = 0;
-		e.level > 0 ? (e.strm.data_type === a && (e.strm.data_type = K(e)), pe(e, e.l_desc), pe(e, e.d_desc), u = W(e), o = e.opt_len + 3 + 7 >>> 3, s = e.static_len + 3 + 7 >>> 3, s <= o && (o = s)) : o = s = r + 5, r + 4 <= o && t !== -1 ? ge(e, t, r, i) : e.strategy === n || s === o ? (z(e, (c << 1) + +!!i, 3), fe(e, A, j)) : (z(e, (l << 1) + +!!i, 3), G(e, e.l_desc.max_code + 1, e.d_desc.max_code + 1, u + 1), fe(e, e.dyn_ltree, e.dyn_dtree)), le(e), i && ue(e);
+		e.level > 0 ? (e.strm.data_type === a && (e.strm.data_type = q(e)), H(e, e.l_desc), H(e, e.d_desc), u = G(e), o = e.opt_len + 3 + 7 >>> 3, s = e.static_len + 3 + 7 >>> 3, s <= o && (o = s)) : o = s = r + 5, r + 4 <= o && t !== -1 ? he(e, t, r, i) : e.strategy === n || s === o ? (R(e, (c << 1) + +!!i, 3), pe(e, A, j)) : (R(e, (l << 1) + +!!i, 3), K(e, e.l_desc.max_code + 1, e.d_desc.max_code + 1, u + 1), pe(e, e.dyn_ltree, e.dyn_dtree)), ue(e), i && de(e);
 	}
-	function J(e, t, n) {
-		return e.pending_buf[e.d_buf + e.last_lit * 2] = t >>> 8 & 255, e.pending_buf[e.d_buf + e.last_lit * 2 + 1] = t & 255, e.pending_buf[e.l_buf + e.last_lit] = n & 255, e.last_lit++, t === 0 ? e.dyn_ltree[n * 2]++ : (e.matches++, t--, e.dyn_ltree[(N[n] + p + 1) * 2]++, e.dyn_dtree[L(t) * 2]++), e.last_lit === e.lit_bufsize - 1;
+	function Y(e, t, n) {
+		return e.pending_buf[e.d_buf + e.last_lit * 2] = t >>> 8 & 255, e.pending_buf[e.d_buf + e.last_lit * 2 + 1] = t & 255, e.pending_buf[e.l_buf + e.last_lit] = n & 255, e.last_lit++, t === 0 ? e.dyn_ltree[n * 2]++ : (e.matches++, t--, e.dyn_ltree[(N[n] + p + 1) * 2]++, e.dyn_dtree[I(t) * 2]++), e.last_lit === e.lit_bufsize - 1;
 	}
-	e._tr_init = he, e._tr_stored_block = ge, e._tr_flush_block = ve, e._tr_tally = J, e._tr_align = _e;
+	e._tr_init = me, e._tr_stored_block = he, e._tr_flush_block = _e, e._tr_tally = Y, e._tr_align = ge;
 })), ia = /* @__PURE__ */ n(((e, t) => {
 	function n(e, t, n, r) {
 		for (var i = e & 65535, a = e >>> 16 & 65535, o = 0; n !== 0;) {
@@ -7431,34 +7601,34 @@ Tracks were discarded because your environment is not able to encode any of the 
 		"-6": "incompatible version"
 	};
 })), sa = /* @__PURE__ */ n(((e) => {
-	var t = na(), n = ra(), r = ia(), i = aa(), a = oa(), o = 0, s = 1, c = 3, l = 4, u = 5, d = 0, f = 1, p = -2, m = -3, h = -5, g = -1, _ = 1, v = 2, y = 3, b = 4, x = 0, S = 2, C = 8, w = 9, T = 15, E = 8, D = 286, O = 30, k = 19, A = 2 * D + 1, j = 15, M = 3, N = 258, P = N + M + 1, ee = 32, te = 42, ne = 69, F = 73, re = 91, I = 103, L = 113, R = 666, z = 1, B = 2, ie = 3, ae = 4, oe = 3;
-	function se(e, t) {
+	var t = na(), n = ra(), r = ia(), i = aa(), a = oa(), o = 0, s = 1, c = 3, l = 4, u = 5, d = 0, f = 1, p = -2, m = -3, h = -5, g = -1, _ = 1, v = 2, y = 3, b = 4, x = 0, S = 2, C = 8, w = 9, T = 15, E = 8, D = 286, O = 30, k = 19, A = 2 * D + 1, j = 15, M = 3, N = 258, P = N + M + 1, ee = 32, te = 42, ne = 69, F = 73, re = 91, ie = 103, I = 113, L = 666, R = 1, z = 2, ae = 3, oe = 4, se = 3;
+	function ce(e, t) {
 		return e.msg = a[t], t;
 	}
-	function ce(e) {
+	function le(e) {
 		return (e << 1) - (e > 4 ? 9 : 0);
 	}
-	function le(e) {
+	function ue(e) {
 		for (var t = e.length; --t >= 0;) e[t] = 0;
 	}
-	function ue(e) {
+	function de(e) {
 		var n = e.state, r = n.pending;
 		r > e.avail_out && (r = e.avail_out), r !== 0 && (t.arraySet(e.output, n.pending_buf, n.pending_out, r, e.next_out), e.next_out += r, n.pending_out += r, e.total_out += r, e.avail_out -= r, n.pending -= r, n.pending === 0 && (n.pending_out = 0));
 	}
-	function de(e, t) {
-		n._tr_flush_block(e, e.block_start >= 0 ? e.block_start : -1, e.strstart - e.block_start, t), e.block_start = e.strstart, ue(e.strm);
+	function fe(e, t) {
+		n._tr_flush_block(e, e.block_start >= 0 ? e.block_start : -1, e.strstart - e.block_start, t), e.block_start = e.strstart, de(e.strm);
 	}
-	function V(e, t) {
+	function B(e, t) {
 		e.pending_buf[e.pending++] = t;
 	}
-	function H(e, t) {
+	function V(e, t) {
 		e.pending_buf[e.pending++] = t >>> 8 & 255, e.pending_buf[e.pending++] = t & 255;
 	}
-	function fe(e, n, a, o) {
+	function pe(e, n, a, o) {
 		var s = e.avail_in;
 		return s > o && (s = o), s === 0 ? 0 : (e.avail_in -= s, t.arraySet(n, e.input, e.next_in, s, a), e.state.wrap === 1 ? e.adler = r(e.adler, n, s, a) : e.state.wrap === 2 && (e.adler = i(e.adler, n, s, a)), e.next_in += s, e.total_in += s, s);
 	}
-	function pe(e, t) {
+	function H(e, t) {
 		var n = e.max_chain_length, r = e.strstart, i, a, o = e.prev_length, s = e.nice_match, c = e.strstart > e.w_size - P ? e.strstart - (e.w_size - P) : 0, l = e.window, u = e.w_mask, d = e.prev, f = e.strstart + N, p = l[r + o - 1], m = l[r + o];
 		e.prev_length >= e.good_match && (n >>= 2), s > e.lookahead && (s = e.lookahead);
 		do
@@ -7489,29 +7659,29 @@ Tracks were discarded because your environment is not able to encode any of the 
 				o += n;
 			}
 			if (e.strm.avail_in === 0) break;
-			if (i = fe(e.strm, e.window, e.strstart + e.lookahead, o), e.lookahead += i, e.lookahead + e.insert >= M) for (s = e.strstart - e.insert, e.ins_h = e.window[s], e.ins_h = (e.ins_h << e.hash_shift ^ e.window[s + 1]) & e.hash_mask; e.insert && (e.ins_h = (e.ins_h << e.hash_shift ^ e.window[s + M - 1]) & e.hash_mask, e.prev[s & e.w_mask] = e.head[e.ins_h], e.head[e.ins_h] = s, s++, e.insert--, !(e.lookahead + e.insert < M)););
+			if (i = pe(e.strm, e.window, e.strstart + e.lookahead, o), e.lookahead += i, e.lookahead + e.insert >= M) for (s = e.strstart - e.insert, e.ins_h = e.window[s], e.ins_h = (e.ins_h << e.hash_shift ^ e.window[s + 1]) & e.hash_mask; e.insert && (e.ins_h = (e.ins_h << e.hash_shift ^ e.window[s + M - 1]) & e.hash_mask, e.prev[s & e.w_mask] = e.head[e.ins_h], e.head[e.ins_h] = s, s++, e.insert--, !(e.lookahead + e.insert < M)););
 		} while (e.lookahead < P && e.strm.avail_in !== 0);
 	}
-	function me(e, t) {
+	function W(e, t) {
 		var n = 65535;
 		for (n > e.pending_buf_size - 5 && (n = e.pending_buf_size - 5);;) {
 			if (e.lookahead <= 1) {
-				if (U(e), e.lookahead === 0 && t === o) return z;
+				if (U(e), e.lookahead === 0 && t === o) return R;
 				if (e.lookahead === 0) break;
 			}
 			e.strstart += e.lookahead, e.lookahead = 0;
 			var r = e.block_start + n;
-			if ((e.strstart === 0 || e.strstart >= r) && (e.lookahead = e.strstart - r, e.strstart = r, de(e, !1), e.strm.avail_out === 0) || e.strstart - e.block_start >= e.w_size - P && (de(e, !1), e.strm.avail_out === 0)) return z;
+			if ((e.strstart === 0 || e.strstart >= r) && (e.lookahead = e.strstart - r, e.strstart = r, fe(e, !1), e.strm.avail_out === 0) || e.strstart - e.block_start >= e.w_size - P && (fe(e, !1), e.strm.avail_out === 0)) return R;
 		}
-		return e.insert = 0, t === l ? (de(e, !0), e.strm.avail_out === 0 ? ie : ae) : (e.strstart > e.block_start && (de(e, !1), e.strm.avail_out), z);
+		return e.insert = 0, t === l ? (fe(e, !0), e.strm.avail_out === 0 ? ae : oe) : (e.strstart > e.block_start && (fe(e, !1), e.strm.avail_out), R);
 	}
-	function W(e, t) {
+	function G(e, t) {
 		for (var r, i;;) {
 			if (e.lookahead < P) {
-				if (U(e), e.lookahead < P && t === o) return z;
+				if (U(e), e.lookahead < P && t === o) return R;
 				if (e.lookahead === 0) break;
 			}
-			if (r = 0, e.lookahead >= M && (e.ins_h = (e.ins_h << e.hash_shift ^ e.window[e.strstart + M - 1]) & e.hash_mask, r = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h], e.head[e.ins_h] = e.strstart), r !== 0 && e.strstart - r <= e.w_size - P && (e.match_length = pe(e, r)), e.match_length >= M) {
+			if (r = 0, e.lookahead >= M && (e.ins_h = (e.ins_h << e.hash_shift ^ e.window[e.strstart + M - 1]) & e.hash_mask, r = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h], e.head[e.ins_h] = e.strstart), r !== 0 && e.strstart - r <= e.w_size - P && (e.match_length = H(e, r)), e.match_length >= M) {
 				if (i = n._tr_tally(e, e.strstart - e.match_start, e.match_length - M), e.lookahead -= e.match_length, e.match_length <= e.max_lazy_match && e.lookahead >= M) {
 					e.match_length--;
 					do
@@ -7520,32 +7690,32 @@ Tracks were discarded because your environment is not able to encode any of the 
 					e.strstart++;
 				} else e.strstart += e.match_length, e.match_length = 0, e.ins_h = e.window[e.strstart], e.ins_h = (e.ins_h << e.hash_shift ^ e.window[e.strstart + 1]) & e.hash_mask;
 			} else i = n._tr_tally(e, 0, e.window[e.strstart]), e.lookahead--, e.strstart++;
-			if (i && (de(e, !1), e.strm.avail_out === 0)) return z;
+			if (i && (fe(e, !1), e.strm.avail_out === 0)) return R;
 		}
-		return e.insert = e.strstart < M - 1 ? e.strstart : M - 1, t === l ? (de(e, !0), e.strm.avail_out === 0 ? ie : ae) : e.last_lit && (de(e, !1), e.strm.avail_out === 0) ? z : B;
+		return e.insert = e.strstart < M - 1 ? e.strstart : M - 1, t === l ? (fe(e, !0), e.strm.avail_out === 0 ? ae : oe) : e.last_lit && (fe(e, !1), e.strm.avail_out === 0) ? R : z;
 	}
-	function G(e, t) {
+	function K(e, t) {
 		for (var r, i, a;;) {
 			if (e.lookahead < P) {
-				if (U(e), e.lookahead < P && t === o) return z;
+				if (U(e), e.lookahead < P && t === o) return R;
 				if (e.lookahead === 0) break;
 			}
-			if (r = 0, e.lookahead >= M && (e.ins_h = (e.ins_h << e.hash_shift ^ e.window[e.strstart + M - 1]) & e.hash_mask, r = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h], e.head[e.ins_h] = e.strstart), e.prev_length = e.match_length, e.prev_match = e.match_start, e.match_length = M - 1, r !== 0 && e.prev_length < e.max_lazy_match && e.strstart - r <= e.w_size - P && (e.match_length = pe(e, r), e.match_length <= 5 && (e.strategy === _ || e.match_length === M && e.strstart - e.match_start > 4096) && (e.match_length = M - 1)), e.prev_length >= M && e.match_length <= e.prev_length) {
+			if (r = 0, e.lookahead >= M && (e.ins_h = (e.ins_h << e.hash_shift ^ e.window[e.strstart + M - 1]) & e.hash_mask, r = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h], e.head[e.ins_h] = e.strstart), e.prev_length = e.match_length, e.prev_match = e.match_start, e.match_length = M - 1, r !== 0 && e.prev_length < e.max_lazy_match && e.strstart - r <= e.w_size - P && (e.match_length = H(e, r), e.match_length <= 5 && (e.strategy === _ || e.match_length === M && e.strstart - e.match_start > 4096) && (e.match_length = M - 1)), e.prev_length >= M && e.match_length <= e.prev_length) {
 				a = e.strstart + e.lookahead - M, i = n._tr_tally(e, e.strstart - 1 - e.prev_match, e.prev_length - M), e.lookahead -= e.prev_length - 1, e.prev_length -= 2;
 				do
 					++e.strstart <= a && (e.ins_h = (e.ins_h << e.hash_shift ^ e.window[e.strstart + M - 1]) & e.hash_mask, r = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h], e.head[e.ins_h] = e.strstart);
 				while (--e.prev_length !== 0);
-				if (e.match_available = 0, e.match_length = M - 1, e.strstart++, i && (de(e, !1), e.strm.avail_out === 0)) return z;
+				if (e.match_available = 0, e.match_length = M - 1, e.strstart++, i && (fe(e, !1), e.strm.avail_out === 0)) return R;
 			} else if (e.match_available) {
-				if (i = n._tr_tally(e, 0, e.window[e.strstart - 1]), i && de(e, !1), e.strstart++, e.lookahead--, e.strm.avail_out === 0) return z;
+				if (i = n._tr_tally(e, 0, e.window[e.strstart - 1]), i && fe(e, !1), e.strstart++, e.lookahead--, e.strm.avail_out === 0) return R;
 			} else e.match_available = 1, e.strstart++, e.lookahead--;
 		}
-		return e.match_available &&= (i = n._tr_tally(e, 0, e.window[e.strstart - 1]), 0), e.insert = e.strstart < M - 1 ? e.strstart : M - 1, t === l ? (de(e, !0), e.strm.avail_out === 0 ? ie : ae) : e.last_lit && (de(e, !1), e.strm.avail_out === 0) ? z : B;
+		return e.match_available &&= (i = n._tr_tally(e, 0, e.window[e.strstart - 1]), 0), e.insert = e.strstart < M - 1 ? e.strstart : M - 1, t === l ? (fe(e, !0), e.strm.avail_out === 0 ? ae : oe) : e.last_lit && (fe(e, !1), e.strm.avail_out === 0) ? R : z;
 	}
-	function K(e, t) {
+	function q(e, t) {
 		for (var r, i, a, s, c = e.window;;) {
 			if (e.lookahead <= N) {
-				if (U(e), e.lookahead <= N && t === o) return z;
+				if (U(e), e.lookahead <= N && t === o) return R;
 				if (e.lookahead === 0) break;
 			}
 			if (e.match_length = 0, e.lookahead >= M && e.strstart > 0 && (a = e.strstart - 1, i = c[a], i === c[++a] && i === c[++a] && i === c[++a])) {
@@ -7554,77 +7724,77 @@ Tracks were discarded because your environment is not able to encode any of the 
 				while (i === c[++a] && i === c[++a] && i === c[++a] && i === c[++a] && i === c[++a] && i === c[++a] && i === c[++a] && i === c[++a] && a < s);
 				e.match_length = N - (s - a), e.match_length > e.lookahead && (e.match_length = e.lookahead);
 			}
-			if (e.match_length >= M ? (r = n._tr_tally(e, 1, e.match_length - M), e.lookahead -= e.match_length, e.strstart += e.match_length, e.match_length = 0) : (r = n._tr_tally(e, 0, e.window[e.strstart]), e.lookahead--, e.strstart++), r && (de(e, !1), e.strm.avail_out === 0)) return z;
+			if (e.match_length >= M ? (r = n._tr_tally(e, 1, e.match_length - M), e.lookahead -= e.match_length, e.strstart += e.match_length, e.match_length = 0) : (r = n._tr_tally(e, 0, e.window[e.strstart]), e.lookahead--, e.strstart++), r && (fe(e, !1), e.strm.avail_out === 0)) return R;
 		}
-		return e.insert = 0, t === l ? (de(e, !0), e.strm.avail_out === 0 ? ie : ae) : e.last_lit && (de(e, !1), e.strm.avail_out === 0) ? z : B;
+		return e.insert = 0, t === l ? (fe(e, !0), e.strm.avail_out === 0 ? ae : oe) : e.last_lit && (fe(e, !1), e.strm.avail_out === 0) ? R : z;
 	}
-	function q(e, t) {
+	function J(e, t) {
 		for (var r;;) {
 			if (e.lookahead === 0 && (U(e), e.lookahead === 0)) {
-				if (t === o) return z;
+				if (t === o) return R;
 				break;
 			}
-			if (e.match_length = 0, r = n._tr_tally(e, 0, e.window[e.strstart]), e.lookahead--, e.strstart++, r && (de(e, !1), e.strm.avail_out === 0)) return z;
+			if (e.match_length = 0, r = n._tr_tally(e, 0, e.window[e.strstart]), e.lookahead--, e.strstart++, r && (fe(e, !1), e.strm.avail_out === 0)) return R;
 		}
-		return e.insert = 0, t === l ? (de(e, !0), e.strm.avail_out === 0 ? ie : ae) : e.last_lit && (de(e, !1), e.strm.avail_out === 0) ? z : B;
+		return e.insert = 0, t === l ? (fe(e, !0), e.strm.avail_out === 0 ? ae : oe) : e.last_lit && (fe(e, !1), e.strm.avail_out === 0) ? R : z;
 	}
-	function he(e, t, n, r, i) {
+	function me(e, t, n, r, i) {
 		this.good_length = e, this.max_lazy = t, this.nice_length = n, this.max_chain = r, this.func = i;
 	}
-	var ge = [
-		new he(0, 0, 0, 0, me),
-		new he(4, 4, 8, 4, W),
-		new he(4, 5, 16, 8, W),
-		new he(4, 6, 32, 32, W),
-		new he(4, 4, 16, 16, G),
-		new he(8, 16, 32, 32, G),
-		new he(8, 16, 128, 128, G),
-		new he(8, 32, 128, 256, G),
-		new he(32, 128, 258, 1024, G),
-		new he(32, 258, 258, 4096, G)
+	var he = [
+		new me(0, 0, 0, 0, W),
+		new me(4, 4, 8, 4, G),
+		new me(4, 5, 16, 8, G),
+		new me(4, 6, 32, 32, G),
+		new me(4, 4, 16, 16, K),
+		new me(8, 16, 32, 32, K),
+		new me(8, 16, 128, 128, K),
+		new me(8, 32, 128, 256, K),
+		new me(32, 128, 258, 1024, K),
+		new me(32, 258, 258, 4096, K)
 	];
-	function _e(e) {
-		e.window_size = 2 * e.w_size, le(e.head), e.max_lazy_match = ge[e.level].max_lazy, e.good_match = ge[e.level].good_length, e.nice_match = ge[e.level].nice_length, e.max_chain_length = ge[e.level].max_chain, e.strstart = 0, e.block_start = 0, e.lookahead = 0, e.insert = 0, e.match_length = e.prev_length = M - 1, e.match_available = 0, e.ins_h = 0;
+	function ge(e) {
+		e.window_size = 2 * e.w_size, ue(e.head), e.max_lazy_match = he[e.level].max_lazy, e.good_match = he[e.level].good_length, e.nice_match = he[e.level].nice_length, e.max_chain_length = he[e.level].max_chain, e.strstart = 0, e.block_start = 0, e.lookahead = 0, e.insert = 0, e.match_length = e.prev_length = M - 1, e.match_available = 0, e.ins_h = 0;
 	}
-	function ve() {
-		this.strm = null, this.status = 0, this.pending_buf = null, this.pending_buf_size = 0, this.pending_out = 0, this.pending = 0, this.wrap = 0, this.gzhead = null, this.gzindex = 0, this.method = C, this.last_flush = -1, this.w_size = 0, this.w_bits = 0, this.w_mask = 0, this.window = null, this.window_size = 0, this.prev = null, this.head = null, this.ins_h = 0, this.hash_size = 0, this.hash_bits = 0, this.hash_mask = 0, this.hash_shift = 0, this.block_start = 0, this.match_length = 0, this.prev_match = 0, this.match_available = 0, this.strstart = 0, this.match_start = 0, this.lookahead = 0, this.prev_length = 0, this.max_chain_length = 0, this.max_lazy_match = 0, this.level = 0, this.strategy = 0, this.good_match = 0, this.nice_match = 0, this.dyn_ltree = new t.Buf16(A * 2), this.dyn_dtree = new t.Buf16((2 * O + 1) * 2), this.bl_tree = new t.Buf16((2 * k + 1) * 2), le(this.dyn_ltree), le(this.dyn_dtree), le(this.bl_tree), this.l_desc = null, this.d_desc = null, this.bl_desc = null, this.bl_count = new t.Buf16(j + 1), this.heap = new t.Buf16(2 * D + 1), le(this.heap), this.heap_len = 0, this.heap_max = 0, this.depth = new t.Buf16(2 * D + 1), le(this.depth), this.l_buf = 0, this.lit_bufsize = 0, this.last_lit = 0, this.d_buf = 0, this.opt_len = 0, this.static_len = 0, this.matches = 0, this.insert = 0, this.bi_buf = 0, this.bi_valid = 0;
+	function _e() {
+		this.strm = null, this.status = 0, this.pending_buf = null, this.pending_buf_size = 0, this.pending_out = 0, this.pending = 0, this.wrap = 0, this.gzhead = null, this.gzindex = 0, this.method = C, this.last_flush = -1, this.w_size = 0, this.w_bits = 0, this.w_mask = 0, this.window = null, this.window_size = 0, this.prev = null, this.head = null, this.ins_h = 0, this.hash_size = 0, this.hash_bits = 0, this.hash_mask = 0, this.hash_shift = 0, this.block_start = 0, this.match_length = 0, this.prev_match = 0, this.match_available = 0, this.strstart = 0, this.match_start = 0, this.lookahead = 0, this.prev_length = 0, this.max_chain_length = 0, this.max_lazy_match = 0, this.level = 0, this.strategy = 0, this.good_match = 0, this.nice_match = 0, this.dyn_ltree = new t.Buf16(A * 2), this.dyn_dtree = new t.Buf16((2 * O + 1) * 2), this.bl_tree = new t.Buf16((2 * k + 1) * 2), ue(this.dyn_ltree), ue(this.dyn_dtree), ue(this.bl_tree), this.l_desc = null, this.d_desc = null, this.bl_desc = null, this.bl_count = new t.Buf16(j + 1), this.heap = new t.Buf16(2 * D + 1), ue(this.heap), this.heap_len = 0, this.heap_max = 0, this.depth = new t.Buf16(2 * D + 1), ue(this.depth), this.l_buf = 0, this.lit_bufsize = 0, this.last_lit = 0, this.d_buf = 0, this.opt_len = 0, this.static_len = 0, this.matches = 0, this.insert = 0, this.bi_buf = 0, this.bi_valid = 0;
 	}
-	function J(e) {
+	function Y(e) {
 		var t;
-		return !e || !e.state ? se(e, p) : (e.total_in = e.total_out = 0, e.data_type = S, t = e.state, t.pending = 0, t.pending_out = 0, t.wrap < 0 && (t.wrap = -t.wrap), t.status = t.wrap ? te : L, e.adler = t.wrap === 2 ? 0 : 1, t.last_flush = o, n._tr_init(t), d);
+		return !e || !e.state ? ce(e, p) : (e.total_in = e.total_out = 0, e.data_type = S, t = e.state, t.pending = 0, t.pending_out = 0, t.wrap < 0 && (t.wrap = -t.wrap), t.status = t.wrap ? te : I, e.adler = t.wrap === 2 ? 0 : 1, t.last_flush = o, n._tr_init(t), d);
 	}
-	function ye(e) {
-		var t = J(e);
-		return t === d && _e(e.state), t;
+	function ve(e) {
+		var t = Y(e);
+		return t === d && ge(e.state), t;
 	}
-	function be(e, t) {
+	function ye(e, t) {
 		return !e || !e.state || e.state.wrap !== 2 ? p : (e.state.gzhead = t, d);
 	}
-	function xe(e, n, r, i, a, o) {
+	function be(e, n, r, i, a, o) {
 		if (!e) return p;
 		var s = 1;
-		if (n === g && (n = 6), i < 0 ? (s = 0, i = -i) : i > 15 && (s = 2, i -= 16), a < 1 || a > w || r !== C || i < 8 || i > 15 || n < 0 || n > 9 || o < 0 || o > b) return se(e, p);
+		if (n === g && (n = 6), i < 0 ? (s = 0, i = -i) : i > 15 && (s = 2, i -= 16), a < 1 || a > w || r !== C || i < 8 || i > 15 || n < 0 || n > 9 || o < 0 || o > b) return ce(e, p);
 		i === 8 && (i = 9);
-		var c = new ve();
-		return e.state = c, c.strm = e, c.wrap = s, c.gzhead = null, c.w_bits = i, c.w_size = 1 << c.w_bits, c.w_mask = c.w_size - 1, c.hash_bits = a + 7, c.hash_size = 1 << c.hash_bits, c.hash_mask = c.hash_size - 1, c.hash_shift = ~~((c.hash_bits + M - 1) / M), c.window = new t.Buf8(c.w_size * 2), c.head = new t.Buf16(c.hash_size), c.prev = new t.Buf16(c.w_size), c.lit_bufsize = 1 << a + 6, c.pending_buf_size = c.lit_bufsize * 4, c.pending_buf = new t.Buf8(c.pending_buf_size), c.d_buf = 1 * c.lit_bufsize, c.l_buf = 3 * c.lit_bufsize, c.level = n, c.strategy = o, c.method = r, ye(e);
+		var c = new _e();
+		return e.state = c, c.strm = e, c.wrap = s, c.gzhead = null, c.w_bits = i, c.w_size = 1 << c.w_bits, c.w_mask = c.w_size - 1, c.hash_bits = a + 7, c.hash_size = 1 << c.hash_bits, c.hash_mask = c.hash_size - 1, c.hash_shift = ~~((c.hash_bits + M - 1) / M), c.window = new t.Buf8(c.w_size * 2), c.head = new t.Buf16(c.hash_size), c.prev = new t.Buf16(c.w_size), c.lit_bufsize = 1 << a + 6, c.pending_buf_size = c.lit_bufsize * 4, c.pending_buf = new t.Buf8(c.pending_buf_size), c.d_buf = 1 * c.lit_bufsize, c.l_buf = 3 * c.lit_bufsize, c.level = n, c.strategy = o, c.method = r, ve(e);
+	}
+	function xe(e, t) {
+		return be(e, t, C, T, E, x);
 	}
 	function Se(e, t) {
-		return xe(e, t, C, T, E, x);
-	}
-	function Ce(e, t) {
 		var r, a, m, g;
-		if (!e || !e.state || t > u || t < 0) return e ? se(e, p) : p;
-		if (a = e.state, !e.output || !e.input && e.avail_in !== 0 || a.status === R && t !== l) return se(e, e.avail_out === 0 ? h : p);
+		if (!e || !e.state || t > u || t < 0) return e ? ce(e, p) : p;
+		if (a = e.state, !e.output || !e.input && e.avail_in !== 0 || a.status === L && t !== l) return ce(e, e.avail_out === 0 ? h : p);
 		if (a.strm = e, r = a.last_flush, a.last_flush = t, a.status === te) {
-			if (a.wrap === 2) e.adler = 0, V(a, 31), V(a, 139), V(a, 8), a.gzhead ? (V(a, +!!a.gzhead.text + (a.gzhead.hcrc ? 2 : 0) + (a.gzhead.extra ? 4 : 0) + (a.gzhead.name ? 8 : 0) + (a.gzhead.comment ? 16 : 0)), V(a, a.gzhead.time & 255), V(a, a.gzhead.time >> 8 & 255), V(a, a.gzhead.time >> 16 & 255), V(a, a.gzhead.time >> 24 & 255), V(a, a.level === 9 ? 2 : a.strategy >= v || a.level < 2 ? 4 : 0), V(a, a.gzhead.os & 255), a.gzhead.extra && a.gzhead.extra.length && (V(a, a.gzhead.extra.length & 255), V(a, a.gzhead.extra.length >> 8 & 255)), a.gzhead.hcrc && (e.adler = i(e.adler, a.pending_buf, a.pending, 0)), a.gzindex = 0, a.status = ne) : (V(a, 0), V(a, 0), V(a, 0), V(a, 0), V(a, 0), V(a, a.level === 9 ? 2 : a.strategy >= v || a.level < 2 ? 4 : 0), V(a, oe), a.status = L);
+			if (a.wrap === 2) e.adler = 0, B(a, 31), B(a, 139), B(a, 8), a.gzhead ? (B(a, +!!a.gzhead.text + (a.gzhead.hcrc ? 2 : 0) + (a.gzhead.extra ? 4 : 0) + (a.gzhead.name ? 8 : 0) + (a.gzhead.comment ? 16 : 0)), B(a, a.gzhead.time & 255), B(a, a.gzhead.time >> 8 & 255), B(a, a.gzhead.time >> 16 & 255), B(a, a.gzhead.time >> 24 & 255), B(a, a.level === 9 ? 2 : a.strategy >= v || a.level < 2 ? 4 : 0), B(a, a.gzhead.os & 255), a.gzhead.extra && a.gzhead.extra.length && (B(a, a.gzhead.extra.length & 255), B(a, a.gzhead.extra.length >> 8 & 255)), a.gzhead.hcrc && (e.adler = i(e.adler, a.pending_buf, a.pending, 0)), a.gzindex = 0, a.status = ne) : (B(a, 0), B(a, 0), B(a, 0), B(a, 0), B(a, 0), B(a, a.level === 9 ? 2 : a.strategy >= v || a.level < 2 ? 4 : 0), B(a, se), a.status = I);
 			else {
 				var _ = C + (a.w_bits - 8 << 4) << 8, b = -1;
-				b = a.strategy >= v || a.level < 2 ? 0 : a.level < 6 ? 1 : a.level === 6 ? 2 : 3, _ |= b << 6, a.strstart !== 0 && (_ |= ee), _ += 31 - _ % 31, a.status = L, H(a, _), a.strstart !== 0 && (H(a, e.adler >>> 16), H(a, e.adler & 65535)), e.adler = 1;
+				b = a.strategy >= v || a.level < 2 ? 0 : a.level < 6 ? 1 : a.level === 6 ? 2 : 3, _ |= b << 6, a.strstart !== 0 && (_ |= ee), _ += 31 - _ % 31, a.status = I, V(a, _), a.strstart !== 0 && (V(a, e.adler >>> 16), V(a, e.adler & 65535)), e.adler = 1;
 			}
 		}
 		if (a.status === ne) {
 			if (a.gzhead.extra) {
-				for (m = a.pending; a.gzindex < (a.gzhead.extra.length & 65535) && !(a.pending === a.pending_buf_size && (a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), ue(e), m = a.pending, a.pending === a.pending_buf_size));) V(a, a.gzhead.extra[a.gzindex] & 255), a.gzindex++;
+				for (m = a.pending; a.gzindex < (a.gzhead.extra.length & 65535) && !(a.pending === a.pending_buf_size && (a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), de(e), m = a.pending, a.pending === a.pending_buf_size));) B(a, a.gzhead.extra[a.gzindex] & 255), a.gzindex++;
 				a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), a.gzindex === a.gzhead.extra.length && (a.gzindex = 0, a.status = F);
 			} else a.status = F;
 		}
@@ -7632,11 +7802,11 @@ Tracks were discarded because your environment is not able to encode any of the 
 			if (a.gzhead.name) {
 				m = a.pending;
 				do {
-					if (a.pending === a.pending_buf_size && (a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), ue(e), m = a.pending, a.pending === a.pending_buf_size)) {
+					if (a.pending === a.pending_buf_size && (a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), de(e), m = a.pending, a.pending === a.pending_buf_size)) {
 						g = 1;
 						break;
 					}
-					g = a.gzindex < a.gzhead.name.length ? a.gzhead.name.charCodeAt(a.gzindex++) & 255 : 0, V(a, g);
+					g = a.gzindex < a.gzhead.name.length ? a.gzhead.name.charCodeAt(a.gzindex++) & 255 : 0, B(a, g);
 				} while (g !== 0);
 				a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), g === 0 && (a.gzindex = 0, a.status = re);
 			} else a.status = re;
@@ -7645,34 +7815,34 @@ Tracks were discarded because your environment is not able to encode any of the 
 			if (a.gzhead.comment) {
 				m = a.pending;
 				do {
-					if (a.pending === a.pending_buf_size && (a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), ue(e), m = a.pending, a.pending === a.pending_buf_size)) {
+					if (a.pending === a.pending_buf_size && (a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), de(e), m = a.pending, a.pending === a.pending_buf_size)) {
 						g = 1;
 						break;
 					}
-					g = a.gzindex < a.gzhead.comment.length ? a.gzhead.comment.charCodeAt(a.gzindex++) & 255 : 0, V(a, g);
+					g = a.gzindex < a.gzhead.comment.length ? a.gzhead.comment.charCodeAt(a.gzindex++) & 255 : 0, B(a, g);
 				} while (g !== 0);
-				a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), g === 0 && (a.status = I);
-			} else a.status = I;
+				a.gzhead.hcrc && a.pending > m && (e.adler = i(e.adler, a.pending_buf, a.pending - m, m)), g === 0 && (a.status = ie);
+			} else a.status = ie;
 		}
-		if (a.status === I && (a.gzhead.hcrc ? (a.pending + 2 > a.pending_buf_size && ue(e), a.pending + 2 <= a.pending_buf_size && (V(a, e.adler & 255), V(a, e.adler >> 8 & 255), e.adler = 0, a.status = L)) : a.status = L), a.pending !== 0) {
-			if (ue(e), e.avail_out === 0) return a.last_flush = -1, d;
-		} else if (e.avail_in === 0 && ce(t) <= ce(r) && t !== l) return se(e, h);
-		if (a.status === R && e.avail_in !== 0) return se(e, h);
-		if (e.avail_in !== 0 || a.lookahead !== 0 || t !== o && a.status !== R) {
-			var x = a.strategy === v ? q(a, t) : a.strategy === y ? K(a, t) : ge[a.level].func(a, t);
-			if ((x === ie || x === ae) && (a.status = R), x === z || x === ie) return e.avail_out === 0 && (a.last_flush = -1), d;
-			if (x === B && (t === s ? n._tr_align(a) : t !== u && (n._tr_stored_block(a, 0, 0, !1), t === c && (le(a.head), a.lookahead === 0 && (a.strstart = 0, a.block_start = 0, a.insert = 0))), ue(e), e.avail_out === 0)) return a.last_flush = -1, d;
+		if (a.status === ie && (a.gzhead.hcrc ? (a.pending + 2 > a.pending_buf_size && de(e), a.pending + 2 <= a.pending_buf_size && (B(a, e.adler & 255), B(a, e.adler >> 8 & 255), e.adler = 0, a.status = I)) : a.status = I), a.pending !== 0) {
+			if (de(e), e.avail_out === 0) return a.last_flush = -1, d;
+		} else if (e.avail_in === 0 && le(t) <= le(r) && t !== l) return ce(e, h);
+		if (a.status === L && e.avail_in !== 0) return ce(e, h);
+		if (e.avail_in !== 0 || a.lookahead !== 0 || t !== o && a.status !== L) {
+			var x = a.strategy === v ? J(a, t) : a.strategy === y ? q(a, t) : he[a.level].func(a, t);
+			if ((x === ae || x === oe) && (a.status = L), x === R || x === ae) return e.avail_out === 0 && (a.last_flush = -1), d;
+			if (x === z && (t === s ? n._tr_align(a) : t !== u && (n._tr_stored_block(a, 0, 0, !1), t === c && (ue(a.head), a.lookahead === 0 && (a.strstart = 0, a.block_start = 0, a.insert = 0))), de(e), e.avail_out === 0)) return a.last_flush = -1, d;
 		}
-		return t === l ? a.wrap <= 0 ? f : (a.wrap === 2 ? (V(a, e.adler & 255), V(a, e.adler >> 8 & 255), V(a, e.adler >> 16 & 255), V(a, e.adler >> 24 & 255), V(a, e.total_in & 255), V(a, e.total_in >> 8 & 255), V(a, e.total_in >> 16 & 255), V(a, e.total_in >> 24 & 255)) : (H(a, e.adler >>> 16), H(a, e.adler & 65535)), ue(e), a.wrap > 0 && (a.wrap = -a.wrap), a.pending === 0 ? f : d) : d;
+		return t === l ? a.wrap <= 0 ? f : (a.wrap === 2 ? (B(a, e.adler & 255), B(a, e.adler >> 8 & 255), B(a, e.adler >> 16 & 255), B(a, e.adler >> 24 & 255), B(a, e.total_in & 255), B(a, e.total_in >> 8 & 255), B(a, e.total_in >> 16 & 255), B(a, e.total_in >> 24 & 255)) : (V(a, e.adler >>> 16), V(a, e.adler & 65535)), de(e), a.wrap > 0 && (a.wrap = -a.wrap), a.pending === 0 ? f : d) : d;
 	}
-	function we(e) {
+	function Ce(e) {
 		var t;
-		return !e || !e.state ? p : (t = e.state.status, t !== te && t !== ne && t !== F && t !== re && t !== I && t !== L && t !== R ? se(e, p) : (e.state = null, t === L ? se(e, m) : d));
+		return !e || !e.state ? p : (t = e.state.status, t !== te && t !== ne && t !== F && t !== re && t !== ie && t !== I && t !== L ? ce(e, p) : (e.state = null, t === I ? ce(e, m) : d));
 	}
-	function Te(e, n) {
+	function we(e, n) {
 		var i = n.length, a, o, s, c, l, u, f, m;
 		if (!e || !e.state || (a = e.state, c = a.wrap, c === 2 || c === 1 && a.status !== te || a.lookahead)) return p;
-		for (c === 1 && (e.adler = r(e.adler, n, i, 0)), a.wrap = 0, i >= a.w_size && (c === 0 && (le(a.head), a.strstart = 0, a.block_start = 0, a.insert = 0), m = new t.Buf8(a.w_size), t.arraySet(m, n, i - a.w_size, a.w_size, 0), n = m, i = a.w_size), l = e.avail_in, u = e.next_in, f = e.input, e.avail_in = i, e.next_in = 0, e.input = n, U(a); a.lookahead >= M;) {
+		for (c === 1 && (e.adler = r(e.adler, n, i, 0)), a.wrap = 0, i >= a.w_size && (c === 0 && (ue(a.head), a.strstart = 0, a.block_start = 0, a.insert = 0), m = new t.Buf8(a.w_size), t.arraySet(m, n, i - a.w_size, a.w_size, 0), n = m, i = a.w_size), l = e.avail_in, u = e.next_in, f = e.input, e.avail_in = i, e.next_in = 0, e.input = n, U(a); a.lookahead >= M;) {
 			o = a.strstart, s = a.lookahead - (M - 1);
 			do
 				a.ins_h = (a.ins_h << a.hash_shift ^ a.window[o + M - 1]) & a.hash_mask, a.prev[o & a.w_mask] = a.head[a.ins_h], a.head[a.ins_h] = o, o++;
@@ -7681,7 +7851,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 		}
 		return a.strstart += a.lookahead, a.block_start = a.strstart, a.insert = a.lookahead, a.lookahead = 0, a.match_length = a.prev_length = M - 1, a.match_available = 0, e.next_in = u, e.input = f, e.avail_in = l, a.wrap = c, d;
 	}
-	e.deflateInit = Se, e.deflateInit2 = xe, e.deflateReset = ye, e.deflateResetKeep = J, e.deflateSetHeader = be, e.deflate = Ce, e.deflateEnd = we, e.deflateSetDictionary = Te, e.deflateInfo = "pako deflate (from Nodeca project)";
+	e.deflateInit = xe, e.deflateInit2 = be, e.deflateReset = ve, e.deflateResetKeep = Y, e.deflateSetHeader = ye, e.deflate = Se, e.deflateEnd = Ce, e.deflateSetDictionary = we, e.deflateInfo = "pako deflate (from Nodeca project)";
 })), ca = /* @__PURE__ */ n(((e) => {
 	var t = na(), n = !0, r = !0;
 	try {
@@ -7995,7 +8165,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 		64
 	];
 	t.exports = function(e, t, p, m, h, g, _, v) {
-		var y = v.bits, b = 0, x = 0, S = 0, C = 0, w = 0, T = 0, E = 0, D = 0, O = 0, k = 0, A, j, M, N, P, ee = null, te = 0, ne, F = new n.Buf16(r + 1), re = new n.Buf16(r + 1), I = null, L = 0, R, z, B;
+		var y = v.bits, b = 0, x = 0, S = 0, C = 0, w = 0, T = 0, E = 0, D = 0, O = 0, k = 0, A, j, M, N, P, ee = null, te = 0, ne, F = new n.Buf16(r + 1), re = new n.Buf16(r + 1), ie = null, I = 0, L, R, z;
 		for (b = 0; b <= r; b++) F[b] = 0;
 		for (x = 0; x < m; x++) F[t[p + x]]++;
 		for (w = y, C = r; C >= 1 && F[C] === 0; C--);
@@ -8005,11 +8175,11 @@ Tracks were discarded because your environment is not able to encode any of the 
 		if (D > 0 && (e === o || C !== 1)) return -1;
 		for (re[1] = 0, b = 1; b < r; b++) re[b + 1] = re[b] + F[b];
 		for (x = 0; x < m; x++) t[p + x] !== 0 && (_[re[t[p + x]]++] = x);
-		if (e === o ? (ee = I = _, ne = 19) : e === s ? (ee = l, te -= 257, I = u, L -= 257, ne = 256) : (ee = d, I = f, ne = -1), k = 0, x = 0, b = S, P = g, T = w, E = 0, M = -1, O = 1 << w, N = O - 1, e === s && O > i || e === c && O > a) return 1;
+		if (e === o ? (ee = ie = _, ne = 19) : e === s ? (ee = l, te -= 257, ie = u, I -= 257, ne = 256) : (ee = d, ie = f, ne = -1), k = 0, x = 0, b = S, P = g, T = w, E = 0, M = -1, O = 1 << w, N = O - 1, e === s && O > i || e === c && O > a) return 1;
 		for (;;) {
-			R = b - E, _[x] < ne ? (z = 0, B = _[x]) : _[x] > ne ? (z = I[L + _[x]], B = ee[te + _[x]]) : (z = 96, B = 0), A = 1 << b - E, j = 1 << T, S = j;
+			L = b - E, _[x] < ne ? (R = 0, z = _[x]) : _[x] > ne ? (R = ie[I + _[x]], z = ee[te + _[x]]) : (R = 96, z = 0), A = 1 << b - E, j = 1 << T, S = j;
 			do
-				j -= A, h[P + (k >> E) + j] = R << 24 | z << 16 | B;
+				j -= A, h[P + (k >> E) + j] = L << 24 | R << 16 | z;
 			while (j !== 0);
 			for (A = 1 << b - 1; k & A;) A >>= 1;
 			if (A === 0 ? k = 0 : (k &= A - 1, k += A), x++, --F[b] === 0) {
@@ -8025,51 +8195,51 @@ Tracks were discarded because your environment is not able to encode any of the 
 		return k !== 0 && (h[P + k] = b - E << 24 | 4194304), v.bits = w, 0;
 	};
 })), pa = /* @__PURE__ */ n(((e) => {
-	var t = na(), n = ia(), r = aa(), i = da(), a = fa(), o = 0, s = 1, c = 2, l = 4, u = 5, d = 6, f = 0, p = 1, m = 2, h = -2, g = -3, _ = -4, v = -5, y = 8, b = 1, x = 2, S = 3, C = 4, w = 5, T = 6, E = 7, D = 8, O = 9, k = 10, A = 11, j = 12, M = 13, N = 14, P = 15, ee = 16, te = 17, ne = 18, F = 19, re = 20, I = 21, L = 22, R = 23, z = 24, B = 25, ie = 26, ae = 27, oe = 28, se = 29, ce = 30, le = 31, ue = 32, de = 852, V = 592, H = 15;
-	function fe(e) {
+	var t = na(), n = ia(), r = aa(), i = da(), a = fa(), o = 0, s = 1, c = 2, l = 4, u = 5, d = 6, f = 0, p = 1, m = 2, h = -2, g = -3, _ = -4, v = -5, y = 8, b = 1, x = 2, S = 3, C = 4, w = 5, T = 6, E = 7, D = 8, O = 9, k = 10, A = 11, j = 12, M = 13, N = 14, P = 15, ee = 16, te = 17, ne = 18, F = 19, re = 20, ie = 21, I = 22, L = 23, R = 24, z = 25, ae = 26, oe = 27, se = 28, ce = 29, le = 30, ue = 31, de = 32, fe = 852, B = 592, V = 15;
+	function pe(e) {
 		return (e >>> 24 & 255) + (e >>> 8 & 65280) + ((e & 65280) << 8) + ((e & 255) << 24);
 	}
-	function pe() {
+	function H() {
 		this.mode = 0, this.last = !1, this.wrap = 0, this.havedict = !1, this.flags = 0, this.dmax = 0, this.check = 0, this.total = 0, this.head = null, this.wbits = 0, this.wsize = 0, this.whave = 0, this.wnext = 0, this.window = null, this.hold = 0, this.bits = 0, this.length = 0, this.offset = 0, this.extra = 0, this.lencode = null, this.distcode = null, this.lenbits = 0, this.distbits = 0, this.ncode = 0, this.nlen = 0, this.ndist = 0, this.have = 0, this.next = null, this.lens = new t.Buf16(320), this.work = new t.Buf16(288), this.lendyn = null, this.distdyn = null, this.sane = 0, this.back = 0, this.was = 0;
 	}
 	function U(e) {
 		var n;
-		return !e || !e.state ? h : (n = e.state, e.total_in = e.total_out = n.total = 0, e.msg = "", n.wrap && (e.adler = n.wrap & 1), n.mode = b, n.last = 0, n.havedict = 0, n.dmax = 32768, n.head = null, n.hold = 0, n.bits = 0, n.lencode = n.lendyn = new t.Buf32(de), n.distcode = n.distdyn = new t.Buf32(V), n.sane = 1, n.back = -1, f);
+		return !e || !e.state ? h : (n = e.state, e.total_in = e.total_out = n.total = 0, e.msg = "", n.wrap && (e.adler = n.wrap & 1), n.mode = b, n.last = 0, n.havedict = 0, n.dmax = 32768, n.head = null, n.hold = 0, n.bits = 0, n.lencode = n.lendyn = new t.Buf32(fe), n.distcode = n.distdyn = new t.Buf32(B), n.sane = 1, n.back = -1, f);
 	}
-	function me(e) {
+	function W(e) {
 		var t;
 		return !e || !e.state ? h : (t = e.state, t.wsize = 0, t.whave = 0, t.wnext = 0, U(e));
 	}
-	function W(e, t) {
-		var n, r;
-		return !e || !e.state || (r = e.state, t < 0 ? (n = 0, t = -t) : (n = (t >> 4) + 1, t < 48 && (t &= 15)), t && (t < 8 || t > 15)) ? h : (r.window !== null && r.wbits !== t && (r.window = null), r.wrap = n, r.wbits = t, me(e));
-	}
 	function G(e, t) {
 		var n, r;
-		return e ? (r = new pe(), e.state = r, r.window = null, n = W(e, t), n !== f && (e.state = null), n) : h;
+		return !e || !e.state || (r = e.state, t < 0 ? (n = 0, t = -t) : (n = (t >> 4) + 1, t < 48 && (t &= 15)), t && (t < 8 || t > 15)) ? h : (r.window !== null && r.wbits !== t && (r.window = null), r.wrap = n, r.wbits = t, W(e));
 	}
-	function K(e) {
-		return G(e, H);
+	function K(e, t) {
+		var n, r;
+		return e ? (r = new H(), e.state = r, r.window = null, n = G(e, t), n !== f && (e.state = null), n) : h;
 	}
-	var q = !0, he, ge;
-	function _e(e) {
-		if (q) {
+	function q(e) {
+		return K(e, V);
+	}
+	var J = !0, me, he;
+	function ge(e) {
+		if (J) {
 			var n;
-			for (he = new t.Buf32(512), ge = new t.Buf32(32), n = 0; n < 144;) e.lens[n++] = 8;
+			for (me = new t.Buf32(512), he = new t.Buf32(32), n = 0; n < 144;) e.lens[n++] = 8;
 			for (; n < 256;) e.lens[n++] = 9;
 			for (; n < 280;) e.lens[n++] = 7;
 			for (; n < 288;) e.lens[n++] = 8;
-			for (a(s, e.lens, 0, 288, he, 0, e.work, { bits: 9 }), n = 0; n < 32;) e.lens[n++] = 5;
-			a(c, e.lens, 0, 32, ge, 0, e.work, { bits: 5 }), q = !1;
+			for (a(s, e.lens, 0, 288, me, 0, e.work, { bits: 9 }), n = 0; n < 32;) e.lens[n++] = 5;
+			a(c, e.lens, 0, 32, he, 0, e.work, { bits: 5 }), J = !1;
 		}
-		e.lencode = he, e.lenbits = 9, e.distcode = ge, e.distbits = 5;
+		e.lencode = me, e.lenbits = 9, e.distcode = he, e.distbits = 5;
 	}
-	function ve(e, n, r, i) {
+	function _e(e, n, r, i) {
 		var a, o = e.state;
 		return o.window === null && (o.wsize = 1 << o.wbits, o.wnext = 0, o.whave = 0, o.window = new t.Buf8(o.wsize)), i >= o.wsize ? (t.arraySet(o.window, n, r - o.wsize, o.wsize, 0), o.wnext = 0, o.whave = o.wsize) : (a = o.wsize - o.wnext, a > i && (a = i), t.arraySet(o.window, n, r - i, a, o.wnext), i -= a, i ? (t.arraySet(o.window, n, r - i, i, 0), o.wnext = i, o.whave = o.wsize) : (o.wnext += a, o.wnext === o.wsize && (o.wnext = 0), o.whave < o.wsize && (o.whave += a))), 0;
 	}
-	function J(e, de) {
-		var V, H, pe, U, me, W, G, K, q, he, ge, J, ye, be, xe = 0, Se, Ce, we, Te, Ee, De, Oe, ke, Ae = new t.Buf8(4), je, Me, Ne = [
+	function Y(e, fe) {
+		var B, V, H, U, W, G, K, q, J, me, he, Y, ve, ye, be = 0, xe, Se, Ce, we, Te, Ee, De, Oe, ke = new t.Buf8(4), Ae, je, Me = [
 			16,
 			17,
 			18,
@@ -8091,379 +8261,379 @@ Tracks were discarded because your environment is not able to encode any of the 
 			15
 		];
 		if (!e || !e.state || !e.output || !e.input && e.avail_in !== 0) return h;
-		V = e.state, V.mode === j && (V.mode = M), me = e.next_out, pe = e.output, G = e.avail_out, U = e.next_in, H = e.input, W = e.avail_in, K = V.hold, q = V.bits, he = W, ge = G, ke = f;
-		inf_leave: for (;;) switch (V.mode) {
+		B = e.state, B.mode === j && (B.mode = M), W = e.next_out, H = e.output, K = e.avail_out, U = e.next_in, V = e.input, G = e.avail_in, q = B.hold, J = B.bits, me = G, he = K, Oe = f;
+		inf_leave: for (;;) switch (B.mode) {
 			case b:
-				if (V.wrap === 0) {
-					V.mode = M;
+				if (B.wrap === 0) {
+					B.mode = M;
 					break;
 				}
-				for (; q < 16;) {
-					if (W === 0) break inf_leave;
-					W--, K += H[U++] << q, q += 8;
+				for (; J < 16;) {
+					if (G === 0) break inf_leave;
+					G--, q += V[U++] << J, J += 8;
 				}
-				if (V.wrap & 2 && K === 35615) {
-					V.check = 0, Ae[0] = K & 255, Ae[1] = K >>> 8 & 255, V.check = r(V.check, Ae, 2, 0), K = 0, q = 0, V.mode = x;
+				if (B.wrap & 2 && q === 35615) {
+					B.check = 0, ke[0] = q & 255, ke[1] = q >>> 8 & 255, B.check = r(B.check, ke, 2, 0), q = 0, J = 0, B.mode = x;
 					break;
 				}
-				if (V.flags = 0, V.head && (V.head.done = !1), !(V.wrap & 1) || (((K & 255) << 8) + (K >> 8)) % 31) {
-					e.msg = "incorrect header check", V.mode = ce;
+				if (B.flags = 0, B.head && (B.head.done = !1), !(B.wrap & 1) || (((q & 255) << 8) + (q >> 8)) % 31) {
+					e.msg = "incorrect header check", B.mode = le;
 					break;
 				}
-				if ((K & 15) !== y) {
-					e.msg = "unknown compression method", V.mode = ce;
+				if ((q & 15) !== y) {
+					e.msg = "unknown compression method", B.mode = le;
 					break;
 				}
-				if (K >>>= 4, q -= 4, Oe = (K & 15) + 8, V.wbits === 0) V.wbits = Oe;
-				else if (Oe > V.wbits) {
-					e.msg = "invalid window size", V.mode = ce;
+				if (q >>>= 4, J -= 4, De = (q & 15) + 8, B.wbits === 0) B.wbits = De;
+				else if (De > B.wbits) {
+					e.msg = "invalid window size", B.mode = le;
 					break;
 				}
-				V.dmax = 1 << Oe, e.adler = V.check = 1, V.mode = K & 512 ? k : j, K = 0, q = 0;
+				B.dmax = 1 << De, e.adler = B.check = 1, B.mode = q & 512 ? k : j, q = 0, J = 0;
 				break;
 			case x:
-				for (; q < 16;) {
-					if (W === 0) break inf_leave;
-					W--, K += H[U++] << q, q += 8;
+				for (; J < 16;) {
+					if (G === 0) break inf_leave;
+					G--, q += V[U++] << J, J += 8;
 				}
-				if (V.flags = K, (V.flags & 255) !== y) {
-					e.msg = "unknown compression method", V.mode = ce;
+				if (B.flags = q, (B.flags & 255) !== y) {
+					e.msg = "unknown compression method", B.mode = le;
 					break;
 				}
-				if (V.flags & 57344) {
-					e.msg = "unknown header flags set", V.mode = ce;
+				if (B.flags & 57344) {
+					e.msg = "unknown header flags set", B.mode = le;
 					break;
 				}
-				V.head && (V.head.text = K >> 8 & 1), V.flags & 512 && (Ae[0] = K & 255, Ae[1] = K >>> 8 & 255, V.check = r(V.check, Ae, 2, 0)), K = 0, q = 0, V.mode = S;
+				B.head && (B.head.text = q >> 8 & 1), B.flags & 512 && (ke[0] = q & 255, ke[1] = q >>> 8 & 255, B.check = r(B.check, ke, 2, 0)), q = 0, J = 0, B.mode = S;
 			case S:
-				for (; q < 32;) {
-					if (W === 0) break inf_leave;
-					W--, K += H[U++] << q, q += 8;
+				for (; J < 32;) {
+					if (G === 0) break inf_leave;
+					G--, q += V[U++] << J, J += 8;
 				}
-				V.head && (V.head.time = K), V.flags & 512 && (Ae[0] = K & 255, Ae[1] = K >>> 8 & 255, Ae[2] = K >>> 16 & 255, Ae[3] = K >>> 24 & 255, V.check = r(V.check, Ae, 4, 0)), K = 0, q = 0, V.mode = C;
+				B.head && (B.head.time = q), B.flags & 512 && (ke[0] = q & 255, ke[1] = q >>> 8 & 255, ke[2] = q >>> 16 & 255, ke[3] = q >>> 24 & 255, B.check = r(B.check, ke, 4, 0)), q = 0, J = 0, B.mode = C;
 			case C:
-				for (; q < 16;) {
-					if (W === 0) break inf_leave;
-					W--, K += H[U++] << q, q += 8;
+				for (; J < 16;) {
+					if (G === 0) break inf_leave;
+					G--, q += V[U++] << J, J += 8;
 				}
-				V.head && (V.head.xflags = K & 255, V.head.os = K >> 8), V.flags & 512 && (Ae[0] = K & 255, Ae[1] = K >>> 8 & 255, V.check = r(V.check, Ae, 2, 0)), K = 0, q = 0, V.mode = w;
+				B.head && (B.head.xflags = q & 255, B.head.os = q >> 8), B.flags & 512 && (ke[0] = q & 255, ke[1] = q >>> 8 & 255, B.check = r(B.check, ke, 2, 0)), q = 0, J = 0, B.mode = w;
 			case w:
-				if (V.flags & 1024) {
-					for (; q < 16;) {
-						if (W === 0) break inf_leave;
-						W--, K += H[U++] << q, q += 8;
+				if (B.flags & 1024) {
+					for (; J < 16;) {
+						if (G === 0) break inf_leave;
+						G--, q += V[U++] << J, J += 8;
 					}
-					V.length = K, V.head && (V.head.extra_len = K), V.flags & 512 && (Ae[0] = K & 255, Ae[1] = K >>> 8 & 255, V.check = r(V.check, Ae, 2, 0)), K = 0, q = 0;
-				} else V.head && (V.head.extra = null);
-				V.mode = T;
+					B.length = q, B.head && (B.head.extra_len = q), B.flags & 512 && (ke[0] = q & 255, ke[1] = q >>> 8 & 255, B.check = r(B.check, ke, 2, 0)), q = 0, J = 0;
+				} else B.head && (B.head.extra = null);
+				B.mode = T;
 			case T:
-				if (V.flags & 1024 && (J = V.length, J > W && (J = W), J && (V.head && (Oe = V.head.extra_len - V.length, V.head.extra || (V.head.extra = Array(V.head.extra_len)), t.arraySet(V.head.extra, H, U, J, Oe)), V.flags & 512 && (V.check = r(V.check, H, J, U)), W -= J, U += J, V.length -= J), V.length)) break inf_leave;
-				V.length = 0, V.mode = E;
+				if (B.flags & 1024 && (Y = B.length, Y > G && (Y = G), Y && (B.head && (De = B.head.extra_len - B.length, B.head.extra || (B.head.extra = Array(B.head.extra_len)), t.arraySet(B.head.extra, V, U, Y, De)), B.flags & 512 && (B.check = r(B.check, V, Y, U)), G -= Y, U += Y, B.length -= Y), B.length)) break inf_leave;
+				B.length = 0, B.mode = E;
 			case E:
-				if (V.flags & 2048) {
-					if (W === 0) break inf_leave;
-					J = 0;
+				if (B.flags & 2048) {
+					if (G === 0) break inf_leave;
+					Y = 0;
 					do
-						Oe = H[U + J++], V.head && Oe && V.length < 65536 && (V.head.name += String.fromCharCode(Oe));
-					while (Oe && J < W);
-					if (V.flags & 512 && (V.check = r(V.check, H, J, U)), W -= J, U += J, Oe) break inf_leave;
-				} else V.head && (V.head.name = null);
-				V.length = 0, V.mode = D;
+						De = V[U + Y++], B.head && De && B.length < 65536 && (B.head.name += String.fromCharCode(De));
+					while (De && Y < G);
+					if (B.flags & 512 && (B.check = r(B.check, V, Y, U)), G -= Y, U += Y, De) break inf_leave;
+				} else B.head && (B.head.name = null);
+				B.length = 0, B.mode = D;
 			case D:
-				if (V.flags & 4096) {
-					if (W === 0) break inf_leave;
-					J = 0;
+				if (B.flags & 4096) {
+					if (G === 0) break inf_leave;
+					Y = 0;
 					do
-						Oe = H[U + J++], V.head && Oe && V.length < 65536 && (V.head.comment += String.fromCharCode(Oe));
-					while (Oe && J < W);
-					if (V.flags & 512 && (V.check = r(V.check, H, J, U)), W -= J, U += J, Oe) break inf_leave;
-				} else V.head && (V.head.comment = null);
-				V.mode = O;
+						De = V[U + Y++], B.head && De && B.length < 65536 && (B.head.comment += String.fromCharCode(De));
+					while (De && Y < G);
+					if (B.flags & 512 && (B.check = r(B.check, V, Y, U)), G -= Y, U += Y, De) break inf_leave;
+				} else B.head && (B.head.comment = null);
+				B.mode = O;
 			case O:
-				if (V.flags & 512) {
-					for (; q < 16;) {
-						if (W === 0) break inf_leave;
-						W--, K += H[U++] << q, q += 8;
+				if (B.flags & 512) {
+					for (; J < 16;) {
+						if (G === 0) break inf_leave;
+						G--, q += V[U++] << J, J += 8;
 					}
-					if (K !== (V.check & 65535)) {
-						e.msg = "header crc mismatch", V.mode = ce;
+					if (q !== (B.check & 65535)) {
+						e.msg = "header crc mismatch", B.mode = le;
 						break;
 					}
-					K = 0, q = 0;
+					q = 0, J = 0;
 				}
-				V.head && (V.head.hcrc = V.flags >> 9 & 1, V.head.done = !0), e.adler = V.check = 0, V.mode = j;
+				B.head && (B.head.hcrc = B.flags >> 9 & 1, B.head.done = !0), e.adler = B.check = 0, B.mode = j;
 				break;
 			case k:
-				for (; q < 32;) {
-					if (W === 0) break inf_leave;
-					W--, K += H[U++] << q, q += 8;
+				for (; J < 32;) {
+					if (G === 0) break inf_leave;
+					G--, q += V[U++] << J, J += 8;
 				}
-				e.adler = V.check = fe(K), K = 0, q = 0, V.mode = A;
+				e.adler = B.check = pe(q), q = 0, J = 0, B.mode = A;
 			case A:
-				if (V.havedict === 0) return e.next_out = me, e.avail_out = G, e.next_in = U, e.avail_in = W, V.hold = K, V.bits = q, m;
-				e.adler = V.check = 1, V.mode = j;
-			case j: if (de === u || de === d) break inf_leave;
+				if (B.havedict === 0) return e.next_out = W, e.avail_out = K, e.next_in = U, e.avail_in = G, B.hold = q, B.bits = J, m;
+				e.adler = B.check = 1, B.mode = j;
+			case j: if (fe === u || fe === d) break inf_leave;
 			case M:
-				if (V.last) {
-					K >>>= q & 7, q -= q & 7, V.mode = ae;
+				if (B.last) {
+					q >>>= J & 7, J -= J & 7, B.mode = oe;
 					break;
 				}
-				for (; q < 3;) {
-					if (W === 0) break inf_leave;
-					W--, K += H[U++] << q, q += 8;
+				for (; J < 3;) {
+					if (G === 0) break inf_leave;
+					G--, q += V[U++] << J, J += 8;
 				}
-				switch (V.last = K & 1, K >>>= 1, --q, K & 3) {
+				switch (B.last = q & 1, q >>>= 1, --J, q & 3) {
 					case 0:
-						V.mode = N;
+						B.mode = N;
 						break;
 					case 1:
-						if (_e(V), V.mode = re, de === d) {
-							K >>>= 2, q -= 2;
+						if (ge(B), B.mode = re, fe === d) {
+							q >>>= 2, J -= 2;
 							break inf_leave;
 						}
 						break;
 					case 2:
-						V.mode = te;
+						B.mode = te;
 						break;
-					case 3: e.msg = "invalid block type", V.mode = ce;
+					case 3: e.msg = "invalid block type", B.mode = le;
 				}
-				K >>>= 2, q -= 2;
+				q >>>= 2, J -= 2;
 				break;
 			case N:
-				for (K >>>= q & 7, q -= q & 7; q < 32;) {
-					if (W === 0) break inf_leave;
-					W--, K += H[U++] << q, q += 8;
+				for (q >>>= J & 7, J -= J & 7; J < 32;) {
+					if (G === 0) break inf_leave;
+					G--, q += V[U++] << J, J += 8;
 				}
-				if ((K & 65535) != (K >>> 16 ^ 65535)) {
-					e.msg = "invalid stored block lengths", V.mode = ce;
+				if ((q & 65535) != (q >>> 16 ^ 65535)) {
+					e.msg = "invalid stored block lengths", B.mode = le;
 					break;
 				}
-				if (V.length = K & 65535, K = 0, q = 0, V.mode = P, de === d) break inf_leave;
-			case P: V.mode = ee;
+				if (B.length = q & 65535, q = 0, J = 0, B.mode = P, fe === d) break inf_leave;
+			case P: B.mode = ee;
 			case ee:
-				if (J = V.length, J) {
-					if (J > W && (J = W), J > G && (J = G), J === 0) break inf_leave;
-					t.arraySet(pe, H, U, J, me), W -= J, U += J, G -= J, me += J, V.length -= J;
+				if (Y = B.length, Y) {
+					if (Y > G && (Y = G), Y > K && (Y = K), Y === 0) break inf_leave;
+					t.arraySet(H, V, U, Y, W), G -= Y, U += Y, K -= Y, W += Y, B.length -= Y;
 					break;
 				}
-				V.mode = j;
+				B.mode = j;
 				break;
 			case te:
-				for (; q < 14;) {
-					if (W === 0) break inf_leave;
-					W--, K += H[U++] << q, q += 8;
+				for (; J < 14;) {
+					if (G === 0) break inf_leave;
+					G--, q += V[U++] << J, J += 8;
 				}
-				if (V.nlen = (K & 31) + 257, K >>>= 5, q -= 5, V.ndist = (K & 31) + 1, K >>>= 5, q -= 5, V.ncode = (K & 15) + 4, K >>>= 4, q -= 4, V.nlen > 286 || V.ndist > 30) {
-					e.msg = "too many length or distance symbols", V.mode = ce;
+				if (B.nlen = (q & 31) + 257, q >>>= 5, J -= 5, B.ndist = (q & 31) + 1, q >>>= 5, J -= 5, B.ncode = (q & 15) + 4, q >>>= 4, J -= 4, B.nlen > 286 || B.ndist > 30) {
+					e.msg = "too many length or distance symbols", B.mode = le;
 					break;
 				}
-				V.have = 0, V.mode = ne;
+				B.have = 0, B.mode = ne;
 			case ne:
-				for (; V.have < V.ncode;) {
-					for (; q < 3;) {
-						if (W === 0) break inf_leave;
-						W--, K += H[U++] << q, q += 8;
+				for (; B.have < B.ncode;) {
+					for (; J < 3;) {
+						if (G === 0) break inf_leave;
+						G--, q += V[U++] << J, J += 8;
 					}
-					V.lens[Ne[V.have++]] = K & 7, K >>>= 3, q -= 3;
+					B.lens[Me[B.have++]] = q & 7, q >>>= 3, J -= 3;
 				}
-				for (; V.have < 19;) V.lens[Ne[V.have++]] = 0;
-				if (V.lencode = V.lendyn, V.lenbits = 7, je = { bits: V.lenbits }, ke = a(o, V.lens, 0, 19, V.lencode, 0, V.work, je), V.lenbits = je.bits, ke) {
-					e.msg = "invalid code lengths set", V.mode = ce;
+				for (; B.have < 19;) B.lens[Me[B.have++]] = 0;
+				if (B.lencode = B.lendyn, B.lenbits = 7, Ae = { bits: B.lenbits }, Oe = a(o, B.lens, 0, 19, B.lencode, 0, B.work, Ae), B.lenbits = Ae.bits, Oe) {
+					e.msg = "invalid code lengths set", B.mode = le;
 					break;
 				}
-				V.have = 0, V.mode = F;
+				B.have = 0, B.mode = F;
 			case F:
-				for (; V.have < V.nlen + V.ndist;) {
-					for (; xe = V.lencode[K & (1 << V.lenbits) - 1], Se = xe >>> 24, Ce = xe >>> 16 & 255, we = xe & 65535, !(Se <= q);) {
-						if (W === 0) break inf_leave;
-						W--, K += H[U++] << q, q += 8;
+				for (; B.have < B.nlen + B.ndist;) {
+					for (; be = B.lencode[q & (1 << B.lenbits) - 1], xe = be >>> 24, Se = be >>> 16 & 255, Ce = be & 65535, !(xe <= J);) {
+						if (G === 0) break inf_leave;
+						G--, q += V[U++] << J, J += 8;
 					}
-					if (we < 16) K >>>= Se, q -= Se, V.lens[V.have++] = we;
+					if (Ce < 16) q >>>= xe, J -= xe, B.lens[B.have++] = Ce;
 					else {
-						if (we === 16) {
-							for (Me = Se + 2; q < Me;) {
-								if (W === 0) break inf_leave;
-								W--, K += H[U++] << q, q += 8;
+						if (Ce === 16) {
+							for (je = xe + 2; J < je;) {
+								if (G === 0) break inf_leave;
+								G--, q += V[U++] << J, J += 8;
 							}
-							if (K >>>= Se, q -= Se, V.have === 0) {
-								e.msg = "invalid bit length repeat", V.mode = ce;
+							if (q >>>= xe, J -= xe, B.have === 0) {
+								e.msg = "invalid bit length repeat", B.mode = le;
 								break;
 							}
-							Oe = V.lens[V.have - 1], J = 3 + (K & 3), K >>>= 2, q -= 2;
-						} else if (we === 17) {
-							for (Me = Se + 3; q < Me;) {
-								if (W === 0) break inf_leave;
-								W--, K += H[U++] << q, q += 8;
+							De = B.lens[B.have - 1], Y = 3 + (q & 3), q >>>= 2, J -= 2;
+						} else if (Ce === 17) {
+							for (je = xe + 3; J < je;) {
+								if (G === 0) break inf_leave;
+								G--, q += V[U++] << J, J += 8;
 							}
-							K >>>= Se, q -= Se, Oe = 0, J = 3 + (K & 7), K >>>= 3, q -= 3;
+							q >>>= xe, J -= xe, De = 0, Y = 3 + (q & 7), q >>>= 3, J -= 3;
 						} else {
-							for (Me = Se + 7; q < Me;) {
-								if (W === 0) break inf_leave;
-								W--, K += H[U++] << q, q += 8;
+							for (je = xe + 7; J < je;) {
+								if (G === 0) break inf_leave;
+								G--, q += V[U++] << J, J += 8;
 							}
-							K >>>= Se, q -= Se, Oe = 0, J = 11 + (K & 127), K >>>= 7, q -= 7;
+							q >>>= xe, J -= xe, De = 0, Y = 11 + (q & 127), q >>>= 7, J -= 7;
 						}
-						if (V.have + J > V.nlen + V.ndist) {
-							e.msg = "invalid bit length repeat", V.mode = ce;
+						if (B.have + Y > B.nlen + B.ndist) {
+							e.msg = "invalid bit length repeat", B.mode = le;
 							break;
 						}
-						for (; J--;) V.lens[V.have++] = Oe;
+						for (; Y--;) B.lens[B.have++] = De;
 					}
 				}
-				if (V.mode === ce) break;
-				if (V.lens[256] === 0) {
-					e.msg = "invalid code -- missing end-of-block", V.mode = ce;
+				if (B.mode === le) break;
+				if (B.lens[256] === 0) {
+					e.msg = "invalid code -- missing end-of-block", B.mode = le;
 					break;
 				}
-				if (V.lenbits = 9, je = { bits: V.lenbits }, ke = a(s, V.lens, 0, V.nlen, V.lencode, 0, V.work, je), V.lenbits = je.bits, ke) {
-					e.msg = "invalid literal/lengths set", V.mode = ce;
+				if (B.lenbits = 9, Ae = { bits: B.lenbits }, Oe = a(s, B.lens, 0, B.nlen, B.lencode, 0, B.work, Ae), B.lenbits = Ae.bits, Oe) {
+					e.msg = "invalid literal/lengths set", B.mode = le;
 					break;
 				}
-				if (V.distbits = 6, V.distcode = V.distdyn, je = { bits: V.distbits }, ke = a(c, V.lens, V.nlen, V.ndist, V.distcode, 0, V.work, je), V.distbits = je.bits, ke) {
-					e.msg = "invalid distances set", V.mode = ce;
+				if (B.distbits = 6, B.distcode = B.distdyn, Ae = { bits: B.distbits }, Oe = a(c, B.lens, B.nlen, B.ndist, B.distcode, 0, B.work, Ae), B.distbits = Ae.bits, Oe) {
+					e.msg = "invalid distances set", B.mode = le;
 					break;
 				}
-				if (V.mode = re, de === d) break inf_leave;
-			case re: V.mode = I;
+				if (B.mode = re, fe === d) break inf_leave;
+			case re: B.mode = ie;
+			case ie:
+				if (G >= 6 && K >= 258) {
+					e.next_out = W, e.avail_out = K, e.next_in = U, e.avail_in = G, B.hold = q, B.bits = J, i(e, he), W = e.next_out, H = e.output, K = e.avail_out, U = e.next_in, V = e.input, G = e.avail_in, q = B.hold, J = B.bits, B.mode === j && (B.back = -1);
+					break;
+				}
+				for (B.back = 0; be = B.lencode[q & (1 << B.lenbits) - 1], xe = be >>> 24, Se = be >>> 16 & 255, Ce = be & 65535, !(xe <= J);) {
+					if (G === 0) break inf_leave;
+					G--, q += V[U++] << J, J += 8;
+				}
+				if (Se && !(Se & 240)) {
+					for (we = xe, Te = Se, Ee = Ce; be = B.lencode[Ee + ((q & (1 << we + Te) - 1) >> we)], xe = be >>> 24, Se = be >>> 16 & 255, Ce = be & 65535, !(we + xe <= J);) {
+						if (G === 0) break inf_leave;
+						G--, q += V[U++] << J, J += 8;
+					}
+					q >>>= we, J -= we, B.back += we;
+				}
+				if (q >>>= xe, J -= xe, B.back += xe, B.length = Ce, Se === 0) {
+					B.mode = ae;
+					break;
+				}
+				if (Se & 32) {
+					B.back = -1, B.mode = j;
+					break;
+				}
+				if (Se & 64) {
+					e.msg = "invalid literal/length code", B.mode = le;
+					break;
+				}
+				B.extra = Se & 15, B.mode = I;
 			case I:
-				if (W >= 6 && G >= 258) {
-					e.next_out = me, e.avail_out = G, e.next_in = U, e.avail_in = W, V.hold = K, V.bits = q, i(e, ge), me = e.next_out, pe = e.output, G = e.avail_out, U = e.next_in, H = e.input, W = e.avail_in, K = V.hold, q = V.bits, V.mode === j && (V.back = -1);
-					break;
-				}
-				for (V.back = 0; xe = V.lencode[K & (1 << V.lenbits) - 1], Se = xe >>> 24, Ce = xe >>> 16 & 255, we = xe & 65535, !(Se <= q);) {
-					if (W === 0) break inf_leave;
-					W--, K += H[U++] << q, q += 8;
-				}
-				if (Ce && !(Ce & 240)) {
-					for (Te = Se, Ee = Ce, De = we; xe = V.lencode[De + ((K & (1 << Te + Ee) - 1) >> Te)], Se = xe >>> 24, Ce = xe >>> 16 & 255, we = xe & 65535, !(Te + Se <= q);) {
-						if (W === 0) break inf_leave;
-						W--, K += H[U++] << q, q += 8;
+				if (B.extra) {
+					for (je = B.extra; J < je;) {
+						if (G === 0) break inf_leave;
+						G--, q += V[U++] << J, J += 8;
 					}
-					K >>>= Te, q -= Te, V.back += Te;
+					B.length += q & (1 << B.extra) - 1, q >>>= B.extra, J -= B.extra, B.back += B.extra;
 				}
-				if (K >>>= Se, q -= Se, V.back += Se, V.length = we, Ce === 0) {
-					V.mode = ie;
-					break;
-				}
-				if (Ce & 32) {
-					V.back = -1, V.mode = j;
-					break;
-				}
-				if (Ce & 64) {
-					e.msg = "invalid literal/length code", V.mode = ce;
-					break;
-				}
-				V.extra = Ce & 15, V.mode = L;
+				B.was = B.length, B.mode = L;
 			case L:
-				if (V.extra) {
-					for (Me = V.extra; q < Me;) {
-						if (W === 0) break inf_leave;
-						W--, K += H[U++] << q, q += 8;
-					}
-					V.length += K & (1 << V.extra) - 1, K >>>= V.extra, q -= V.extra, V.back += V.extra;
+				for (; be = B.distcode[q & (1 << B.distbits) - 1], xe = be >>> 24, Se = be >>> 16 & 255, Ce = be & 65535, !(xe <= J);) {
+					if (G === 0) break inf_leave;
+					G--, q += V[U++] << J, J += 8;
 				}
-				V.was = V.length, V.mode = R;
+				if (!(Se & 240)) {
+					for (we = xe, Te = Se, Ee = Ce; be = B.distcode[Ee + ((q & (1 << we + Te) - 1) >> we)], xe = be >>> 24, Se = be >>> 16 & 255, Ce = be & 65535, !(we + xe <= J);) {
+						if (G === 0) break inf_leave;
+						G--, q += V[U++] << J, J += 8;
+					}
+					q >>>= we, J -= we, B.back += we;
+				}
+				if (q >>>= xe, J -= xe, B.back += xe, Se & 64) {
+					e.msg = "invalid distance code", B.mode = le;
+					break;
+				}
+				B.offset = Ce, B.extra = Se & 15, B.mode = R;
 			case R:
-				for (; xe = V.distcode[K & (1 << V.distbits) - 1], Se = xe >>> 24, Ce = xe >>> 16 & 255, we = xe & 65535, !(Se <= q);) {
-					if (W === 0) break inf_leave;
-					W--, K += H[U++] << q, q += 8;
-				}
-				if (!(Ce & 240)) {
-					for (Te = Se, Ee = Ce, De = we; xe = V.distcode[De + ((K & (1 << Te + Ee) - 1) >> Te)], Se = xe >>> 24, Ce = xe >>> 16 & 255, we = xe & 65535, !(Te + Se <= q);) {
-						if (W === 0) break inf_leave;
-						W--, K += H[U++] << q, q += 8;
+				if (B.extra) {
+					for (je = B.extra; J < je;) {
+						if (G === 0) break inf_leave;
+						G--, q += V[U++] << J, J += 8;
 					}
-					K >>>= Te, q -= Te, V.back += Te;
+					B.offset += q & (1 << B.extra) - 1, q >>>= B.extra, J -= B.extra, B.back += B.extra;
 				}
-				if (K >>>= Se, q -= Se, V.back += Se, Ce & 64) {
-					e.msg = "invalid distance code", V.mode = ce;
+				if (B.offset > B.dmax) {
+					e.msg = "invalid distance too far back", B.mode = le;
 					break;
 				}
-				V.offset = we, V.extra = Ce & 15, V.mode = z;
+				B.mode = z;
 			case z:
-				if (V.extra) {
-					for (Me = V.extra; q < Me;) {
-						if (W === 0) break inf_leave;
-						W--, K += H[U++] << q, q += 8;
-					}
-					V.offset += K & (1 << V.extra) - 1, K >>>= V.extra, q -= V.extra, V.back += V.extra;
-				}
-				if (V.offset > V.dmax) {
-					e.msg = "invalid distance too far back", V.mode = ce;
-					break;
-				}
-				V.mode = B;
-			case B:
-				if (G === 0) break inf_leave;
-				if (J = ge - G, V.offset > J) {
-					if (J = V.offset - J, J > V.whave && V.sane) {
-						e.msg = "invalid distance too far back", V.mode = ce;
+				if (K === 0) break inf_leave;
+				if (Y = he - K, B.offset > Y) {
+					if (Y = B.offset - Y, Y > B.whave && B.sane) {
+						e.msg = "invalid distance too far back", B.mode = le;
 						break;
 					}
-					J > V.wnext ? (J -= V.wnext, ye = V.wsize - J) : ye = V.wnext - J, J > V.length && (J = V.length), be = V.window;
-				} else be = pe, ye = me - V.offset, J = V.length;
-				J > G && (J = G), G -= J, V.length -= J;
+					Y > B.wnext ? (Y -= B.wnext, ve = B.wsize - Y) : ve = B.wnext - Y, Y > B.length && (Y = B.length), ye = B.window;
+				} else ye = H, ve = W - B.offset, Y = B.length;
+				Y > K && (Y = K), K -= Y, B.length -= Y;
 				do
-					pe[me++] = be[ye++];
-				while (--J);
-				V.length === 0 && (V.mode = I);
-				break;
-			case ie:
-				if (G === 0) break inf_leave;
-				pe[me++] = V.length, G--, V.mode = I;
+					H[W++] = ye[ve++];
+				while (--Y);
+				B.length === 0 && (B.mode = ie);
 				break;
 			case ae:
-				if (V.wrap) {
-					for (; q < 32;) {
-						if (W === 0) break inf_leave;
-						W--, K |= H[U++] << q, q += 8;
-					}
-					if (ge -= G, e.total_out += ge, V.total += ge, ge && (e.adler = V.check = V.flags ? r(V.check, pe, ge, me - ge) : n(V.check, pe, ge, me - ge)), ge = G, (V.flags ? K : fe(K)) !== V.check) {
-						e.msg = "incorrect data check", V.mode = ce;
-						break;
-					}
-					K = 0, q = 0;
-				}
-				V.mode = oe;
+				if (K === 0) break inf_leave;
+				H[W++] = B.length, K--, B.mode = ie;
+				break;
 			case oe:
-				if (V.wrap && V.flags) {
-					for (; q < 32;) {
-						if (W === 0) break inf_leave;
-						W--, K += H[U++] << q, q += 8;
+				if (B.wrap) {
+					for (; J < 32;) {
+						if (G === 0) break inf_leave;
+						G--, q |= V[U++] << J, J += 8;
 					}
-					if (K !== (V.total | 0)) {
-						e.msg = "incorrect length check", V.mode = ce;
+					if (he -= K, e.total_out += he, B.total += he, he && (e.adler = B.check = B.flags ? r(B.check, H, he, W - he) : n(B.check, H, he, W - he)), he = K, (B.flags ? q : pe(q)) !== B.check) {
+						e.msg = "incorrect data check", B.mode = le;
 						break;
 					}
-					K = 0, q = 0;
+					q = 0, J = 0;
 				}
-				V.mode = se;
+				B.mode = se;
 			case se:
-				ke = p;
-				break inf_leave;
+				if (B.wrap && B.flags) {
+					for (; J < 32;) {
+						if (G === 0) break inf_leave;
+						G--, q += V[U++] << J, J += 8;
+					}
+					if (q !== (B.total | 0)) {
+						e.msg = "incorrect length check", B.mode = le;
+						break;
+					}
+					q = 0, J = 0;
+				}
+				B.mode = ce;
 			case ce:
-				ke = g;
+				Oe = p;
 				break inf_leave;
-			case le: return _;
-			case ue:
+			case le:
+				Oe = g;
+				break inf_leave;
+			case ue: return _;
+			case de:
 			default: return h;
 		}
-		return e.next_out = me, e.avail_out = G, e.next_in = U, e.avail_in = W, V.hold = K, V.bits = q, (V.wsize || ge !== e.avail_out && V.mode < ce && (V.mode < ae || de !== l)) && ve(e, e.output, e.next_out, ge - e.avail_out) ? (V.mode = le, _) : (he -= e.avail_in, ge -= e.avail_out, e.total_in += he, e.total_out += ge, V.total += ge, V.wrap && ge && (e.adler = V.check = V.flags ? r(V.check, pe, ge, e.next_out - ge) : n(V.check, pe, ge, e.next_out - ge)), e.data_type = V.bits + (V.last ? 64 : 0) + (V.mode === j ? 128 : 0) + (V.mode === re || V.mode === P ? 256 : 0), (he === 0 && ge === 0 || de === l) && ke === f && (ke = v), ke);
+		return e.next_out = W, e.avail_out = K, e.next_in = U, e.avail_in = G, B.hold = q, B.bits = J, (B.wsize || he !== e.avail_out && B.mode < le && (B.mode < oe || fe !== l)) && _e(e, e.output, e.next_out, he - e.avail_out) ? (B.mode = ue, _) : (me -= e.avail_in, he -= e.avail_out, e.total_in += me, e.total_out += he, B.total += he, B.wrap && he && (e.adler = B.check = B.flags ? r(B.check, H, he, e.next_out - he) : n(B.check, H, he, e.next_out - he)), e.data_type = B.bits + (B.last ? 64 : 0) + (B.mode === j ? 128 : 0) + (B.mode === re || B.mode === P ? 256 : 0), (me === 0 && he === 0 || fe === l) && Oe === f && (Oe = v), Oe);
 	}
-	function ye(e) {
+	function ve(e) {
 		if (!e || !e.state) return h;
 		var t = e.state;
 		return t.window &&= null, e.state = null, f;
 	}
-	function be(e, t) {
+	function ye(e, t) {
 		var n;
 		return !e || !e.state || (n = e.state, !(n.wrap & 2)) ? h : (n.head = t, t.done = !1, f);
 	}
-	function xe(e, t) {
+	function be(e, t) {
 		var r = t.length, i, a, o;
-		return !e || !e.state || (i = e.state, i.wrap !== 0 && i.mode !== A) ? h : i.mode === A && (a = 1, a = n(a, t, r, 0), a !== i.check) ? g : (o = ve(e, t, r, r), o ? (i.mode = le, _) : (i.havedict = 1, f));
+		return !e || !e.state || (i = e.state, i.wrap !== 0 && i.mode !== A) ? h : i.mode === A && (a = 1, a = n(a, t, r, 0), a !== i.check) ? g : (o = _e(e, t, r, r), o ? (i.mode = ue, _) : (i.havedict = 1, f));
 	}
-	e.inflateReset = me, e.inflateReset2 = W, e.inflateResetKeep = U, e.inflateInit = K, e.inflateInit2 = G, e.inflate = J, e.inflateEnd = ye, e.inflateGetHeader = be, e.inflateSetDictionary = xe, e.inflateInfo = "pako inflate (from Nodeca project)";
+	e.inflateReset = W, e.inflateReset2 = G, e.inflateResetKeep = U, e.inflateInit = q, e.inflateInit2 = K, e.inflate = Y, e.inflateEnd = ve, e.inflateGetHeader = ye, e.inflateSetDictionary = be, e.inflateInfo = "pako inflate (from Nodeca project)";
 })), ma = /* @__PURE__ */ n(((e, t) => {
 	t.exports = {
 		Z_NO_FLUSH: 0,
@@ -8951,35 +9121,35 @@ Tracks were discarded because your environment is not able to encode any of the 
 					var w = new Uint8Array(t[d]), T = new Uint32Array(w.buffer), E = 0, D = 0, O = n, k = r, A = 0;
 					if (d != 0 && !x) {
 						for (var j = a || d == 1 || C[C.length - 2].dispose == 2 ? 1 : 2, M = 0, N = 1e9, P = 0; P < j; P++) {
-							for (var ee = new Uint8Array(t[d - 1 - P]), te = new Uint32Array(t[d - 1 - P]), ne = n, F = r, re = -1, I = -1, L = 0; L < r; L++) for (var R = 0; R < n; R++) {
-								var m = L * n + R;
-								T[m] != te[m] && (R < ne && (ne = R), R > re && (re = R), L < F && (F = L), L > I && (I = L));
+							for (var ee = new Uint8Array(t[d - 1 - P]), te = new Uint32Array(t[d - 1 - P]), ne = n, F = r, re = -1, ie = -1, I = 0; I < r; I++) for (var L = 0; L < n; L++) {
+								var m = I * n + L;
+								T[m] != te[m] && (L < ne && (ne = L), L > re && (re = L), I < F && (F = I), I > ie && (ie = I));
 							}
-							var z = re == -1 ? 1 : (re - ne + 1) * (I - F + 1);
-							z < N && (N = z, M = P, re == -1 ? (E = D = 0, O = k = 1) : (E = ne, D = F, O = re - ne + 1, k = I - F + 1));
+							var R = re == -1 ? 1 : (re - ne + 1) * (ie - F + 1);
+							R < N && (N = R, M = P, re == -1 ? (E = D = 0, O = k = 1) : (E = ne, D = F, O = re - ne + 1, k = ie - F + 1));
 						}
 						var ee = new Uint8Array(t[d - 1 - M]);
 						M == 1 && (C[C.length - 1].dispose = 2);
-						var B = new Uint8Array(O * k * 4);
-						new Uint32Array(B.buffer), e._copyTile(ee, n, r, B, O, k, -E, -D, 0), e._copyTile(w, n, r, B, O, k, -E, -D, 3) ? (e._copyTile(w, n, r, B, O, k, -E, -D, 2), A = 1) : (e._copyTile(w, n, r, B, O, k, -E, -D, 0), A = 0), w = B, T = new Uint32Array(w.buffer);
+						var z = new Uint8Array(O * k * 4);
+						new Uint32Array(z.buffer), e._copyTile(ee, n, r, z, O, k, -E, -D, 0), e._copyTile(w, n, r, z, O, k, -E, -D, 3) ? (e._copyTile(w, n, r, z, O, k, -E, -D, 2), A = 1) : (e._copyTile(w, n, r, z, O, k, -E, -D, 0), A = 0), w = z, T = new Uint32Array(w.buffer);
 					}
-					var ie = 4 * O;
+					var ae = 4 * O;
 					if (S <= 256 && o == 0) {
-						ie = Math.ceil(c * O / 8);
-						for (var B = new Uint8Array(ie * k), L = 0; L < k; L++) {
-							var m = L * ie, ae = L * O;
-							if (c == 8) for (var R = 0; R < O; R++) B[m + R] = g[T[ae + R]];
-							else if (c == 4) for (var R = 0; R < O; R++) B[m + (R >> 1)] |= g[T[ae + R]] << 4 - (R & 1) * 4;
-							else if (c == 2) for (var R = 0; R < O; R++) B[m + (R >> 2)] |= g[T[ae + R]] << 6 - (R & 3) * 2;
-							else if (c == 1) for (var R = 0; R < O; R++) B[m + (R >> 3)] |= g[T[ae + R]] << 7 - (R & 7) * 1;
+						ae = Math.ceil(c * O / 8);
+						for (var z = new Uint8Array(ae * k), I = 0; I < k; I++) {
+							var m = I * ae, oe = I * O;
+							if (c == 8) for (var L = 0; L < O; L++) z[m + L] = g[T[oe + L]];
+							else if (c == 4) for (var L = 0; L < O; L++) z[m + (L >> 1)] |= g[T[oe + L]] << 4 - (L & 1) * 4;
+							else if (c == 2) for (var L = 0; L < O; L++) z[m + (L >> 2)] |= g[T[oe + L]] << 6 - (L & 3) * 2;
+							else if (c == 1) for (var L = 0; L < O; L++) z[m + (L >> 3)] |= g[T[oe + L]] << 7 - (L & 7) * 1;
 						}
-						w = B, s = 3, l = 1;
+						w = z, s = 3, l = 1;
 					} else if (h == 0 && t.length == 1) {
-						for (var B = new Uint8Array(O * k * 3), oe = O * k, m = 0; m < oe; m++) {
-							var se = m * 3, ce = m * 4;
-							B[se] = w[ce], B[se + 1] = w[ce + 1], B[se + 2] = w[ce + 2];
+						for (var z = new Uint8Array(O * k * 3), se = O * k, m = 0; m < se; m++) {
+							var ce = m * 3, le = m * 4;
+							z[ce] = w[le], z[ce + 1] = w[le + 1], z[ce + 2] = w[le + 2];
 						}
-						w = B, s = 2, l = 3, ie = 3 * O;
+						w = z, s = 2, l = 3, ae = 3 * O;
 					}
 					C.push({
 						rect: {
@@ -8989,7 +9159,7 @@ Tracks were discarded because your environment is not able to encode any of the 
 							height: k
 						},
 						img: w,
-						bpl: ie,
+						bpl: ae,
 						bpp: l,
 						blend: A,
 						dispose: +!!x
@@ -9271,11 +9441,11 @@ function Sa(e) {
 	return `${t}:${n.toString().padStart(2, "0")}.${r.toString().padStart(2, "0")}`;
 }
 var Ca = {
-	1: Ge,
-	2: lt,
-	3: Pt,
-	4: Re,
-	5: Ve
+	1: We,
+	2: ct,
+	3: Nt,
+	4: Le,
+	5: Be
 }, wa = {
 	1: "Very Low",
 	2: "Low",
@@ -9466,9 +9636,9 @@ var Pa = {
 		scale: 4,
 		tileSize: 256
 	}
-}, Fa = 16, Ia = 64e6, La = 16384, Ra = pt;
+}, Fa = 16, Ia = 64e6, La = 16384, Ra = ft;
 async function za(e, t = () => {}) {
-	let n = Pa[e], { ort: r, session: i } = await kt(n, t), a = i.inputNames[0], o = i.outputNames[0], s = document.createElement("canvas"), c = s.getContext("2d", { willReadFrequently: !0 }), l = document.createElement("canvas"), u = l.getContext("2d"), d = document.createElement("canvas"), f = d.getContext("2d"), p = document.createElement("canvas"), m = p.getContext("2d");
+	let n = Pa[e], { ort: r, session: i } = await Ot(n, t), a = i.inputNames[0], o = i.outputNames[0], s = document.createElement("canvas"), c = s.getContext("2d", { willReadFrequently: !0 }), l = document.createElement("canvas"), u = l.getContext("2d"), d = document.createElement("canvas"), f = d.getContext("2d"), p = document.createElement("canvas"), m = p.getContext("2d");
 	async function h(e, t, h, g) {
 		let _ = t + t % 2, v = h + h % 2;
 		(s.width !== _ || s.height !== v) && (s.width = _, s.height = v), c.clearRect(0, 0, _, v), c.drawImage(e, 0, 0, t, h), _ > t && c.drawImage(s, t - 1, 0, 1, h, t, 0, 1, h), v > h && c.drawImage(s, 0, h - 1, _, 1, 0, h, _, 1);
@@ -9526,33 +9696,33 @@ function Ka({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		if (!r) throw Error(`DOM element not found: #${t} (expected ${n})`);
 		return r;
 	}
-	let i = r("image-canvas-stage", "div#image-canvas-stage"), a = r("image-preview-canvas", "canvas#image-preview-canvas"), o = r("image-mask-canvas", "canvas#image-mask-canvas"), s = r("img-meta-name", "span#img-meta-name"), c = r("img-meta-size", "span#img-meta-size"), l = r("img-meta-resolution", "span#img-meta-resolution"), u = r("img-meta-aspect", "span#img-meta-aspect"), d = r("img-meta-type", "span#img-meta-type"), f = r("img-enable-crop", "input#img-enable-crop"), p = r("img-tool-crop", "input#img-tool-crop"), m = r("img-tool-paint", "input#img-tool-paint"), h = r("img-crop-x", "input#img-crop-x"), g = r("img-crop-y", "input#img-crop-y"), _ = r("img-crop-width", "input#img-crop-width"), v = r("img-crop-height", "input#img-crop-height"), y = r("img-crop-full", "button#img-crop-full"), b = r("img-crop-square", "button#img-crop-square"), x = r("img-enable-resize", "input#img-enable-resize"), S = r("img-out-width", "input#img-out-width"), C = r("img-out-height", "input#img-out-height"), w = r("img-scale-preset", "select#img-scale-preset"), T = r("img-maxdim-preset", "select#img-maxdim-preset"), E = r("img-lock-aspect", "input#img-lock-aspect"), D = r("img-resize-status", "small#img-resize-status"), O = r("img-enable-upscale", "input#img-enable-upscale"), k = r("img-upscale-model", "select#img-upscale-model"), A = r("img-upscale-status", "small#img-upscale-status"), j = r("img-enable-blur", "input#img-enable-blur"), M = r("img-redaction-mode", "select#img-redaction-mode"), N = r("img-brush-size", "input#img-brush-size"), P = r("img-blur-strength", "input#img-blur-strength"), ee = r("img-erase-mode", "input#img-erase-mode"), te = r("img-clear-mask", "button#img-clear-mask"), ne = r("img-out-format", "select#img-out-format"), F = r("img-quality", "input#img-quality"), re = r("img-quality-label", "span#img-quality-label"), I = r("img-base64-colors", "select#img-base64-colors"), L = r("image-copy-base64-btn", "button#image-copy-base64-btn"), R = r("image-copy-base64-status", "small#image-copy-base64-status"), z = r("image-base64-preview-wrap", "div#image-base64-preview-wrap"), B = r("image-base64-preview", "img#image-base64-preview"), ie = r("image-base64-output", "textarea#image-base64-output"), ae = r("image-form", "form#image-form"), oe = r("image-process-btn", "button#image-process-btn"), se = r("image-result-section", "section#image-result-section"), ce = r("image-output-placeholder", "div#image-output-placeholder"), le = r("image-download-anchor", "a#image-download-anchor"), ue = r("image-output-size-tag", "span#image-output-size-tag"), de = r("image-output-preview", "img#image-output-preview"), V = null, H = null, fe = null, pe = null, U = 0, me = 0, W = null, G = null, K = !1, q = null, he = !1, ge = {
+	let i = r("image-canvas-stage", "div#image-canvas-stage"), a = r("image-preview-canvas", "canvas#image-preview-canvas"), o = r("image-mask-canvas", "canvas#image-mask-canvas"), s = r("img-meta-name", "span#img-meta-name"), c = r("img-meta-size", "span#img-meta-size"), l = r("img-meta-resolution", "span#img-meta-resolution"), u = r("img-meta-aspect", "span#img-meta-aspect"), d = r("img-meta-type", "span#img-meta-type"), f = r("img-enable-crop", "input#img-enable-crop"), p = r("img-tool-crop", "input#img-tool-crop"), m = r("img-tool-paint", "input#img-tool-paint"), h = r("img-crop-x", "input#img-crop-x"), g = r("img-crop-y", "input#img-crop-y"), _ = r("img-crop-width", "input#img-crop-width"), v = r("img-crop-height", "input#img-crop-height"), y = r("img-crop-full", "button#img-crop-full"), b = r("img-crop-square", "button#img-crop-square"), x = r("img-enable-resize", "input#img-enable-resize"), S = r("img-out-width", "input#img-out-width"), C = r("img-out-height", "input#img-out-height"), w = r("img-scale-preset", "select#img-scale-preset"), T = r("img-maxdim-preset", "select#img-maxdim-preset"), E = r("img-lock-aspect", "input#img-lock-aspect"), D = r("img-resize-status", "small#img-resize-status"), O = r("img-enable-upscale", "input#img-enable-upscale"), k = r("img-upscale-model", "select#img-upscale-model"), A = r("img-upscale-status", "small#img-upscale-status"), j = r("img-enable-blur", "input#img-enable-blur"), M = r("img-redaction-mode", "select#img-redaction-mode"), N = r("img-brush-size", "input#img-brush-size"), P = r("img-blur-strength", "input#img-blur-strength"), ee = r("img-erase-mode", "input#img-erase-mode"), te = r("img-clear-mask", "button#img-clear-mask"), ne = r("img-out-format", "select#img-out-format"), F = r("img-quality", "input#img-quality"), re = r("img-quality-label", "span#img-quality-label"), ie = r("img-base64-colors", "select#img-base64-colors"), I = r("image-copy-base64-btn", "button#image-copy-base64-btn"), L = r("image-copy-base64-status", "small#image-copy-base64-status"), R = r("image-base64-preview-wrap", "div#image-base64-preview-wrap"), z = r("image-base64-preview", "img#image-base64-preview"), ae = r("image-base64-output", "textarea#image-base64-output"), oe = r("image-form", "form#image-form"), se = r("image-process-btn", "button#image-process-btn"), ce = r("image-result-section", "section#image-result-section"), le = r("image-output-placeholder", "div#image-output-placeholder"), ue = r("image-download-anchor", "a#image-download-anchor"), de = r("image-output-size-tag", "span#image-output-size-tag"), fe = r("image-output-preview", "img#image-output-preview"), B = null, V = null, pe = null, H = null, U = 0, W = 0, G = null, K = null, q = !1, J = null, me = !1, he = {
 		scale: 1,
 		offsetX: 0,
 		offsetY: 0,
 		drawWidth: 0,
 		drawHeight: 0
-	}, _e = null, ve = Na({
+	}, ge = null, _e = Na({
 		container: i,
 		getSourceSize: () => ({
 			width: U,
-			height: me
+			height: W
 		}),
-		getCrop: () => be(),
+		getCrop: () => ye(),
 		setCrop: (e) => {
-			we(e), Ne(), ve.render();
+			Ce(e), Me(), _e.render();
 		},
-		getLoupeSource: () => H,
+		getLoupeSource: () => V,
 		minSize: Ha
 	});
-	function J() {
-		W &&= (URL.revokeObjectURL(W), null), G &&= (URL.revokeObjectURL(G), null);
+	function Y() {
+		G &&= (URL.revokeObjectURL(G), null), K &&= (URL.revokeObjectURL(K), null);
 	}
-	function ye(e, t, n) {
+	function ve(e, t, n) {
 		return Math.min(n, Math.max(t, Math.round(e)));
 	}
-	function be() {
-		if (!U || !me) return {
+	function ye() {
+		if (!U || !W) return {
 			x: 0,
 			y: 0,
 			width: 1,
@@ -9562,9 +9732,9 @@ function Ka({ root: e, formatBytes: t, revealLoadedSection: n }) {
 			x: 0,
 			y: 0,
 			width: U,
-			height: me
+			height: W
 		};
-		let e = ye(parseInt(h.value) || 0, 0, U - 1), t = ye(parseInt(g.value) || 0, 0, me - 1), n = ye(parseInt(_.value) || U, 1, U - e), r = ye(parseInt(v.value) || me, 1, me - t);
+		let e = ve(parseInt(h.value) || 0, 0, U - 1), t = ve(parseInt(g.value) || 0, 0, W - 1), n = ve(parseInt(_.value) || U, 1, U - e), r = ve(parseInt(v.value) || W, 1, W - t);
 		return h.value = String(e), g.value = String(t), _.value = String(n), v.value = String(r), {
 			x: e,
 			y: t,
@@ -9572,11 +9742,11 @@ function Ka({ root: e, formatBytes: t, revealLoadedSection: n }) {
 			height: r
 		};
 	}
-	function xe(e, t) {
+	function be(e, t) {
 		a.width = e, a.height = t, o.width = e, o.height = t;
 	}
-	function Se() {
-		let e = be(), { offsetX: t, offsetY: n, scale: r } = ge;
+	function xe() {
+		let e = ye(), { offsetX: t, offsetY: n, scale: r } = he;
 		return {
 			x: t + e.x * r,
 			y: n + e.y * r,
@@ -9584,84 +9754,84 @@ function Ka({ root: e, formatBytes: t, revealLoadedSection: n }) {
 			height: e.height * r
 		};
 	}
-	function Ce(e, t) {
+	function Se(e, t) {
 		let n = i.getBoundingClientRect();
 		return {
 			x: e - n.left,
 			y: t - n.top
 		};
 	}
-	function we(e) {
-		let t = ye(e.x, 0, Math.max(0, U - 1)), n = ye(e.y, 0, Math.max(0, me - 1)), r = ye(e.width, 1, Math.max(1, U - t)), i = ye(e.height, 1, Math.max(1, me - n));
+	function Ce(e) {
+		let t = ve(e.x, 0, Math.max(0, U - 1)), n = ve(e.y, 0, Math.max(0, W - 1)), r = ve(e.width, 1, Math.max(1, U - t)), i = ve(e.height, 1, Math.max(1, W - n));
 		h.value = String(t), g.value = String(n), _.value = String(r), v.value = String(i);
 	}
-	function Te(e, t) {
-		let n = Se();
+	function we(e, t) {
+		let n = xe();
 		if (e >= n.x && e <= n.x + n.width && t >= n.y && t <= n.y + n.height) return "move";
-		let { offsetX: r, offsetY: i, drawWidth: a, drawHeight: o } = ge;
+		let { offsetX: r, offsetY: i, drawWidth: a, drawHeight: o } = he;
 		return e >= r && e <= r + a && t >= i && t <= i + o ? "new" : null;
 	}
-	function Ee() {
+	function Te() {
 		let e = o.getContext("2d");
-		e.clearRect(0, 0, o.width, o.height), fe && j.checked && e.drawImage(fe, 0, 0, o.width, o.height);
+		e.clearRect(0, 0, o.width, o.height), pe && j.checked && e.drawImage(pe, 0, 0, o.width, o.height);
 	}
-	function De() {
-		if (!H) return;
+	function Ee() {
+		if (!V) return;
 		let e = i.getBoundingClientRect(), t = Math.max(1, Math.floor(e.width));
 		if (t <= 1) return;
-		let n = t / U, r = t, s = Math.max(1, Math.floor(me * n));
-		i.style.minHeight = "0", i.style.height = `${s}px`, ge = {
+		let n = t / U, r = t, s = Math.max(1, Math.floor(W * n));
+		i.style.minHeight = "0", i.style.height = `${s}px`, he = {
 			scale: n,
 			offsetX: 0,
 			offsetY: 0,
 			drawWidth: r,
 			drawHeight: s
-		}, xe(r, s), a.style.left = "0px", a.style.top = "0px", o.style.left = "0px", o.style.top = "0px";
+		}, be(r, s), a.style.left = "0px", a.style.top = "0px", o.style.left = "0px", o.style.top = "0px";
 		let c = a.getContext("2d");
-		c.clearRect(0, 0, r, s), c.drawImage(H, 0, 0, r, s), ve.setVisible(f.checked), Ee();
+		c.clearRect(0, 0, r, s), c.drawImage(V, 0, 0, r, s), _e.setVisible(f.checked), Te();
 	}
-	function Oe() {
-		pe && fe && (pe.clearRect(0, 0, fe.width, fe.height), Ee());
+	function De() {
+		H && pe && (H.clearRect(0, 0, pe.width, pe.height), Te());
 	}
-	function ke(e, t) {
-		let n = Ce(e, t), r = n.x, i = n.y, { offsetX: a, offsetY: o, scale: s, drawWidth: c, drawHeight: l } = ge;
+	function Oe(e, t) {
+		let n = Se(e, t), r = n.x, i = n.y, { offsetX: a, offsetY: o, scale: s, drawWidth: c, drawHeight: l } = he;
 		return r < a || i < o || r > a + c || i > o + l ? null : {
-			x: ye((r - a) / s, 0, U - 1),
-			y: ye((i - o) / s, 0, me - 1)
+			x: ve((r - a) / s, 0, U - 1),
+			y: ve((i - o) / s, 0, W - 1)
 		};
 	}
-	function Ae(e, t) {
-		if (!pe) return;
+	function ke(e, t) {
+		if (!H) return;
 		let n = parseInt(N.value) || 40;
-		pe.save(), pe.lineCap = "round", pe.lineJoin = "round", pe.lineWidth = Math.max(2, n / Math.max(.1, ge.scale)), pe.globalCompositeOperation = ee.checked ? "destination-out" : "source-over", pe.strokeStyle = "rgba(255, 72, 72, 0.82)", pe.beginPath(), pe.moveTo(e.x, e.y), pe.lineTo(t.x, t.y), pe.stroke(), pe.restore(), Ee();
+		H.save(), H.lineCap = "round", H.lineJoin = "round", H.lineWidth = Math.max(2, n / Math.max(.1, he.scale)), H.globalCompositeOperation = ee.checked ? "destination-out" : "source-over", H.strokeStyle = "rgba(255, 72, 72, 0.82)", H.beginPath(), H.moveTo(e.x, e.y), H.lineTo(t.x, t.y), H.stroke(), H.restore(), Te();
+	}
+	function Ae() {
+		h.value = "0", g.value = "0", _.value = String(U || 1), v.value = String(W || 1), Me();
 	}
 	function je() {
-		h.value = "0", g.value = "0", _.value = String(U || 1), v.value = String(me || 1), Ne();
-	}
-	function Me() {
-		let e = be(), t = O.checked ? 2 : 1;
+		let e = ye(), t = O.checked ? 2 : 1;
 		return {
 			width: e.width * t,
 			height: e.height * t
 		};
 	}
-	function Ne() {
-		let e = Me();
-		S.value = String(e.width), C.value = String(e.height), Le();
+	function Me() {
+		let e = je();
+		S.value = String(e.width), C.value = String(e.height), Ie();
 	}
-	function Pe() {
+	function Ne() {
 		return p.checked ? "crop" : m.checked ? "paint" : null;
 	}
+	function Pe() {
+		let e = Ne();
+		i.classList.toggle("is-crop-mode", e === "crop"), i.classList.toggle("is-paint-mode", e === "paint"), _e.setInteractive(e === "crop");
+	}
 	function Fe() {
-		let e = Pe();
-		i.classList.toggle("is-crop-mode", e === "crop"), i.classList.toggle("is-paint-mode", e === "paint"), ve.setInteractive(e === "crop");
+		let e = f.checked, t = j.checked;
+		p.disabled = !e, m.disabled = !t, p.checked && !e && (p.checked = !1, t && (m.checked = !0)), m.checked && !t && (m.checked = !1, e && (p.checked = !0)), !p.checked && !m.checked && (e ? p.checked = !0 : t && (m.checked = !0)), Pe();
 	}
 	function Ie() {
-		let e = f.checked, t = j.checked;
-		p.disabled = !e, m.disabled = !t, p.checked && !e && (p.checked = !1, t && (m.checked = !0)), m.checked && !t && (m.checked = !1, e && (p.checked = !0)), !p.checked && !m.checked && (e ? p.checked = !0 : t && (m.checked = !0)), Fe();
-	}
-	function Le() {
-		let e = Me();
+		let e = je();
 		if (!x.checked) {
 			D.textContent = O.checked ? `Resize is off — output will be the AI-upscaled size (${e.width}×${e.height}).` : `Resize is off — output will stay at the cropped size (${e.width}×${e.height}).`;
 			return;
@@ -9669,25 +9839,25 @@ function Ka({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		let t = Math.max(1, parseInt(S.value) || e.width), n = Math.max(1, parseInt(C.value) || e.height);
 		D.textContent = `Resize is on — output will be scaled to ${t}×${n}.`;
 	}
-	function Re() {
+	function Le() {
 		let e = parseFloat(F.value).toFixed(2);
 		re.textContent = ne.value === "image/png" ? "Lossless" : e, F.disabled = ne.value === "image/png";
 	}
+	function Re(e) {
+		if (!Number.isFinite(e) || e <= 0) return;
+		let t = ye(), n = Math.max(1, Math.round(t.width * e)), r = Math.max(1, Math.round(t.height * e));
+		x.checked = !0, S.value = String(n), C.value = String(r), Ie();
+	}
 	function ze(e) {
 		if (!Number.isFinite(e) || e <= 0) return;
-		let t = be(), n = Math.max(1, Math.round(t.width * e)), r = Math.max(1, Math.round(t.height * e));
-		x.checked = !0, S.value = String(n), C.value = String(r), Le();
+		let t = ye(), n = Math.max(t.width, t.height), r = n > 0 ? e / n : 1, i = Math.max(1, Math.round(t.width * r)), a = Math.max(1, Math.round(t.height * r));
+		x.checked = !0, S.value = String(i), C.value = String(a), Ie();
 	}
 	function Be(e) {
-		if (!Number.isFinite(e) || e <= 0) return;
-		let t = be(), n = Math.max(t.width, t.height), r = n > 0 ? e / n : 1, i = Math.max(1, Math.round(t.width * r)), a = Math.max(1, Math.round(t.height * r));
-		x.checked = !0, S.value = String(i), C.value = String(a), Le();
-	}
-	function Ve(e) {
-		if (!_e) return;
-		let { handle: t, startPoint: n, startCrop: r } = _e, i = e.x - n.x, a = e.y - n.y;
+		if (!ge) return;
+		let { handle: t, startPoint: n, startCrop: r } = ge, i = e.x - n.x, a = e.y - n.y;
 		if (t === "move") {
-			we({
+			Ce({
 				x: r.x + i,
 				y: r.y + a,
 				width: r.width,
@@ -9696,24 +9866,24 @@ function Ka({ root: e, formatBytes: t, revealLoadedSection: n }) {
 			return;
 		}
 		let o = Math.min(n.x, e.x), s = Math.min(n.y, e.y), c = Math.max(n.x, e.x), l = Math.max(n.y, e.y);
-		we({
+		Ce({
 			x: o,
 			y: s,
 			width: Math.max(Ha, c - o),
 			height: Math.max(Ha, l - s)
 		});
 	}
-	function He(e) {
+	function Ve(e) {
 		return e === "image/png" ? "png" : e === "image/webp" ? "webp" : e === "image/avif" ? "avif" : "jpg";
 	}
-	async function Y() {
-		if (!H) throw Error("Please load an image first.");
-		let e = be(), t = document.createElement("canvas");
+	async function X() {
+		if (!V) throw Error("Please load an image first.");
+		let e = ye(), t = document.createElement("canvas");
 		t.width = e.width, t.height = e.height;
 		let n = t.getContext("2d");
-		if (n.drawImage(H, e.x, e.y, e.width, e.height, 0, 0, e.width, e.height), j.checked && fe && pe) {
+		if (n.drawImage(V, e.x, e.y, e.width, e.height, 0, 0, e.width, e.height), j.checked && pe && H) {
 			let r = Math.max(Ua, parseInt(P.value) || Wa), i = document.createElement("canvas");
-			i.width = e.width, i.height = e.height, i.getContext("2d").drawImage(fe, e.x, e.y, e.width, e.height, 0, 0, e.width, e.height);
+			i.width = e.width, i.height = e.height, i.getContext("2d").drawImage(pe, e.x, e.y, e.width, e.height, 0, 0, e.width, e.height);
 			let a = document.createElement("canvas");
 			a.width = e.width, a.height = e.height;
 			let o = a.getContext("2d");
@@ -9732,7 +9902,7 @@ function Ka({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		if (O.checked) {
 			let e = k.value;
 			r = await Ba(t, e, (e, t) => {
-				A.textContent = e, oe.textContent = t === void 0 ? e : `${e.replace(/….*$/, "…")} ${Math.round(t * 100)}%`;
+				A.textContent = e, se.textContent = t === void 0 ? e : `${e.replace(/….*$/, "…")} ${Math.round(t * 100)}%`;
 			});
 		}
 		if (x.checked) {
@@ -9741,36 +9911,36 @@ function Ka({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		}
 		return r;
 	}
-	async function Ue(e) {
-		let t = oe.textContent;
-		oe.disabled = !0, L.disabled = !0, oe.setAttribute("aria-busy", "true");
+	async function He(e) {
+		let t = se.textContent;
+		se.disabled = !0, I.disabled = !0, se.setAttribute("aria-busy", "true");
 		try {
 			return await e();
 		} finally {
-			oe.disabled = !1, L.disabled = !1, oe.removeAttribute("aria-busy"), oe.textContent = t, O.checked && We();
+			se.disabled = !1, I.disabled = !1, se.removeAttribute("aria-busy"), se.textContent = t, O.checked && Ue();
 		}
 	}
-	async function We() {
+	async function Ue() {
 		let e = await Ra();
 		A.textContent = e === "webgpu" ? "Runs locally on your GPU (WebGPU). The model downloads once on first use and is cached." : "⚠️ WebGPU isn't available in this browser, so upscaling will run on the CPU and be very slow.";
 	}
-	async function Ge(e, t, n) {
+	async function We(e, t, n) {
 		return await new Promise((r, i) => {
 			e.toBlob((e) => {
 				e ? r(e) : i(/* @__PURE__ */ Error("Could not encode output image."));
 			}, t, n);
 		});
 	}
-	function Ke() {
-		H &&= (H.close(), null), fe = null, pe = null, U = 0, me = 0, V = null, K = !1, q = null, _e = null, J();
+	function Ge() {
+		V &&= (V.close(), null), pe = null, H = null, U = 0, W = 0, B = null, q = !1, J = null, ge = null, Y();
 	}
-	async function qe(e) {
-		Ke(), V = e, se.style.display = "none", ce.style.display = "", z.style.display = "none", R.textContent = "", W = URL.createObjectURL(e), H = await ba(e), U = H.width, me = H.height, fe = document.createElement("canvas"), fe.width = U, fe.height = me, pe = fe.getContext("2d"), s.textContent = e.name, c.textContent = t(e.size), l.textContent = `${U}x${me}`, u.textContent = `${(U / me).toFixed(2)}:1`, d.textContent = e.type || "image/*", de.src = "", je(), Oe(), Ie(), Re(), Le(), n(), De(), requestAnimationFrame(() => {
-			De();
-		}), console.log(`Loaded image file: "${e.name}" (${U}x${me})`);
+	async function Ke(e) {
+		Ge(), B = e, ce.style.display = "none", le.style.display = "", R.style.display = "none", L.textContent = "", G = URL.createObjectURL(e), V = await ba(e), U = V.width, W = V.height, pe = document.createElement("canvas"), pe.width = U, pe.height = W, H = pe.getContext("2d"), s.textContent = e.name, c.textContent = t(e.size), l.textContent = `${U}x${W}`, u.textContent = `${(U / W).toFixed(2)}:1`, d.textContent = e.type || "image/*", fe.src = "", Ae(), De(), Fe(), Le(), Ie(), n(), Ee(), requestAnimationFrame(() => {
+			Ee();
+		}), console.log(`Loaded image file: "${e.name}" (${U}x${W})`);
 	}
-	function Je(e) {
-		he = e, Fe();
+	function qe(e) {
+		me = e, Pe();
 	}
 	[
 		h,
@@ -9779,108 +9949,108 @@ function Ka({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		v
 	].forEach((e) => {
 		e.addEventListener("input", () => {
-			be(), Ne(), De();
+			ye(), Me(), Ee();
 		});
 	}), f.addEventListener("change", () => {
-		Ie(), Ne(), De();
-	}), p.addEventListener("change", Fe), m.addEventListener("change", Fe), y.addEventListener("click", () => {
-		je(), De();
+		Fe(), Me(), Ee();
+	}), p.addEventListener("change", Pe), m.addEventListener("change", Pe), y.addEventListener("click", () => {
+		Ae(), Ee();
 	}), b.addEventListener("click", () => {
-		let e = Math.min(U, me), t = Math.floor((U - e) / 2), n = Math.floor((me - e) / 2);
-		h.value = String(t), g.value = String(n), _.value = String(e), v.value = String(e), Ne(), De();
+		let e = Math.min(U, W), t = Math.floor((U - e) / 2), n = Math.floor((W - e) / 2);
+		h.value = String(t), g.value = String(n), _.value = String(e), v.value = String(e), Me(), Ee();
 	}), x.addEventListener("change", () => {
-		Ne();
+		Me();
 	}), O.addEventListener("change", () => {
-		x.checked ? Le() : Ne(), O.checked && We();
+		x.checked ? Ie() : Me(), O.checked && Ue();
 	}), w.addEventListener("change", () => {
 		let e = parseFloat(w.value);
-		Number.isNaN(e) || ze(e);
+		Number.isNaN(e) || Re(e);
 	}), T.addEventListener("change", () => {
 		let e = parseInt(T.value);
-		Number.isNaN(e) || Be(e);
+		Number.isNaN(e) || ze(e);
 	}), S.addEventListener("input", () => {
 		if (x.checked = !0, E.checked) {
-			let e = be(), t = parseInt(S.value) || e.width, n = e.width / e.height;
+			let e = ye(), t = parseInt(S.value) || e.width, n = e.width / e.height;
 			C.value = String(Math.max(1, Math.round(t / n)));
 		}
-		Le();
+		Ie();
 	}), C.addEventListener("input", () => {
 		if (x.checked = !0, E.checked) {
-			let e = be(), t = parseInt(C.value) || e.height, n = e.width / e.height;
+			let e = ye(), t = parseInt(C.value) || e.height, n = e.width / e.height;
 			S.value = String(Math.max(1, Math.round(t * n)));
 		}
-		Le();
+		Ie();
 	}), j.addEventListener("change", () => {
-		Ie(), Ee();
+		Fe(), Te();
 	}), te.addEventListener("click", () => {
-		Oe();
+		De();
 	}), ne.addEventListener("change", () => {
-		Re();
+		Le();
 	}), F.addEventListener("input", () => {
-		Re();
+		Le();
 	}), o.addEventListener("pointerdown", (e) => {
-		if (!H) return;
-		let t = ke(e.clientX, e.clientY);
+		if (!V) return;
+		let t = Oe(e.clientX, e.clientY);
 		if (!t) return;
-		let n = Pe();
+		let n = Ne();
 		if (n === "crop") {
 			if (!f.checked) return;
-			let n = Ce(e.clientX, e.clientY), r = Te(n.x, n.y);
+			let n = Se(e.clientX, e.clientY), r = we(n.x, n.y);
 			if (!r) return;
-			_e = {
+			ge = {
 				handle: r,
 				startPoint: t,
-				startCrop: be()
+				startCrop: ye()
 			};
 		} else if (n === "paint") {
 			if (!j.checked) return;
-			K = !0, q = t, Ae(t, t);
+			q = !0, J = t, ke(t, t);
 		} else return;
 		o.setPointerCapture(e.pointerId);
 	}), o.addEventListener("pointermove", (e) => {
-		let t = ke(e.clientX, e.clientY);
-		t && (_e ? (Ve(t), Ne(), De()) : K && q && (Ae(q, t), q = t));
+		let t = Oe(e.clientX, e.clientY);
+		t && (ge ? (Be(t), Me(), Ee()) : q && J && (ke(J, t), J = t));
 	});
-	let Ye = () => {
-		K = !1, q = null, _e = null;
-	}, Xe = (e) => {
-		e?.pointerId !== void 0 && o.releasePointerCapture(e.pointerId), Ye();
+	let Je = () => {
+		q = !1, J = null, ge = null;
+	}, Ye = (e) => {
+		e?.pointerId !== void 0 && o.releasePointerCapture(e.pointerId), Je();
 	};
-	return o.addEventListener("pointerup", Xe), o.addEventListener("pointercancel", Xe), o.addEventListener("pointerleave", Ye), window.addEventListener("resize", () => {
-		he && De();
-	}), ae.addEventListener("submit", async (e) => {
-		if (e.preventDefault(), !V || !H) alert("Please load an image first.");
+	return o.addEventListener("pointerup", Ye), o.addEventListener("pointercancel", Ye), o.addEventListener("pointerleave", Je), window.addEventListener("resize", () => {
+		me && Ee();
+	}), oe.addEventListener("submit", async (e) => {
+		if (e.preventDefault(), !B || !V) alert("Please load an image first.");
 		else try {
-			let e = await Ue(Y), n = ne.value, r = n === "image/png" ? void 0 : parseFloat(F.value), i;
+			let e = await He(X), n = ne.value, r = n === "image/png" ? void 0 : parseFloat(F.value), i;
 			try {
-				i = await Ge(e, n, r);
+				i = await We(e, n, r);
 			} catch {
-				console.warn(`Primary output format ${n} was unsupported. Falling back to JPEG.`), i = await Ge(e, "image/jpeg", .9);
+				console.warn(`Primary output format ${n} was unsupported. Falling back to JPEG.`), i = await We(e, "image/jpeg", .9);
 			}
-			G && URL.revokeObjectURL(G), G = URL.createObjectURL(i);
-			let a = He(i.type || n), o = V.name.lastIndexOf("."), s = o > 0 ? V.name.slice(0, o) : V.name;
-			le.href = G, le.download = `${s}_web_export.${a}`, ue.textContent = `Size: ${t(i.size)}`, de.src = G, ce.style.display = "none", se.style.display = "block", se.scrollIntoView({ behavior: "smooth" }), console.log(`Image processing complete. Output: ${t(i.size)} (${a.toUpperCase()})`);
+			K && URL.revokeObjectURL(K), K = URL.createObjectURL(i);
+			let a = Ve(i.type || n), o = B.name.lastIndexOf("."), s = o > 0 ? B.name.slice(0, o) : B.name;
+			ue.href = K, ue.download = `${s}_web_export.${a}`, de.textContent = `Size: ${t(i.size)}`, fe.src = K, le.style.display = "none", ce.style.display = "block", ce.scrollIntoView({ behavior: "smooth" }), console.log(`Image processing complete. Output: ${t(i.size)} (${a.toUpperCase()})`);
 		} catch (e) {
 			console.error("Image processing failed:", e), alert(`Image processing failed: ${e.message || e}`);
 		}
-	}), L.addEventListener("click", async () => {
-		if (!V || !H) alert("Please load an image first.");
+	}), I.addEventListener("click", async () => {
+		if (!B || !V) alert("Please load an image first.");
 		else {
-			R.textContent = "Quantizing…";
+			L.textContent = "Quantizing…";
 			try {
-				let e = await Ue(Y), n = e.getContext("2d").getImageData(0, 0, e.width, e.height), r = parseInt(I.value, 10), i = va.default.encode([n.data.buffer], e.width, e.height, r), a = new Blob([i], { type: "image/png" }), o = await new Promise((e, t) => {
+				let e = await He(X), n = e.getContext("2d").getImageData(0, 0, e.width, e.height), r = parseInt(ie.value, 10), i = va.default.encode([n.data.buffer], e.width, e.height, r), a = new Blob([i], { type: "image/png" }), o = await new Promise((e, t) => {
 					let n = new FileReader();
 					n.onload = () => e(n.result), n.onerror = () => t(n.error), n.readAsDataURL(a);
 				});
-				await navigator.clipboard.writeText(o), B.src = o, ie.value = o, z.style.display = "block", R.textContent = `Copied base64 PNG string to clipboard — ${r} colors, ${t(a.size)} PNG (${e.width}×${e.height}).`, console.log(`Copied lightweight base64 PNG to clipboard: ${t(a.size)}, ${r} colors.`);
+				await navigator.clipboard.writeText(o), z.src = o, ae.value = o, R.style.display = "block", L.textContent = `Copied base64 PNG string to clipboard — ${r} colors, ${t(a.size)} PNG (${e.width}×${e.height}).`, console.log(`Copied lightweight base64 PNG to clipboard: ${t(a.size)}, ${r} colors.`);
 			} catch (e) {
-				console.error("Base64 PNG conversion failed:", e), R.textContent = `Failed: ${e.message || e}`;
+				console.error("Base64 PNG conversion failed:", e), L.textContent = `Failed: ${e.message || e}`;
 			}
 		}
-	}), Re(), Ie(), {
-		load: qe,
-		dispose: Ke,
-		setActive: Je
+	}), Le(), Fe(), {
+		load: Ke,
+		dispose: Ge,
+		setActive: qe
 	};
 }
 // src/audioFormats.ts
@@ -9927,7 +10097,7 @@ async function Ja(e) {
 		if (!e) continue;
 		let n = !1;
 		try {
-			n = await ft(e.codec);
+			n = await dt(e.codec);
 		} catch {
 			n = !1;
 		}
@@ -10083,11 +10253,11 @@ function Za(e) {
 	function re(e = t.currentTime) {
 		N.textContent = `${e.toFixed(2)}s`, p && (M.style.left = `${Math.max(0, Math.min(1, e / p)) * 100}%`);
 	}
-	let I = 0, L = () => {
-		F || re(), I = t.paused ? 0 : requestAnimationFrame(L);
+	let ie = 0, I = () => {
+		F || re(), ie = t.paused ? 0 : requestAnimationFrame(I);
 	};
 	t.addEventListener("play", () => {
-		I ||= requestAnimationFrame(L);
+		ie ||= requestAnimationFrame(I);
 	});
 	for (let e of [
 		"seeking",
@@ -10115,10 +10285,10 @@ function Za(e) {
 		let { perPixel: n, isFine: r } = A(e, F.startY, t);
 		j.classList.toggle("is-fine", r), F.value = Math.max(0, Math.min(p, F.value + (e.clientX - F.lastX) * n)), F.lastX = e.clientX, re(F.value), v(F.value);
 	});
-	let R = (e) => {
+	let L = (e) => {
 		F && e.pointerId === F.pointerId && (F = null, m = !1, j.classList.remove("is-scrubbing", "is-fine"), h = null, t.currentTime = g);
 	};
-	return j.addEventListener("pointerup", R), j.addEventListener("pointercancel", R), t.addEventListener("timeupdate", () => {
+	return j.addEventListener("pointerup", L), j.addEventListener("pointercancel", L), t.addEventListener("timeupdate", () => {
 		if (!n.checked || m || t.paused) return;
 		let e = Xa(y), r = t.currentTime;
 		if (e.some((e) => r >= e.start && r < e.end)) return;
@@ -10227,7 +10397,7 @@ function _o(e, t = 0, n = !0) {
 		}
 		let v = new Float32Array(g * i);
 		for (let e = 0; e < i; e++) v.set(_[e], e * g);
-		return new Fe({
+		return new Pe({
 			data: v,
 			format: "f32-planar",
 			numberOfChannels: i,
@@ -10323,66 +10493,66 @@ function wo({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		if (!r) throw Error(`DOM element not found: #${t} (expected ${n})`);
 		return r;
 	}
-	let i = r("audio-preview", "audio#audio-preview"), a = r("audio-waveform", "canvas#audio-waveform"), o = r("audio-meta-name", "span"), s = r("audio-meta-size", "span"), c = r("audio-meta-duration", "span"), l = r("audio-meta-codec", "span"), u = r("audio-meta-samplerate", "span"), d = r("audio-meta-channels", "span"), f = r("audio-meta-bitrate", "span"), p = r("audio-form", "form#audio-form"), m = r("audio-enable-trim", "input"), h = r("audio-trim-controls", "div"), g = r("audio-trim-start", "input"), _ = r("audio-trim-end", "input"), v = r("audio-trim-start-val", "span"), y = r("audio-trim-end-val", "span"), b = r("audio-trim-selection-bar", "div"), x = r("audio-out-format", "select"), S = r("audio-out-bitrate", "select"), C = r("audio-out-samplerate", "select"), w = r("audio-out-channels", "select"), T = r("audio-process-btn", "button"), E = r("audio-cancel-btn", "button"), D = r("audio-size-estimate", "strong"), k = r("audio-output-placeholder", "div"), A = r("audio-progress-section", "section"), j = r("audio-progress-title", "span"), M = r("audio-progress-pct", "strong"), N = r("audio-progress", "progress"), P = r("audio-result-section", "section"), te = r("audio-output-preview", "audio"), ne = r("audio-download-anchor", "a"), F = r("audio-output-size-tag", "span"), re = null, I = null, L = 0, R = null, z = !1, B = null, ie = null, ae = [], oe = null, se = 0;
-	function ce() {
-		B &&= (URL.revokeObjectURL(B), null), ie &&= (URL.revokeObjectURL(ie), null);
-	}
+	let i = r("audio-preview", "audio#audio-preview"), a = r("audio-waveform", "canvas#audio-waveform"), o = r("audio-meta-name", "span"), s = r("audio-meta-size", "span"), c = r("audio-meta-duration", "span"), l = r("audio-meta-codec", "span"), u = r("audio-meta-samplerate", "span"), d = r("audio-meta-channels", "span"), f = r("audio-meta-bitrate", "span"), p = r("audio-form", "form#audio-form"), m = r("audio-enable-trim", "input"), h = r("audio-trim-controls", "div"), g = r("audio-trim-start", "input"), _ = r("audio-trim-end", "input"), v = r("audio-trim-start-val", "span"), y = r("audio-trim-end-val", "span"), b = r("audio-trim-selection-bar", "div"), x = r("audio-out-format", "select"), S = r("audio-out-bitrate", "select"), C = r("audio-out-samplerate", "select"), w = r("audio-out-channels", "select"), T = r("audio-process-btn", "button"), E = r("audio-cancel-btn", "button"), D = r("audio-size-estimate", "strong"), k = r("audio-output-placeholder", "div"), A = r("audio-progress-section", "section"), j = r("audio-progress-title", "span"), M = r("audio-progress-pct", "strong"), N = r("audio-progress", "progress"), P = r("audio-result-section", "section"), te = r("audio-output-preview", "audio"), ne = r("audio-download-anchor", "a"), F = r("audio-output-size-tag", "span"), re = null, ie = null, I = 0, L = null, R = !1, z = null, ae = null, oe = [], se = null, ce = 0;
 	function le() {
-		return qa[x.value] || qa.mp3;
+		z &&= (URL.revokeObjectURL(z), null), ae &&= (URL.revokeObjectURL(ae), null);
 	}
 	function ue() {
-		if (!L) {
+		return qa[x.value] || qa.mp3;
+	}
+	function de() {
+		if (!I) {
 			D.textContent = "—";
 			return;
 		}
-		let e = L;
+		let e = I;
 		if (m.checked) {
 			let t = parseFloat(g.value), n = parseFloat(_.value);
 			!isNaN(t) && !isNaN(n) && n > t && (e = n - t);
 		}
-		let n = le(), r;
+		let n = ue(), r;
 		r = n.ext === "wav" ? (parseInt(C.value) || 44100) * (parseInt(w.value) || 2) * 2 * e : n.lossless ? (parseInt(C.value) || 44100) * (parseInt(w.value) || 2) * 2 * e * .6 : (parseInt(S.value) || 192e3) * e / 8, D.textContent = "≈ " + t(r);
 	}
-	function de() {
-		S.disabled = le().lossless, ue();
+	function fe() {
+		S.disabled = ue().lossless, de();
 	}
-	async function V() {
-		await Ja(x), de();
+	async function B() {
+		await Ja(x), fe();
 	}
-	function H() {
+	function V() {
 		let e = a.clientWidth || 300, t = a.clientHeight || 90, n = window.devicePixelRatio || 1;
 		a.width = Math.round(e * n), a.height = Math.round(t * n);
 		let r = a.getContext("2d");
 		if (!r) return;
 		r.setTransform(n, 0, 0, n, 0, 0), r.clearRect(0, 0, e, t);
 		let o = t / 2, s = o - 2, c = getComputedStyle(a).color || "#ff6b81";
-		if (ae.length) {
+		if (oe.length) {
 			r.fillStyle = c;
-			let t = ae.length;
+			let t = oe.length;
 			for (let n = 0; n < e; n++) {
-				let i = ae[Math.floor(n / e * t)] || {
+				let i = oe[Math.floor(n / e * t)] || {
 					min: 0,
 					max: 0
 				}, a = o - i.max * s, c = o - i.min * s;
 				r.fillRect(n, a, 1, Math.max(1, c - a));
 			}
 		}
-		if (m.checked && L) {
-			let n = parseFloat(g.value) / L * e, i = parseFloat(_.value) / L * e;
+		if (m.checked && I) {
+			let n = parseFloat(g.value) / I * e, i = parseFloat(_.value) / I * e;
 			r.fillStyle = "rgba(0, 0, 0, 0.5)", r.fillRect(0, 0, Math.max(0, n), t), r.fillRect(Math.min(e, i), 0, e - Math.min(e, i), t), r.strokeStyle = c, r.lineWidth = 1, r.strokeRect(n + .5, .5, Math.max(0, i - n) - 1, t - 1);
 		}
-		if (L && i.currentTime > 0) {
-			let n = i.currentTime / L * e;
+		if (I && i.currentTime > 0) {
+			let n = i.currentTime / I * e;
 			r.fillStyle = "rgba(255, 255, 255, 0.85)", r.fillRect(n, 0, 1.5, t);
 		}
 	}
-	async function fe(e, t) {
-		ae = [], H();
+	async function pe(e, t) {
+		oe = [], V();
 		try {
 			let n = await e.arrayBuffer();
-			oe ||= new (window.AudioContext || window.webkitAudioContext)();
-			let r = await oe.decodeAudioData(n);
-			if (t !== se) return;
+			se ||= new (window.AudioContext || window.webkitAudioContext)();
+			let r = await se.decodeAudioData(n);
+			if (t !== ce) return;
 			let i = r.getChannelData(0), a = Math.max(1, Math.floor(i.length / 800)), o = [];
 			for (let e = 0; e < 800; e++) {
 				let t = 1, n = -1, r = e * a, s = Math.min(i.length, r + a);
@@ -10398,36 +10568,36 @@ function wo({ root: e, formatBytes: t, revealLoadedSection: n }) {
 					max: 0
 				});
 			}
-			ae = o, H();
+			oe = o, V();
 		} catch (e) {
 			console.warn("Could not render audio waveform (format may be undecodable by WebAudio):", e);
 		}
 	}
 	a.addEventListener("click", (e) => {
-		if (!L) return;
+		if (!I) return;
 		let t = a.getBoundingClientRect(), n = Math.max(0, Math.min(1, (e.clientX - t.left) / t.width));
-		i.currentTime = n * L, H();
-	}), i.addEventListener("timeupdate", () => H()), window.addEventListener("resize", () => H());
-	async function pe(e) {
-		W(), re = e, P.style.display = "none", k.style.display = "", A.style.display = "none", B = URL.createObjectURL(e), i.src = B, fe(e, ++se), o.textContent = e.name, s.textContent = t(e.size);
+		i.currentTime = n * I, V();
+	}), i.addEventListener("timeupdate", () => V()), window.addEventListener("resize", () => V());
+	async function H(e) {
+		G(), re = e, P.style.display = "none", k.style.display = "", A.style.display = "none", z = URL.createObjectURL(e), i.src = z, pe(e, ++ce), o.textContent = e.name, s.textContent = t(e.size);
 		try {
-			I = new tt({
+			ie = new et({
 				formats: O,
 				source: new ee(e)
 			});
-			let t = await I.getFormat();
+			let t = await ie.getFormat();
 			console.log(`Detected audio container: ${t.name} (${t.mimeType})`);
-			let r = await I.getPrimaryAudioTrack();
+			let r = await ie.getPrimaryAudioTrack();
 			if (!r) {
 				l.textContent = "No audio track", console.warn("No audio track found in this file."), n();
 				return;
 			}
 			let i = await r.getCodec();
-			if (L = await I.computeDuration(), l.textContent = String(i || "unknown").toUpperCase(), c.textContent = Sa(L), u.textContent = r.sampleRate ? `${r.sampleRate.toLocaleString()} Hz` : "-", d.textContent = String(r.numberOfChannels || "-"), L > 0) {
-				let t = e.size * 8 / L / 1e3;
+			if (I = await ie.computeDuration(), l.textContent = String(i || "unknown").toUpperCase(), c.textContent = Sa(I), u.textContent = r.sampleRate ? `${r.sampleRate.toLocaleString()} Hz` : "-", d.textContent = String(r.numberOfChannels || "-"), I > 0) {
+				let t = e.size * 8 / I / 1e3;
 				f.textContent = `~${Math.round(t)} kbps`;
 			} else f.textContent = "-";
-			U.setDuration(L), console.log(`Loaded audio: "${e.name}" — ${Sa(L)}, ${r.sampleRate}Hz, ${r.numberOfChannels}ch.`), n(), de();
+			U.setDuration(I), console.log(`Loaded audio: "${e.name}" — ${Sa(I)}, ${r.sampleRate}Hz, ${r.numberOfChannels}ch.`), n(), fe();
 		} catch (e) {
 			console.error("Error analyzing audio file: ", e), alert(`Could not read audio metadata: ${e.message || e}`);
 		}
@@ -10442,17 +10612,17 @@ function wo({ root: e, formatBytes: t, revealLoadedSection: n }) {
 		endLabel: y,
 		selectionBar: b,
 		onChange: () => {
-			H(), ue();
+			V(), de();
 		}
 	});
-	x.addEventListener("change", de);
-	let me = Co(e, "audio");
-	p.addEventListener("input", ue), p.addEventListener("change", ue), p.addEventListener("submit", async (e) => {
-		if (e.preventDefault(), !re || !I) alert("Please load an audio file first.");
+	x.addEventListener("change", fe);
+	let W = Co(e, "audio");
+	p.addEventListener("input", de), p.addEventListener("change", de), p.addEventListener("submit", async (e) => {
+		if (e.preventDefault(), !re || !ie) alert("Please load an audio file first.");
 		else {
-			T.style.display = "none", E.style.display = "inline-block", z = !1, A.style.display = "block", P.style.display = "none", k.style.display = "none", N.value = 0, M.textContent = "0%", j.textContent = "🎵 Initializing audio pipeline...";
+			T.style.display = "none", E.style.display = "inline-block", R = !1, A.style.display = "block", P.style.display = "none", k.style.display = "none", N.value = 0, M.textContent = "0%", j.textContent = "🎵 Initializing audio pipeline...";
 			try {
-				let e = le(), n = new ii(), r = new Wi({
+				let e = ue(), n = new ii(), r = new Wi({
 					format: e.makeFormat(),
 					target: n
 				}), i = {
@@ -10464,12 +10634,12 @@ function wo({ root: e, formatBytes: t, revealLoadedSection: n }) {
 				a > 0 && (i.sampleRate = a);
 				let o = parseInt(w.value);
 				o > 0 && (i.numberOfChannels = o);
-				let s = m.checked && L ? {
+				let s = m.checked && I ? {
 					start: parseFloat(g.value),
 					end: parseFloat(_.value)
-				} : void 0, c = me.getOptions();
+				} : void 0, c = W.getOptions();
 				if (c) {
-					let e = await I.getPrimaryAudioTrack();
+					let e = await ie.getPrimaryAudioTrack();
 					if (!e) throw Error("No audio track found.");
 					let t = await So({
 						track: e,
@@ -10477,45 +10647,45 @@ function wo({ root: e, formatBytes: t, revealLoadedSection: n }) {
 						span: s ?? null,
 						ranges: s ? [s] : [],
 						onStatus: (e) => j.textContent = e,
-						isCancelled: () => z
+						isCancelled: () => R
 					});
 					t.sampleRate && (i.sampleRate && i.sampleRate !== t.sampleRate && console.log(`🧠 AI noise reduction works at ${t.sampleRate} Hz; overriding the ${i.sampleRate} Hz output setting.`), i.sampleRate = t.sampleRate), i.process = t.wrap(i.process), console.log(`🎙️ Voice enhance on${t.denoised ? " (AI noise reduction)" : ""}${c.targetDb === null ? "" : `, loudness gain ${t.gainDb >= 0 ? "+" : ""}${t.gainDb.toFixed(1)} dB`}.`), j.textContent = "🎵 Initializing audio pipeline...";
 				}
-				if (R = await Qi.init({
-					input: I,
+				if (L = await Qi.init({
+					input: ie,
 					output: r,
 					audio: i,
 					trim: s
-				}), !R.isValid) throw R.discardedTracks.forEach((e) => console.warn(`Track discarded: ${e.reason}`)), Error("This audio format/codec combination is not supported.");
-				R.onProgress = (e) => {
+				}), !L.isValid) throw L.discardedTracks.forEach((e) => console.warn(`Track discarded: ${e.reason}`)), Error("This audio format/codec combination is not supported.");
+				L.onProgress = (e) => {
 					let t = Math.min(100, Math.round(e * 100));
 					N.value = t, M.textContent = `${t}%`, j.textContent = `🎵 Transcoding audio (${t}%)`;
-				}, console.log(`🚀 Converting audio to ${e.ext.toUpperCase()} (${e.codec})...`), await R.execute();
+				}, console.log(`🚀 Converting audio to ${e.ext.toUpperCase()} (${e.codec})...`), await L.execute();
 				let l = n.buffer;
 				if (!l) throw Error("Conversion produced an empty buffer.");
 				let u = new Blob([l], { type: e.mime });
-				ie && URL.revokeObjectURL(ie), ie = URL.createObjectURL(u);
+				ae && URL.revokeObjectURL(ae), ae = URL.createObjectURL(u);
 				let d = re.name.lastIndexOf("."), f = d > 0 ? re.name.slice(0, d) : re.name;
-				ne.href = ie, ne.download = `${f}_web_export.${e.ext}`, te.src = ie, F.textContent = `Size: ${t(u.size)}`, console.log(`🎉 Audio conversion complete! Output: ${t(u.size)} (${e.ext.toUpperCase()}).`), P.style.display = "block", P.scrollIntoView({ behavior: "smooth" });
+				ne.href = ae, ne.download = `${f}_web_export.${e.ext}`, te.src = ae, F.textContent = `Size: ${t(u.size)}`, console.log(`🎉 Audio conversion complete! Output: ${t(u.size)} (${e.ext.toUpperCase()}).`), P.style.display = "block", P.scrollIntoView({ behavior: "smooth" });
 			} catch (e) {
 				e.name === "ConversionCanceledError" || e.message?.includes("canceled") ? console.warn("Audio conversion canceled.") : (console.error("Audio conversion failed: ", e), alert(`Audio conversion failed: ${e.message || e}`));
 			} finally {
-				T.style.display = "inline-block", E.style.display = "none", A.style.display = "none", P.style.display === "none" && (k.style.display = ""), R = null;
+				T.style.display = "inline-block", E.style.display = "none", A.style.display = "none", P.style.display === "none" && (k.style.display = ""), L = null;
 			}
 		}
 	}), E.addEventListener("click", async () => {
-		z = !0, R && (console.log("Requesting cancellation of audio conversion..."), await R.cancel());
+		R = !0, L && (console.log("Requesting cancellation of audio conversion..."), await L.cancel());
 	});
-	function W() {
-		I &&= (I.dispose(), null), ce(), i.removeAttribute("src"), te.removeAttribute("src"), L = 0, re = null, se++, ae = [], H();
+	function G() {
+		ie &&= (ie.dispose(), null), le(), i.removeAttribute("src"), te.removeAttribute("src"), I = 0, re = null, ce++, oe = [], V();
 	}
-	function G(e) {
+	function K(e) {
 		e || i.pause();
 	}
-	return de(), V(), {
-		load: pe,
-		dispose: W,
-		setActive: G
+	return fe(), B(), {
+		load: H,
+		dispose: G,
+		setActive: K
 	};
 }
 // src/zip.ts
@@ -10781,31 +10951,88 @@ function No({ root: e }) {
 		setActive: p.setActive
 	};
 }
-// src/videoBatchWorkflow.ts
-function Po(e) {
-	return new Promise((t) => {
-		let n = document.createElement("video");
-		n.muted = !0, n.preload = "metadata", n.playsInline = !0;
-		let r = URL.createObjectURL(e), i = !1, a = (e) => {
-			i || (i = !0, URL.revokeObjectURL(r), t(e));
-		};
-		n.addEventListener("loadeddata", () => {
+// src/videoThumbnail.ts
+function Po(e, t, n) {
+	if (!e || !t) throw Error("The video has no frame dimensions.");
+	let r = Math.min(1, 160 / e), i = document.createElement("canvas");
+	i.width = Math.max(1, Math.round(e * r)), i.height = Math.max(1, Math.round(t * r));
+	let a = i.getContext("2d");
+	if (!a) throw Error("A canvas is required for video thumbnails.");
+	return n(a, i.width, i.height), i.toDataURL("image/jpeg", .7);
+}
+function Fo(e, t) {
+	return new Promise((n, r) => {
+		if (t?.aborted) {
+			r(t.reason);
+			return;
+		}
+		let i = !1, a = null, o = null, s = null, c = setTimeout(() => d(new DOMException("Video thumbnail timed out.", "TimeoutError")), 8e3), l = () => d(t?.reason ?? new DOMException("Thumbnail canceled.", "AbortError"));
+		t?.addEventListener("abort", l, { once: !0 });
+		function u() {
+			a?.dispose(), a = null;
+		}
+		function d(e, a) {
+			i || (i = !0, clearTimeout(c), t?.removeEventListener("abort", l), u(), o && (o.onloadeddata = o.onseeked = o.onerror = null, o.pause(), o.removeAttribute("src"), o.load()), s && URL.revokeObjectURL(s), a ? n(a) : r(e));
+		}
+		function f(t) {
+			let n = document.createElement("video");
+			o = n, n.muted = !0, n.playsInline = !0, n.preload = "auto";
+			let r = () => {
+				try {
+					d(null, Po(n.videoWidth, n.videoHeight, (e, t, r) => e.drawImage(n, 0, 0, t, r)));
+				} catch (e) {
+					d(e);
+				}
+			};
+			n.onloadeddata = () => {
+				n.onloadeddata = null;
+				let e = Number.isFinite(n.duration) ? Math.min(.1, n.duration / 2) : 0;
+				if (e > 0) try {
+					n.currentTime = e;
+				} catch (e) {
+					d(e);
+				}
+				else r();
+			}, n.onseeked = r, n.onerror = () => d(Error(`This browser cannot decode a thumbnail for "${e.name}". ${n.error?.message ?? ""}`, { cause: t })), s = URL.createObjectURL(e), n.src = s;
+		}
+		async function p() {
 			try {
-				n.currentTime = Math.min(.1, (n.duration || 1) * .1);
-			} catch {
-				a(null);
+				let t = new et({
+					formats: O,
+					source: new ee(e)
+				});
+				a = t;
+				let n = await t.getPrimaryVideoTrack();
+				if (i) return;
+				if (!n || !await n.canDecode()) throw Error("Video frames cannot be decoded with WebCodecs.");
+				if (i) return;
+				let r = await n.getFirstTimestamp();
+				if (i) return;
+				let o = await new b(n).getSample(r);
+				if (!o) throw Error("The video's first frame is unavailable.");
+				let s;
+				try {
+					if (i) return;
+					s = Po(o.displayWidth, o.displayHeight, (e, t, n) => o.draw(e, 0, 0, t, n));
+				} finally {
+					o.close();
+				}
+				d(null, s);
+			} catch (e) {
+				if (i) return;
+				u();
+				try {
+					f(e);
+				} catch (e) {
+					d(e);
+				}
 			}
-		}), n.addEventListener("seeked", () => {
-			try {
-				let e = Math.min(1, 160 / Math.max(n.videoWidth || 160, 1)), t = document.createElement("canvas");
-				t.width = Math.max(1, Math.round((n.videoWidth || 160) * e)), t.height = Math.max(1, Math.round((n.videoHeight || 90) * e)), t.getContext("2d").drawImage(n, 0, 0, t.width, t.height), a(t.toDataURL("image/jpeg", .6));
-			} catch {
-				a(null);
-			}
-		}), n.addEventListener("error", () => a(null)), setTimeout(() => a(null), 5e3), n.src = r;
+		}
+		p();
 	});
 }
-function Fo({ root: e }) {
+// src/videoBatchWorkflow.ts
+function Io({ root: e }) {
 	let t = (t) => e.getElementById(t), n = t("vbatch-out-format"), r = t("vbatch-out-codec"), i = t("vbatch-quality"), a = t("vbatch-quality-val"), o = t("vbatch-quality-rate"), s = t("vbatch-mute"), c = t("vbatch-enable-resize"), l = t("vbatch-resize-controls"), u = t("vbatch-maxdim-preset"), d = t("vbatch-maxdim");
 	function f() {
 		let e = parseInt(i.value);
@@ -10846,9 +11073,9 @@ function Fo({ root: e }) {
 		},
 		zipName: "media-converter-videos.zip",
 		processButtonLabel: (e) => `🎬 Process All Videos (${e})`,
-		makeThumb: Po,
+		makeThumb: (e) => Fo(e).catch((t) => (console.warn(`Video thumbnail unavailable for "${e.name}":`, t), null)),
 		process: async (e, t) => {
-			let a = new tt({
+			let a = new et({
 				formats: O,
 				source: new ee(e)
 			});
@@ -10891,7 +11118,7 @@ function Fo({ root: e }) {
 	};
 }
 // src/sectionJoin.ts
-function Io(e) {
+function Lo(e) {
 	let t = e[0].start, n = [], r = 0;
 	for (let t of e) n.push(r), r += t.end - t.start;
 	return (r) => {
@@ -10899,7 +11126,7 @@ function Io(e) {
 		return a === -1 ? null : i - e[a].start + n[a];
 	};
 }
-function Lo(e) {
+function Ro(e) {
 	let t = e[0].start, n = [], r = 0;
 	for (let i of e) n.push({
 		start: i.start - t,
@@ -10918,10 +11145,10 @@ function Lo(e) {
 	};
 }
 // src/audioStretch.ts
-function Ro(e, t, n) {
-	let r = e && e.length > 1 ? Lo(e) : void 0;
+function zo(e, t, n) {
+	let r = e && e.length > 1 ? Ro(e) : void 0;
 	if (!t) return r;
-	let i = Vo(t, n);
+	let i = Ho(t, n);
 	return (e) => {
 		if (!r) return i(e);
 		let t = r(e);
@@ -10936,11 +11163,11 @@ function Ro(e, t, n) {
 		return n.length ? n : null;
 	};
 }
-var zo = .04, Bo = .012;
-function Vo(e, t) {
+var Bo = .04, Vo = .012;
+function Ho(e, t) {
 	let n = 0, r = 0, i = null, a = 0, o = [], s = /* @__PURE__ */ new Float32Array(), c = 0, l = 0, u = 0, d = 0, f = 0, p, m = 0, h = 0, g = [], _ = 0;
 	function v(t) {
-		n = t.sampleRate, r = t.numberOfChannels, o = Array.from({ length: r }, () => /* @__PURE__ */ new Float32Array()), u = Math.round(n * zo) & -2, d = u / 2, f = Math.round(n * Bo), p = new Float32Array(u);
+		n = t.sampleRate, r = t.numberOfChannels, o = Array.from({ length: r }, () => /* @__PURE__ */ new Float32Array()), u = Math.round(n * Bo) & -2, d = u / 2, f = Math.round(n * Vo), p = new Float32Array(u);
 		for (let e = 0; e < u; e++) p[e] = .5 - .5 * Math.cos(2 * Math.PI * e / u);
 		g = Array.from({ length: r }, () => new Float32Array(u)), i = t.timestamp / e;
 	}
@@ -10978,7 +11205,7 @@ function Vo(e, t) {
 	function S(e, t) {
 		let o = new Float32Array(t * r);
 		for (let n = 0; n < r; n++) o.set(e[n].subarray(0, t), n * t);
-		let s = new Fe({
+		let s = new Pe({
 			data: o,
 			format: "f32-planar",
 			numberOfChannels: r,
@@ -11031,8 +11258,8 @@ function Vo(e, t) {
 	return (e) => (i === null && v(e), y(e), t === "stretch" ? C() : w());
 }
 // src/audioMix.ts
-var Ho = 48e3;
-function Uo(e, t, n) {
+var Uo = 48e3;
+function Wo(e, t, n) {
 	let { originalVolume: r, addedVolume: i, trimStart: a, trimEnd: o, offset: s, fadeIn: c, fadeOut: l } = e;
 	if (![
 		r,
@@ -11051,14 +11278,14 @@ function Uo(e, t, n) {
 	let u = Math.min(o - a, n - s);
 	if (c < 0 || l < 0 || c + l > u + 1 / 48e3) throw Error(`The fades must fit within the ${u.toFixed(2)} seconds of added audio in the video.`);
 }
-async function Wo(e, t, n) {
+async function Go(e, t, n) {
 	t.throwIfAborted();
 	let r = await e.getPrimaryAudioTrack();
 	if (!r || !await r.canDecode()) throw Error("This file has no audio track the browser can decode.");
 	let i = new ii(), a = new Wi({
 		format: new Pi(),
 		target: i
-	}), o = n?.ranges, s = n ? Ro(o ?? null, n.speed === 1 ? null : n.speed, n.speedAudio === "remove" ? "stretch" : n.speedAudio) : void 0, c = 0, l = o?.[0].start ?? (n ? Math.max(0, await e.getFirstTimestamp()) : void 0), u = await Qi.init({
+	}), o = n?.ranges, s = n ? zo(o ?? null, n.speed === 1 ? null : n.speed, n.speedAudio === "remove" ? "stretch" : n.speedAudio) : void 0, c = 0, l = o?.[0].start ?? (n ? Math.max(0, await e.getFirstTimestamp()) : void 0), u = await Qi.init({
 		input: e,
 		output: a,
 		tracks: "primary",
@@ -11066,20 +11293,20 @@ async function Wo(e, t, n) {
 		audio: {
 			codec: "pcm-f32",
 			forceTranscode: !0,
-			sampleRate: Ho,
+			sampleRate: Uo,
 			numberOfChannels: 2,
 			process: n ? async (e) => {
 				let t = s ? await s(e) : e;
 				if (!t) return null;
 				let n = [];
 				for (let e of Array.isArray(t) ? t : [t]) {
-					let t = Math.max(0, Math.round(e.timestamp * Ho));
-					t > c && n.push(new Fe({
+					let t = Math.max(0, Math.round(e.timestamp * Uo));
+					t > c && n.push(new Pe({
 						data: new Float32Array((t - c) * 2),
 						format: "f32-planar",
 						numberOfChannels: 2,
-						sampleRate: Ho,
-						timestamp: c / Ho
+						sampleRate: Uo,
+						timestamp: c / Uo
 					})), c = t + e.numberOfFrames, n.push(e);
 				}
 				return n;
@@ -11099,27 +11326,27 @@ async function Wo(e, t, n) {
 		if (t.throwIfAborted(), await u.execute(), t.throwIfAborted(), n && c === 0) return new AudioBuffer({
 			numberOfChannels: 2,
 			length: 1,
-			sampleRate: Ho
+			sampleRate: Uo
 		});
 		if (!i.buffer) throw Error("Audio preparation produced no samples.");
-		let e = await new OfflineAudioContext(2, 1, Ho).decodeAudioData(i.buffer);
+		let e = await new OfflineAudioContext(2, 1, Uo).decodeAudioData(i.buffer);
 		return t.throwIfAborted(), e;
 	} finally {
 		t.removeEventListener("abort", d), a.state !== "finalized" && a.state !== "canceled" && await a.cancel();
 	}
 }
-async function Go(e, t, n, r, i) {
-	Uo(t, e.duration, n.duration);
+async function Ko(e, t, n, r, i) {
+	Wo(t, e.duration, n.duration);
 	let a = null;
-	t.mode === "mix" && t.originalVolume > 0 && (n.speed === 1 || n.speedAudio !== "remove") && await n.input.getPrimaryAudioTrack() && (i("Preparing the video's original audio..."), a = await Wo(n.input, r, n)), r.throwIfAborted(), i("Mixing audio...");
-	let o = Math.round(n.duration * Ho), s = new AudioBuffer({
+	t.mode === "mix" && t.originalVolume > 0 && (n.speed === 1 || n.speedAudio !== "remove") && await n.input.getPrimaryAudioTrack() && (i("Preparing the video's original audio..."), a = await Go(n.input, r, n)), r.throwIfAborted(), i("Mixing audio...");
+	let o = Math.round(n.duration * Uo), s = new AudioBuffer({
 		numberOfChannels: 2,
 		length: o,
-		sampleRate: Ho
-	}), c = Math.round(t.offset * Ho), l = Math.round(t.trimStart * Ho), u = Math.min(Math.round((t.trimEnd - t.trimStart) * Ho), o - c), d = Math.round(t.fadeIn * Ho), f = Math.round(t.fadeOut * Ho), p = !1, m = [s.getChannelData(0), s.getChannelData(1)], h = m.map((t, n) => e.getChannelData(Math.min(n, e.numberOfChannels - 1))), g = a ? m.map((e, t) => a.getChannelData(Math.min(t, a.numberOfChannels - 1))) : null;
-	for (let e = 0; e < o; e += Ho) {
+		sampleRate: Uo
+	}), c = Math.round(t.offset * Uo), l = Math.round(t.trimStart * Uo), u = Math.min(Math.round((t.trimEnd - t.trimStart) * Uo), o - c), d = Math.round(t.fadeIn * Uo), f = Math.round(t.fadeOut * Uo), p = !1, m = [s.getChannelData(0), s.getChannelData(1)], h = m.map((t, n) => e.getChannelData(Math.min(n, e.numberOfChannels - 1))), g = a ? m.map((e, t) => a.getChannelData(Math.min(t, a.numberOfChannels - 1))) : null;
+	for (let e = 0; e < o; e += Uo) {
 		r.throwIfAborted();
-		let n = Math.min(o, e + Ho);
+		let n = Math.min(o, e + Uo);
 		for (let r = 0; r < 2; r++) {
 			let i = m[r], a = g?.[r], o = h[r];
 			for (let r = e; r < n; r++) {
@@ -11138,7 +11365,7 @@ async function Go(e, t, n, r, i) {
 		clipped: p
 	};
 }
-function Ko(e, t) {
+function qo(e, t) {
 	if (!t.ranges) return e / t.speed;
 	let n = 0;
 	for (let r of t.ranges) {
@@ -11148,9 +11375,9 @@ function Ko(e, t) {
 	return null;
 }
 // src/videoSequence.ts
-async function qo(e, t) {
+async function Jo(e, t) {
 	t.throwIfAborted();
-	let n = new tt({
+	let n = new et({
 		formats: O,
 		source: new ee(e)
 	});
@@ -11189,7 +11416,7 @@ async function qo(e, t) {
 		throw n.dispose(), Error(`${e.name}: ${t instanceof Error ? t.message : String(t)}`, { cause: t });
 	}
 }
-function Jo(e) {
+function Yo(e) {
 	if (!e.length) throw Error("Add at least one video clip.");
 	let t = 0;
 	for (let n of e) {
@@ -11198,9 +11425,9 @@ function Jo(e) {
 	}
 	return t;
 }
-async function Yo(e, t, n) {
+async function Xo(e, t, n) {
 	n.throwIfAborted();
-	let r = e.end - e.start, i = Math.round((t + r) * Ho) - Math.round(t * Ho), a = e.hasAudio ? await Wo(e.input, n, {
+	let r = e.end - e.start, i = Math.round((t + r) * Uo) - Math.round(t * Uo), a = e.hasAudio ? await Go(e.input, n, {
 		input: e.input,
 		ranges: [{
 			start: e.start,
@@ -11213,29 +11440,29 @@ async function Yo(e, t, n) {
 	if (n.throwIfAborted(), a?.length === i) return a;
 	let o = new AudioBuffer({
 		numberOfChannels: 2,
-		sampleRate: Ho,
+		sampleRate: Uo,
 		length: i
 	});
 	if (a) for (let e = 0; e < 2; e++) o.getChannelData(e).set(a.getChannelData(e).subarray(0, i));
 	return o;
 }
-async function Xo(e, t, n, r) {
+async function Zo(e, t, n, r) {
 	n.throwIfAborted();
-	let i = Jo(e), { width: a, height: o, frameRate: s, quality: c } = t;
+	let i = Yo(e), { width: a, height: o, frameRate: s, quality: c } = t;
 	if (!["mp4", "webm"].includes(t.container) || ![a, o].every((e) => Number.isInteger(e) && e >= 2 && e <= 8192 && e % 2 == 0) || ![
 		24,
 		30,
 		60
 	].includes(s) || !Ca[c]) throw Error("Choose even output dimensions from 2 to 8192 pixels, a supported frame rate, and a quality preset.");
 	let l = Aa(t.container);
-	if (!l.format.getSupportedVideoCodecs().includes(t.codec) || !await Ze(t.codec, {
+	if (!l.format.getSupportedVideoCodecs().includes(t.codec) || !await Xe(t.codec, {
 		width: a,
 		height: o,
 		frameRate: s,
 		quality: Ca[c]
 	})) throw Error("This browser cannot encode the selected video format. Try another codec or smaller output.");
 	let u = t.keepAudio && e.some((e) => e.hasAudio), d = t.container === "mp4" ? "aac" : "opus";
-	if (u && !await ft(d, {
+	if (u && !await dt(d, {
 		sampleRate: 48e3,
 		numberOfChannels: 2
 	})) throw Error("This browser cannot encode the clip audio. Choose another format or turn off Keep clip audio.");
@@ -11247,10 +11474,10 @@ async function Xo(e, t, n, r) {
 	let m = new ii(), h = new Wi({
 		format: l.format,
 		target: m
-	}), g = new Vt(f, {
+	}), g = new Bt(f, {
 		codec: t.codec,
 		quality: Ca[c]
-	}), _ = u ? new Ft({
+	}), _ = u ? new Pt({
 		codec: d,
 		bitrate: 128e3
 	}) : null;
@@ -11282,7 +11509,7 @@ async function Xo(e, t, n, r) {
 				if (n !== d) throw Error("The video ended before its trim range was decoded.");
 			})(), (async () => {
 				if (_) {
-					let e = await Yo(l, t, v.signal);
+					let e = await Xo(l, t, v.signal);
 					v.signal.throwIfAborted(), await _.add(e);
 				}
 			})()];
@@ -11301,25 +11528,25 @@ async function Xo(e, t, n, r) {
 	}
 }
 // src/videoSequenceWorkflow.ts
-function Zo(e, t = {
-	inspect: qo,
-	export: Xo
+function Qo(e, t = {
+	inspect: Jo,
+	export: Zo
 }) {
 	let n = (t) => {
 		let n = e.root.getElementById(`sequence-${t}`);
 		if (!n) throw Error(`Missing sequence control #sequence-${t}.`);
 		return n;
 	}, r = n("list"), i = n("files"), a = n("clip-fields"), o = n("queue-fields"), s = n("settings"), c = n("preview"), l = n("preview-status"), u = n("play"), d = n("set-start"), f = n("set-end"), p = n("clip-name"), m = n("start"), h = n("end"), g = n("format"), _ = n("codec"), v = n("size"), y = n("fps"), b = n("quality"), x = n("audio"), S = n("summary"), C = n("dimensions"), w = n("status"), T = n("export"), E = n("cancel"), D = n("progress"), O = n("result"), k = n("output"), A = n("download"), j = n("result-info"), M = [], N = null, P = null, ee = null, te = null, ne = null, F = null, re = !1;
-	function I(e, t = !1) {
+	function ie(e, t = !1) {
 		w.textContent = e, w.classList.toggle("sequence-error", t);
 	}
-	function L(e) {
-		console.error("Video sequence failed:", e), I(e instanceof Error ? e.message : String(e), !0);
+	function I(e) {
+		console.error("Video sequence failed:", e), ie(e instanceof Error ? e.message : String(e), !0);
 	}
-	function R() {
+	function L() {
 		k.pause(), k.removeAttribute("src"), k.load(), A.removeAttribute("href"), ne && URL.revokeObjectURL(ne), ne = null, F = null, O.hidden = !0;
 	}
-	function z() {
+	function R() {
 		let e = v.value === "first" ? null : v.value.split("x").map(Number);
 		return {
 			container: g.value === "webm" ? "webm" : "mp4",
@@ -11331,28 +11558,28 @@ function Zo(e, t = {
 			keepAudio: x.checked
 		};
 	}
-	function B() {
+	function z() {
 		let e = !!P || !!ee;
 		o.disabled = s.disabled = e, a.disabled = e || !N;
 		let t = !!N && c.readyState >= 1 && !c.error;
 		d.disabled = f.disabled = e || !t, u.disabled = e || !t || !N || N.start < N.firstTimestamp || N.end > N.duration || !(N.end - N.start >= .001), E.hidden = !e, D.hidden = !e, T.disabled = e || !M.length;
 		let n = 0;
 		if (M.length) try {
-			n = Jo(M);
+			n = Yo(M);
 		} catch (t) {
-			T.disabled = !0, e || I(t instanceof Error ? t.message : String(t), !0);
+			T.disabled = !0, e || ie(t instanceof Error ? t.message : String(t), !0);
 		}
 		S.textContent = `${M.length} clip${M.length === 1 ? "" : "s"} - ${Sa(n)} total`;
-		let i = z();
+		let i = R();
 		C.textContent = M.length ? `${i.width} x ${i.height}, ${i.frameRate} fps. Other aspect ratios fit inside black bars.` : "Output size follows the first clip unless a preset is selected.", r.querySelectorAll(".sequence-clip-duration").forEach((e, t) => {
 			let n = M[t];
 			e.textContent = Number.isFinite(n.end - n.start) && n.end > n.start ? `${Sa(n.end - n.start)} kept / ${Sa(n.duration - n.firstTimestamp)} source` : "Invalid trim";
 		});
 	}
-	function ie(e) {
-		c.pause(), re = !1, c.removeAttribute("src"), c.load(), te && URL.revokeObjectURL(te), te = null, N = e, l.hidden = !0, l.textContent = "", c.hidden = !e, p.textContent = e?.file.name ?? "Select a clip to preview and trim.", e ? (m.min = h.min = String(e.firstTimestamp), m.max = h.max = String(e.duration), m.value = String(e.start), h.value = String(e.end), te = URL.createObjectURL(e.file), c.src = te) : m.value = h.value = "", ae();
+	function ae(e) {
+		c.pause(), re = !1, c.removeAttribute("src"), c.load(), te && URL.revokeObjectURL(te), te = null, N = e, l.hidden = !0, l.textContent = "", c.hidden = !e, p.textContent = e?.file.name ?? "Select a clip to preview and trim.", e ? (m.min = h.min = String(e.firstTimestamp), m.max = h.max = String(e.duration), m.value = String(e.start), h.value = String(e.end), te = URL.createObjectURL(e.file), c.src = te) : m.value = h.value = "", oe();
 	}
-	function ae() {
+	function oe() {
 		r.replaceChildren(...M.map((e, t) => {
 			let n = document.createElement("li");
 			n.className = "sequence-clip";
@@ -11363,7 +11590,7 @@ function Zo(e, t = {
 			let a = document.createElement("span"), o = document.createElement("strong");
 			o.textContent = `${t + 1}. ${e.file.name}`;
 			let s = document.createElement("small");
-			s.className = "sequence-clip-duration", a.append(o, s), r.append(i, a), r.addEventListener("click", () => ie(e));
+			s.className = "sequence-clip-duration", a.append(o, s), r.append(i, a), r.addEventListener("click", () => ae(e));
 			let c = document.createElement("div");
 			c.className = "sequence-clip-actions";
 			for (let [n, r, i] of [
@@ -11385,102 +11612,600 @@ function Zo(e, t = {
 			]) {
 				let a = document.createElement("button");
 				a.type = "button", a.className = "outline secondary", a.textContent = r, a.dataset.action = n, a.setAttribute("aria-label", `${r}: ${e.file.name}`), a.disabled = i, a.addEventListener("click", () => {
-					if (R(), n === "remove") M.splice(t, 1), N === e && ie(M[Math.min(t, M.length - 1)] ?? null), e.input.dispose();
+					if (L(), n === "remove") M.splice(t, 1), N === e && ae(M[Math.min(t, M.length - 1)] ?? null), e.input.dispose();
 					else {
 						let e = t + (n === "up" ? -1 : 1);
 						[M[t], M[e]] = [M[e], M[t]];
 					}
-					I("Sequence updated. Export again to apply changes."), ae();
+					ie("Sequence updated. Export again to apply changes."), oe();
 				}), c.append(a);
 			}
 			return n.append(r, c), n;
-		})), B();
+		})), z();
 	}
-	async function oe(e) {
+	async function se(e) {
 		if (!e.length || P || ee) return;
 		let n = new AbortController();
 		P = n;
 		let r = [];
-		D.removeAttribute("value"), B();
+		D.removeAttribute("value"), z();
 		try {
 			for (let [i, a] of e.entries()) {
-				I(`Reading clip ${i + 1}/${e.length}: ${a.name}`);
+				ie(`Reading clip ${i + 1}/${e.length}: ${a.name}`);
 				let o = await t.inspect(a, n.signal);
 				r.push(o), n.signal.throwIfAborted();
 			}
-			R(), M.push(...r), r.length = 0, N ? ae() : ie(M[0]), I("Clips ready. Set the order and trim each clip, then export.");
+			L(), M.push(...r), r.length = 0, N ? oe() : ae(M[0]), ie("Clips ready. Set the order and trim each clip, then export.");
 		} catch (e) {
-			P === n && (n.signal.aborted ? I("Clip import canceled. Existing clips are unchanged.") : L(e));
+			P === n && (n.signal.aborted ? ie("Clip import canceled. Existing clips are unchanged.") : I(e));
 		} finally {
-			r.forEach((e) => e.input.dispose()), P === n && (P = null, i.value = "", B());
+			r.forEach((e) => e.input.dispose()), P === n && (P = null, i.value = "", z());
 		}
 	}
 	n("add").addEventListener("click", () => i.click()), i.addEventListener("change", () => {
-		oe(Array.from(i.files ?? []));
+		se(Array.from(i.files ?? []));
 	}), n("batch").addEventListener("click", () => e.onBatch(M.map((e) => e.file))), [m, h].forEach((e) => e.addEventListener("input", () => {
-		N && (c.pause(), N.start = m.valueAsNumber, N.end = h.valueAsNumber, R(), I("Trim updated. Export again to apply changes."), B());
+		N && (c.pause(), N.start = m.valueAsNumber, N.end = h.valueAsNumber, L(), ie("Trim updated. Export again to apply changes."), z());
 	}));
 	for (let [e, t] of [["set-start", m], ["set-end", h]]) n(e).addEventListener("click", () => {
 		t.value = String(c.currentTime), t.dispatchEvent(new Event("input", { bubbles: !0 }));
 	});
 	c.addEventListener("loadedmetadata", () => {
-		N && (c.currentTime = Number.isFinite(N.start) ? N.start : N.firstTimestamp), l.hidden = !0, B();
+		N && (c.currentTime = Number.isFinite(N.start) ? N.start : N.firstTimestamp), l.hidden = !0, z();
 	}), c.addEventListener("timeupdate", () => {
 		re && N && c.currentTime >= N.end && c.pause();
 	}), c.addEventListener("pause", () => {
 		re = !1;
 	}), c.addEventListener("error", () => {
-		N && c.error && (console.error("Clip preview failed:", c.error), l.textContent = "This browser cannot play this preview. You can still enter trim times and export.", l.hidden = !1, B());
+		N && c.error && (console.error("Clip preview failed:", c.error), l.textContent = "This browser cannot play this preview. You can still enter trim times and export.", l.hidden = !1, z());
 	}), u.addEventListener("click", () => {
 		if (N) try {
-			Jo([N]), c.pause(), c.currentTime = N.start, re = !0, c.play().catch(L);
+			Yo([N]), c.pause(), c.currentTime = N.start, re = !0, c.play().catch(I);
 		} catch (e) {
-			L(e);
+			I(e);
 		}
 	}), g.addEventListener("change", () => ka(_, g.value)), ["input", "change"].forEach((e) => s.addEventListener(e, () => {
-		R(), I("Output settings updated. Export again to apply changes."), B();
+		L(), ie("Output settings updated. Export again to apply changes."), z();
 	})), E.addEventListener("click", () => {
-		P?.abort(), ee?.abort(), I("Canceling...");
+		P?.abort(), ee?.abort(), ie("Canceling...");
 	}), T.addEventListener("click", async () => {
 		if (P || ee) return;
 		let e = new AbortController();
-		ee = e, c.pause(), R(), D.value = 0, B();
+		ee = e, c.pause(), L(), D.value = 0, z();
 		try {
-			let n = await t.export(M.map((e) => ({ ...e })), z(), e.signal, (t, n) => {
-				e.signal.aborted || (D.value = t, I(`${n} (${Math.round(t * 100)}%)`));
+			let n = await t.export(M.map((e) => ({ ...e })), R(), e.signal, (t, n) => {
+				e.signal.aborted || (D.value = t, ie(`${n} (${Math.round(t * 100)}%)`));
 			});
-			e.signal.throwIfAborted(), F = n, ne = URL.createObjectURL(n), k.src = A.href = ne, A.download = n.name, j.textContent = `${n.name} - ${xa(n.size)}`, O.hidden = !1, I("Joined video ready. Download it, or open it in the editor for narration, captions, and other edits.");
+			e.signal.throwIfAborted(), F = n, ne = URL.createObjectURL(n), k.src = A.href = ne, A.download = n.name, j.textContent = `${n.name} - ${xa(n.size)}`, O.hidden = !1, ie("Joined video ready. Download it, or open it in the editor for narration, captions, and other edits.");
 		} catch (t) {
-			ee === e && (e.signal.aborted ? I("Joining canceled. Clips and trims are unchanged.") : L(t));
+			ee === e && (e.signal.aborted ? ie("Joining canceled. Clips and trims are unchanged.") : I(t));
 		} finally {
-			ee === e && (ee = null, B());
+			ee === e && (ee = null, z());
 		}
 	});
-	let se = n("edit");
-	se.addEventListener("click", async () => {
+	let ce = n("edit");
+	ce.addEventListener("click", async () => {
 		if (F) {
-			se.disabled = !0;
+			ce.disabled = !0;
 			try {
 				await e.onEdit(F);
 			} catch (e) {
-				L(e);
+				I(e);
 			} finally {
-				se.disabled = !1;
+				ce.disabled = !1;
 			}
 		}
 	});
-	function ce() {
-		P?.abort(), ee?.abort(), P = ee = null, ie(null), M.forEach((e) => e.input.dispose()), M = [], R(), i.value = "", I(""), ae();
+	function le() {
+		P?.abort(), ee?.abort(), P = ee = null, ae(null), M.forEach((e) => e.input.dispose()), M = [], L(), i.value = "", ie(""), oe();
 	}
-	return B(), {
+	return z(), {
 		async start(e) {
-			ce(), await oe(e);
+			le(), await se(e);
 		},
-		dispose: ce
+		dispose: le
+	};
+}
+// src/fileOrganizer.ts
+function $o(e, t = "") {
+	let n = e.toLowerCase().split(".").pop() ?? "";
+	return t.startsWith("image/") || /^(jpe?g|png|gif|webp|avif|heic|heif|bmp|svg)$/.test(n) ? "image" : t.startsWith("video/") || /^(mp4|mov|webm|mkv|avi|m4v)$/.test(n) ? "video" : t.startsWith("audio/") || /^(mp3|wav|m4a|flac|ogg|opus|aac|weba|aiff?)$/.test(n) ? "audio" : "file";
+}
+function es(e) {
+	if (!e.trim() || e === "." || e === ".." || /[/\\\0]/.test(e)) throw Error("Enter a filename or folder name, not a path.");
+}
+async function ts(e, t) {
+	let n = [], r = [];
+	for await (let i of e.values()) t.throwIfAborted(), i.kind === "directory" ? r.push(i) : n.push(i);
+	t.throwIfAborted();
+	let i = (e, t) => e.name.localeCompare(t.name, void 0, { numeric: !0 });
+	return {
+		files: n.sort(i),
+		folders: r.sort(i)
+	};
+}
+function ns(e, t) {
+	return e instanceof Error && e.name === t;
+}
+async function rs(e, t) {
+	try {
+		await e.getFileHandle(t);
+	} catch (e) {
+		if (ns(e, "NotFoundError")) return;
+		if (!ns(e, "TypeMismatchError")) throw e;
+	}
+	throw Error(`"${t}" already exists in this destination. Choose another name or folder; nothing was overwritten.`);
+}
+async function is(e, t) {
+	return es(t), await rs(e, t), e.getDirectoryHandle(t, { create: !0 });
+}
+async function as(e, t, n, r) {
+	if (t.size !== e.size) throw Error("Destination size does not match the source.");
+	let i = 1048576;
+	for (let a = 0; a < e.size; a += i) {
+		n.throwIfAborted();
+		let [o, s] = await Promise.all([e.slice(a, a + i).arrayBuffer(), t.slice(a, a + i).arrayBuffer()]), c = new Uint8Array(o), l = new Uint8Array(s);
+		if (c.length !== l.length) throw Error("Destination contents do not match the source.");
+		for (let e = 0; e < c.length; e++) if (c[e] !== l[e]) throw Error("Destination contents do not match the source.");
+		r(Math.min(1, (a + i) / e.size));
+	}
+	n.throwIfAborted();
+}
+async function os(e, t, n, r, i, a = () => {}) {
+	let o = !1, s = !1;
+	try {
+		if (i.throwIfAborted(), es(r), await e.isSameEntry(n)) throw Error("Choose a destination different from the source folder.");
+		await rs(n, r);
+		let c = await t.getFile();
+		i.throwIfAborted();
+		let l = await n.getFileHandle(r, { create: !0 });
+		if (o = !0, (await l.getFile()).size !== 0) throw Error("The destination changed while preparing the move.");
+		i.throwIfAborted();
+		let u = await l.createWritable(), d = 0;
+		a("copying", 0), await c.stream().pipeThrough(new TransformStream({ transform(e, t) {
+			i.throwIfAborted(), d += e.byteLength, t.enqueue(e), a("copying", c.size ? d / c.size : 1);
+		} })).pipeTo(u, { signal: i }), a("verifying", 0);
+		let f = await l.getFile();
+		await as(c, f, i, (e) => a("verifying", e));
+		let p = await e.getFileHandle(t.name), m = await n.getFileHandle(r), h = await p.getFile(), g = await m.getFile();
+		if (!await t.isSameEntry(p) || !await l.isSameEntry(m) || h.size !== c.size || h.lastModified !== c.lastModified || g.size !== f.size || g.lastModified !== f.lastModified) throw Error("A file changed during the move. Check both folders before retrying.");
+		return i.throwIfAborted(), a("deleting", 1), i.throwIfAborted(), s = !0, await e.removeEntry(t.name), {
+			name: r,
+			size: c.size
+		};
+	} catch (e) {
+		let t = e instanceof Error ? e.message : String(e), n = s ? `Verified copy saved as "${r}", but source removal failed: ${t} Check both folders.` : `${i.aborted ? "Move canceled." : t} The source was not deleted by this app.${o ? ` A copy or empty file may remain at "${r}"; check it before retrying.` : ""}`;
+		throw i.aborted && !s ? new DOMException(n, "AbortError") : Error(n, { cause: e });
+	}
+}
+// src/organizerDestinations.ts
+function ss(e) {
+	return typeof e == "object" && !!e && "id" in e && typeof e.id == "string" && !!e.id && "label" in e && typeof e.label == "string" && !!e.label.trim() && "directory" in e && e.directory instanceof FileSystemDirectoryHandle;
+}
+function cs(e = "media-converter-organizer-destinations") {
+	let t = "destinations";
+	function n() {
+		return new Promise((n, r) => {
+			let i = indexedDB.open(e, 1), a = !1;
+			i.onupgradeneeded = () => i.result.createObjectStore(t, { keyPath: "id" }), i.onerror = () => r(i.error ?? /* @__PURE__ */ Error("Cannot open saved destination storage.")), i.onblocked = () => {
+				a = !0, r(/* @__PURE__ */ Error("Saved destination storage is blocked. Close other app tabs and retry."));
+			}, i.onsuccess = () => {
+				a ? i.result.close() : n(i.result);
+			};
+		});
+	}
+	async function r(e, r) {
+		let i = await n();
+		try {
+			return await new Promise((n, a) => {
+				let o = i.transaction(t, e), s = r(o.objectStore(t)), c;
+				s.onsuccess = () => {
+					c = s.result;
+				}, o.oncomplete = () => n(c), o.onabort = () => a(o.error ?? s.error ?? /* @__PURE__ */ Error("Saved destination storage failed.")), o.onerror = () => a(o.error ?? s.error ?? /* @__PURE__ */ Error("Saved destination storage failed."));
+			});
+		} finally {
+			i.close();
+		}
+	}
+	return {
+		async list() {
+			let e = await r("readonly", (e) => e.getAll());
+			if (!e.every(ss)) throw Error("Saved destination data is invalid.");
+			return e.sort((e, t) => e.label.localeCompare(t.label, void 0, { numeric: !0 }));
+		},
+		async put(e) {
+			if (!ss(e)) throw Error("Cannot save an invalid destination folder.");
+			await r("readwrite", (t) => t.put(e));
+		},
+		async remove(e) {
+			if (!e) throw Error("A saved destination ID is required.");
+			await r("readwrite", (t) => t.delete(e));
+		}
+	};
+}
+async function ls(e) {
+	let t = e;
+	if (typeof t.queryPermission != "function" || typeof t.requestPermission != "function") throw Error("This browser cannot reconnect saved folders. Use desktop Chrome or Edge.");
+	let n = { mode: "readwrite" };
+	if (await t.queryPermission(n) !== "granted" && await t.requestPermission(n) !== "granted") throw Error(`Read/write access to "${e.name}" was not granted. Click Open to reconnect, or choose the folder again.`);
+}
+// src/fileOrganizerWorkflow.ts
+var us = window.showDirectoryPicker;
+function ds({ root: e }, t = { pickDirectory: window.isSecureContext && us ? (e) => us.call(window, {
+	id: `media-organizer-${e}`,
+	mode: "readwrite"
+}) : null }) {
+	let n = (t) => {
+		let n = e.getElementById(`organizer-${t}`);
+		if (!n) throw Error(`Missing organizer control #organizer-${t}.`);
+		return n;
+	}, r = n("workspace"), i = n("source-fields"), a = n("destination-fields"), o = n("preview-fields"), s = n("source-path"), c = n("destination-path"), l = n("source-folders"), u = n("destinations"), d = n("files"), f = n("summary"), p = n("filter"), m = n("thumbnail-size"), h = n("multiple"), g = n("select-all"), _ = n("clear-selection"), v = n("search"), y = n("filename"), b = n("project-name"), x = n("consent"), S = n("source-up"), C = n("destination-up"), w = n("refresh"), T = n("move-here"), E = n("create-project"), D = n("previous"), O = n("next"), k = n("image"), A = n("video"), j = n("audio"), M = n("preview-name"), N = n("preview-info"), P = n("preview-fallback"), ee = n("status"), te = n("progress"), ne = n("cancel"), F = n("history"), re = n("saved-list"), ie = n("saved-status"), I = n("saved-add"), L = n("saved-current"), R = n("saved-retry"), z = t.destinationStore ?? cs(), ae = [], oe = !1, se = null, ce = 0, le = [], ue = [], de = {
+		files: [],
+		folders: []
+	}, fe = [], B = [], V = [], pe = null, H = /* @__PURE__ */ new Set(), U = null, W = null, G = !1, K = !1, q = 0, J = null, me = [], he = null, ge = 0, _e = document.createElement("video");
+	_e.className = "organizer-hover-video", _e.muted = !0, _e.loop = !0, _e.playsInline = !0, _e.preload = "auto", _e.hidden = !0, _e.tabIndex = -1, _e.setAttribute("aria-hidden", "true");
+	let Y = null, ve = null, ye = null, be, xe = () => le.at(-1), Se = () => ue.at(-1);
+	function Ce(e, t = !1) {
+		ee.textContent = e, ee.classList.toggle("organizer-error", t);
+	}
+	function we() {
+		let e = !!W;
+		i.disabled = a.disabled = e || !t.pickDirectory, o.disabled = e || !pe, S.disabled = e || le.length < 2, C.disabled = e || ue.length < 2, w.disabled = e || !xe(), p.disabled = e || !xe(), m.disabled = e, v.disabled = e || !Se(), b.disabled = E.disabled = e || !Se(), T.disabled = e || !H.size || !Se() || !x.checked, h.disabled = e || !xe(), g.disabled = e || !B.length, _.disabled = e || !H.size, y.disabled = e || H.size !== 1, D.disabled = O.disabled = e || B.length < 2, u.querySelectorAll("[data-move]").forEach((t) => {
+			t.disabled = e || !H.size || !x.checked;
+		}), re.querySelectorAll("button").forEach((t) => {
+			t.disabled = e || oe || t.hasAttribute("data-move") && (!H.size || !x.checked);
+		}), I.disabled = e || oe || !!se, L.disabled = e || oe || !!se || !Se(), R.disabled = e || oe, ne.hidden = !e, te.hidden = !e, r.setAttribute("aria-busy", String(e)), s.textContent = le.map((e) => e.name).join(" / ") || "No source folder selected", c.textContent = ue.map((e) => e.name).join(" / ") || "No destination folder selected", f.textContent = xe() ? `${B.length} of ${de.files.length} files in this folder · ${H.size} selected` : "Choose the folder you want to sort.";
+	}
+	function Te() {
+		q++, A.pause(), j.pause();
+		for (let e of [A, j]) e.removeAttribute("src"), e.load(), e.hidden = !0;
+		k.removeAttribute("src"), k.hidden = !0, J && URL.revokeObjectURL(J), J = null, P.hidden = !1;
+	}
+	function Ee() {
+		De(), ge++, he?.abort(), he = null, me.forEach((e) => URL.revokeObjectURL(e)), me.length = 0;
+	}
+	function De() {
+		(ve || ye) && (ve?.abort(), ve = null, Y = null, window.clearTimeout(be), be = void 0, _e.pause(), _e.removeAttribute("src"), _e.load(), _e.hidden = !0, _e.remove(), ye && URL.revokeObjectURL(ye), ye = null);
+	}
+	async function Oe(e, t) {
+		if (!K || W || Y === t) return;
+		De();
+		let n = new AbortController();
+		ve = n, Y = t;
+		let r = ge;
+		t.querySelector(".organizer-hover-status")?.remove();
+		let i = () => !n.signal.aborted && K && r === ge && Y === t;
+		function a(n) {
+			if (!i()) return;
+			console.warn(`Organizer hover preview unavailable for "${e.name}":`, n), De();
+			let r = document.createElement("span");
+			r.className = "organizer-hover-status", r.textContent = "No hover preview", r.title = n instanceof Error ? n.message : String(n), r.setAttribute("role", "status"), t.append(r);
+		}
+		document.addEventListener("visibilitychange", () => {
+			document.hidden && De();
+		}, { signal: n.signal }), window.addEventListener("blur", De, { signal: n.signal }), be = window.setTimeout(() => {
+			a(/* @__PURE__ */ Error("Video hover preview did not start. This browser may block automatic playback."));
+		}, 8e3);
+		try {
+			let r = await e.getFile();
+			if (!i()) return;
+			ye = URL.createObjectURL(r), _e.addEventListener("playing", () => {
+				i() && (window.clearTimeout(be), be = void 0, _e.hidden = !1);
+			}, {
+				once: !0,
+				signal: n.signal
+			}), _e.addEventListener("loadeddata", () => {
+				i() && (_e.hidden = !1, _e.play().catch(a));
+			}, {
+				once: !0,
+				signal: n.signal
+			}), _e.addEventListener("error", () => {
+				_e.error && _e.getAttribute("src") && a(Error(_e.error.message || "This browser cannot play this video."));
+			}, {
+				once: !0,
+				signal: n.signal
+			}), _e.src = ye, t.append(_e);
+		} catch (e) {
+			a(e);
+		}
+	}
+	async function ke(e) {
+		let t = q;
+		try {
+			let n = await e.getFile();
+			if (t !== q || !K) return;
+			N.textContent = `${xa(n.size)} - ${n.type || "File"}`;
+			let r = $o(n.name, n.type);
+			if (r === "file") {
+				P.textContent = "No preview for this file type. You can still move it.";
+				return;
+			}
+			let i = r === "image" ? k : r === "video" ? A : j;
+			J = URL.createObjectURL(n), i.src = J, i.hidden = !1, P.hidden = !0;
+		} catch (e) {
+			t === q && K && (console.error("Organizer preview failed:", e), P.textContent = `Cannot read this file: ${e instanceof Error ? e.message : String(e)}`);
+		}
+	}
+	function Ae(e, t = !1) {
+		t || (H.clear(), e && H.add(e), U = e), Te(), pe = e, y.value = e?.name ?? "", M.textContent = e?.name ?? "Select a file", N.textContent = "", P.textContent = xe() && !B.length ? "No matching files here. Browse a subfolder or change the file filter." : "Choose a file on the left to preview it.", d.querySelectorAll("button").forEach((t, n) => {
+			t.setAttribute("aria-pressed", String(H.has(B[n]))), t.classList.toggle("organizer-file-preview", B[n] === e);
+		}), e && K && ke(e), we();
+	}
+	function je(e, t) {
+		if (t.shiftKey && U && B.includes(U)) {
+			let n = B.indexOf(U), r = B.indexOf(e);
+			t.ctrlKey || t.metaKey || h.checked || H.clear(), B.slice(Math.min(n, r), Math.max(n, r) + 1).forEach((e) => H.add(e));
+		} else h.checked || t.ctrlKey || t.metaKey ? (H.has(e) ? H.delete(e) : H.add(e), U = e) : (H.clear(), H.add(e), U = e);
+		Ae(e, !0);
+	}
+	function Me(e, t, n = "secondary outline") {
+		let r = document.createElement("button");
+		return r.type = "button", r.className = n, r.textContent = e, r.addEventListener("click", t), r;
+	}
+	function Ne(e = pe) {
+		Ee();
+		let t = ge, n = new AbortController();
+		he = n;
+		let r = [], i = 0;
+		function a() {
+			for (; i < 2 && !n.signal.aborted;) {
+				let e = r.shift();
+				if (!e) break;
+				i++, e().finally(() => {
+					i--, a();
+				});
+			}
+		}
+		B = de.files.filter((e) => {
+			let t = $o(e.name);
+			return p.value === "all" || (p.value === "media" ? t !== "file" : t === p.value);
+		}), d.replaceChildren(...B.map((e) => {
+			let i = document.createElement("button");
+			i.type = "button", i.className = "organizer-file secondary outline", i.addEventListener("click", (t) => je(e, t));
+			let o = document.createElement("span"), s = $o(e.name);
+			o.className = "organizer-file-badge", o.textContent = s === "file" ? "FILE" : s.toUpperCase();
+			let c = document.createElement("span");
+			if (c.textContent = e.name, i.append(o, c), s === "video" && (i.addEventListener("pointerenter", (t) => {
+				(t.pointerType === "mouse" || t.pointerType === "pen") && Oe(e, i);
+			}), i.addEventListener("pointerleave", () => {
+				Y === i && !i.matches(":focus-visible") && De();
+			}), i.addEventListener("focus", () => {
+				i.matches(":focus-visible") && Oe(e, i);
+			}), i.addEventListener("blur", () => {
+				Y === i && De();
+			})), s === "image" || s === "video") {
+				let c = document.createElement("img");
+				c.alt = "", c.hidden = !0;
+				let l = new IntersectionObserver((i) => {
+					!n.signal.aborted && i.some((e) => e.isIntersecting) && (l.disconnect(), r.push(async () => {
+						try {
+							let r = await e.getFile();
+							if (t !== ge || !K) return;
+							if (s === "video") {
+								let e = await Fo(r, n.signal);
+								if (t !== ge || !K) return;
+								c.src = e;
+							} else {
+								let e = URL.createObjectURL(r);
+								me.push(e), c.src = e;
+							}
+						} catch (n) {
+							t === ge && K && (console.warn(`Organizer thumbnail unavailable for "${e.name}":`, n), o.textContent = `${s.toUpperCase()} - No preview`, o.title = n instanceof Error ? n.message : String(n));
+						}
+					}), a());
+				});
+				c.addEventListener("load", () => {
+					c.hidden = !1, o.hidden = s !== "video", o.classList.toggle("organizer-video-label", s === "video");
+				}), c.addEventListener("error", () => {
+					c.hidden = !0;
+				}), i.prepend(c), l.observe(i), Pe.push(l);
+			}
+			return i;
+		}));
+		for (let e of H) B.includes(e) || H.delete(e);
+		Ae(e && B.includes(e) ? e : B[0] ?? null, H.size > 0);
+	}
+	let Pe = [];
+	function Fe(e) {
+		Pe.forEach((e) => e.disconnect()), Pe.length = 0, l.replaceChildren(...de.folders.map((e) => Me(`Open ${e.name}`, () => void X("source", [...le, e])))), Ne(e);
+	}
+	function Ie() {
+		let e = v.value.toLowerCase();
+		if (V = fe.filter((t) => t.name.toLowerCase().includes(e)), u.replaceChildren(...V.map((e, t) => {
+			let n = document.createElement("div");
+			n.className = "organizer-destination";
+			let r = Me("", () => void Ue(e), "organizer-project");
+			if (r.dataset.move = "", r.setAttribute("aria-label", `Move to ${e.name}`), t < 9) {
+				let e = document.createElement("kbd");
+				e.textContent = String(t + 1), r.append(e);
+			}
+			let i = document.createElement("span");
+			i.textContent = e.name, r.append(i);
+			let a = Me("Open", () => void X("destination", [...ue, e]));
+			return a.setAttribute("aria-label", `Open destination ${e.name}`), n.append(r, a), n;
+		})), !V.length) {
+			let t = document.createElement("p");
+			t.className = "organizer-hint", t.textContent = Se() ? e ? "No matching project folders." : "No subfolders yet. Create a project folder below." : "Choose your projects folder to see destinations.", u.append(t);
+		}
+		we();
+	}
+	function Le() {
+		ie.textContent = oe ? "Loading saved destinations..." : se ? `Saved folders unavailable: ${se} Folder browsing still works.` : ae.length ? "Saved on this browser. Open or move to a folder to reconnect if prompted." : "No saved destinations yet. Add any folder, or save the current destination.", ie.classList.toggle("organizer-error", !!se), R.hidden = !se, re.replaceChildren(...ae.map((e) => {
+			let t = document.createElement("div");
+			t.className = "organizer-destination";
+			let n = Me(e.label, () => void Ue(e.directory, !0), "organizer-project");
+			n.dataset.move = "", n.setAttribute("aria-label", `Move to saved ${e.label}`);
+			let r = Me("Open", () => {
+				Be(async (t) => {
+					await ls(e.directory), t.throwIfAborted(), await Ve("destination", [e.directory], t);
+				});
+			});
+			r.setAttribute("aria-label", `Open saved destination ${e.label}`);
+			let i = Me("Remove", () => {
+				Be(async (t) => {
+					t.throwIfAborted(), ne.disabled = !0, await z.remove(e.id), ce++, ae = ae.filter((t) => t.id !== e.id), Le(), Ce(`Removed "${e.label}" from saved destinations. The folder and its files were not deleted.`);
+				}).then(() => {
+					K && I.focus({ preventScroll: !0 });
+				});
+			});
+			return i.setAttribute("aria-label", `Remove saved destination ${e.label}`), t.append(n, r, i), t;
+		})), we();
+	}
+	async function Re() {
+		let e = ++ce;
+		oe = !0, se = null, Le();
+		try {
+			let t = await z.list();
+			e === ce && (ae = t);
+		} catch (t) {
+			e === ce && (console.error("Loading saved destinations failed:", t), se = t instanceof Error ? t.message : String(t));
+		} finally {
+			e === ce && (oe = !1, Le());
+		}
+	}
+	async function ze(e, t, n) {
+		let r = await z.list(), i;
+		for (let t of r) if (n.throwIfAborted(), await t.directory.isSameEntry(e)) {
+			i = t;
+			break;
+		}
+		n.throwIfAborted(), ne.disabled = !0;
+		let a = {
+			id: i?.id ?? crypto.randomUUID(),
+			label: t || "Destination folder",
+			directory: e
+		};
+		await z.put(a), ce++, ae = [...r.filter((e) => e.id !== a.id), a].sort((e, t) => e.label.localeCompare(t.label, void 0, { numeric: !0 })), Le(), Ce(`Saved "${a.label}" for future visits.`);
+	}
+	async function Be(e, t = !1) {
+		if (W) return;
+		De();
+		let n = new AbortController();
+		W = n, G = t, ne.disabled = !1, te.removeAttribute("value"), we();
+		try {
+			await e(n.signal);
+		} catch (e) {
+			let n = e instanceof Error && e.name === "AbortError";
+			n || console.error("File organizer failed:", e), Ce(n && !t ? "Folder selection or reading canceled. Previous selections are unchanged." : e instanceof Error ? e.message : String(e), !n);
+		} finally {
+			W = null, G = !1, we();
+		}
+	}
+	async function Ve(e, t, n) {
+		let r = await ts(t[t.length - 1], n);
+		e === "source" ? (H.clear(), U = null, le = t, de = r, Fe(null)) : (ue = t, fe = r.folders, v.value = "", Ie()), Ce("Choose a file, then click a project folder to move it.");
+	}
+	async function X(e, t) {
+		await Be(async (n) => {
+			Ce("Reading folder..."), await Ve(e, t, n);
+		});
+	}
+	async function He(e) {
+		let n = t.pickDirectory;
+		n && await Be(async (t) => {
+			let r = await n(e);
+			t.throwIfAborted(), await Ve(e, [r], t);
+		});
+	}
+	async function Ue(t, n = !1) {
+		let i = B.filter((e) => H.has(e)), a = xe();
+		if (W || !i.length || !a || !x.checked) return;
+		let o = i.length === 1 ? y.value : null, s = pe ? B.indexOf(pe) : 0, c = e.activeElement, l = [], u = d;
+		for (; u;) l.push({
+			element: u,
+			top: u.scrollTop,
+			left: u.scrollLeft
+		}), u = u.parentElement ?? (u.getRootNode() instanceof ShadowRoot ? u.getRootNode().host : null);
+		let f = window.scrollX, p = window.scrollY, m = () => {
+			l.forEach(({ element: e, top: t, left: n }) => {
+				e.scrollTop = t, e.scrollLeft = n;
+			}), window.scrollTo({
+				left: f,
+				top: p,
+				behavior: "instant"
+			});
+		}, h = 0;
+		A.pause(), j.pause(), await Be(async (e) => {
+			n && await ls(t);
+			for (let n of i) try {
+				e.throwIfAborted(), ne.disabled = !1;
+				let r = await os(a, n, t, o ?? n.name, e, (e, t) => {
+					let r = e === "copying" ? t / 2 : e === "verifying" ? .5 + t / 2 : 1;
+					te.value = (h + r) / i.length, ne.disabled = e === "deleting", Ce(`${h + 1} of ${i.length}: ${e === "deleting" ? "Verified. Removing" : e === "copying" ? "Copying" : "Verifying"} ${n.name} - ${Math.round(t * 100)}%`);
+				});
+				d.children[B.indexOf(n)]?.remove(), de.files = de.files.filter((e) => e !== n), B = B.filter((e) => e !== n), H.delete(n), h++;
+				let s = document.createElement("li");
+				for (s.textContent = `${n.name} -> ${t.name} / ${r.name} (${xa(r.size)})`, F.prepend(s); F.children.length > 10;) F.lastElementChild?.remove();
+				m();
+			} catch (e) {
+				let t = e instanceof Error ? e.message : String(e);
+				throw Error(`${h} of ${i.length} files moved. Stopped at "${n.name}". ${t}`);
+			}
+			Ce(i.length === 1 ? `Moved "${i[0].name}" to ${t.name} / ${o}.` : `Moved ${h} files to ${t.name}.`);
+		}, !0), K && (h && Ae(B.find((e) => H.has(e)) ?? (pe && B.includes(pe) ? pe : B[Math.min(s, B.length - 1)]) ?? null, H.size > 0), c instanceof HTMLElement && c.isConnected && r.contains(c) ? c.focus({ preventScroll: !0 }) : d.querySelector("[aria-pressed=\"true\"]")?.focus({ preventScroll: !0 }), m(), requestAnimationFrame(m));
+	}
+	function We(e) {
+		if (!B.length || W) return;
+		let t = pe ? B.indexOf(pe) : -1;
+		Ae(B[(t + e + B.length) % B.length]), d.querySelector("[aria-pressed=\"true\"]")?.scrollIntoView({ block: "nearest" });
+	}
+	for (let e of [
+		k,
+		A,
+		j
+	]) e.addEventListener("error", () => {
+		!e.getAttribute("src") || (e instanceof HTMLImageElement ? !e.complete || e.naturalWidth > 0 : !e.error) || (e.hidden = !0, P.hidden = !1, P.textContent = "This browser cannot preview this format. You can still move the original file.");
+	});
+	return n("source").addEventListener("click", () => void He("source")), n("destination").addEventListener("click", () => void He("destination")), I.addEventListener("click", () => {
+		let e = t.pickDirectory;
+		e && Be(async (t) => {
+			let n = await e("destination");
+			await ze(n, n.name, t);
+		});
+	}), L.addEventListener("click", () => {
+		let e = Se();
+		e && Be((t) => ze(e, ue.map((e) => e.name).join(" / "), t));
+	}), R.addEventListener("click", () => void Re()), S.addEventListener("click", () => void X("source", le.slice(0, -1))), C.addEventListener("click", () => void X("destination", ue.slice(0, -1))), w.addEventListener("click", () => void X("source", le)), p.addEventListener("change", () => Fe()), m.addEventListener("change", () => {
+		De(), d.dataset.thumbnailSize = m.value;
+	}), h.addEventListener("change", () => {
+		h.checked || Ae(pe);
+	}), g.addEventListener("click", () => {
+		B.forEach((e) => H.add(e)), Ae(pe ?? B[0] ?? null, !0);
+	}), _.addEventListener("click", () => {
+		H.clear(), U = null, Ae(pe, !0);
+	}), v.addEventListener("input", Ie), x.addEventListener("change", we), D.addEventListener("click", () => We(-1)), O.addEventListener("click", () => We(1)), T.addEventListener("click", () => {
+		let e = Se();
+		e && Ue(e);
+	}), ne.addEventListener("click", () => {
+		W?.abort(), Ce("Canceling. The source will be kept unless its verified removal has already begun.");
+	}), E.addEventListener("click", () => {
+		let e = Se();
+		e && Be(async (t) => {
+			let n = await is(e, b.value);
+			fe = (await ts(e, t)).folders, v.value = "", b.value = "", Ie(), Ce(`Project folder "${n.name}" is ready.`);
+		});
+	}), b.addEventListener("keydown", (e) => {
+		e.key === "Enter" && (e.preventDefault(), E.click());
+	}), r.addEventListener("keydown", (e) => {
+		let t = e.composedPath()[0];
+		if (!(!K || W || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !(t instanceof HTMLElement) || t.closest("input, select, textarea, video, audio, [contenteditable]"))) {
+			if (/^[1-9]$/.test(e.key)) {
+				if (t.closest("#organizer-saved-list")) return;
+				let n = V[Number(e.key) - 1];
+				n && pe && x.checked && (e.preventDefault(), Ue(n));
+			} else (e.key === "ArrowRight" || e.key === "ArrowLeft") && (e.preventDefault(), We(e.key === "ArrowRight" ? 1 : -1));
+		}
+	}), window.addEventListener("beforeunload", (e) => {
+		G && (e.preventDefault(), e.returnValue = "");
+	}), n("unsupported").hidden = !!t.pickDirectory, Ie(), Le(), we(), {
+		isMoving: () => G,
+		setActive(e) {
+			K = e, e ? (Fe(), W || Re(), we()) : (G || W?.abort(), Te(), Ee(), Pe.forEach((e) => e.disconnect()), Pe.length = 0);
+		}
 	};
 }
 // src/cropProcess.ts
-function Qo(e, t) {
+function fs(e, t) {
 	let n = document.createElement("canvas");
 	n.width = e.width, n.height = e.height;
 	let r = n.getContext("2d");
@@ -11488,7 +12213,7 @@ function Qo(e, t) {
 	let i = document.createElement("canvas"), a = i.getContext("2d");
 	return (o) => {
 		(i.width !== o.displayWidth || i.height !== o.displayHeight) && (i.width = o.displayWidth, i.height = o.displayHeight), o.draw(a, 0, 0), r.clearRect(0, 0, e.width, e.height), r.drawImage(i, e.x, e.y, e.width, e.height, 0, 0, e.width, e.height);
-		let s = new Ut(n, {
+		let s = new Ht(n, {
 			timestamp: o.timestamp,
 			duration: o.duration
 		});
@@ -11496,10 +12221,10 @@ function Qo(e, t) {
 	};
 }
 // src/timelapse.ts
-function $o(e, t, n) {
+function ps(e, t, n) {
 	let r = 1 / t, i = r * .001, a = null, o = null, s = null, c = 0;
 	function l() {
-		let e = new Ut(o, {
+		let e = new Ht(o, {
 			timestamp: a,
 			duration: r
 		});
@@ -11525,29 +12250,29 @@ function $o(e, t, n) {
 	};
 }
 // src/capturePreview.ts
-var es = (e) => {
+var ms = (e) => {
 	try {
 		return localStorage.getItem(e) || void 0;
 	} catch {
 		return;
 	}
-}, ts = (e, t) => {
+}, hs = (e, t) => {
 	try {
 		localStorage.setItem(e, t);
 	} catch {}
-}, ns = {
+}, gs = {
 	echoCancellation: !0,
 	noiseSuppression: !0,
 	autoGainControl: !0,
 	voiceIsolation: !0
 };
-function rs(e) {
+function _s(e) {
 	let t = e?._audioContext;
 	t && t.state !== "closed" && t.close().catch(() => {});
 }
-var is = (e) => e ? { ideal: e } : void 0;
-function as(e) {
-	let { kind: t, checkbox: n, select: r, wrap: i, constraints: a, onStream: o, onError: s, storageKey: c } = e, l = null, u = 0, d = es(c);
+var vs = (e) => e ? { ideal: e } : void 0;
+function ys(e) {
+	let { kind: t, checkbox: n, select: r, wrap: i, constraints: a, onStream: o, onError: s, storageKey: c } = e, l = null, u = 0, d = ms(c);
 	async function f(e) {
 		let n = (await navigator.mediaDevices.enumerateDevices()).filter((e) => e.kind === t && e.deviceId !== "communications");
 		r.replaceChildren(...n.map((e, n) => {
@@ -11564,7 +12289,7 @@ function as(e) {
 		p();
 		let e = u;
 		try {
-			let t = await navigator.mediaDevices.getUserMedia(a(is(r.value || d)));
+			let t = await navigator.mediaDevices.getUserMedia(a(vs(r.value || d)));
 			if (e !== u || !n.checked) {
 				t.getTracks().forEach((e) => e.stop());
 				return;
@@ -11578,7 +12303,7 @@ function as(e) {
 	return n.addEventListener("change", () => {
 		i.style.display = n.checked ? "" : "none", n.checked ? m() : p();
 	}), r.addEventListener("change", () => {
-		d = r.value, ts(c, d), m();
+		d = r.value, hs(c, d), m();
 	}), navigator.mediaDevices.addEventListener?.("devicechange", () => {
 		n.checked && l && f(r.value);
 	}), i.style.display = "none", {
@@ -11589,7 +12314,7 @@ function as(e) {
 		}
 	};
 }
-function os(e, t) {
+function bs(e, t) {
 	let n = new AudioContext(), r = n.createAnalyser();
 	r.fftSize = 1024, n.createMediaStreamSource(e).connect(r);
 	let i = new Float32Array(r.fftSize), a = window.setInterval(() => {
@@ -11604,7 +12329,7 @@ function os(e, t) {
 	};
 }
 // src/videoNarration.ts
-function ss(e, t, n) {
+function xs(e, t, n) {
 	return new Promise((r, i) => {
 		let a = () => {
 			e.removeEventListener(t, o), e.removeEventListener("error", s), n.removeEventListener("abort", c);
@@ -11618,7 +12343,7 @@ function ss(e, t, n) {
 		e.addEventListener(t, o, { once: !0 }), e.addEventListener("error", s, { once: !0 }), n.addEventListener("abort", c, { once: !0 }), n.aborted && c();
 	});
 }
-function cs(e, t) {
+function Ss(e, t) {
 	function n(t) {
 		let n = e.querySelector(`#video-narration-${t}`);
 		if (!n) throw Error(`Missing narration control #video-narration-${t}.`);
@@ -11631,18 +12356,18 @@ function cs(e, t) {
 	function _(e) {
 		console.error("Narration recording failed:", e), g(e instanceof DOMException && e.name === "NotAllowedError" ? "Microphone access was blocked. Allow microphone access to record narration." : e instanceof Error ? e.message : String(e), !0);
 	}
-	let v = h ? as({
+	let v = h ? ys({
 		kind: "audioinput",
 		checkbox: o,
 		select: s,
 		wrap: c,
 		constraints: (e) => ({ audio: {
-			...ns,
+			...gs,
 			deviceId: e
 		} }),
 		storageKey: "mb-narration-mic",
 		onStream: (e) => {
-			m?.(), m = e ? os(e, l) : null;
+			m?.(), m = e ? bs(e, l) : null;
 		},
 		onError: (e) => {
 			console.error("Narration microphone:", e), g(e, !0), o.checked = !1, v?.release(), c.style.display = "none";
@@ -11662,7 +12387,7 @@ function cs(e, t) {
 		try {
 			e.output.state !== "finalized" && e.output.state !== "canceled" && await e.output.cancel();
 		} finally {
-			rs(e.source), f === e && (f = null, b());
+			_s(e.source), f === e && (f = null, b());
 		}
 	}
 	async function C(e, n, r = "") {
@@ -11671,12 +12396,12 @@ function cs(e, t) {
 			try {
 				if (!n) return;
 				if (await e.output.finalize(), e.controller.signal.throwIfAborted(), !e.target.buffer) throw Error("No narration was recorded. Try a longer take.");
-				let i = new tt({
+				let i = new et({
 					formats: O,
 					source: new ee(new Blob([e.target.buffer]))
 				});
 				try {
-					let n = await Wo(i, e.controller.signal);
+					let n = await Go(i, e.controller.signal);
 					e.controller.signal.throwIfAborted(), t.onRecorded(n, e.offset), g(`Narration ready (${n.duration.toFixed(2)}s). Adjust the mix, then prepare its preview.${r}`);
 				} finally {
 					i.dispose();
@@ -11701,7 +12426,7 @@ function cs(e, t) {
 			if (!t.video.src || !Number.isFinite(n.duration) || n.duration <= 0) throw Error("Load a video with a playable duration before recording narration.");
 			let r = t.video.currentTime, i = n.ranges, a = i ? i[i.length - 1].end : n.duration * n.speed;
 			i && !i.some((e) => r >= e.start && r < e.end) ? r = (i.find((e) => e.start > r) ?? i[0]).start : r >= a && (r = 0);
-			let o = Ko(r, n);
+			let o = qo(r, n);
 			if (o === null || o < 0 || o >= n.duration) throw Error("Place the playhead inside a kept video section before recording.");
 			let c = s.value || v?.deviceId();
 			y(), t.video.pause();
@@ -11726,21 +12451,21 @@ function cs(e, t) {
 			}, f = e, u.replaceChildren(d), b(), g("Allow microphone access to begin recording...");
 			let m = e.controller.signal;
 			e.stream = await navigator.mediaDevices.getUserMedia({ audio: {
-				...ns,
-				deviceId: is(c)
+				...gs,
+				deviceId: vs(c)
 			} }), m.throwIfAborted();
 			let h = e.stream.getAudioTracks()[0];
 			if (!h) throw Error("The selected microphone did not provide an audio track.");
 			let x = e, S = 0;
-			e.source = new Rt(h, {
+			e.source = new Lt(h, {
 				codec: "pcm-f32",
 				transform: { process: (e) => {
-					let t = Ko(d.currentTime, n);
+					let t = qo(d.currentTime, n);
 					if (x.phase !== "recording" || t === null) return null;
 					let r = Math.max(0, Math.round((t - o) * e.sampleRate)), i = Math.max(0, r - e.numberOfFrames), a = Math.max(0, S - i), s = Math.min(e.numberOfFrames, r - i);
 					if (a >= s) return null;
 					let c = [];
-					i > S && c.push(new Fe({
+					i > S && c.push(new Pe({
 						data: new Float32Array((i - S) * e.numberOfChannels),
 						format: "f32-planar",
 						numberOfChannels: e.numberOfChannels,
@@ -11754,8 +12479,8 @@ function cs(e, t) {
 			let T = e.source;
 			if (T.pause(), T.errorPromise.catch((e) => {
 				f !== x || m.aborted || (w("Narration could not be recorded. Existing added audio is unchanged."), _(e));
-			}), e.output.addAudioTrack(T), d.src = t.video.src, d.readyState < 1 && await ss(d, "loadedmetadata", m), m.throwIfAborted(), Math.abs(d.currentTime - r) > .001) {
-				let e = ss(d, "seeked", m);
+			}), e.output.addAudioTrack(T), d.src = t.video.src, d.readyState < 1 && await xs(d, "loadedmetadata", m), m.throwIfAborted(), Math.abs(d.currentTime - r) > .001) {
+				let e = xs(d, "seeked", m);
 				d.currentTime = r, await e;
 			}
 			d.playbackRate = n.speed, d.addEventListener("playing", () => {
@@ -11774,19 +12499,19 @@ function cs(e, t) {
 			let D = () => {
 				if (!(x.phase !== "recording" || d.paused || d.seeking)) {
 					if (d.currentTime >= a) E();
-					else if (i && Ko(d.currentTime, n) === null) {
+					else if (i && qo(d.currentTime, n) === null) {
 						let e = i.find((e) => e.start > d.currentTime);
 						e && (T.pause(), d.currentTime = e.start);
 					}
 				}
 			};
-			d.addEventListener("timeupdate", D), await e.output.start(), m.throwIfAborted(), e.phase = "recording", e.stopMeter = os(e.stream, l);
+			d.addEventListener("timeupdate", D), await e.output.start(), m.throwIfAborted(), e.phase = "recording", e.stopMeter = bs(e.stream, l);
 			let O = () => {
 				D(), f === x && x.phase === "recording" && (x.animation = requestAnimationFrame(O));
 			};
 			if (e.animation = requestAnimationFrame(O), await d.play(), m.throwIfAborted(), f !== e || e.phase !== "recording") return;
 			let k = () => {
-				let e = Ko(d.currentTime, n) ?? o;
+				let e = qo(d.currentTime, n) ?? o;
 				g(`Recording narration ${Sa(Math.max(0, e - o))}. Stop to keep, or discard this take.`);
 			};
 			k(), e.timer = window.setInterval(k, 250), b();
@@ -11812,13 +12537,13 @@ function cs(e, t) {
 	};
 }
 // src/videoAudioPanel.ts
-function ls(e, t) {
+function Cs(e, t) {
 	function n(t) {
 		let n = e.querySelector(`#${t}`);
 		if (!n) throw Error(`Missing audio editing control #${t}.`);
 		return n;
 	}
-	let r = n("video-audio-fields"), i = n("video-audio-file"), a = n("video-audio-enable"), o = n("video-audio-controls"), s = n("video-audio-mode"), c = n("video-audio-original-row"), l = n("video-audio-original-volume"), u = n("video-audio-added-volume"), d = n("video-audio-trim-start"), f = n("video-audio-trim-end"), p = n("video-audio-offset"), m = n("video-audio-fade-in"), h = n("video-audio-fade-out"), g = n("video-audio-status"), _ = n("video-audio-preview-button"), v = n("video-audio-remove"), y = n("video-audio-cancel"), b = n("video-audio-preview"), x = n("video-audio-name"), S = null, C = null, w = null, T = !1, E = null, D = cs(e, {
+	let r = n("video-audio-fields"), i = n("video-audio-file"), a = n("video-audio-enable"), o = n("video-audio-controls"), s = n("video-audio-mode"), c = n("video-audio-original-row"), l = n("video-audio-original-volume"), u = n("video-audio-added-volume"), d = n("video-audio-trim-start"), f = n("video-audio-trim-end"), p = n("video-audio-offset"), m = n("video-audio-fade-in"), h = n("video-audio-fade-out"), g = n("video-audio-status"), _ = n("video-audio-preview-button"), v = n("video-audio-remove"), y = n("video-audio-cancel"), b = n("video-audio-preview"), x = n("video-audio-name"), S = null, C = null, w = null, T = !1, E = null, D = Ss(e, {
 		video: t.video,
 		getTimeline: t.getTimeline,
 		onRecorded: (e, t) => {
@@ -11876,12 +12601,12 @@ function ls(e, t) {
 		D.cancel(), M(), S = null, a.checked = !1, x.textContent = "";
 		let n = new AbortController();
 		C?.abort(), C = n, D.setDisabled(!0), j(), t.onChange(), k("Preparing imported audio...");
-		let r = new tt({
+		let r = new et({
 			formats: O,
 			source: new ee(e)
 		});
 		try {
-			let t = await Wo(r, n.signal);
+			let t = await Go(r, n.signal);
 			n.signal.throwIfAborted(), te(t, e.name), k("Audio ready. Adjust its placement, then prepare a mix preview.");
 		} catch (e) {
 			n.signal.aborted || A(e), C === n && (i.value = "");
@@ -11906,7 +12631,7 @@ function ls(e, t) {
 	async function ne(e, n) {
 		if (C || D.isBusy()) throw Error("Finish audio loading or narration recording first.");
 		if (!S || !a.checked) throw Error("Import and enable an audio file first.");
-		return Go(S, P(), t.getTimeline(), e, n);
+		return Ko(S, P(), t.getTimeline(), e, n);
 	}
 	return _.addEventListener("click", async () => {
 		M(), t.video.pause();
@@ -11916,7 +12641,7 @@ function ls(e, t) {
 		j();
 		try {
 			let r = await ne(e.signal, k);
-			e.signal.throwIfAborted(), E = us(b, t.video, r.buffer, n, A), k(r.clipped ? "Mix clips at these volumes. Lower the levels, then preview again." : "Mix ready. Press Play below. Visual effects are applied on export.");
+			e.signal.throwIfAborted(), E = ws(b, t.video, r.buffer, n, A), k(r.clipped ? "Mix clips at these volumes. Lower the levels, then preview again." : "Mix ready. Press Play below. Visual effects are applied on export.");
 		} catch (t) {
 			e.signal.aborted || A(t);
 		} finally {
@@ -11940,7 +12665,7 @@ function ls(e, t) {
 		}
 	};
 }
-function us(e, t, n, r, i) {
+function ws(e, t, n, r, i) {
 	let a = document.createElement("video");
 	a.controls = !0, a.playsInline = !0, a.preload = "metadata", a.src = t.src, a.setAttribute("aria-label", "Video with added audio preview"), e.append(a);
 	let o = r.ranges, s = o ? o[o.length - 1].end : r.duration * r.speed, c = o?.[0].start ?? 0, l = null, u = null, d = null, f = 0, p = 0, m = 0, h = !1, g = !1, _ = !1;
@@ -11957,7 +12682,7 @@ function us(e, t, n, r, i) {
 					t.gain.value = 0, e.connect(t).connect(l.destination), u = l.createGain(), u.connect(l.destination);
 				}
 				if (await l.resume(), h || a.paused || a.seeking || g) return;
-				let e = Ko(a.currentTime, r);
+				let e = qo(a.currentTime, r);
 				if (e === null || e >= n.duration) return;
 				v(), d = l.createBufferSource(), d.buffer = n, d.connect(u), u.gain.value = a.muted ? 0 : a.volume, p = Math.max(0, e), f = l.currentTime, d.start(0, p);
 			} catch (e) {
@@ -11972,11 +12697,11 @@ function us(e, t, n, r, i) {
 			if (!a.paused && !a.seeking) {
 				let e = a.currentTime;
 				if (e >= s) a.pause();
-				else if (o && Ko(e, r) === null) {
+				else if (o && qo(e, r) === null) {
 					let t = o.find((t) => t.start > e);
 					t && (a.currentTime = t.start);
 				} else if (!g) {
-					let t = Ko(e, r);
+					let t = qo(e, r);
 					(!d || l && t !== null && Math.abs(p + l.currentTime - f - t) > .1) && y();
 				}
 			}
@@ -12006,7 +12731,7 @@ function us(e, t, n, r, i) {
 	};
 }
 // src/audioExtract.ts
-async function ds(e) {
+async function Ts(e) {
 	let { input: t, spec: n, ranges: r, enhance: i } = e, a = await t.getPrimaryAudioTrack();
 	if (!a) throw Error("This video has no audio track.");
 	let o = new ii(), s = new Wi({
@@ -12021,7 +12746,7 @@ async function ds(e) {
 		start: r[0].start,
 		end: r[r.length - 1].end
 	} : null;
-	if (r && r.length > 1 && (c.process = Lo(r)), i) {
+	if (r && r.length > 1 && (c.process = Ro(r)), i) {
 		let t = await So({
 			track: a,
 			options: i,
@@ -12045,7 +12770,7 @@ async function ds(e) {
 	if (!d) throw Error("Audio extraction produced an empty file.");
 	return new File([d], `${e.baseName}.${n.ext}`, { type: n.mime });
 }
-var fs = [
+var Es = [
 	0,
 	8,
 	2,
@@ -12063,7 +12788,7 @@ var fs = [
 	13,
 	5
 ];
-function ps(e, t) {
+function Ds(e, t) {
 	let n = e / t, r = new Int32Array(t), i = [];
 	for (let a = 0; a < t; a++) {
 		let t = a * n, o = (a + 1) * n, s = Math.min(e - 1, Math.floor(t)), c = Math.max(s + 1, Math.min(e, Math.ceil(o - 1e-9))), l = new Float32Array(c - s), u = 0;
@@ -12080,9 +12805,9 @@ function ps(e, t) {
 		weights: i
 	};
 }
-function ms(e, t, n, r, i = "area") {
-	if (i === "nearest") return hs(e, t, n, r);
-	let a = ps(e, n), o = ps(t, r), s = new Float32Array(n * t * 3);
+function Os(e, t, n, r, i = "area") {
+	if (i === "nearest") return ks(e, t, n, r);
+	let a = Ds(e, n), o = Ds(t, r), s = new Float32Array(n * t * 3);
 	return (i, c) => {
 		for (let r = 0; r < t; r++) {
 			let t = r * e * 4;
@@ -12116,7 +12841,7 @@ function ms(e, t, n, r, i = "area") {
 		return l;
 	};
 }
-function hs(e, t, n, r) {
+function ks(e, t, n, r) {
 	let i = new Int32Array(n), a = new Int32Array(r);
 	for (let t = 0; t < n; t++) i[t] = Math.min(e - 1, Math.floor((t + .5) * e / n));
 	for (let e = 0; e < r; e++) a[e] = Math.min(t - 1, Math.floor((e + .5) * t / r));
@@ -12134,8 +12859,8 @@ function hs(e, t, n, r) {
 		return s;
 	};
 }
-var gs = () => new Promise((e) => setTimeout(e, 0));
-async function _s(t, n, r, i, a = {}) {
+var As = () => new Promise((e) => setTimeout(e, 0));
+async function js(t, n, r, i, a = {}) {
 	let o = await import("./gifenc-D4awMLzX.js").then((t) => /* @__PURE__ */ e(t.default, 1)), { GIFEncoder: s, quantize: c } = "GIFEncoder" in o ? o : o.default, { width: l, height: u } = i, d = l * u, f = n.length;
 	if (!t.length || !f) throw Error("No frames to encode.");
 	let p = () => {
@@ -12184,7 +12909,7 @@ async function _s(t, n, r, i, a = {}) {
 		for (let e = 0, t = 0; e < d; e++, t += 3) {
 			let n = s[t], r = s[t + 1], a = s[t + 2], o;
 			if (i.dither) {
-				let t = (fs[(e / l & 3) * 4 + (e % l & 3)] / 16 - .5) * T;
+				let t = (Es[(e / l & 3) * 4 + (e % l & 3)] / 16 - .5) * T;
 				o = w(n + t, r + t, a + t);
 			} else o = w(n, r, a);
 			let d = !1;
@@ -12202,7 +12927,7 @@ async function _s(t, n, r, i, a = {}) {
 			diffIdx: u,
 			fullIdx: O.slice(),
 			time: r
-		}), e % 8 == 0 && (a.onProgress?.(e / f * .8), p(), await gs());
+		}), e % 8 == 0 && (a.onProgress?.(e / f * .8), p(), await As());
 	}
 	let A = [], j = 0, M = 0;
 	for (let e of D) {
@@ -12232,8 +12957,8 @@ async function _s(t, n, r, i, a = {}) {
 		transparentIndex: i.diff && D.length > 1 ? S : -1
 	};
 }
-var vs = 4e3;
-function ys(e, t, n, r) {
+var Ms = 4e3;
+function Ns(e, t, n, r) {
 	let i = Math.max(1, Math.round(t)), a = Math.max(1, Math.round(n > 0 ? n : i * e.height / e.width)), { x: o, y: s, width: c, height: l } = e;
 	if (r === "fill") {
 		let e = i / a;
@@ -12256,17 +12981,17 @@ function ys(e, t, n, r) {
 		}
 	};
 }
-async function bs(e) {
+async function Ps(e) {
 	let t = await e.input.getPrimaryVideoTrack();
 	if (!t) throw Error("This file has no video track.");
-	let n = () => !!e.isCancelled?.(), r = () => /* @__PURE__ */ Error("GIF export canceled."), { outW: i, outH: a, rect: o } = ys(e.region, e.width, e.height, e.fit), s = e.speed && e.speed > 0 ? e.speed : 1, c = e.ranges ?? [{
+	let n = () => !!e.isCancelled?.(), r = () => /* @__PURE__ */ Error("GIF export canceled."), { outW: i, outH: a, rect: o } = Ns(e.region, e.width, e.height, e.fit), s = e.speed && e.speed > 0 ? e.speed : 1, c = e.ranges ?? [{
 		start: await t.getFirstTimestamp(),
 		end: e.sourceDuration
 	}], l = c.reduce((e, t) => e + (t.end - t.start), 0) / s;
 	e.limitSeconds && e.limitSeconds < l && (l = e.limitSeconds);
-	let u = Math.max(1, Math.min(50, e.fps)), d = Math.max(50, Math.min(vs, Math.floor(3e8 / (i * a * 3)))), f = Math.max(1, Math.round(l * u));
+	let u = Math.max(1, Math.min(50, e.fps)), d = Math.max(50, Math.min(Ms, Math.floor(3e8 / (i * a * 3)))), f = Math.max(1, Math.round(l * u));
 	f > d && console.warn(`GIF: ${f} frames requested, limiting to ${d} (lowering the frame rate).`);
-	let p = Math.min(d, f), m = l / p, h = Math.max(640, Math.max(i, a) * 3), g = e.resample === "nearest" ? 1 : Math.min(1, h / Math.max(o.width, o.height)), _ = new L(t, {
+	let p = Math.min(d, f), m = l / p, h = Math.max(640, Math.max(i, a) * 3), g = e.resample === "nearest" ? 1 : Math.min(1, h / Math.max(o.width, o.height)), _ = new I(t, {
 		crop: {
 			left: o.x,
 			top: o.y,
@@ -12277,7 +13002,7 @@ async function bs(e) {
 		height: Math.max(1, Math.round(o.height * g)),
 		fit: "fill"
 	}), v = [], y = new Int32Array(p), b = 0, x = null, S = null, C = null, w = (t) => {
-		x && x.width === t.width && x.height === t.height || (x = document.createElement("canvas"), x.width = t.width, x.height = t.height, S = x.getContext("2d", { willReadFrequently: !0 }), C = ms(t.width, t.height, i, a, e.resample)), S.drawImage(t, 0, 0);
+		x && x.width === t.width && x.height === t.height || (x = document.createElement("canvas"), x.width = t.width, x.height = t.height, S = x.getContext("2d", { willReadFrequently: !0 }), C = Os(t.width, t.height, i, a, e.resample)), S.drawImage(t, 0, 0);
 		let n = S.getImageData(0, 0, t.width, t.height).data;
 		return C(n, e.punch);
 	}, T = null, E = (e) => {
@@ -12297,7 +13022,7 @@ async function bs(e) {
 	if (E(Infinity), !v.length) throw Error("No video frames could be decoded for this range.");
 	for (; b < p;) y[b++] = v.length - 1;
 	if (n()) throw r();
-	let k = await _s(v, y, m, {
+	let k = await js(v, y, m, {
 		width: i,
 		height: a,
 		colors: e.colors,
@@ -12318,7 +13043,7 @@ async function bs(e) {
 	};
 }
 // src/gifPanel.ts
-var xs = {
+var Fs = {
 	width: 480,
 	height: 0,
 	fps: 12,
@@ -12331,37 +13056,37 @@ var xs = {
 	punch: !1,
 	loop: !0,
 	budgetMB: 0
-}, Ss = {
-	...xs,
+}, Is = {
+	...Fs,
 	width: 32,
 	height: 32,
 	fps: 20,
 	colors: 256,
 	budgetMB: 1.2
-}, Cs = {
+}, Ls = {
 	tiny: {
-		...xs,
+		...Fs,
 		width: 320,
 		fps: 10,
 		colors: 64,
 		tolerance: 10
 	},
-	balanced: { ...xs },
+	balanced: { ...Fs },
 	sharp: {
-		...xs,
+		...Fs,
 		width: 640,
 		fps: 15,
 		colors: 256,
 		tolerance: 6
 	},
-	led32: { ...Ss },
+	led32: { ...Is },
 	led64x32: {
-		...Ss,
+		...Is,
 		width: 64,
 		height: 32
 	}
 };
-function ws(e) {
+function Rs(e) {
 	let t = new URLSearchParams(e.replace(/^#/, ""));
 	if (![
 		"gif-preset",
@@ -12385,12 +13110,12 @@ function ws(e) {
 	(a === "area" || a === "nearest") && (r.resample = a), t.has("gif-dither") && i("dither", t.get("gif-dither") === "1" || t.get("gif-dither") === "true");
 	let o = t.get("gif-preset");
 	return {
-		preset: o && Cs[o] ? o : null,
+		preset: o && Ls[o] ? o : null,
 		overrides: r
 	};
 }
-function Ts(e, t) {
-	let n = (t) => e.getElementById(t), r = n("panel-gif"), i = n("gif-preset"), a = n("gif-width"), o = n("gif-height"), s = n("gif-fps"), c = n("gif-colors"), l = n("gif-fit"), u = n("gif-resample"), d = n("gif-budget"), f = n("gif-tolerance"), p = n("gif-tolerance-val"), m = n("gif-diff"), h = n("gif-dither"), g = n("gif-punch"), _ = n("gif-loop"), v = n("gif-export-btn"), y = n("gif-estimate-btn"), b = n("gif-cancel-btn"), x = n("gif-progress"), S = n("gif-status"), C = n("gif-result"), w = n("gif-preview-real"), T = n("gif-preview-zoom"), E = n("gif-zoom-fig"), D = n("gif-real-caption"), O = n("gif-zoom-caption"), k = n("gif-stats"), A = n("gif-download"), j = null, M = !1, N = !1, P = ws(window.location.hash);
+function zs(e, t) {
+	let n = (t) => e.getElementById(t), r = n("panel-gif"), i = n("gif-preset"), a = n("gif-width"), o = n("gif-height"), s = n("gif-fps"), c = n("gif-colors"), l = n("gif-fit"), u = n("gif-resample"), d = n("gif-budget"), f = n("gif-tolerance"), p = n("gif-tolerance-val"), m = n("gif-diff"), h = n("gif-dither"), g = n("gif-punch"), _ = n("gif-loop"), v = n("gif-export-btn"), y = n("gif-estimate-btn"), b = n("gif-cancel-btn"), x = n("gif-progress"), S = n("gif-status"), C = n("gif-result"), w = n("gif-preview-real"), T = n("gif-preview-zoom"), E = n("gif-zoom-fig"), D = n("gif-real-caption"), O = n("gif-zoom-caption"), k = n("gif-stats"), A = n("gif-download"), j = null, M = !1, N = !1, P = Rs(window.location.hash);
 	function ee(e) {
 		a.value = String(e.width), o.value = e.height ? String(e.height) : "", s.value = String(e.fps), c.value = String(e.colors), l.value = e.fit, u.value = e.resample, d.value = String(e.budgetMB), f.value = String(e.tolerance), p.textContent = String(e.tolerance), m.checked = e.diff, h.checked = e.dither, g.checked = e.punch, _.checked = e.loop;
 	}
@@ -12399,7 +13124,7 @@ function Ts(e, t) {
 		e.disabled = !1, i.value = "custom";
 	}
 	i.addEventListener("change", () => {
-		let e = Cs[i.value];
+		let e = Ls[i.value];
 		e && ee(e);
 	}), [
 		a,
@@ -12424,7 +13149,7 @@ function Ts(e, t) {
 	});
 	function ne(e) {
 		ee({
-			...Cs[e.preset ?? i.value] ?? xs,
+			...Ls[e.preset ?? i.value] ?? Fs,
 			...e.overrides
 		}), e.preset && (i.value = e.preset), Object.keys(e.overrides).length && te(), r.open = !0, r.scrollIntoView({
 			behavior: "smooth",
@@ -12432,7 +13157,7 @@ function Ts(e, t) {
 		}), console.log(`🎞️ GIF panel opened from the URL${e.preset ? ` (preset: ${e.preset})` : ""}.`);
 	}
 	window.addEventListener("hashchange", () => {
-		let e = ws(window.location.hash);
+		let e = Rs(window.location.hash);
 		e && (t.getInput() ? ne(e) : P = e);
 	});
 	function F() {
@@ -12461,49 +13186,49 @@ function Ts(e, t) {
 			isCancelled: () => M
 		};
 	}
-	function I(e) {
+	function ie(e) {
 		return (e.ranges ? e.ranges.reduce((e, t) => e + (t.end - t.start), 0) : e.sourceDuration) / (e.speed ?? 1);
 	}
-	let L = () => Math.max(0, parseFloat(d.value) || 0) * 1e6, R = (e) => `${(e / 1e6).toFixed(2)} MB`;
-	function z(e, t = "") {
+	let I = () => Math.max(0, parseFloat(d.value) || 0) * 1e6, L = (e) => `${(e / 1e6).toFixed(2)} MB`;
+	function R(e, t = "") {
 		N = e, v.disabled = y.disabled = e, b.style.display = e ? "" : "none", x.style.display = e ? "" : "none", e && (x.value = 0, S.style.color = "", S.textContent = t);
 	}
-	async function B(e) {
+	async function z(e) {
 		if (N) return;
 		let t = re();
 		if (!t) {
 			alert("Please load a video first.");
 			return;
 		}
-		let n = I(t), r = re(e ? Math.min(1.5, n) : void 0);
-		r.onProgress = (e) => x.value = Math.round(e * 100), M = !1, e || F(), z(!0, e ? "Encoding a short sample…" : "Creating GIF…");
+		let n = ie(t), r = re(e ? Math.min(1.5, n) : void 0);
+		r.onProgress = (e) => x.value = Math.round(e * 100), M = !1, e || F(), R(!0, e ? "Encoding a short sample…" : "Creating GIF…");
 		try {
-			let t = await bs(r);
+			let t = await Ps(r);
 			if (e) {
-				let e = t.blob.size * (n / Math.max(.01, t.clipDuration)), r = L();
-				S.style.color = r && e > r ? "var(--pico-del-color, #c0392b)" : "", S.textContent = `Estimated size ≈ ${R(e)} (rough, from the first ${t.clipDuration.toFixed(1)} s of ${n.toFixed(1)} s)` + (r ? e > r ? ` — likely over the ${R(r)} budget.` : ` — within the ${R(r)} budget.` : ".");
-			} else ie(t, r);
+				let e = t.blob.size * (n / Math.max(.01, t.clipDuration)), r = I();
+				S.style.color = r && e > r ? "var(--pico-del-color, #c0392b)" : "", S.textContent = `Estimated size ≈ ${L(e)} (rough, from the first ${t.clipDuration.toFixed(1)} s of ${n.toFixed(1)} s)` + (r ? e > r ? ` — likely over the ${L(r)} budget.` : ` — within the ${L(r)} budget.` : ".");
+			} else ae(t, r);
 		} catch (e) {
 			String(e?.message).includes("canceled") ? S.textContent = "Canceled." : (console.error("GIF export failed: ", e), S.style.color = "var(--pico-del-color, #c0392b)", S.textContent = `GIF export failed: ${e?.message || e}`);
 		} finally {
-			z(!1);
+			R(!1);
 		}
 	}
-	function ie(e, n) {
+	function ae(e, n) {
 		j = URL.createObjectURL(e.blob);
 		let r = (t.getFileName() ?? "video").replace(/\.[^.]+$/, "");
 		if (A.href = j, A.download = `${r}_${e.width}x${e.height}.gif`, w.src = j, w.style.width = `${e.width}px`, w.style.maxWidth = "100%", w.style.height = "auto", D.textContent = `Actual size (${e.width}×${e.height})`, e.width <= 160) {
 			let t = Math.max(2, Math.floor(320 / e.width));
 			T.src = j, T.style.width = `${e.width * t}px`, T.style.maxWidth = "100%", T.style.height = "auto", O.textContent = `Enlarged ${t}×`, E.style.display = "";
 		} else E.style.display = "none";
-		let i = L(), a = e.blob.size, o = [];
+		let i = I(), a = e.blob.size, o = [];
 		if (i) {
 			let e = a > i;
-			o.push(`<strong style="color: ${e ? "var(--pico-del-color, #c0392b)" : "inherit"}">${e ? "⚠️ " : "✅ "}${R(a)} of ${R(i)} budget (${Math.round(a / i * 100)}%)${e ? ` — over by ${R(a - i)}. Try fewer colors, a lower frame rate, a higher tolerance or a shorter clip.` : ""}</strong>`);
-		} else o.push(`<strong>${R(a)}</strong> (${xa(a)})`);
+			o.push(`<strong style="color: ${e ? "var(--pico-del-color, #c0392b)" : "inherit"}">${e ? "⚠️ " : "✅ "}${L(a)} of ${L(i)} budget (${Math.round(a / i * 100)}%)${e ? ` — over by ${L(a - i)}. Try fewer colors, a lower frame rate, a higher tolerance or a shorter clip.` : ""}</strong>`);
+		} else o.push(`<strong>${L(a)}</strong> (${xa(a)})`);
 		o.push(`${e.kept} frame${e.kept === 1 ? "" : "s"} kept, ${e.dropped} merged (of ${e.slots}) · ${e.duration.toFixed(2)} s${n.loop ? ", loops" : ", plays once"} · ${e.paletteSize} palette entries${e.transparentIndex >= 0 ? " (incl. transparent)" : ""}`), k.innerHTML = o.join("<br>"), S.style.color = "", S.textContent = `Done: ${Sa(e.duration)} at ~${(e.slots / e.duration).toFixed(1)} fps.`, C.style.display = "", console.log(`🎞️ GIF ${e.width}x${e.height}: ${xa(a)}, ${e.kept}/${e.slots} frames kept, ${e.duration.toFixed(2)} s.`);
 	}
-	return v.addEventListener("click", () => void B(!1)), y.addEventListener("click", () => void B(!0)), b.addEventListener("click", () => M = !0), {
+	return v.addEventListener("click", () => void z(!1)), y.addEventListener("click", () => void z(!0)), b.addEventListener("click", () => M = !0), {
 		onVideoLoaded() {
 			if (F(), P) {
 				let e = P;
@@ -12516,14 +13241,14 @@ function Ts(e, t) {
 	};
 }
 // src/captions.ts
-var Es = {
+var Bs = {
 	yellow: "#ffe600",
 	green: "#3dff6e",
 	pink: "#ff4fa3",
 	cyan: "#3de8ff",
 	none: null
-}, Ds = 4, Os = 24, ks = .6, As = .25;
-function js(e) {
+}, Vs = 4, Hs = 24, Us = .6, Ws = .25;
+function Gs(e) {
 	let t = [], n = [], r = () => {
 		n.length && (t.push({
 			start: n[0].start,
@@ -12533,16 +13258,16 @@ function js(e) {
 	};
 	for (let t of e) {
 		let e = n[n.length - 1], i = n.reduce((e, t) => e + t.text.length + 1, 0) + t.text.length;
-		e && (t.start - e.end > ks || n.length >= Ds || i > Os) && r(), n.push(t), /[.!?…]["')\]]?$/.test(t.text) && r();
+		e && (t.start - e.end > Us || n.length >= Vs || i > Hs) && r(), n.push(t), /[.!?…]["')\]]?$/.test(t.text) && r();
 	}
 	r();
 	for (let e = 0; e < t.length; e++) {
 		let n = t[e + 1];
-		t[e].end = Math.min(t[e].end + As, n ? n.start : Infinity);
+		t[e].end = Math.min(t[e].end + Ws, n ? n.start : Infinity);
 	}
 	return t;
 }
-function Ms(e, t) {
+function Ks(e, t) {
 	let n = 0, r = e.length - 1;
 	for (; n <= r;) {
 		let i = n + r >> 1;
@@ -12552,19 +13277,19 @@ function Ms(e, t) {
 	}
 	return null;
 }
-var Ns = "\"Montserrat\", \"Arial Black\", \"Helvetica Neue\", Arial, system-ui, sans-serif", Ps = {
+var qs = "\"Montserrat\", \"Arial Black\", \"Helvetica Neue\", Arial, system-ui, sans-serif", Js = {
 	small: .055,
 	medium: .07,
 	large: .09
-}, Fs = {
+}, Ys = {
 	bottom: .8,
 	middle: .5,
 	top: .2
-}, Is = .86, Ls = .15, Rs = .1, zs = (e) => 1 - (1 - e) * (1 - e), Bs = (e) => Math.max(0, Math.min(1, e));
-function Vs(e, t, n, r, i) {
-	let a = n.words.map((e) => i.uppercase ? e.text.toUpperCase() : e.text), o = t.width * Is, s = Math.min(t.width, t.height) * Ps[i.size];
+}, Xs = .86, Zs = .15, Qs = .1, $s = (e) => 1 - (1 - e) * (1 - e), ec = (e) => Math.max(0, Math.min(1, e));
+function tc(e, t, n, r, i) {
+	let a = n.words.map((e) => i.uppercase ? e.text.toUpperCase() : e.text), o = t.width * Xs, s = Math.min(t.width, t.height) * Js[i.size];
 	e.save();
-	let c = () => e.font = `900 ${s}px ${Ns}`;
+	let c = () => e.font = `900 ${s}px ${qs}`;
 	c();
 	let l = [], u = [], d = 0;
 	for (let t = 0; t < 6; t++) {
@@ -12577,7 +13302,7 @@ function Vs(e, t, n, r, i) {
 		if (l.length <= 2 && Math.max(...u) <= o) break;
 		s *= .85, c();
 	}
-	let f = zs(Bs((r - n.start) / Rs)), p = s * 1.18, m = t.x + t.width / 2, h = t.y + t.height * Fs[i.position];
+	let f = $s(ec((r - n.start) / Qs)), p = s * 1.18, m = t.x + t.width / 2, h = t.y + t.height * Ys[i.position];
 	e.translate(m, h), e.scale(.88 + .12 * f, .88 + .12 * f), e.globalAlpha = f, e.textBaseline = "middle", e.textAlign = "center", e.lineJoin = "round", e.miterLimit = 2;
 	let g = s * .2, _ = n.words.findIndex((e, t) => r >= e.start && r < (n.words[t + 1]?.start ?? n.end)), v = -((l.length - 1) * p) / 2;
 	l.forEach((t, o) => {
@@ -12585,34 +13310,34 @@ function Vs(e, t, n, r, i) {
 		for (let o of t) {
 			let t = c + u[o] / 2;
 			c += u[o] + d;
-			let f = o === _, p = f ? 1.06 + .1 * (1 - zs(Bs((r - n.words[o].start) / Ls))) : 1;
+			let f = o === _, p = f ? 1.06 + .1 * (1 - $s(ec((r - n.words[o].start) / Zs))) : 1;
 			e.save(), e.translate(t, l), e.scale(p, p), e.shadowColor = "rgba(0, 0, 0, 0.55)", e.shadowBlur = s * .18, e.shadowOffsetY = s * .06, e.lineWidth = g, e.strokeStyle = "#000", e.strokeText(a[o], 0, 0), e.shadowColor = "transparent", e.fillStyle = f && i.highlight ? i.highlight : "#fff", e.fillText(a[o], 0, 0), e.restore();
 		}
 	}), e.restore();
 }
-function Hs(e, t) {
+function nc(e, t) {
 	let n = Math.max(0, Math.round(e * 1e3)), r = Math.floor(n / 36e5), i = Math.floor(n % 36e5 / 6e4), a = Math.floor(n % 6e4 / 1e3), o = (e, t = 2) => String(e).padStart(t, "0");
 	return `${o(r)}:${o(i)}:${o(a)}${t}${o(n % 1e3, 3)}`;
 }
-var Us = (e) => e.words.map((e) => e.text).join(" ");
-function Ws(e) {
-	return e.map((e, t) => `${t + 1}\n${Hs(e.start, ",")} --> ${Hs(e.end, ",")}\n${Us(e)}\n`).join("\n");
+var rc = (e) => e.words.map((e) => e.text).join(" ");
+function ic(e) {
+	return e.map((e, t) => `${t + 1}\n${nc(e.start, ",")} --> ${nc(e.end, ",")}\n${rc(e)}\n`).join("\n");
 }
-function Gs(e) {
-	return `WEBVTT\n\n${e.map((e) => `${Hs(e.start, ".")} --> ${Hs(e.end, ".")}\n${Us(e)}\n`).join("\n")}`;
+function ac(e) {
+	return `WEBVTT\n\n${e.map((e) => `${nc(e.start, ".")} --> ${nc(e.end, ".")}\n${rc(e)}\n`).join("\n")}`;
 }
-function Ks(e, t, n, r) {
+function oc(e, t, n, r) {
 	let i = document.createElement("canvas"), a = i.getContext("2d");
 	return async (o) => {
-		let s = n(o.timestamp), c = s === null ? null : Ms(e, s);
+		let s = n(o.timestamp), c = s === null ? null : Ks(e, s);
 		if (!c || s === null) return r ? r(o) : o;
-		(i.width !== o.displayWidth || i.height !== o.displayHeight) && (i.width = o.displayWidth, i.height = o.displayHeight), o.draw(a, 0, 0), Vs(a, {
+		(i.width !== o.displayWidth || i.height !== o.displayHeight) && (i.width = o.displayWidth, i.height = o.displayHeight), o.draw(a, 0, 0), tc(a, {
 			x: 0,
 			y: 0,
 			width: i.width,
 			height: i.height
 		}, c, s, t);
-		let l = new Ut(i, {
+		let l = new Ht(i, {
 			timestamp: o.timestamp,
 			duration: o.duration
 		});
@@ -12622,15 +13347,15 @@ function Ks(e, t, n, r) {
 	};
 }
 // src/captionEdit.ts
-var qs = .2, Js = 1.5, Ys = (e, t, n) => e.map((e, r) => r === t ? n : e), Xs = (e) => e.split(/\s+/).filter(Boolean), Zs = (e) => e.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
-function Qs(e, t) {
+var sc = .2, cc = 1.5, lc = (e, t, n) => e.map((e, r) => r === t ? n : e), uc = (e) => e.split(/\s+/).filter(Boolean), dc = (e) => e.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
+function fc(e, t) {
 	let n = e.length, r = t.length, i = Array.from({ length: n + 1 }, () => Array(r + 1).fill(0));
 	for (let a = n - 1; a >= 0; a--) for (let n = r - 1; n >= 0; n--) i[a][n] = e[a] && e[a] === t[n] ? i[a + 1][n + 1] + 1 : Math.max(i[a + 1][n], i[a][n + 1]);
 	let a = [];
 	for (let o = 0, s = 0; o < n && s < r;) e[o] && e[o] === t[s] ? a.push([o++, s++]) : i[o + 1][s] >= i[o][s + 1] ? o++ : s++;
 	return a;
 }
-function $s(e, t, n) {
+function pc(e, t, n) {
 	let r = e.map((e) => e.length + 1), i = r.reduce((e, t) => e + t, 0), a = t;
 	return e.map((e, o) => {
 		let s = (n - t) * r[o] / i, c = {
@@ -12641,10 +13366,10 @@ function $s(e, t, n) {
 		return a += s, c;
 	});
 }
-function ec(e, t) {
-	let n = Xs(t);
+function mc(e, t) {
+	let n = uc(t);
 	if (!n.length) return null;
-	let r = e.words, i = n.map(() => null), a = Qs(r.map((e) => Zs(e.text)), n.map(Zs));
+	let r = e.words, i = n.map(() => null), a = fc(r.map((e) => dc(e.text)), n.map(dc));
 	for (let [e, t] of a) i[t] = {
 		...r[e],
 		text: n[t]
@@ -12666,21 +13391,21 @@ function ec(e, t) {
 			continue;
 		}
 		let d = s + 1, f = l - 1, p = u.length ? u[0].start : a >= 0 ? r[a].end : e.start, m = u.length ? u[u.length - 1].end : c < r.length ? r[c].start : e.end;
-		m - p < .05 && (s >= 0 ? (d = s, p = i[s].start, m = Math.max(m, i[s].end)) : (f = l, m = i[l].end)), $s(n.slice(d, f + 1), p, m).forEach((e, t) => i[d + t] = e);
+		m - p < .05 && (s >= 0 ? (d = s, p = i[s].start, m = Math.max(m, i[s].end)) : (f = l, m = i[l].end)), pc(n.slice(d, f + 1), p, m).forEach((e, t) => i[d + t] = e);
 	}
 	return {
 		...e,
 		words: i
 	};
 }
-function tc(e, t, n) {
-	let r = ec(e[t], n);
-	return r ? Ys(e, t, r) : nc(e, t);
+function hc(e, t, n) {
+	let r = mc(e[t], n);
+	return r ? lc(e, t, r) : gc(e, t);
 }
-function nc(e, t) {
+function gc(e, t) {
 	return e.filter((e, n) => n !== t);
 }
-function rc(e, t, n) {
+function _c(e, t, n) {
 	let r = e[t];
 	if (n <= 0 || n >= r.words.length) return null;
 	let i = r.words[n].start, a = {
@@ -12699,7 +13424,7 @@ function rc(e, t, n) {
 		...e.slice(t + 1)
 	];
 }
-function ic(e, t) {
+function vc(e, t) {
 	let n = e[t], r = e[t + 1];
 	return r ? [
 		...e.slice(0, t),
@@ -12711,35 +13436,35 @@ function ic(e, t) {
 		...e.slice(t + 2)
 	] : null;
 }
-function ac(e, t) {
+function yc(e, t) {
 	return {
 		min: e[t - 1]?.end ?? 0,
 		max: e[t + 1]?.start ?? Infinity
 	};
 }
-function oc(e, t, n, r) {
-	let i = e[t], { min: a, max: o } = ac(e, t), s = Math.max(a, n), c = Math.min(o, r);
-	if (c - s < .2 && (n === i.start ? c = Math.min(o, Math.max(c, s + qs)) : s = Math.max(a, Math.min(s, c - qs)), c - s < .2)) return e;
+function bc(e, t, n, r) {
+	let i = e[t], { min: a, max: o } = yc(e, t), s = Math.max(a, n), c = Math.min(o, r);
+	if (c - s < .2 && (n === i.start ? c = Math.min(o, Math.max(c, s + sc)) : s = Math.max(a, Math.min(s, c - sc)), c - s < .2)) return e;
 	let l = (c - s) / (i.end - i.start || 1), u = (e) => Math.min(c, Math.max(s, s + (e - i.start) * l)), d = i.words.map((e) => ({
 		...e,
 		start: u(e.start),
 		end: u(e.end)
 	}));
-	return Ys(e, t, {
+	return lc(e, t, {
 		start: s,
 		end: c,
 		words: d
 	});
 }
-function sc(e, t, n) {
+function xc(e, t, n) {
 	let r = e.findIndex((e) => e.start > t), i = r === -1 ? e.length : r, a = e[i - 1];
 	if (a && a.end > t) return null;
-	let o = Math.min(t + Js, e[i]?.start ?? Infinity);
+	let o = Math.min(t + cc, e[i]?.start ?? Infinity);
 	if (o - t < .2) return null;
 	let s = {
 		start: t,
 		end: o,
-		words: $s(Xs(n), t, o)
+		words: pc(uc(n), t, o)
 	};
 	return {
 		cues: [
@@ -12750,7 +13475,7 @@ function sc(e, t, n) {
 		index: i
 	};
 }
-function cc(e, t) {
+function Sc(e, t) {
 	if (!e.length) return e;
 	let n = Math.max(t, -e[0].start);
 	return Math.abs(n) < 1e-6 ? e : e.map((e) => ({
@@ -12764,7 +13489,7 @@ function cc(e, t) {
 	}));
 }
 // src/captionTiming.ts
-function lc(e, t, n, r, i) {
+function Cc(e, t, n, r, i) {
 	return e.flatMap((e) => {
 		let a = Math.max(t, e.start), o = Math.min(n, e.end);
 		if (o <= a) return [];
@@ -12780,30 +13505,30 @@ function lc(e, t, n, r, i) {
 		}] : [];
 	});
 }
-function uc(e, t, n) {
+function wc(e, t, n) {
 	if (n) {
 		let { settings: r, buffer: i } = n;
-		Uo(r, i.duration, t.duration);
+		Wo(r, i.duration, t.duration);
 		let a = Math.min(r.trimEnd, r.trimStart + t.duration - r.offset);
-		return lc(e, r.trimStart, a, r.offset, 1);
+		return Cc(e, r.trimStart, a, r.offset, 1);
 	}
 	let r = t.ranges ?? [{
 		start: 0,
 		end: t.duration * t.speed
 	}], i = 0;
 	return r.flatMap((n) => {
-		let r = lc(e, n.start, n.end, i, t.speed);
+		let r = Cc(e, n.start, n.end, i, t.speed);
 		return i += (n.end - n.start) / t.speed, r;
 	});
 }
-function dc(e, t, n) {
+function Tc(e, t, n) {
 	if (!n) return e;
-	let r = Ko(e, t);
+	let r = qo(e, t);
 	if (r === null) return null;
 	let { trimStart: i, trimEnd: a, offset: o } = n.settings, s = r - o + i;
 	return r < o || r >= t.duration || s >= a ? null : s;
 }
-function fc(e, t, n) {
+function Ec(e, t, n) {
 	if (!n) return e;
 	let { trimStart: r, trimEnd: i, offset: a } = n.settings, o = e - r + a;
 	if (e < r || e >= i || o < 0 || o >= t.duration) return null;
@@ -12817,7 +13542,7 @@ function fc(e, t, n) {
 	return null;
 }
 // src/transcribe.ts
-var pc = {
+var Dc = {
 	base: {
 		repo: "onnx-community/whisper-base_timestamped",
 		revision: "608c49e61301901684bc36cac8f74b95ff6b5a8e",
@@ -12828,12 +13553,12 @@ var pc = {
 		revision: "65caa70f294b46e1c33ff820aae6b16d048ab818",
 		label: "Whisper small"
 	}
-}, mc = 16e3, hc = 28, gc = 18, _c = .3, vc = .003, yc = /* @__PURE__ */ new Map();
-async function bc() {
-	return window.matchMedia?.("(pointer: coarse)").matches ? "wasm" : pt();
+}, Oc = 16e3, kc = 28, Ac = 18, jc = .3, Mc = .003, Nc = /* @__PURE__ */ new Map();
+async function Pc() {
+	return window.matchMedia?.("(pointer: coarse)").matches ? "wasm" : ft();
 }
-async function xc(e, t, n) {
-	let { pipeline: r } = await import("./transformers.web-nL7WiGal.js"), i = pc[e], a = !1, o = performance.now(), s = await r("automatic-speech-recognition", i.repo, {
+async function Fc(e, t, n) {
+	let { pipeline: r } = await import("./transformers.web-nL7WiGal.js"), i = Dc[e], a = !1, o = performance.now(), s = await r("automatic-speech-recognition", i.repo, {
 		revision: i.revision,
 		device: t,
 		dtype: t === "webgpu" ? {
@@ -12846,20 +13571,20 @@ async function xc(e, t, n) {
 	});
 	return console.log(`💬 ${i.label} ready on ${t} in ${((performance.now() - o) / 1e3).toFixed(1)}s.`), s;
 }
-async function Sc(e, t) {
-	let n = yc.get(e);
+async function Ic(e, t) {
+	let n = Nc.get(e);
 	return n || (n = (async () => {
-		let n = await bc();
+		let n = await Pc();
 		try {
-			return await xc(e, n, t);
+			return await Fc(e, n, t);
 		} catch (r) {
 			if (n !== "webgpu") throw r;
-			return console.warn("💬 Whisper failed on WebGPU, retrying on the CPU:", r), xc(e, "wasm", t);
+			return console.warn("💬 Whisper failed on WebGPU, retrying on the CPU:", r), Fc(e, "wasm", t);
 		}
-	})(), yc.set(e, n), n.catch(() => yc.delete(e))), n;
+	})(), Nc.set(e, n), n.catch(() => Nc.delete(e))), n;
 }
-async function Cc(e, t) {
-	let n = await e.computeDuration(), r = new Float32Array(Math.ceil(n * mc) + mc), i = 0, a = new F(e);
+async function Lc(e, t) {
+	let n = await e.computeDuration(), r = new Float32Array(Math.ceil(n * Oc) + Oc), i = 0, a = new F(e);
 	for await (let e of a.samples()) {
 		if (t()) return e.close(), null;
 		let n = e.sampleRate, a = e.numberOfFrames, o = e.numberOfChannels, s = new Float32Array(a), c = new Float32Array(a);
@@ -12870,13 +13595,13 @@ async function Cc(e, t) {
 			});
 			for (let e = 0; e < a; e++) s[e] += c[e] / o;
 		}
-		let l = n / mc, u = Math.max(0, Math.ceil(e.timestamp * mc)), d = Math.floor((e.timestamp + a / n) * mc) - 1;
+		let l = n / Oc, u = Math.max(0, Math.ceil(e.timestamp * Oc)), d = Math.floor((e.timestamp + a / n) * Oc) - 1;
 		if (d >= r.length) {
-			let e = new Float32Array(d + mc);
+			let e = new Float32Array(d + Oc);
 			e.set(r), r = e;
 		}
 		for (let t = u; t <= d; t++) {
-			let i = (t / mc - e.timestamp) * n, o = Math.max(0, Math.floor(i - l / 2)), c = Math.min(a, Math.max(o + 1, Math.ceil(i + l / 2))), u = 0;
+			let i = (t / Oc - e.timestamp) * n, o = Math.max(0, Math.floor(i - l / 2)), c = Math.min(a, Math.max(o + 1, Math.ceil(i + l / 2))), u = 0;
 			for (let e = o; e < c; e++) u += s[e];
 			r[t] = u / (c - o);
 		}
@@ -12884,13 +13609,13 @@ async function Cc(e, t) {
 	}
 	return r.subarray(0, i);
 }
-function wc(e, t, n) {
+function Rc(e, t, n) {
 	let r = 0;
 	for (let i = t; i < n; i++) r += e[i] * e[i];
 	return Math.sqrt(r / Math.max(1, n - t));
 }
-function Tc(e) {
-	let t = [], n = hc * mc, r = gc * mc, i = Math.round(_c * mc), a = Math.round(i / 3), o = 0;
+function zc(e) {
+	let t = [], n = kc * Oc, r = Ac * Oc, i = Math.round(jc * Oc), a = Math.round(i / 3), o = 0;
 	for (; o < e.length;) {
 		if (e.length - o <= n) {
 			t.push([o, e.length]);
@@ -12898,20 +13623,20 @@ function Tc(e) {
 		}
 		let s = o + n, c = Infinity;
 		for (let t = o + r; t + i <= o + n; t += a) {
-			let n = wc(e, t, t + i);
+			let n = Rc(e, t, t + i);
 			n < c && (c = n, s = t + Math.round(i / 2));
 		}
 		t.push([o, s]), o = s;
 	}
 	return t;
 }
-var Ec = .15;
-function Dc(e, t, n) {
+var Bc = .15;
+function Vc(e, t, n) {
 	let r = [];
 	for (let i of e) {
 		let e = i.text.trim();
 		if (!e) continue;
-		let a = Math.max(0, t + i.timestamp[0] - Ec), o = Math.min(n, t + (i.timestamp[1] ?? i.timestamp[0] + .3) - Ec);
+		let a = Math.max(0, t + i.timestamp[0] - Bc), o = Math.min(n, t + (i.timestamp[1] ?? i.timestamp[0] + .3) - Bc);
 		r.push({
 			text: e,
 			start: a,
@@ -12920,54 +13645,54 @@ function Dc(e, t, n) {
 	}
 	return r;
 }
-async function Oc(e, t) {
-	return jc(() => Cc(e, t.isCancelled), t);
+async function Hc(e, t) {
+	return Gc(() => Lc(e, t.isCancelled), t);
 }
-async function kc(e) {
-	let t = new OfflineAudioContext(1, Math.ceil(e.duration * mc), mc), n = t.createBufferSource();
+async function Uc(e) {
+	let t = new OfflineAudioContext(1, Math.ceil(e.duration * Oc), Oc), n = t.createBufferSource();
 	return n.buffer = e, n.connect(t.destination), n.start(), (await t.startRendering()).getChannelData(0);
 }
-async function Ac(e, t) {
-	return jc(() => kc(e), t);
+async function Wc(e, t) {
+	return Gc(() => Uc(e), t);
 }
-async function jc(e, t) {
+async function Gc(e, t) {
 	let { model: n, language: r, onProgress: i, isCancelled: a } = t;
 	if (a()) return null;
-	let o = await Sc(n, i);
+	let o = await Ic(n, i);
 	if (a()) return null;
 	i("Decoding audio…");
 	let s = await e();
 	if (!s || a()) return null;
-	let c = Tc(s), l = [];
+	let c = zc(s), l = [];
 	for (let e = 0; e < c.length; e++) {
 		if (a()) return null;
 		i(`Transcribing… ${Math.round(e / c.length * 100)}%`, e / c.length);
 		let [t, n] = c[e];
-		if (wc(s, t, n) < vc) continue;
+		if (Rc(s, t, n) < Mc) continue;
 		let u = await o(s.slice(t, n), {
 			return_timestamps: "word",
 			task: "transcribe",
 			...r ? { language: r } : {}
 		});
 		if (a()) return null;
-		l.push(...Dc(u.chunks ?? [], t / mc, n / mc));
+		l.push(...Vc(u.chunks ?? [], t / Oc, n / Oc));
 	}
 	return i("Transcribing… 100%", 1), l;
 }
 // src/captionPanel.ts
-var Mc = (e) => `${Math.floor(e / 60)}:${(e % 60).toFixed(1).padStart(4, "0")}`;
-function Nc(e, t, n = {
-	track: Oc,
-	buffer: Ac
+var Kc = (e) => `${Math.floor(e / 60)}:${(e % 60).toFixed(1).padStart(4, "0")}`;
+function qc(e, t, n = {
+	track: Hc,
+	buffer: Wc
 }) {
 	let r = (t) => {
 		let n = e.getElementById(t);
 		if (!n) throw Error(`DOM element not found: #${t}`);
 		return n;
-	}, i = r("caption-model"), a = r("caption-source"), o = r("caption-source-hint"), s = a.querySelector("option[value=\"added\"]"), c = r("caption-language"), l = r("caption-transcribe"), u = r("caption-cancel"), d = r("caption-progress"), f = r("caption-status"), p = r("caption-results"), m = r("caption-burn"), h = r("caption-position"), g = r("caption-size"), _ = r("caption-color"), v = r("caption-uppercase"), y = r("caption-summary"), b = r("caption-download-srt"), x = r("caption-download-vtt"), S = r("caption-list"), C = r("caption-undo"), w = r("caption-add"), T = r("caption-reset"), E = r("caption-shift-earlier"), D = r("caption-shift-later"), O = r("caption-shift-value"), { video: k } = t, A = [], j = [], M = [], N = -1, P = !1, ee = !1, te = 0, ne = t.getAddedAudio()?.buffer ?? null, F = null, re = "", I = [], L = () => a.value === "added", R = () => L() ? t.getAddedAudio() : null, z = (e) => e instanceof Error ? e.message : String(e);
-	function B() {
-		let e = t.getTimeline(), n = R();
-		if (!e || L() && !n) return [];
+	}, i = r("caption-model"), a = r("caption-source"), o = r("caption-source-hint"), s = a.querySelector("option[value=\"added\"]"), c = r("caption-language"), l = r("caption-transcribe"), u = r("caption-cancel"), d = r("caption-progress"), f = r("caption-status"), p = r("caption-results"), m = r("caption-burn"), h = r("caption-position"), g = r("caption-size"), _ = r("caption-color"), v = r("caption-uppercase"), y = r("caption-summary"), b = r("caption-download-srt"), x = r("caption-download-vtt"), S = r("caption-list"), C = r("caption-undo"), w = r("caption-add"), T = r("caption-reset"), E = r("caption-shift-earlier"), D = r("caption-shift-later"), O = r("caption-shift-value"), { video: k } = t, A = [], j = [], M = [], N = -1, P = !1, ee = !1, te = 0, ne = t.getAddedAudio()?.buffer ?? null, F = null, re = "", ie = [], I = () => a.value === "added", L = () => I() ? t.getAddedAudio() : null, R = (e) => e instanceof Error ? e.message : String(e);
+	function z() {
+		let e = t.getTimeline(), n = L();
+		if (!e || I() && !n) return [];
 		let r = JSON.stringify([
 			a.value,
 			e.ranges,
@@ -12975,85 +13700,85 @@ function Nc(e, t, n = {
 			e.duration,
 			n?.settings
 		]);
-		return (F !== j || re !== r) && (I = uc(j, e, n), F = j, re = r), I;
+		return (F !== j || re !== r) && (ie = wc(j, e, n), F = j, re = r), ie;
 	}
-	function ie() {
+	function ae() {
 		let e = t.getTimeline();
-		return !e || L() && !R() ? null : dc(k.currentTime, e, R());
+		return !e || I() && !L() ? null : Tc(k.currentTime, e, L());
 	}
-	function ae(e) {
-		let n = t.getTimeline(), r = n ? fc(e, n, R()) : null;
+	function oe(e) {
+		let n = t.getTimeline(), r = n ? Ec(e, n, L()) : null;
 		r === null ? f.textContent = "This caption is outside the added audio's current trim or the edited video." : (k.pause(), k.currentTime = r);
 	}
-	function oe() {
+	function se() {
 		return {
 			position: h.value,
 			size: g.value,
-			highlight: Es[_.value] ?? null,
+			highlight: Bs[_.value] ?? null,
 			uppercase: v.checked
 		};
 	}
-	let se = document.createElement("canvas");
-	se.className = "caption-overlay", k.after(se);
-	let ce = se.getContext("2d"), le = null, ue = r("caption-preview-canvas"), de = r("caption-preview-state"), V = ue.getContext("2d");
-	function H() {
+	let ce = document.createElement("canvas");
+	ce.className = "caption-overlay", k.after(ce);
+	let le = ce.getContext("2d"), ue = null, de = r("caption-preview-canvas"), fe = r("caption-preview-state"), B = de.getContext("2d");
+	function V() {
 		let e = window.devicePixelRatio || 1, n = Math.round(k.clientWidth * e), r = Math.round(k.clientHeight * e);
-		(se.width !== n || se.height !== r) && (se.width = n, se.height = r), ce.clearRect(0, 0, n, r);
-		let i = t.getTimeline(), a = i ? Ko(k.currentTime, i) : null, o = null;
+		(ce.width !== n || ce.height !== r) && (ce.width = n, ce.height = r), le.clearRect(0, 0, n, r);
+		let i = t.getTimeline(), a = i ? qo(k.currentTime, i) : null, o = null;
 		try {
-			o = a !== null && j.length ? Ms(B(), a) : null;
+			o = a !== null && j.length ? Ks(z(), a) : null;
 		} catch (e) {
-			f.textContent = `Fix audio settings to preview captions: ${z(e)}`;
+			f.textContent = `Fix audio settings to preview captions: ${R(e)}`;
 		}
-		let s = ie(), c = s === null ? null : Ms(j, s), l = o && c ? S.children[j.indexOf(c)] ?? null : null;
-		l !== le && (le?.classList.remove("active"), l?.classList.add("active"), le = l);
+		let s = ae(), c = s === null ? null : Ks(j, s), l = o && c ? S.children[j.indexOf(c)] ?? null : null;
+		l !== ue && (ue?.classList.remove("active"), l?.classList.add("active"), ue = l);
 		let u = t.getFrame();
-		if (u && fe(u, o, a ?? 0), !o || a === null || !m.checked || !u || !n) return;
+		if (u && pe(u, o, a ?? 0), !o || a === null || !m.checked || !u || !n) return;
 		let d = n / u.width, { region: p } = u;
-		Vs(ce, {
+		tc(le, {
 			x: p.x * d,
 			y: p.y * d,
 			width: p.width * d,
 			height: p.height * d
-		}, o, a, oe());
+		}, o, a, se());
 	}
-	function fe(e, t, n) {
-		de.style.display = k.paused ? "" : "none";
-		let r = ue.parentElement?.clientWidth ?? 0;
+	function pe(e, t, n) {
+		fe.style.display = k.paused ? "" : "none";
+		let r = de.parentElement?.clientWidth ?? 0;
 		if (!r || !k.videoWidth || k.readyState < 2) return;
 		let { region: i } = e, a = window.devicePixelRatio || 1, o = Math.max(1, Math.round(Math.min(i.width, r * a))), s = Math.max(1, Math.round(o * i.height / i.width));
-		(ue.width !== o || ue.height !== s) && (ue.width = o, ue.height = s);
+		(de.width !== o || de.height !== s) && (de.width = o, de.height = s);
 		let c = k.videoWidth / e.width, l = k.videoHeight / e.height;
-		V.drawImage(k, i.x * c, i.y * l, i.width * c, i.height * l, 0, 0, o, s), t && m.checked && Vs(V, {
+		B.drawImage(k, i.x * c, i.y * l, i.width * c, i.height * l, 0, 0, o, s), t && m.checked && tc(B, {
 			x: 0,
 			y: 0,
 			width: o,
 			height: s
-		}, t, n, oe());
+		}, t, n, se());
 	}
-	ue.addEventListener("click", () => {
+	de.addEventListener("click", () => {
 		k.paused ? k.play().catch(() => {}) : k.pause();
-	}), e.getElementById("panel-captions")?.addEventListener("toggle", () => H());
-	let pe = 0, U = () => {
-		H(), pe = k.paused ? 0 : requestAnimationFrame(U);
+	}), e.getElementById("panel-captions")?.addEventListener("toggle", () => V());
+	let H = 0, U = () => {
+		V(), H = k.paused ? 0 : requestAnimationFrame(U);
 	};
 	k.addEventListener("play", () => {
-		pe ||= requestAnimationFrame(U);
+		H ||= requestAnimationFrame(U);
 	}), [
 		"seeked",
 		"timeupdate",
 		"pause",
 		"loadedmetadata"
-	].forEach((e) => k.addEventListener(e, H)), new ResizeObserver(H).observe(k), [
+	].forEach((e) => k.addEventListener(e, V)), new ResizeObserver(V).observe(k), [
 		m,
 		h,
 		g,
 		_,
 		v
-	].forEach((e) => e.addEventListener("change", H));
-	let me = document.createElement("div");
-	me.className = "caption-editor";
-	let W = (e, t) => `
+	].forEach((e) => e.addEventListener("change", V));
+	let W = document.createElement("div");
+	W.className = "caption-editor";
+	let G = (e, t) => `
       <span class="caption-edit-time" data-edge="${e}">
         <span>${t}</span>
         <button type="button" data-nudge="-0.1" title="0.1 s earlier">−</button>
@@ -13061,133 +13786,133 @@ function Nc(e, t, n = {
         <button type="button" data-nudge="0.1" title="0.1 s later">+</button>
         <button type="button" data-playhead title="Set to the playhead">⏱</button>
       </span>`;
-	me.innerHTML = `
+	W.innerHTML = `
     <input type="text" class="caption-edit-text" aria-label="Caption text" spellcheck="true" />
-    <div class="caption-edit-times">${W("start", "Start")}${W("end", "End")}</div>
+    <div class="caption-edit-times">${G("start", "Start")}${G("end", "End")}</div>
     <div class="caption-edit-actions">
       <button type="button" data-action="split" title="Split where the text cursor is">✂️ Split at cursor</button>
       <button type="button" data-action="merge" title="Join with the next caption">⤵ Merge with next</button>
       <button type="button" data-action="delete" title="Delete this caption">🗑 Delete</button>
     </div>`;
-	let G = me.querySelector(".caption-edit-text"), K = me.querySelector("[data-action=\"merge\"]"), q = (e) => e.words.map((e) => e.text).join(" ");
-	function he(e, t = N) {
-		e !== j && (M.push(j), M.length > 200 && M.shift(), ye.has(e) || ye.set(e, be(j)), j = e, N = t < j.length ? t : -1, ve());
+	let K = W.querySelector(".caption-edit-text"), q = W.querySelector("[data-action=\"merge\"]"), J = (e) => e.words.map((e) => e.text).join(" ");
+	function me(e, t = N) {
+		e !== j && (M.push(j), M.length > 200 && M.shift(), ve.has(e) || ve.set(e, ye(j)), j = e, N = t < j.length ? t : -1, _e());
+	}
+	function he() {
+		let e = M.pop();
+		e && (j = e, Y = null, N >= j.length && (N = -1), _e());
 	}
 	function ge() {
-		let e = M.pop();
-		e && (j = e, J = null, N >= j.length && (N = -1), ve());
-	}
-	function _e() {
 		let t = j[N];
 		if (!t) return;
-		e.activeElement !== G && (G.value = q(t));
-		let [n, r] = me.querySelectorAll(".caption-edit-value");
-		n.textContent = Mc(t.start), r.textContent = Mc(t.end), K.disabled = N >= j.length - 1;
+		e.activeElement !== K && (K.value = J(t));
+		let [n, r] = W.querySelectorAll(".caption-edit-value");
+		n.textContent = Kc(t.start), r.textContent = Kc(t.end), q.disabled = N >= j.length - 1;
 	}
-	function ve() {
-		p.style.display = A.length || j.length ? "" : "none", y.textContent = `${j.length} caption${j.length === 1 ? "" : "s"}`, C.disabled = !M.length, T.disabled = !M.length, xe(), S.replaceChildren(...j.map((e, t) => {
+	function _e() {
+		p.style.display = A.length || j.length ? "" : "none", y.textContent = `${j.length} caption${j.length === 1 ? "" : "s"}`, C.disabled = !M.length, T.disabled = !M.length, be(), S.replaceChildren(...j.map((e, t) => {
 			let n = document.createElement("li");
 			n.classList.toggle("selected", t === N);
 			let r = document.createElement("button");
-			return r.type = "button", r.className = "caption-row", r.innerHTML = "<span class=\"caption-time\"></span> <span class=\"caption-text\"></span>", r.firstElementChild.textContent = Mc(e.start), r.lastElementChild.textContent = q(e), r.addEventListener("click", () => {
-				let n = Math.max(e.start, R()?.settings.trimStart ?? 0);
-				n >= e.end ? f.textContent = "This caption is outside the added audio's current trim." : ae(n + Math.min(.01, (e.end - n) / 2)), N !== t && (N = t, ve());
-			}), n.append(r), t === N && n.append(me), n;
-		})), _e(), le = null, H();
+			return r.type = "button", r.className = "caption-row", r.innerHTML = "<span class=\"caption-time\"></span> <span class=\"caption-text\"></span>", r.firstElementChild.textContent = Kc(e.start), r.lastElementChild.textContent = J(e), r.addEventListener("click", () => {
+				let n = Math.max(e.start, L()?.settings.trimStart ?? 0);
+				n >= e.end ? f.textContent = "This caption is outside the added audio's current trim." : oe(n + Math.min(.01, (e.end - n) / 2)), N !== t && (N = t, _e());
+			}), n.append(r), t === N && n.append(W), n;
+		})), ge(), ue = null, V();
 	}
-	let J = null;
-	G.addEventListener("input", () => {
-		if (N < 0 || (J || (J = j, M.push(j)), !Xs(G.value).length)) return;
-		j = tc(J, N, G.value), ye.set(j, be(J));
+	let Y = null;
+	K.addEventListener("input", () => {
+		if (N < 0 || (Y || (Y = j, M.push(j)), !uc(K.value).length)) return;
+		j = hc(Y, N, K.value), ve.set(j, ye(Y));
 		let e = S.children[N]?.querySelector(".caption-text");
-		e && (e.textContent = q(j[N])), C.disabled = T.disabled = !1, H();
-	}), G.addEventListener("change", () => {
-		let e = J;
-		J = null, e && N >= 0 && !Xs(G.value).length && (j = nc(e, N), ye.set(j, be(e)), N = -1, ve());
-	}), G.addEventListener("keydown", (e) => {
-		e.key === "Enter" ? G.blur() : e.key === "Escape" && J && (j = J, J = null, M.pop(), G.value = q(j[N]), G.blur(), ve());
-	}), me.querySelectorAll(".caption-edit-time").forEach((e) => {
+		e && (e.textContent = J(j[N])), C.disabled = T.disabled = !1, V();
+	}), K.addEventListener("change", () => {
+		let e = Y;
+		Y = null, e && N >= 0 && !uc(K.value).length && (j = gc(e, N), ve.set(j, ye(e)), N = -1, _e());
+	}), K.addEventListener("keydown", (e) => {
+		e.key === "Enter" ? K.blur() : e.key === "Escape" && Y && (j = Y, Y = null, M.pop(), K.value = J(j[N]), K.blur(), _e());
+	}), W.querySelectorAll(".caption-edit-time").forEach((e) => {
 		let t = e.dataset.edge;
 		e.addEventListener("click", (e) => {
 			let n = e.target.closest("button"), r = j[N];
 			if (!n || !r) return;
-			let i = n.hasAttribute("data-playhead") ? ie() : r[t] + Number(n.dataset.nudge);
+			let i = n.hasAttribute("data-playhead") ? ae() : r[t] + Number(n.dataset.nudge);
 			if (i === null) {
 				f.textContent = "Place the playhead within the added audio before setting caption timing.";
 				return;
 			}
-			let a = t === "start" ? oc(j, N, i, r.end) : oc(j, N, r.start, i);
+			let a = t === "start" ? bc(j, N, i, r.end) : bc(j, N, r.start, i);
 			if (a === j) {
-				let { min: e, max: t } = ac(j, N), n = Number.isFinite(t) ? Mc(t) : "the end";
-				f.textContent = `No room: this caption has to stay between ${Mc(e)} and ${n}.`;
+				let { min: e, max: t } = yc(j, N), n = Number.isFinite(t) ? Kc(t) : "the end";
+				f.textContent = `No room: this caption has to stay between ${Kc(e)} and ${n}.`;
 				return;
 			}
-			f.textContent = "", he(a);
+			f.textContent = "", me(a);
 			let o = j[N];
-			ae(t === "start" ? o.start + .01 : Math.max(o.start, o.end - .05));
+			oe(t === "start" ? o.start + .01 : Math.max(o.start, o.end - .05));
 		});
-	}), me.querySelector("[data-action=\"split\"]").addEventListener("click", () => {
+	}), W.querySelector("[data-action=\"split\"]").addEventListener("click", () => {
 		if (N < 0) return;
-		let e = G.selectionStart ?? G.value.length, t = rc(j, N, Xs(G.value.slice(0, e)).length);
-		t ? (f.textContent = "", he(t)) : f.textContent = "To split, click in the text between two words, then Split.";
-	}), K.addEventListener("click", () => {
-		let e = N >= 0 ? ic(j, N) : null;
-		e && he(e);
-	}), me.querySelector("[data-action=\"delete\"]").addEventListener("click", () => {
-		N >= 0 && he(nc(j, N), -1);
-	}), C.addEventListener("click", ge), w.addEventListener("click", () => {
-		let e = ie();
+		let e = K.selectionStart ?? K.value.length, t = _c(j, N, uc(K.value.slice(0, e)).length);
+		t ? (f.textContent = "", me(t)) : f.textContent = "To split, click in the text between two words, then Split.";
+	}), q.addEventListener("click", () => {
+		let e = N >= 0 ? vc(j, N) : null;
+		e && me(e);
+	}), W.querySelector("[data-action=\"delete\"]").addEventListener("click", () => {
+		N >= 0 && me(gc(j, N), -1);
+	}), C.addEventListener("click", he), w.addEventListener("click", () => {
+		let e = ae();
 		if (e === null) {
 			f.textContent = "Place the playhead within the added audio before adding a caption.";
 			return;
 		}
-		let t = sc(j, e, "New caption");
-		t ? (f.textContent = "", he(t.cues, t.index), G.focus(), G.select()) : f.textContent = "There's already a caption at the playhead, or no room before the next one.";
+		let t = xc(j, e, "New caption");
+		t ? (f.textContent = "", me(t.cues, t.index), K.focus(), K.select()) : f.textContent = "There's already a caption at the playhead, or no room before the next one.";
 	});
-	let ye = /* @__PURE__ */ new WeakMap(), be = (e) => ye.get(e) ?? 0;
-	function xe() {
-		let e = be(j);
+	let ve = /* @__PURE__ */ new WeakMap(), ye = (e) => ve.get(e) ?? 0;
+	function be() {
+		let e = ye(j);
 		O.textContent = `${e > 5e-4 ? "+" : ""}${e.toFixed(2)} s`;
 	}
-	function Se(e) {
-		let t = cc(j, e);
-		t !== j && (ye.set(t, be(j) + (t[0].start - j[0].start)), he(t));
+	function xe(e) {
+		let t = Sc(j, e);
+		t !== j && (ve.set(t, ye(j) + (t[0].start - j[0].start)), me(t));
 	}
-	E.addEventListener("click", () => Se(-.05)), D.addEventListener("click", () => Se(.05)), T.addEventListener("click", () => {
-		let e = js(A);
-		ye.set(e, 0), he(e, -1), f.textContent = "Captions reset to the transcript.";
+	E.addEventListener("click", () => xe(-.05)), D.addEventListener("click", () => xe(.05)), T.addEventListener("click", () => {
+		let e = Gs(A);
+		ve.set(e, 0), me(e, -1), f.textContent = "Captions reset to the transcript.";
 	}), e.getElementById("panel-captions")?.addEventListener("keydown", (e) => {
 		let t = e;
-		(t.ctrlKey || t.metaKey) && !t.shiftKey && t.key.toLowerCase() === "z" && t.target !== G && (t.preventDefault(), ge());
+		(t.ctrlKey || t.metaKey) && !t.shiftKey && t.key.toLowerCase() === "z" && t.target !== K && (t.preventDefault(), he());
 	});
-	function Ce() {
-		j = js(A), M = [], N = -1, ve();
+	function Se() {
+		j = Gs(A), M = [], N = -1, _e();
 	}
-	function we(e, n, r) {
+	function Ce(e, n, r) {
 		let i = (t.getFileName() ?? "captions").replace(/\.[^.]+$/, ""), a = URL.createObjectURL(new Blob([e], { type: r })), o = document.createElement("a");
 		o.href = a, o.download = `${i}.${n}`, o.click(), setTimeout(() => URL.revokeObjectURL(a), 1e3);
 	}
-	function Te(e) {
+	function we(e) {
 		try {
-			let t = B();
+			let t = z();
 			if (!t.length) {
 				f.textContent = "No captions fall within the edited video and audio trim.";
 				return;
 			}
-			we(e === "srt" ? Ws(t) : Gs(t), e, e === "srt" ? "application/x-subrip" : "text/vtt");
+			Ce(e === "srt" ? ic(t) : ac(t), e, e === "srt" ? "application/x-subrip" : "text/vtt");
 		} catch (e) {
-			console.error("Subtitle export failed:", e), f.textContent = `Subtitle export failed: ${z(e)}`;
+			console.error("Subtitle export failed:", e), f.textContent = `Subtitle export failed: ${R(e)}`;
 		}
 	}
-	b.addEventListener("click", () => Te("srt")), x.addEventListener("click", () => Te("vtt"));
-	function Ee(e) {
-		P = e, l.disabled = e || L() && (!t.getAddedAudio() || t.isAddedAudioBusy()), u.style.display = e ? "" : "none", d.style.display = e ? "" : "none", i.disabled = c.disabled = e;
+	b.addEventListener("click", () => we("srt")), x.addEventListener("click", () => we("vtt"));
+	function Te(e) {
+		P = e, l.disabled = e || I() && (!t.getAddedAudio() || t.isAddedAudioBusy()), u.style.display = e ? "" : "none", d.style.display = e ? "" : "none", i.disabled = c.disabled = e;
 	}
-	async function De() {
+	async function Ee() {
 		let e = t.getInput();
 		if (!e || P) return;
 		let r = te, a = () => ee || r !== te;
-		ee = !1, Ee(!0), d.removeAttribute("value");
+		ee = !1, Te(!0), d.removeAttribute("value");
 		let o = performance.now();
 		try {
 			let s = {
@@ -13198,10 +13923,10 @@ function Nc(e, t, n = {
 					a() || (f.textContent = e, t === void 0 ? d.removeAttribute("value") : d.value = t);
 				}
 			}, l;
-			if (L()) {
+			if (I()) {
 				let e = t.getAddedAudio(), r = t.getTimeline();
 				if (!e || !r || t.isAddedAudioBusy()) throw Error("Finish adding audio or recording narration first.");
-				uc([], r, e), l = await n.buffer(e.buffer, s);
+				wc([], r, e), l = await n.buffer(e.buffer, s);
 			} else {
 				let t = await e.getPrimaryAudioTrack();
 				if (a()) return;
@@ -13215,55 +13940,55 @@ function Nc(e, t, n = {
 				f.textContent = "Transcription cancelled.";
 				return;
 			}
-			A = l, Ce();
+			A = l, Se();
 			let u = ((performance.now() - o) / 1e3).toFixed(1);
 			f.textContent = A.length ? `Transcribed in ${u}s.` : "No speech found.", console.log(`💬 Transcribed ${A.length} words into ${j.length} captions in ${u}s.`);
 		} catch (e) {
-			console.error("Transcription failed:", e), r === te && (f.textContent = `Transcription failed: ${z(e)}`);
+			console.error("Transcription failed:", e), r === te && (f.textContent = `Transcription failed: ${R(e)}`);
 		} finally {
-			r === te && Ee(!1);
+			r === te && Te(!1);
 		}
 	}
-	l.addEventListener("click", () => void De()), u.addEventListener("click", () => {
+	l.addEventListener("click", () => void Ee()), u.addEventListener("click", () => {
 		ee = !0, f.textContent = "Cancelling…";
 	});
-	function Oe() {
-		te++, ee = !0, A = [], j = [], M = [], N = -1, J = null, S.replaceChildren(), p.style.display = "none", f.textContent = "", Ee(!1), H();
+	function De() {
+		te++, ee = !0, A = [], j = [], M = [], N = -1, Y = null, S.replaceChildren(), p.style.display = "none", f.textContent = "", Te(!1), V();
 	}
-	function ke() {
+	function Oe() {
 		let e = t.getAddedAudio();
-		s.disabled = !e || t.isAddedAudioBusy(), s.textContent = e ? "Added audio / narration" : "Added audio / narration (add audio first)", o.textContent = L() ? "Editor times refer to the added audio file. Preview and exports apply its trim and offset on the edited video. Use Prepare mix preview in Add Audio to hear the mix." : "Editor times refer to the original video. Preview, subtitle downloads, and burn-in follow the edited video.", Ee(P);
+		s.disabled = !e || t.isAddedAudioBusy(), s.textContent = e ? "Added audio / narration" : "Added audio / narration (add audio first)", o.textContent = I() ? "Editor times refer to the added audio file. Preview and exports apply its trim and offset on the edited video. Use Prepare mix preview in Add Audio to hear the mix." : "Editor times refer to the original video. Preview, subtitle downloads, and burn-in follow the edited video.", Te(P);
 	}
 	return a.addEventListener("change", () => {
-		Oe(), ke(), f.textContent = "Caption source changed. Transcribe the selected source to create its captions.";
-	}), ke(), {
+		De(), Oe(), f.textContent = "Caption source changed. Transcribe the selected source to create its captions.";
+	}), Oe(), {
 		getBurnIn() {
 			let e = t.getTimeline();
 			if (!m.checked || !j.length || !e) return null;
-			let n = B();
+			let n = z();
 			return n.length ? {
 				cues: n,
-				style: oe(),
-				toCaptionTime: (t) => Ko(t, e)
+				style: se(),
+				toCaptionTime: (t) => qo(t, e)
 			} : null;
 		},
 		onAudioChanged() {
 			let e = t.getAddedAudio()?.buffer ?? null;
-			e !== ne && L() && (Oe(), f.textContent = e ? "Added audio changed. Transcribe it to create new captions." : "Added audio was removed or disabled. Choose a caption source and transcribe again."), ne = e, ke(), f.textContent?.startsWith("Fix audio settings to preview captions:") && (f.textContent = ""), H();
+			e !== ne && I() && (De(), f.textContent = e ? "Added audio changed. Transcribe it to create new captions." : "Added audio was removed or disabled. Choose a caption source and transcribe again."), ne = e, Oe(), f.textContent?.startsWith("Fix audio settings to preview captions:") && (f.textContent = ""), V();
 		},
 		onVideoLoaded() {
-			a.value = "original", Oe(), ke();
+			a.value = "original", De(), Oe();
 		},
-		dispose: Oe
+		dispose: De
 	};
 }
 // src/webcamCompositor.ts
-var Pc = {
+var Jc = {
 	small: .16,
 	medium: .22,
 	large: .3
 };
-function Fc(e) {
+function Yc(e) {
 	let t = window.MediaStreamTrackProcessor;
 	if (!t) throw Error("This browser can't composite a webcam into the recording.");
 	let n = new t({ track: e }).readable.getReader(), r = null, i = !1;
@@ -13286,20 +14011,20 @@ function Fc(e) {
 		}
 	};
 }
-function Ic(e, t) {
+function Xc(e, t) {
 	let n = URL.createObjectURL(new Blob([`setInterval(() => postMessage(0), ${t})`], { type: "text/javascript" })), r = new Worker(n);
 	return r.onmessage = e, () => {
 		r.terminate(), URL.revokeObjectURL(n);
 	};
 }
-function Lc(e, t, n, r, i, a) {
+function Zc(e, t, n, r, i, a) {
 	let { width: o, height: s } = e.canvas;
 	if (!n || !r) return;
 	let c = Math.round(o * a), l = Math.round(c * r / n), u = Math.round(o * .02), d = i.endsWith("left") ? u : o - c - u, f = i.startsWith("top") ? u : s - l - u, p = Math.round(c * .06);
 	e.save(), e.shadowColor = "rgba(0, 0, 0, 0.45)", e.shadowBlur = Math.round(c * .06), e.beginPath(), e.roundRect(d, f, c, l, p), e.fillStyle = "#000", e.fill(), e.restore(), e.save(), e.beginPath(), e.roundRect(d, f, c, l, p), e.clip(), e.drawImage(t, d, f, c, l), e.restore(), e.beginPath(), e.roundRect(d, f, c, l, p), e.lineWidth = Math.max(2, Math.round(c * .012)), e.strokeStyle = "rgba(255, 255, 255, 0.85)", e.stroke();
 }
-function Rc(e) {
-	let { canvas: t, source: n, fps: r, corner: i, size: a, onError: o } = e, s = t.getContext("2d"), c = Fc(e.screenTrack), l = Fc(e.webcamTrack), u = null, d = 0, f = 0, p = null;
+function Qc(e) {
+	let { canvas: t, source: n, fps: r, corner: i, size: a, onError: o } = e, s = t.getContext("2d"), c = Yc(e.screenTrack), l = Yc(e.webcamTrack), u = null, d = 0, f = 0, p = null;
 	function m() {
 		let e = c.latest;
 		if (!e) return !1;
@@ -13308,7 +14033,7 @@ function Rc(e) {
 		let o = e.displayWidth, u = e.displayHeight, d = Math.min(n / o, r / u);
 		s.drawImage(e, (n - o * d) / 2, (r - u * d) / 2, o * d, u * d);
 		let f = l.latest;
-		return f && Lc(s, f, f.displayWidth, f.displayHeight, i, a), !0;
+		return f && Zc(s, f, f.displayWidth, f.displayHeight, i, a), !0;
 	}
 	function h() {
 		if (p) return;
@@ -13320,7 +14045,7 @@ function Rc(e) {
 	return {
 		canvas: t,
 		start() {
-			d = performance.now(), u = Ic(h, Math.max(4, Math.floor(500 / r)));
+			d = performance.now(), u = Xc(h, Math.max(4, Math.floor(500 / r)));
 		},
 		async stop() {
 			u?.(), u = null, await p, c.close(), l.close();
@@ -13328,13 +14053,13 @@ function Rc(e) {
 	};
 }
 // src/screenCapture.ts
-var zc = {
-	low: lt,
-	medium: Pt,
-	high: Re,
-	"very-high": Ve
+var $c = {
+	low: ct,
+	medium: Nt,
+	high: Le,
+	"very-high": Be
 };
-function Bc() {
+function el() {
 	let e = document.createElement("canvas");
 	e.width = e.height = 64;
 	let t = e.getContext("2d"), n = null, r = [], i = "", a = 0;
@@ -13359,7 +14084,7 @@ function Bc() {
 		}
 	};
 }
-async function Vc(e) {
+async function tl(e) {
 	let t = document.createElement("canvas"), n = t.getContext("2d"), r = window.ImageCapture;
 	if (r) try {
 		let i = await new r(e).grabFrame();
@@ -13368,12 +14093,12 @@ async function Vc(e) {
 	let i = document.createElement("video");
 	return i.muted = !0, i.playsInline = !0, i.srcObject = new MediaStream([e]), await i.play(), "requestVideoFrameCallback" in i && await new Promise((e) => i.requestVideoFrameCallback(e)), t.width = i.videoWidth, t.height = i.videoHeight, n.drawImage(i, 0, 0), i.pause(), i.srcObject = null, t;
 }
-var Hc = {
+var nl = {
 	echoCancellation: !1,
 	noiseSuppression: !1,
 	autoGainControl: !1
 };
-function Uc(e, t, n) {
+function rl(e, t, n) {
 	let r = e.getContext("2d"), i = null, a = 0;
 	function o() {
 		let { width: t, height: n } = e, i = r.createLinearGradient(0, 0, t, n);
@@ -13384,7 +14109,7 @@ function Uc(e, t, n) {
 	function s() {
 		if (i ? r.drawImage(i, 0, 0, e.width, e.height) : o(), t.readyState >= 2) {
 			let { corner: e, size: i } = n();
-			Lc(r, t, t.videoWidth, t.videoHeight, e, i);
+			Zc(r, t, t.videoWidth, t.videoHeight, e, i);
 		}
 	}
 	let c = () => {
@@ -13401,7 +14126,7 @@ function Uc(e, t, n) {
 		}
 	};
 }
-function Wc(e) {
+function il(e) {
 	let t = e.getContext("2d"), n = 0, r = 0;
 	return {
 		start(i) {
@@ -13416,31 +14141,31 @@ function Wc(e) {
 		}
 	};
 }
-var Gc = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-"), Kc = (e) => new Promise((t) => setTimeout(t, e));
-function qc({ root: e, onCaptured: t }) {
+var al = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-"), ol = (e) => new Promise((t) => setTimeout(t, e));
+function sl({ root: e, onCaptured: t }) {
 	let n = (t) => e.getElementById(t), r = n("screen-capture-bar"), i = n("capture-open"), a = n("capture-panel"), o = n("capture-start"), s = n("capture-audio"), c = n("capture-stop"), l = n("capture-system-audio"), u = n("capture-mic"), d = n("capture-cam"), f = n("capture-cam-corner"), p = n("capture-cam-size"), m = n("capture-fps"), h = n("capture-quality"), g = n("capture-options"), _ = n("capture-status"), v = n("capture-shot"), y = n("capture-screenshot"), b = n("capture-shot-delay");
 	if (!navigator.mediaDevices?.getDisplayMedia) {
 		r.style.display = "none";
 		return;
 	}
-	let x = null, S = !1, C = null, w = Bc(), T = (e) => Math.max(2, Math.floor(e / 2) * 2), E = Wc(n("capture-live-preview")), D = n("capture-cam-preview"), O = Uc(n("capture-layout-preview"), D, () => ({
+	let x = null, S = !1, C = null, w = el(), T = (e) => Math.max(2, Math.floor(e / 2) * 2), E = il(n("capture-live-preview")), D = n("capture-cam-preview"), O = rl(n("capture-layout-preview"), D, () => ({
 		corner: f.value,
-		size: Pc[p.value] ?? Pc.medium
-	})), k = n("capture-mic-level"), A = null, j = as({
+		size: Jc[p.value] ?? Jc.medium
+	})), k = n("capture-mic-level"), A = null, j = ys({
 		kind: "audioinput",
 		checkbox: u,
 		select: n("capture-mic-device"),
 		wrap: n("capture-mic-row"),
 		constraints: (e) => ({ audio: {
-			...ns,
+			...gs,
 			deviceId: e
 		} }),
 		onStream: (e) => {
-			A?.(), A = e ? os(e, k) : null;
+			A?.(), A = e ? bs(e, k) : null;
 		},
 		onError: (e) => _.textContent = e,
 		storageKey: "media-converter.mic-device"
-	}), M = as({
+	}), M = ys({
 		kind: "videoinput",
 		checkbox: d,
 		select: n("capture-cam-device"),
@@ -13481,13 +14206,13 @@ function qc({ root: e, onCaptured: t }) {
 				audio: !1
 			});
 			let r = n.getVideoTracks()[0];
-			for (let t = e; t > 0; t--) _.textContent = `📸 Capturing in ${t}…`, await Kc(1e3);
-			e || await Kc(300);
-			let i = await Vc(r);
+			for (let t = e; t > 0; t--) _.textContent = `📸 Capturing in ${t}…`, await ol(1e3);
+			e || await ol(300);
+			let i = await tl(r);
 			O.setScreen(i);
 			let a = await new Promise((e) => i.toBlob(e, "image/png"));
 			if (!a) throw Error("Could not encode the screenshot.");
-			let o = new File([a], `screenshot_${Gc()}.png`, { type: "image/png" });
+			let o = new File([a], `screenshot_${al()}.png`, { type: "image/png" });
 			te(o, `Screenshot ${i.width}×${i.height} (${xa(o.size)}) — loaded below for editing. `), console.log(`Screenshot captured: ${o.name}, ${i.width}x${i.height}, ${xa(o.size)}.`), n.getTracks().forEach((e) => e.stop()), n = null, await t(o);
 		} catch (e) {
 			e?.name === "NotAllowedError" ? _.textContent = "Screenshot was cancelled." : (console.error("Screenshot failed:", e), _.textContent = `Screenshot failed: ${e?.message || e}`);
@@ -13516,7 +14241,7 @@ function qc({ root: e, onCaptured: t }) {
 			if (d.checked) try {
 				let r = await navigator.mediaDevices.getUserMedia({
 					video: {
-						deviceId: is(M.deviceId()),
+						deviceId: vs(M.deviceId()),
 						width: { ideal: 1280 },
 						height: { ideal: 720 },
 						frameRate: { ideal: e }
@@ -13529,21 +14254,21 @@ function qc({ root: e, onCaptured: t }) {
 			}
 			let r = await navigator.mediaDevices.getDisplayMedia({
 				video: { frameRate: { ideal: e } },
-				audio: l.checked && Hc
+				audio: l.checked && nl
 			});
 			if (t.push(r), u.checked) try {
 				t.push(await navigator.mediaDevices.getUserMedia({ audio: {
-					...ns,
-					deviceId: is(j.deviceId())
+					...gs,
+					deviceId: vs(j.deviceId())
 				} }));
 			} catch (e) {
 				console.warn("Microphone unavailable; recording without it:", e);
 			}
 			let i = r.getVideoTracks()[0];
 			setTimeout(() => {
-				i.readyState === "live" && Vc(i).then(O.setScreen, () => {});
+				i.readyState === "live" && tl(i).then(O.setScreen, () => {});
 			}, 1e3);
-			let { width: a = 1920, height: o = 1080 } = i.getSettings(), s = T(a), c = T(o), m = await Lt([
+			let { width: a = 1920, height: o = 1080 } = i.getSettings(), s = T(a), c = T(o), m = await It([
 				"avc",
 				"vp9",
 				"av1",
@@ -13556,29 +14281,29 @@ function qc({ root: e, onCaptured: t }) {
 			let g = m === "avc" || m === "av1", v = g ? new Oi({ fastStart: "in-memory" }) : new Mi(), y = new ii(), b = new Wi({
 				format: v,
 				target: y
-			}), S = zc[h.value] ?? (parseFloat(h.value) || 5) * 1e6, C = [], D;
+			}), S = $c[h.value] ?? (parseFloat(h.value) || 5) * 1e6, C = [], D;
 			if (n) {
 				let t = document.createElement("canvas");
 				t.width = s, t.height = c;
-				let r = new Vt(t, {
+				let r = new Bt(t, {
 					codec: m,
 					bitrate: S,
 					contentHint: "detail"
 				});
-				b.addVideoTrack(r, { frameRate: e }), D = Rc({
+				b.addVideoTrack(r, { frameRate: e }), D = Qc({
 					canvas: t,
 					source: r,
 					screenTrack: i,
 					webcamTrack: n,
 					fps: e,
 					corner: f.value,
-					size: Pc[p.value] ?? Pc.medium,
+					size: Jc[p.value] ?? Jc.medium,
 					onError: (e) => {
-						console.error("Screen capture error:", e), _.textContent = `Recording error: ${e?.message || e}`, L();
+						console.error("Screen capture error:", e), _.textContent = `Recording error: ${e?.message || e}`, I();
 					}
 				});
 			} else {
-				let t = new me(i, {
+				let t = new W(i, {
 					codec: m,
 					bitrate: S,
 					contentHint: "detail",
@@ -13593,14 +14318,14 @@ function qc({ root: e, onCaptured: t }) {
 			}
 			let k = t.flatMap((e) => e.getAudioTracks()), { track: A, audioContext: N } = F(k), P;
 			if (A) {
-				let e = await ke(g ? ["aac", "opus"] : ["opus"]);
-				e && (P = new Rt(A, {
+				let e = await Oe(g ? ["aac", "opus"] : ["opus"]);
+				e && (P = new Lt(A, {
 					codec: e,
 					bitrate: 16e4
 				}), b.addAudioTrack(P), C.push(P.errorPromise));
 			}
 			Promise.race(C).catch((e) => {
-				console.error("Screen capture error:", e), _.textContent = `Recording error: ${e?.message || e}`, L();
+				console.error("Screen capture error:", e), _.textContent = `Recording error: ${e?.message || e}`, I();
 			}), await b.start();
 			let te = performance.now();
 			x = {
@@ -13617,32 +14342,32 @@ function qc({ root: e, onCaptured: t }) {
 				timer: window.setInterval(() => {
 					_.textContent = `● Recording ${Sa((performance.now() - te) / 1e3).replace(/\.\d+$/, "")}`;
 				}, 250)
-			}, D?.start(), D && i.getSettings().displaySurface !== "browser" && E.start(D.canvas), _.textContent = "● Recording 0:00", ee(!0), w.start(te), console.log(`Screen capture started: ${s}x${c} @ ${e} fps, ${m} (${h.selectedOptions[0]?.text})${n ? " + webcam" : ""}${A ? ` + ${k.length > 1 ? "mixed " : ""}audio` : ", no audio"}.`), i.addEventListener("ended", () => void L());
+			}, D?.start(), D && i.getSettings().displaySurface !== "browser" && E.start(D.canvas), _.textContent = "● Recording 0:00", ee(!0), w.start(te), console.log(`Screen capture started: ${s}x${c} @ ${e} fps, ${m} (${h.selectedOptions[0]?.text})${n ? " + webcam" : ""}${A ? ` + ${k.length > 1 ? "mixed " : ""}audio` : ", no audio"}.`), i.addEventListener("ended", () => void I());
 		} catch (e) {
 			t.forEach((e) => e.getTracks().forEach((e) => e.stop())), E.stop(), P(), e?.name === "NotAllowedError" ? _.textContent = "Screen capture was cancelled." : (console.error("Screen capture failed:", e), _.textContent = `Screen capture failed: ${e?.message || e}`);
 		}
 	}
-	async function I() {
+	async function ie() {
 		if (x) return;
 		let e = [];
 		N();
 		try {
 			let t = await navigator.mediaDevices.getDisplayMedia({
 				video: !0,
-				audio: Hc
+				audio: nl
 			});
 			if (e.push(t), !t.getAudioTracks().length && !u.checked) throw Error("No audio was shared. In the picker, choose a tab or entire screen and enable \"Share audio\".");
 			if (u.checked) try {
 				e.push(await navigator.mediaDevices.getUserMedia({ audio: {
-					...ns,
-					deviceId: is(j.deviceId())
+					...gs,
+					deviceId: vs(j.deviceId())
 				} }));
 			} catch (e) {
 				console.warn("Microphone unavailable; recording without it:", e);
 			}
 			let n = e.flatMap((e) => e.getAudioTracks()), { track: r, audioContext: i } = F(n);
 			if (!r) throw Error("No audio source is available.");
-			let a = await ke([
+			let a = await Oe([
 				"pcm-s16",
 				"opus",
 				"aac"
@@ -13651,12 +14376,12 @@ function qc({ root: e, onCaptured: t }) {
 			let o = a === "pcm-s16", s = a === "opus", c = o ? new Pi() : s ? new Mi() : new Oi({ fastStart: "in-memory" }), l = new ii(), d = new Wi({
 				format: c,
 				target: l
-			}), f = new Rt(r, {
+			}), f = new Lt(r, {
 				codec: a,
 				bitrate: 192e3
 			});
 			d.addAudioTrack(f), f.errorPromise.catch((e) => {
-				console.error("Audio capture error:", e), _.textContent = `Recording error: ${e?.message || e}`, L();
+				console.error("Audio capture error:", e), _.textContent = `Recording error: ${e?.message || e}`, I();
 			}), await d.start();
 			let p = performance.now();
 			x = {
@@ -13672,12 +14397,12 @@ function qc({ root: e, onCaptured: t }) {
 				timer: window.setInterval(() => {
 					_.textContent = `● Recording audio ${Sa((performance.now() - p) / 1e3).replace(/\.\d+$/, "")}`;
 				}, 250)
-			}, _.textContent = "● Recording audio 0:00", ee(!0), w.start(p), console.log(`Audio capture started: ${a}${n.length > 1 ? ", mixed sources" : ""}.`), t.getTracks().forEach((e) => e.addEventListener("ended", () => void L()));
+			}, _.textContent = "● Recording audio 0:00", ee(!0), w.start(p), console.log(`Audio capture started: ${a}${n.length > 1 ? ", mixed sources" : ""}.`), t.getTracks().forEach((e) => e.addEventListener("ended", () => void I()));
 		} catch (t) {
 			e.forEach((e) => e.getTracks().forEach((e) => e.stop())), P(), t?.name === "NotAllowedError" ? _.textContent = "Audio capture was cancelled." : (console.error("Audio capture failed:", t), _.textContent = `Audio capture failed: ${t?.message || t}`);
 		}
 	}
-	async function L() {
+	async function I() {
 		if (!x || S) return;
 		S = !0;
 		let e = x;
@@ -13685,30 +14410,30 @@ function qc({ root: e, onCaptured: t }) {
 		try {
 			await e.compositor?.stop(), await e.output.finalize();
 		} finally {
-			e.streams.forEach((e) => e.getTracks().forEach((e) => e.stop())), e.audioContext?.close(), rs(e.audioSource), x = null, S = !1, ee(!1);
+			e.streams.forEach((e) => e.getTracks().forEach((e) => e.stop())), e.audioContext?.close(), _s(e.audioSource), x = null, S = !1, ee(!1);
 		}
 		let n = e.target.buffer;
 		if (!n) {
 			_.textContent = "Recording was empty.";
 			return;
 		}
-		let r = new File([n], `${e.prefix}_${Gc()}.${e.ext}`, { type: e.mime });
+		let r = new File([n], `${e.prefix}_${al()}.${e.ext}`, { type: e.mime });
 		te(r, `Recorded ${xa(r.size)} — loaded below for editing. `), console.log(`Screen capture finished: ${r.name}, ${xa(r.size)}.`), await t(r);
 	}
 	i.addEventListener("click", () => {
 		a.style.display = "", i.style.display = "none", i.setAttribute("aria-expanded", "true"), l.focus();
 	}), o.addEventListener("click", () => void re()), d.addEventListener("change", () => {
 		f.disabled = p.disabled = !d.checked;
-	}), s.addEventListener("click", () => void I()), c.addEventListener("click", () => void L()), y.addEventListener("click", () => void ne());
+	}), s.addEventListener("click", () => void ie()), c.addEventListener("click", () => void I()), y.addEventListener("click", () => void ne());
 }
 // src/cameraCapture.ts
-var Jc = {
+var cl = {
 	portrait: 9 / 16,
 	square: 1
-}, Yc = 30, Xc = "media-converter.camera-only-device", Zc = "media-converter.mic-device", Qc = "media-converter.camera-framing", $c = (e) => Math.max(2, Math.floor(e / 2) * 2);
-function el(e, t, n) {
+}, ll = 30, ul = "media-converter.camera-only-device", dl = "media-converter.mic-device", fl = "media-converter.camera-framing", pl = (e) => Math.max(2, Math.floor(e / 2) * 2);
+function ml(e, t, n) {
 	if (n === "original" || !e || !t) return null;
-	let r = Jc[n], i = e / t > r, a = $c(i ? t : Math.min(t, e / r)), o = $c(i ? Math.min(e, t * r) : e);
+	let r = cl[n], i = e / t > r, a = pl(i ? t : Math.min(t, e / r)), o = pl(i ? Math.min(e, t * r) : e);
 	return o >= e - 1 && a >= t - 1 ? null : {
 		left: Math.floor((e - o) / 2),
 		top: Math.floor((t - a) / 2),
@@ -13716,209 +14441,276 @@ function el(e, t, n) {
 		height: a
 	};
 }
-function tl(e, t, n, r, i) {
-	let a = t.getContext("2d"), o = 0, s = 0, c = 0, l = null;
-	function u() {
+function hl(e, t, n, r, i, a) {
+	let o = t.getContext("2d"), s = 0, c = 0, l = 0, u = null;
+	function d() {
+		if (a) {
+			if (e.readyState < 2 || a.video.readyState < 2 || !e.videoWidth || !a.video.videoWidth) return !1;
+			let { width: n, height: r } = t, i = (e, t, n, r, i) => {
+				let a = e.videoWidth, s = e.videoHeight, c = Math.max(r / a, i / s), l = r / c, u = i / c;
+				o.drawImage(e, (a - l) / 2, (s - u) / 2, l, u, t, n, r, i);
+			};
+			if (a.layout === "split") i(e, 0, 0, n / 2, r), i(a.video, n / 2, 0, n / 2, r);
+			else {
+				i(e, 0, 0, n, r);
+				let t = n * .67, s = r * .67, c = n * .3, l = r * .3;
+				o.fillStyle = "white";
+				let u = Math.max(2, n * .003);
+				o.fillRect(t, s, c, l), i(a.video, t + u, s + u, c - u * 2, l - u * 2);
+			}
+			return !0;
+		}
 		let n = e.videoWidth, i = e.videoHeight;
 		if (!n || !i || e.readyState < 2) return !1;
-		let o = el(n, i, r) ?? {
+		let s = ml(n, i, r) ?? {
 			left: 0,
 			top: 0,
 			width: n,
 			height: i
-		}, { width: s, height: c } = t, l = Math.min(s / o.width, c / o.height), u = o.width * l, d = o.height * l;
-		return (u < s - 1 || d < c - 1) && (a.fillStyle = "#000", a.fillRect(0, 0, s, c)), a.drawImage(e, o.left, o.top, o.width, o.height, (s - u) / 2, (c - d) / 2, u, d), !0;
+		}, { width: c, height: l } = t, u = Math.min(c / s.width, l / s.height), d = s.width * u, f = s.height * u;
+		return (d < c - 1 || f < l - 1) && (o.fillStyle = "#000", o.fillRect(0, 0, c, l)), o.drawImage(e, s.left, s.top, s.width, s.height, (c - d) / 2, (l - f) / 2, d, f), !0;
 	}
-	function d() {
-		if (l) return;
-		let e = Math.floor((performance.now() - o) / 1e3 * Yc);
-		s > e || (e - s > 1 && (s = e), u() && (l = n.add(s / Yc, 1 / Yc).catch(i).finally(() => {
-			l = null;
-		}), s++));
+	function f() {
+		if (u) return;
+		let e = Math.floor((performance.now() - s) / 1e3 * ll);
+		c > e || (e - c > 1 && (c = e), d() && (u = n.add(c / ll, 1 / ll).catch(i).finally(() => {
+			u = null;
+		}), c++));
 	}
 	return {
 		start() {
-			o = performance.now(), c = window.setInterval(d, Math.floor(500 / Yc));
+			s = performance.now(), l = window.setInterval(f, Math.floor(500 / ll));
 		},
 		async stop() {
-			clearInterval(c), await l;
+			clearInterval(l), await u;
 		}
 	};
 }
-var nl = (e) => {
+var gl = (e) => {
 	try {
 		return localStorage.getItem(e) || void 0;
 	} catch {
 		return;
 	}
-}, rl = (e, t) => {
+}, _l = (e, t) => {
 	try {
 		localStorage.setItem(e, t);
 	} catch {}
-}, il = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-");
-function al({ root: e, onCaptured: t }) {
+}, vl = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace("T", "_").replace(/:/g, "-");
+function yl({ root: e, onCaptured: t }) {
 	let n = (t) => {
 		let n = e.getElementById(t);
 		if (!n) throw Error(`DOM element not found: #${t}`);
 		return n;
-	}, r = n("camera-capture-bar"), i = n("camera-open"), a = n("camera-panel"), o = n("camera-stage"), s = n("camera-preview"), c = n("camera-rec-badge"), l = n("camera-options"), u = n("camera-device"), d = n("camera-framing"), f = n("camera-mic"), p = n("camera-mic-row"), m = n("camera-mic-device"), h = n("camera-mic-level"), g = n("camera-start"), _ = n("camera-stop"), v = n("camera-close"), y = n("camera-status");
+	}, r = n("camera-capture-bar"), i = n("camera-open"), a = n("camera-panel"), o = n("camera-stage"), s = n("camera-preview"), c = n("camera-secondary-preview"), l = n("camera-rec-badge"), u = n("camera-options"), d = n("camera-device"), f = n("camera-secondary-device"), p = n("camera-secondary-row"), m = n("camera-layout"), h = n("camera-framing"), g = n("camera-mic"), _ = n("camera-mic-row"), v = n("camera-mic-device"), y = n("camera-mic-level"), b = n("camera-start"), x = n("camera-stop"), S = n("camera-close"), C = n("camera-status");
 	if (!navigator.mediaDevices?.getUserMedia) return r.style.display = "none", { close: () => {} };
-	let b = nl(Qc);
-	b && [...d.options].some((e) => e.value === b) && (d.value = b);
-	let x = null, S = null, C = 0, w = null, T = !1, E = null, D = Bc(), O = () => d.value;
-	function k() {
-		let { videoWidth: e, videoHeight: t } = s, n = O(), r = n === "original" ? e && t ? e / t : 16 / 9 : Jc[n];
+	let w = gl(fl);
+	w && [...h.options].some((e) => e.value === w) && (h.value = w);
+	let T = null, E = null, D = null, O = 0, k = null, A = !1, j = null, M = el(), N = () => h.value;
+	function P() {
+		let { videoWidth: e, videoHeight: t } = s, n = N(), r = n === "original" ? e && t ? e / t : 16 / 9 : cl[n];
 		o.style.setProperty("--camera-aspect", String(r));
 	}
-	async function A(e, t, n) {
+	async function ee(e, t, n) {
 		let r = (await navigator.mediaDevices.enumerateDevices()).filter((t) => t.kind === e && t.deviceId !== "communications");
 		t.replaceChildren(...r.map((t, n) => {
 			let r = document.createElement("option");
 			return r.value = t.deviceId, r.textContent = t.label || `${e === "audioinput" ? "Microphone" : "Camera"} ${n + 1}`, r;
 		})), n && r.some((e) => e.deviceId === n) && (t.value = n);
 	}
-	function j() {
-		C++, S?.(), S = null, x?.getTracks().forEach((e) => e.stop()), x = null, s.srcObject = null;
+	function te() {
+		O++, D?.(), D = null, T?.getTracks().forEach((e) => e.stop()), T = null, E?.getTracks().forEach((e) => e.stop()), E = null, s.srcObject = null, c.srcObject = null;
 	}
-	async function M() {
-		j();
-		let e = C;
-		y.textContent = "Opening camera…", g.disabled = !0;
+	async function ne(e = "") {
+		te();
+		let t = O;
+		C.textContent = "Opening camera…", b.disabled = !0;
 		try {
-			let t = await navigator.mediaDevices.getUserMedia({
+			let n = await navigator.mediaDevices.getUserMedia({
 				video: {
-					deviceId: is(u.value || nl(Xc)),
+					deviceId: vs(d.value || gl(ul)),
 					width: { ideal: 1920 },
 					height: { ideal: 1080 },
-					frameRate: { ideal: Yc }
+					frameRate: { ideal: ll }
 				},
-				audio: f.checked ? {
-					...ns,
-					deviceId: is(m.value || nl(Zc))
+				audio: g.checked ? {
+					...gs,
+					deviceId: vs(v.value || gl(dl))
 				} : !1
 			});
-			if (e !== C) {
-				t.getTracks().forEach((e) => e.stop());
+			if (t !== O) {
+				n.getTracks().forEach((e) => e.stop());
 				return;
 			}
-			x = t;
-			let n = t.getVideoTracks()[0], r = t.getAudioTracks()[0];
-			if (await A("videoinput", u, n?.getSettings().deviceId), r && await A("audioinput", m, r.getSettings().deviceId), e !== C) return;
-			o.classList.toggle("is-mirrored", n?.getSettings().facingMode !== "environment");
-			let c = s.cloneNode(!1);
-			c.muted = !0, c.playsInline = !0, c.addEventListener("resize", k), c.addEventListener("loadedmetadata", k), s.replaceWith(c), s = c, s.srcObject = t, s.play().catch(() => {}), S = r ? os(new MediaStream([r]), h) : null, a.style.display = "", i.style.display = "none", p.style.display = r ? "" : "none", g.disabled = !1, y.textContent = "";
-		} catch (t) {
-			if (e !== C) return;
-			y.textContent = t?.name === "NotAllowedError" ? "Camera access was blocked. Allow it in the browser's site settings, then try again." : `Camera unavailable: ${t?.message || t}`, x || (a.style.display = "none", i.style.display = "");
+			T = n;
+			let r = n.getVideoTracks()[0], l = n.getAudioTracks()[0];
+			if (await ee("videoinput", d, r?.getSettings().deviceId), l && await ee("audioinput", v, l.getSettings().deviceId), t !== O) return;
+			o.classList.toggle("is-mirrored", r?.getSettings().facingMode !== "environment");
+			let u = s.cloneNode(!1);
+			if (u.muted = !0, u.playsInline = !0, u.addEventListener("resize", P), u.addEventListener("loadedmetadata", P), s.replaceWith(u), s = u, s.srcObject = n, await s.play(), t !== O) return;
+			let h = m.value;
+			if (p.hidden = h === "single", c.hidden = h === "single", o.dataset.layout = h, h !== "single") {
+				let e = r?.getSettings().deviceId, n = (await navigator.mediaDevices.enumerateDevices()).filter((t) => t.kind === "videoinput" && t.deviceId && t.deviceId !== e);
+				if (t !== O) return;
+				if (!e || !n.length) throw Error("A second distinct camera is unavailable.");
+				let i = f.value;
+				f.replaceChildren(...n.map((e, t) => {
+					let n = document.createElement("option");
+					return n.value = e.deviceId, n.textContent = e.label || `Camera ${t + 2}`, n;
+				})), n.some((e) => e.deviceId === i) && (f.value = i);
+				let a = await navigator.mediaDevices.getUserMedia({
+					video: {
+						deviceId: { exact: f.value },
+						width: { ideal: 1920 },
+						height: { ideal: 1080 },
+						frameRate: { ideal: ll }
+					},
+					audio: !1
+				});
+				if (t !== O) {
+					a.getTracks().forEach((e) => e.stop());
+					return;
+				}
+				E = a;
+				let l = a.getVideoTracks()[0];
+				if (!l || l.getSettings().deviceId === e) throw Error("The browser did not open a distinct second camera.");
+				if (c.srcObject = a, await c.play(), t !== O || (await new Promise((e, n) => {
+					let i = performance.now(), a = () => {
+						t === O ? r.readyState !== "live" || l.readyState !== "live" ? n(/* @__PURE__ */ Error("This device cannot keep both cameras active.")) : !r.muted && !l.muted && s.readyState >= 2 && c.readyState >= 2 && s.videoWidth && c.videoWidth ? e() : performance.now() - i > 5e3 ? n(/* @__PURE__ */ Error("Both cameras could not stay active.")) : window.setTimeout(a, 100) : e();
+					};
+					a();
+				}), t !== O)) return;
+				o.classList.remove("is-mirrored");
+				let u = () => {
+					t === O && (C.textContent = "A camera stopped. Dual-camera recording ended.", k ? I("A camera stopped. Recording ended early.") : (m.value = "single", ne("A camera stopped; switched back to one camera.")));
+				};
+				r.addEventListener("ended", u, { once: !0 }), l.addEventListener("ended", u, { once: !0 }), r.addEventListener("mute", u, { once: !0 }), l.addEventListener("mute", u, { once: !0 });
+			}
+			if (t !== O) return;
+			D = l ? bs(new MediaStream([l]), y) : null, a.style.display = "", i.style.display = "none", _.style.display = l ? "" : "none", b.disabled = !1, C.textContent = e;
+		} catch (e) {
+			if (t !== O) return;
+			if (m.value !== "single") {
+				console.warn("Dual-camera capture unavailable:", e), m.value = "single", await ne(`Two cameras unavailable: ${e?.message || e}. Switched back to one camera.`);
+				return;
+			}
+			te(), C.textContent = e?.name === "NotAllowedError" ? "Camera access was blocked. Allow it in the browser's site settings, then try again." : `Camera unavailable: ${e?.message || e}`, a.style.display = "none", i.style.display = "";
 		}
 	}
-	function N() {
-		w || (j(), a.style.display = "none", i.style.display = "");
+	function F() {
+		k || (te(), a.style.display = "none", i.style.display = "");
 	}
-	function P(e) {
-		g.style.display = e ? "none" : "", v.style.display = e ? "none" : "", _.style.display = e ? "" : "none", c.style.display = e ? "" : "none", l.classList.toggle("is-locked", e), u.disabled = m.disabled = d.disabled = f.disabled = e, r.classList.toggle("is-recording", e);
+	function re(e) {
+		b.style.display = e ? "none" : "", S.style.display = e ? "none" : "", x.style.display = e ? "" : "none", l.style.display = e ? "" : "none", u.classList.toggle("is-locked", e), d.disabled = f.disabled = m.disabled = v.disabled = h.disabled = g.disabled = e, r.classList.toggle("is-recording", e);
 	}
-	async function ee() {
-		if (w || !x) return;
-		let e = x.getVideoTracks()[0], t = x.getAudioTracks()[0];
-		if (!e || e.readyState !== "live") y.textContent = "The camera stopped. Close it and open it again.";
+	async function ie() {
+		if (k || !T) return;
+		let e = T.getVideoTracks()[0], t = T.getAudioTracks()[0];
+		if (!e || e.readyState !== "live") C.textContent = "The camera stopped. Close it and open it again.";
+		else if (m.value !== "single" && (!E?.getVideoTracks()[0] || E.getVideoTracks()[0].readyState !== "live")) C.textContent = "The second camera stopped. Close the camera and try again.";
 		else try {
-			let n = e.getSettings(), r = s.videoWidth || n.width || 1280, i = s.videoHeight || n.height || 720, a = el(r, i, O()), o = a ? a.width : $c(r), l = a ? a.height : $c(i), u = await Lt([
+			let n = e.getSettings(), r = s.videoWidth || n.width || 1280, i = s.videoHeight || n.height || 720, a = ml(r, i, N()), o = a ? a.width : pl(r), u = a ? a.height : pl(i), d = await It([
 				"avc",
 				"vp9",
 				"av1",
 				"vp8"
 			], {
 				width: o,
-				height: l
+				height: u
 			});
-			if (!u) throw Error("This browser can't encode video at this size.");
-			let d = u === "avc" || u === "av1", f = new ii(), p = new Wi({
-				format: d ? new Oi({ fastStart: "in-memory" }) : new Mi(),
-				target: f
-			}), m = [], h, g, _ = (e) => {
-				console.error("Camera recording error:", e), y.textContent = `Recording error: ${e?.message || e}`, te();
-			};
-			if (window.MediaStreamTrackProcessor !== void 0) {
-				let t = new me(e, {
-					codec: u,
-					bitrate: Re,
+			if (!d) throw Error("This browser can't encode video at this size.");
+			let f = d === "avc" || d === "av1", p = new ii(), h = new Wi({
+				format: f ? new Oi({ fastStart: "in-memory" }) : new Mi(),
+				target: p
+			}), g = [], _, v, y = (e) => {
+				console.error("Camera recording error:", e), C.textContent = `Recording error: ${e?.message || e}`, I();
+			}, b = m.value;
+			if (b === "single" && window.MediaStreamTrackProcessor !== void 0) {
+				let t = new W(e, {
+					codec: d,
+					bitrate: Le,
 					contentHint: "motion",
 					sizeChangeBehavior: "contain",
-					...a ? { transform: { crop: a } } : !a && (o !== r || l !== i) ? { transform: {
+					...a ? { transform: { crop: a } } : !a && (o !== r || u !== i) ? { transform: {
 						width: o,
-						height: l
+						height: u
 					} } : {}
-				}, { frameRate: Yc });
-				p.addVideoTrack(t, { frameRate: Yc }), m.push(t.errorPromise);
+				}, { frameRate: ll });
+				h.addVideoTrack(t, { frameRate: ll }), g.push(t.errorPromise);
 			} else {
 				let e = document.createElement("canvas");
-				e.width = o, e.height = l;
-				let t = new Vt(e, {
-					codec: u,
-					bitrate: Re,
+				e.width = o, e.height = u;
+				let t = new Bt(e, {
+					codec: d,
+					bitrate: Le,
 					contentHint: "motion"
 				});
-				p.addVideoTrack(t, { frameRate: Yc }), g = tl(s, e, t, O(), _);
+				h.addVideoTrack(t, { frameRate: ll }), v = hl(s, e, t, N(), y, b === "single" ? void 0 : {
+					video: c,
+					layout: b
+				});
 			}
 			if (t) {
-				let e = await ke(d ? ["aac", "opus"] : ["opus"]);
-				e && (h = new Rt(t, {
+				let e = await Oe(f ? ["aac", "opus"] : ["opus"]);
+				e && (_ = new Lt(t, {
 					codec: e,
 					bitrate: 16e4
-				}), p.addAudioTrack(h), m.push(h.errorPromise));
+				}), h.addAudioTrack(_), g.push(_.errorPromise));
 			}
-			m.length && Promise.race(m).catch(_), await p.start();
-			let v = performance.now(), b = () => {
-				let e = Sa((performance.now() - v) / 1e3).replace(/\.\d+$/, "");
-				c.textContent = `● REC ${e}`, y.textContent = `● Recording ${e}`;
+			g.length && Promise.race(g).catch(y), await h.start();
+			let x = performance.now(), S = () => {
+				let e = Sa((performance.now() - x) / 1e3).replace(/\.\d+$/, "");
+				l.textContent = `● REC ${e}`, C.textContent = `● Recording ${e}`;
 			};
-			w = {
-				output: p,
-				target: f,
-				ext: d ? "mp4" : "webm",
-				mime: d ? "video/mp4" : "video/webm",
-				timer: window.setInterval(b, 250),
-				pump: g,
-				audioSource: h
-			}, g?.start(), b(), P(!0), D.start(v), console.log(`Camera recording started: ${o}x${l}${a ? ` (${O()} crop of ${r}x${i})` : ""} @ ${Yc} fps, ${u}${g ? " via canvas" : ""}${t ? " + mic" : ", no audio"}.`), e.addEventListener("ended", () => void te(), { once: !0 });
+			k = {
+				output: h,
+				target: p,
+				ext: f ? "mp4" : "webm",
+				mime: f ? "video/mp4" : "video/webm",
+				timer: window.setInterval(S, 250),
+				pump: v,
+				audioSource: _
+			}, v?.start(), S(), re(!0), M.start(x), console.log(`Camera recording started: ${o}x${u}${a ? ` (${N()} crop of ${r}x${i})` : ""} @ ${ll} fps, ${d}${v ? " via canvas" : ""}${t ? " + mic" : ", no audio"}.`), e.addEventListener("ended", () => void I(), { once: !0 });
 		} catch (e) {
-			console.error("Camera recording failed:", e), y.textContent = `Recording failed: ${e?.message || e}`;
+			console.error("Camera recording failed:", e), C.textContent = `Recording failed: ${e?.message || e}`;
 		}
 	}
-	async function te() {
-		if (!w || T) return;
-		T = !0;
-		let e = w;
-		clearInterval(e.timer), D.stop(), y.textContent = "Finishing recording…";
+	async function I(e = "") {
+		if (!k || A) return;
+		A = !0;
+		let n = k;
+		clearInterval(n.timer), M.stop(), C.textContent = "Finishing recording…";
 		try {
-			await e.pump?.stop(), await e.output.finalize();
+			await n.pump?.stop(), await n.output.finalize();
 		} catch (e) {
-			console.error("Camera recording failed to finish:", e), y.textContent = `Recording failed: ${e?.message || e}`;
+			console.error("Camera recording failed to finish:", e), C.textContent = `Recording failed: ${e?.message || e}`;
 			return;
 		} finally {
-			w = null, T = !1, P(!1), rs(e.audioSource), N();
+			k = null, A = !1, re(!1), _s(n.audioSource), F();
 		}
-		let n = e.target.buffer;
-		if (!n) {
-			y.textContent = "Recording was empty.";
+		let r = n.target.buffer;
+		if (!r) {
+			C.textContent = "Recording was empty.";
 			return;
 		}
-		let r = new File([n], `camera_${il()}.${e.ext}`, { type: e.mime });
-		E && URL.revokeObjectURL(E), E = URL.createObjectURL(r);
-		let i = document.createElement("a");
-		i.href = E, i.download = r.name, i.textContent = "Download recording", y.replaceChildren(`Recorded ${xa(r.size)} — loaded below for editing. `, i), console.log(`Camera recording finished: ${r.name}, ${xa(r.size)}.`), await t(r);
+		let i = new File([r], `camera_${vl()}.${n.ext}`, { type: n.mime });
+		j && URL.revokeObjectURL(j), j = URL.createObjectURL(i);
+		let a = document.createElement("a");
+		a.href = j, a.download = i.name, a.textContent = "Download recording", C.replaceChildren(`${e ? `${e} ` : ""}Recorded ${xa(i.size)} — loaded below for editing. `, a), console.log(`Camera recording finished: ${i.name}, ${xa(i.size)}.`), await t(i);
 	}
-	return i.addEventListener("click", () => void M()), v.addEventListener("click", N), g.addEventListener("click", () => void ee()), _.addEventListener("click", () => void te()), u.addEventListener("change", () => {
-		rl(Xc, u.value), M();
-	}), m.addEventListener("change", () => {
-		rl(Zc, m.value), M();
-	}), f.addEventListener("change", () => void M()), d.addEventListener("change", () => {
-		rl(Qc, d.value), k();
-	}), s.addEventListener("resize", k), s.addEventListener("loadedmetadata", k), k(), { close: N };
+	return i.addEventListener("click", () => void ne()), S.addEventListener("click", F), b.addEventListener("click", () => void ie()), x.addEventListener("click", () => void I()), d.addEventListener("change", () => {
+		_l(ul, d.value), ne();
+	}), f.addEventListener("change", () => void ne()), m.addEventListener("change", () => {
+		let e = m.value;
+		e !== "single" && E ? o.dataset.layout = e : ne();
+	}), v.addEventListener("change", () => {
+		_l(dl, v.value), ne();
+	}), g.addEventListener("change", () => void ne()), h.addEventListener("change", () => {
+		_l(fl, h.value), P();
+	}), s.addEventListener("resize", P), s.addEventListener("loadedmetadata", P), P(), { close: F };
 }
 // src/videoUpscale.ts
-function ol(e, t, n) {
+function bl(e, t, n) {
 	let r = document.createElement("canvas"), i = r.getContext("2d");
 	n && (r.width = n.width, r.height = n.height);
 	function a(e, t) {
@@ -13931,9 +14723,9 @@ function ol(e, t, n) {
 	}
 	async function o(t, r) {
 		let i, o, s, c = r.timestamp, l = r.duration;
-		t instanceof Ut ? (i = t.toCanvasImageSource(), o = t.displayWidth, s = t.displayHeight, c = t.timestamp, l = t.duration) : (i = t, o = t.width, s = t.height);
+		t instanceof Ht ? (i = t.toCanvasImageSource(), o = t.displayWidth, s = t.displayHeight, c = t.timestamp, l = t.duration) : (i = t, o = t.width, s = t.height);
 		let u = await e.upscale(i, o, s);
-		return n && (u = a(u, n)), t instanceof Ut && t !== r && t.close(), new Ut(u, {
+		return n && (u = a(u, n)), t instanceof Ht && t !== r && t.close(), new Ht(u, {
 			timestamp: c,
 			duration: l
 		});
@@ -13948,22 +14740,22 @@ function ol(e, t, n) {
 	};
 }
 // src/frameInterpolation.ts
-var sl = {
+var xl = {
 	label: "RIFE 4.9",
 	url: "https://huggingface.co/yuvraj108c/rife-onnx/resolve/64de7265b6a06637c2f2c6a92ecd1972326499fe/rife49_ensemble_True_scale_1_sim.onnx",
 	bytes: 21458882
-}, cl = 64, ll = .2;
-async function ul(e = () => {}) {
-	let { ort: t, session: n } = await kt(sl, e), r = document.createElement("canvas"), i = r.getContext("2d", { willReadFrequently: !0 }), a = document.createElement("canvas"), o = a.getContext("2d"), s = 0, c = 0, l = null, u = null;
+}, Sl = 64, Cl = .2;
+async function wl(e = () => {}) {
+	let { ort: t, session: n } = await Ot(xl, e), r = document.createElement("canvas"), i = r.getContext("2d", { willReadFrequently: !0 }), a = document.createElement("canvas"), o = a.getContext("2d"), s = 0, c = 0, l = null, u = null;
 	function d(e, t, n) {
-		let a = Math.ceil(t / cl) * cl, o = Math.ceil(n / cl) * cl;
+		let a = Math.ceil(t / Sl) * Sl, o = Math.ceil(n / Sl) * Sl;
 		(r.width !== a || r.height !== o) && (r.width = a, r.height = o), i.drawImage(e, 0, 0, t, n), a > t && i.drawImage(r, t - 1, 0, 1, n, t, 0, a - t, n), o > n && i.drawImage(r, 0, n - 1, a, 1, 0, n, a, o - n);
 		let s = i.getImageData(0, 0, a, o).data, c = a * o, l = new Float32Array(3 * c);
 		for (let e = 0, t = 0; e < c; e++, t += 4) l[e] = s[t] / 255, l[c + e] = s[t + 1] / 255, l[2 * c + e] = s[t + 2] / 255;
 		return l;
 	}
 	return {
-		label: sl.label,
+		label: xl.label,
 		push(e, t, n) {
 			(t !== s || n !== c) && (s = t, c = n, u = null), l = u, u = d(e, t, n);
 		},
@@ -13971,7 +14763,7 @@ async function ul(e = () => {}) {
 			if (!l || !u) return !1;
 			let e = 0, t = 0;
 			for (let n = 0; n < u.length; n += 97, t++) e += Math.abs(u[n] - l[n]);
-			return e / t > ll;
+			return e / t > Cl;
 		},
 		async interpolate(e) {
 			if (!l || !u) throw Error("Interpolation needs two frames.");
@@ -13990,7 +14782,7 @@ async function ul(e = () => {}) {
 		}
 	};
 }
-function dl(e, t, n = 1) {
+function Tl(e, t, n = 1) {
 	let r = 1 / t, i = r * .001, a = null, o = 0, s = 0, c = 0, l = (e, t) => {
 		let n = e.clone();
 		return n.setTimestamp(t), n.setDuration(r), n;
@@ -14003,7 +14795,7 @@ function dl(e, t, n = 1) {
 		let p = [];
 		for (; s <= u + i;) {
 			let n = d > 0 ? Math.min(1, Math.max(0, (s - o) / d)) : 1;
-			n < .02 || f && n < .5 ? p.push(l(a, s)) : n > .98 || f ? p.push(l(t, s)) : p.push(new Ut(await e.interpolate(n), {
+			n < .02 || f && n < .5 ? p.push(l(a, s)) : n > .98 || f ? p.push(l(t, s)) : p.push(new Ht(await e.interpolate(n), {
 				timestamp: s,
 				duration: r
 			})), s += r;
@@ -14012,7 +14804,7 @@ function dl(e, t, n = 1) {
 	};
 }
 // src/toolkitCore.ts
-function fl(e, t, n) {
+function El(e, t, n) {
 	let r = e.getElementById(t);
 	if (!r) throw Error(`Unable to organize missing settings form #${t}.`);
 	n.forEach((n, i) => {
@@ -14024,7 +14816,7 @@ function fl(e, t, n) {
 		}), r.append(a);
 	});
 }
-function pl(e, t, n, r) {
+function Dl(e, t, n, r) {
 	let i = e.getElementById(t);
 	if (!i) throw Error(`Unable to find export panel target #${t}.`);
 	let a = document.createElement("h4");
@@ -14034,8 +14826,8 @@ function pl(e, t, n, r) {
 		i.append(n);
 	});
 }
-var ml = [], hl = !1;
-function gl(e) {
+var Ol = [], kl = !1;
+function Al(e) {
 	if (typeof e != "object" || !e) return String(e);
 	try {
 		return JSON.stringify(e);
@@ -14043,19 +14835,19 @@ function gl(e) {
 		return String(e);
 	}
 }
-function _l() {
-	if (hl) return;
-	hl = !0;
+function jl() {
+	if (kl) return;
+	kl = !0;
 	let e = console.log, t = console.warn, n = console.error, r = (e, t, n) => {
-		if (n.apply(console, t), ml.length === 0) return;
-		let r = (/* @__PURE__ */ new Date()).toLocaleTimeString(), i = t.map(gl).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;"), a = "#a6e22e";
+		if (n.apply(console, t), Ol.length === 0) return;
+		let r = (/* @__PURE__ */ new Date()).toLocaleTimeString(), i = t.map(Al).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;"), a = "#a6e22e";
 		e === "warn" && (a = "#fd971f"), e === "error" && (a = "#f92672");
-		for (let e of ml) e.innerHTML += `<div style="color: ${a}">[${r}] ${i}</div>`, e.scrollTop = e.scrollHeight;
+		for (let e of Ol) e.innerHTML += `<div style="color: ${a}">[${r}] ${i}</div>`, e.scrollTop = e.scrollHeight;
 	};
 	console.log = (...t) => r("log", t, e), console.warn = (...e) => r("warn", e, t), console.error = (...e) => r("error", e, n);
 }
-function vl(e, { themeElement: t }) {
-	_l(), fl(e, "conversion-form", [
+function Ml(e, { themeElement: t }) {
+	jl(), El(e, "conversion-form", [
 		{
 			title: "Editing",
 			panelIds: ["panel-trim", "panel-crop"]
@@ -14086,7 +14878,7 @@ function vl(e, { themeElement: t }) {
 			title: "Additions",
 			panelIds: ["panel-video-audio", "panel-captions"]
 		}
-	]), pl(e, "video-extra-exports", "Additional exports", ["panel-extract-audio", "panel-gif"]), fl(e, "image-form", [{
+	]), Dl(e, "video-extra-exports", "Additional exports", ["panel-extract-audio", "panel-gif"]), El(e, "image-form", [{
 		title: "Editing",
 		panelIds: [
 			"panel-img-crop",
@@ -14097,7 +14889,7 @@ function vl(e, { themeElement: t }) {
 	}, {
 		title: "Image output",
 		panelIds: ["panel-img-format"]
-	}]), pl(e, "image-extra-exports", "Additional exports", ["panel-img-base64"]), fl(e, "audio-form", [
+	}]), Dl(e, "image-extra-exports", "Additional exports", ["panel-img-base64"]), El(e, "audio-form", [
 		{
 			title: "Editing",
 			panelIds: ["panel-audio-trim"]
@@ -14118,7 +14910,7 @@ function vl(e, { themeElement: t }) {
 		e.getElementById("log-console-batch"),
 		e.getElementById("log-console-vbatch")
 	].filter((e) => e != null);
-	n.forEach((e) => ml.push(e)), [
+	n.forEach((e) => Ol.push(e)), [
 		e.getElementById("clear-console-btn"),
 		e.getElementById("clear-console-btn-img"),
 		e.getElementById("clear-console-btn-audio"),
@@ -14131,7 +14923,7 @@ function vl(e, { themeElement: t }) {
 			});
 		});
 	});
-	let r = e.getElementById("theme-toggle"), i = e.getElementById("theme-icon-moon"), a = e.getElementById("theme-icon-sun"), o = e.getElementById("dropzone"), s = e.getElementById("dropzone-status"), c = e.getElementById("video-file-input"), l = e.getElementById("loaded-file-section"), u = e.getElementById("video-workspace"), d = e.getElementById("image-workspace"), f = e.getElementById("audio-workspace"), p = e.getElementById("batch-workspace"), m = e.getElementById("video-batch-workspace"), h = e.getElementById("video-sequence-workspace"), g = e.getElementById("preview-video"), _ = e.getElementById("trim-mobile-canvas"), v = e.getElementById("meta-name"), y = e.getElementById("meta-size"), x = e.getElementById("meta-duration"), S = e.getElementById("meta-resolution"), C = e.getElementById("meta-aspect"), w = e.getElementById("meta-vcodec"), T = e.getElementById("meta-fps"), E = e.getElementById("meta-atrack"), D = e.getElementById("meta-tags"), k = e.getElementById("conversion-form"), A = e.getElementById("enable-trim"), j = e.getElementById("trim-controls-group"), M = e.getElementById("trim-start"), N = e.getElementById("trim-end"), P = e.getElementById("trim-start-val"), te = e.getElementById("trim-end-val"), ne = e.getElementById("trim-selection-bar"), F = e.getElementById("enable-resize"), re = e.getElementById("resize-controls-group"), I = e.getElementById("resize-preset"), L = e.getElementById("resize-width"), R = e.getElementById("resize-height"), z = e.getElementById("preserve-aspect"), B = e.getElementById("resize-fit"), ie = e.getElementById("enable-upscale"), ae = e.getElementById("upscale-model"), oe = e.getElementById("upscale-status"), se = e.getElementById("enable-rife"), ce = e.getElementById("rife-controls-group"), le = e.getElementById("rife-source-fps"), ue = e.getElementById("rife-speed"), de = e.getElementById("rife-fps"), V = e.getElementById("rife-audio-wrap"), H = e.getElementById("rife-audio"), fe = e.getElementById("rife-summary"), pe = e.getElementById("rife-preset-smooth"), U = e.getElementById("rife-preset-slowmo"), me = e.getElementById("panel-resample"), W = e.getElementById("out-format"), G = e.getElementById("out-vcodec"), K = e.getElementById("out-quality"), q = e.getElementById("out-quality-val"), he = e.getElementById("out-quality-rate"), ge = e.getElementById("quality-help"), _e = e.getElementById("fast-copy-tag"), ve = [
+	let r = e.getElementById("theme-toggle"), i = e.getElementById("theme-icon-moon"), a = e.getElementById("theme-icon-sun"), o = e.getElementById("dropzone"), s = e.getElementById("dropzone-status"), c = e.getElementById("video-file-input"), l = e.getElementById("loaded-file-section"), u = e.getElementById("video-workspace"), d = e.getElementById("image-workspace"), f = e.getElementById("audio-workspace"), p = e.getElementById("batch-workspace"), m = e.getElementById("video-batch-workspace"), h = e.getElementById("video-sequence-workspace"), g = e.getElementById("organizer-workspace"), _ = e.getElementById("preview-video"), v = e.getElementById("trim-mobile-canvas"), y = e.getElementById("meta-name"), x = e.getElementById("meta-size"), S = e.getElementById("meta-duration"), C = e.getElementById("meta-resolution"), w = e.getElementById("meta-aspect"), T = e.getElementById("meta-vcodec"), E = e.getElementById("meta-fps"), D = e.getElementById("meta-atrack"), k = e.getElementById("meta-tags"), A = e.getElementById("conversion-form"), j = e.getElementById("enable-trim"), M = e.getElementById("trim-controls-group"), N = e.getElementById("trim-start"), P = e.getElementById("trim-end"), te = e.getElementById("trim-start-val"), ne = e.getElementById("trim-end-val"), F = e.getElementById("trim-selection-bar"), re = e.getElementById("enable-resize"), ie = e.getElementById("resize-controls-group"), I = e.getElementById("resize-preset"), L = e.getElementById("resize-width"), R = e.getElementById("resize-height"), z = e.getElementById("preserve-aspect"), ae = e.getElementById("resize-fit"), oe = e.getElementById("enable-upscale"), se = e.getElementById("upscale-model"), ce = e.getElementById("upscale-status"), le = e.getElementById("enable-rife"), ue = e.getElementById("rife-controls-group"), de = e.getElementById("rife-source-fps"), fe = e.getElementById("rife-speed"), B = e.getElementById("rife-fps"), V = e.getElementById("rife-audio-wrap"), pe = e.getElementById("rife-audio"), H = e.getElementById("rife-summary"), U = e.getElementById("rife-preset-smooth"), W = e.getElementById("rife-preset-slowmo"), G = e.getElementById("panel-resample"), K = e.getElementById("out-format"), q = e.getElementById("out-vcodec"), J = e.getElementById("out-quality"), me = e.getElementById("out-quality-val"), he = e.getElementById("out-quality-rate"), ge = e.getElementById("quality-help"), _e = e.getElementById("fast-copy-tag"), Y = [
 		"panel-crop",
 		"panel-upscale",
 		"panel-rife",
@@ -14140,14 +14932,14 @@ function vl(e, { themeElement: t }) {
 		"panel-compression",
 		"panel-rotation",
 		"panel-resample"
-	].map((t) => e.getElementById(t)), J = e.getElementById("enable-crop-video"), ye = e.getElementById("crop-controls-group"), be = e.getElementById("crop-x"), xe = e.getElementById("crop-y"), Se = e.getElementById("crop-w"), Ce = e.getElementById("crop-h"), we = e.getElementById("crop-full"), Te = e.getElementById("crop-square"), Ee = e.querySelector("label[for=\"audio-mode-transcode\"]"), De = e.getElementById("rotate-correction"), Oe = e.getElementById("allow-rot-metadata"), ke = e.getElementById("enable-fps"), Ae = e.getElementById("fps-controls-group"), je = e.getElementById("target-fps"), Me = e.getElementById("fps-mode"), Ne = e.getElementById("fps-mode-wrap"), Pe = e.getElementById("enable-speed"), Fe = e.getElementById("speed-controls-group"), Ie = e.getElementById("speed-factor"), Le = e.getElementById("speed-custom-wrap"), Re = e.getElementById("speed-custom"), ze = e.getElementById("speed-frames"), Be = e.getElementById("speed-audio"), Ve = e.getElementById("speed-output-length"), He = e.getElementById("use-custom-bitrate"), Y = e.getElementById("custom-bitrate-group"), Ue = e.getElementById("custom-bitrate"), We = e.getElementById("custom-bitrate-mbps-label"), Ge = e.getElementById("audio-mode-copy"), Ke = e.getElementById("audio-mode-transcode"), qe = e.getElementById("audio-mode-mute"), Je = e.getElementById("audio-transcode-controls"), Ye = e.getElementById("audio-codec"), Xe = e.getElementById("audio-bitrate"), Ze = e.getElementById("audio-channels"), Qe = e.getElementById("audio-samplerate"), $e = Co(e, "video"), et = e.getElementById("convert-btn"), nt = e.getElementById("cancel-btn"), rt = e.getElementById("progress-section"), it = e.getElementById("progress-title"), at = e.getElementById("progress-percentage"), ot = e.getElementById("conversion-progress"), st = e.getElementById("progress-time-processed"), ct = e.getElementById("progress-speed"), lt = e.getElementById("result-section"), ut = e.getElementById("download-anchor"), dt = null, ft = e.getElementById("output-size-tag"), pt = e.getElementById("output-video"), mt = e.getElementById("output-placeholder"), ht = e.getElementById("image-result-section"), gt = null, _t = null, vt = 0, yt = 0, X = !1, bt = 0, xt = 0, St = !1, Ct = null, wt = !1, Tt = null, Et = null, Dt = null, Ot = null, kt = null, At = null, jt = null, Mt = {
+	].map((t) => e.getElementById(t)), ve = e.getElementById("enable-crop-video"), ye = e.getElementById("crop-controls-group"), be = e.getElementById("crop-x"), xe = e.getElementById("crop-y"), Se = e.getElementById("crop-w"), Ce = e.getElementById("crop-h"), we = e.getElementById("crop-full"), Te = e.getElementById("crop-square"), Ee = e.querySelector("label[for=\"audio-mode-transcode\"]"), De = e.getElementById("rotate-correction"), Oe = e.getElementById("allow-rot-metadata"), ke = e.getElementById("enable-fps"), Ae = e.getElementById("fps-controls-group"), je = e.getElementById("target-fps"), Me = e.getElementById("fps-mode"), Ne = e.getElementById("fps-mode-wrap"), Pe = e.getElementById("enable-speed"), Fe = e.getElementById("speed-controls-group"), Ie = e.getElementById("speed-factor"), Le = e.getElementById("speed-custom-wrap"), Re = e.getElementById("speed-custom"), ze = e.getElementById("speed-frames"), Be = e.getElementById("speed-audio"), Ve = e.getElementById("speed-output-length"), X = e.getElementById("use-custom-bitrate"), He = e.getElementById("custom-bitrate-group"), Ue = e.getElementById("custom-bitrate"), We = e.getElementById("custom-bitrate-mbps-label"), Ge = e.getElementById("audio-mode-copy"), Ke = e.getElementById("audio-mode-transcode"), qe = e.getElementById("audio-mode-mute"), Je = e.getElementById("audio-transcode-controls"), Ye = e.getElementById("audio-codec"), Xe = e.getElementById("audio-bitrate"), Ze = e.getElementById("audio-channels"), Qe = e.getElementById("audio-samplerate"), $e = Co(e, "video"), tt = e.getElementById("convert-btn"), nt = e.getElementById("cancel-btn"), rt = e.getElementById("progress-section"), it = e.getElementById("progress-title"), at = e.getElementById("progress-percentage"), ot = e.getElementById("conversion-progress"), st = e.getElementById("progress-time-processed"), ct = e.getElementById("progress-speed"), lt = e.getElementById("result-section"), ut = e.getElementById("download-anchor"), dt = null, ft = e.getElementById("output-size-tag"), pt = e.getElementById("output-video"), mt = e.getElementById("output-placeholder"), ht = e.getElementById("image-result-section"), gt = null, _t = null, vt = 0, Z = 0, yt = !1, bt = 0, xt = 0, St = !1, Ct = null, wt = !1, Tt = null, Et = null, Dt = null, Ot = null, kt = null, At = null, jt = null, Mt = {
 		lastSample: null,
 		nextOutputTimestamp: 0,
 		isFirstFrame: !0,
 		blendCanvas: null,
 		blendCtx: null
 	};
-	function Nt() {
+	function Ft() {
 		if (Mt.lastSample) try {
 			Mt.lastSample.close();
 		} catch {}
@@ -14181,40 +14973,51 @@ function vl(e, { themeElement: t }) {
 		root: e,
 		formatBytes: xa,
 		revealLoadedSection: Rt
-	}), kt = No({ root: e }), At = Fo({ root: e }), jt = Zo({
+	}), kt = No({ root: e }), At = Io({ root: e });
+	let zt = ds({ root: e });
+	jt = Qo({
 		root: e,
-		onBatch: (e) => {
-			e.length ? (Gt("vbatch"), At?.start(e)) : Mn();
+		onBatch: (t) => {
+			t.length ? (Kt("vbatch"), At?.start(t), e.getElementById("vbatch-mode-batch")?.focus()) : Pn();
 		},
-		onEdit: (e) => Vt([e], () => Kt(e))
+		onEdit: (e) => Ht([e], () => qt(e))
 	}), e.getElementById("vbatch-join").addEventListener("click", () => {
 		if (At?.isProcessing()) {
 			alert("Finish processing the batch before joining its clips.");
 			return;
 		}
-		let e = At?.getFiles() ?? [];
-		Gt("sequence"), Rt(), jt?.start(e);
-	}), qc({
+		let t = At?.getFiles() ?? [];
+		Kt("sequence"), Rt(), jt?.start(t).then(() => {
+			h.style.display === "block" && e.getElementById("sequence-mode-join")?.focus();
+		});
+	}), sl({
 		root: e,
-		onCaptured: (e) => Vt([e], () => Kt(e))
+		onCaptured: (e) => Ht([e], () => qt(e))
 	});
-	let zt = al({
+	let Bt = yl({
 		root: e,
-		onCaptured: (e) => Vt([e], () => Kt(e))
-	}), Bt = !1;
-	async function Vt(e, t) {
-		zt.close(), Bt = !0, s.textContent = e.length > 1 ? `Loading ${e.length} files…` : `Loading ${e[0].name} (${xa(e[0].size)})…`, o.classList.add("loading"), await new Promise((e) => requestAnimationFrame(() => setTimeout(e)));
-		try {
-			await t();
-		} finally {
-			o.classList.remove("loading"), Bt = !1;
+		onCaptured: (e) => Ht([e], () => qt(e))
+	});
+	e.getElementById("organizer-open").addEventListener("click", () => {
+		Vt || zt.isMoving() || (Ct || At?.isProcessing() ? alert("Finish or cancel the current conversion before organizing files.") : (Bt.close(), Kt("organizer"), Rt(), e.getElementById("organizer-source")?.focus({ preventScroll: !0 })));
+	});
+	let Vt = !1;
+	async function Ht(e, t) {
+		if (zt.isMoving()) alert("Finish or cancel the file move before opening media.");
+		else {
+			Bt.close(), Vt = !0, s.textContent = e.length > 1 ? `Loading ${e.length} files…` : `Loading ${e[0].name} (${xa(e[0].size)})…`, o.classList.add("loading"), await new Promise((e) => requestAnimationFrame(() => setTimeout(e)));
+			try {
+				await t();
+			} finally {
+				o.classList.remove("loading"), Vt = !1;
+			}
 		}
 	}
 	o.addEventListener("click", () => {
-		Bt || c.click();
+		Vt || c.click();
 	}), ["dragenter", "dragover"].forEach((e) => {
 		o.addEventListener(e, (e) => {
-			e.preventDefault(), Bt || o.classList.add("dragging");
+			e.preventDefault(), Vt || o.classList.add("dragging");
 		}, !1);
 	}), ["dragleave", "drop"].forEach((e) => {
 		o.addEventListener(e, (e) => {
@@ -14222,9 +15025,9 @@ function vl(e, { themeElement: t }) {
 		}, !1);
 	}), o.addEventListener("drop", (e) => {
 		let t = e.dataTransfer?.files;
-		t && t.length > 0 && Ht(Array.from(t));
+		t && t.length > 0 && Ut(Array.from(t));
 	}), c.addEventListener("change", () => {
-		c.files && c.files.length > 0 && Ht(Array.from(c.files));
+		c.files && c.files.length > 0 && Ut(Array.from(c.files));
 	}), window.addEventListener("paste", (e) => {
 		let t = e.clipboardData?.items;
 		if (!t) return;
@@ -14233,22 +15036,22 @@ function vl(e, { themeElement: t }) {
 			let t = e.getAsFile();
 			t && n.push(t);
 		}
-		n.length > 0 && (e.preventDefault(), Ht(n));
+		n.length > 0 && (e.preventDefault(), Ut(n));
 	});
-	function Ht(e) {
-		if (!(Bt || e.length === 0)) return Vt(e, () => Ut(e));
+	function Ut(e) {
+		if (!(Vt || e.length === 0)) return Ht(e, () => Wt(e));
 	}
-	async function Ut(e) {
+	async function Wt(e) {
 		if (e.length <= 1) {
-			await Kt(e[0]);
+			await qt(e[0]);
 			return;
 		}
-		let t = e.filter((e) => Wt(e) === "image"), n = e.filter((e) => Wt(e) === "video"), r = () => {
+		let t = e.filter((e) => Gt(e) === "image"), n = e.filter((e) => Gt(e) === "video"), r = () => {
 			Dt?.dispose(), Ot?.dispose(), _t &&= (_t.dispose(), null);
 		};
-		n.length >= 2 ? (Gt("vbatch"), r(), At?.start(n), Rt(), n.length < e.length && console.warn(`Video batch: ${e.length - n.length} non-video file(s) were ignored.`)) : t.length >= 2 ? (Gt("batch"), r(), kt?.start(t), Rt(), t.length < e.length && console.warn(`Image batch: ${e.length - t.length} non-image file(s) were ignored.`)) : await Kt(e[0]);
+		n.length >= 2 ? (Kt("vbatch"), r(), At?.start(n), Rt(), n.length < e.length && console.warn(`Video batch: ${e.length - n.length} non-video file(s) were ignored.`)) : t.length >= 2 ? (Kt("batch"), r(), kt?.start(t), Rt(), t.length < e.length && console.warn(`Image batch: ${e.length - t.length} non-image file(s) were ignored.`)) : await qt(e[0]);
 	}
-	function Wt(e) {
+	function Gt(e) {
 		if (e.type.startsWith("video/")) return "video";
 		if (e.type.startsWith("image/")) return "image";
 		if (e.type.startsWith("audio/")) return "audio";
@@ -14280,19 +15083,19 @@ function vl(e, { themeElement: t }) {
 			".weba"
 		].some((e) => t.endsWith(e)) ? "audio" : null;
 	}
-	function Gt(e) {
-		e !== "video" && (g.pause(), pt.pause(), Et?.abort(), Tt?.reset()), u.style.display = e === "video" ? "grid" : "none", d.style.display = e === "image" ? "grid" : "none", f.style.display = e === "audio" ? "grid" : "none", p.style.display = e === "batch" ? "block" : "none", m.style.display = e === "vbatch" ? "block" : "none", h.style.display = e === "sequence" ? "block" : "none", rt.style.display = "none", lt.style.display = "none", mt.style.display = "", ht.style.display = "none", Dt?.setActive(e === "image"), Ot?.setActive(e === "audio"), e !== "batch" && kt?.dispose(), e !== "vbatch" && At?.dispose(), e !== "sequence" && jt?.dispose();
-	}
-	async function Kt(e) {
-		let t = Wt(e);
-		t ? (_t && t !== "video" && (_t.dispose(), _t = null), t === "video" ? await qt(e) : t === "image" ? (Gt("image"), Ot?.dispose(), await Dt?.load(e)) : (Gt("audio"), Dt?.dispose(), await Ot?.load(e))) : alert("Unsupported file type. Please load a video, image, or audio file.");
+	function Kt(e) {
+		e !== "video" && (_.pause(), pt.pause(), Et?.abort(), Tt?.reset()), u.style.display = e === "video" ? "grid" : "none", d.style.display = e === "image" ? "grid" : "none", f.style.display = e === "audio" ? "grid" : "none", p.style.display = e === "batch" ? "block" : "none", m.style.display = e === "vbatch" ? "block" : "none", h.style.display = e === "sequence" ? "block" : "none", g.style.display = e === "organizer" ? "block" : "none", zt.setActive(e === "organizer"), rt.style.display = "none", lt.style.display = "none", mt.style.display = "", ht.style.display = "none", Dt?.setActive(e === "image"), Ot?.setActive(e === "audio"), e !== "batch" && kt?.dispose(), e !== "vbatch" && At?.dispose(), e !== "sequence" && jt?.dispose();
 	}
 	async function qt(e) {
-		Et?.abort(), Tt?.reset(), gt = e, Gt("video"), console.log(`Loading video file: "${e.name}" (${xa(e.size)})`), Dt?.dispose(), Ot?.dispose(), lt.style.display = "none", pt.src && URL.revokeObjectURL(pt.src), pt.src = "";
+		let t = Gt(e);
+		t ? (_t && t !== "video" && (_t.dispose(), _t = null), t === "video" ? await Jt(e) : t === "image" ? (Kt("image"), Ot?.dispose(), await Dt?.load(e)) : (Kt("audio"), Dt?.dispose(), await Ot?.load(e))) : alert("Unsupported file type. Please load a video, image, or audio file.");
+	}
+	async function Jt(e) {
+		Et?.abort(), Tt?.reset(), gt = e, Kt("video"), console.log(`Loading video file: "${e.name}" (${xa(e.size)})`), Dt?.dispose(), Ot?.dispose(), lt.style.display = "none", pt.src && URL.revokeObjectURL(pt.src), pt.src = "";
 		let t = URL.createObjectURL(e);
-		g.src = t, g.removeAttribute("poster"), v.textContent = e.name, y.textContent = xa(e.size);
+		_.src = t, _.removeAttribute("poster"), y.textContent = e.name, x.textContent = xa(e.size);
 		try {
-			_t && _t.dispose(), _t = new tt({
+			_t && _t.dispose(), _t = new et({
 				formats: O,
 				source: new ee(e)
 			}), await _t.canRead() || console.warn("Input format is unrecognized by MediaBunny. Transcoding might fail depending on engine codecs.");
@@ -14302,18 +15105,18 @@ function vl(e, { themeElement: t }) {
 			console.log(`Detected: ${n.length} video track(s) and ${r.length} audio track(s).`);
 			let i = await _t.getPrimaryVideoTrack();
 			if (i) {
-				vt = await i.getDisplayWidth(), yt = await i.getDisplayHeight();
-				let e = await i.getCodec(), t = await i.getCodedWidth(), n = await i.getCodedHeight(), a = await i.getRotation(), o = vt, s = yt;
-				X = !1;
+				vt = await i.getDisplayWidth(), Z = await i.getDisplayHeight();
+				let e = await i.getCodec(), t = await i.getCodedWidth(), n = await i.getCodedHeight(), a = await i.getRotation(), o = vt, s = Z;
+				yt = !1;
 				try {
 					let e = await new b(i).getSample(await i.getFirstTimestamp());
 					if (e) {
-						(e.displayWidth !== o || e.displayHeight !== s) && (vt = e.displayWidth, yt = e.displayHeight, X = !0, console.warn(`Container declares ${o}x${s} but frames decode at ${vt}x${yt}. Using the decoded size.`));
+						(e.displayWidth !== o || e.displayHeight !== s) && (vt = e.displayWidth, Z = e.displayHeight, yt = !0, console.warn(`Container declares ${o}x${s} but frames decode at ${vt}x${Z}. Using the decoded size.`));
 						try {
 							let t = Math.min(1, 1280 / Math.max(e.displayWidth, e.displayHeight)), n = Math.max(1, Math.round(e.displayWidth * t)), r = Math.max(1, Math.round(e.displayHeight * t)), i = document.createElement("canvas");
-							i.width = n, i.height = r, e.draw(i.getContext("2d"), 0, 0, n, r), g.poster = i.toDataURL("image/jpeg", .85);
+							i.width = n, i.height = r, e.draw(i.getContext("2d"), 0, 0, n, r), _.poster = i.toDataURL("image/jpeg", .85);
 							let a = Math.min(640, n), o = Math.round(a * r / n);
-							_.width = a, _.height = o, _.getContext("2d")?.drawImage(i, 0, 0, a, o);
+							v.width = a, v.height = o, v.getContext("2d")?.drawImage(i, 0, 0, a, o);
 						} catch (e) {
 							console.warn("Could not draw the first frame as a poster:", e);
 						}
@@ -14322,58 +15125,58 @@ function vl(e, { themeElement: t }) {
 				} catch (e) {
 					console.warn("Could not decode a frame to verify video dimensions:", e);
 				}
-				bt = await _t.computeDuration(), x.textContent = Sa(bt), S.textContent = X ? `${vt}x${yt} (container says ${o}x${s})` : `${vt}x${yt}`, C.textContent = `${(vt / yt).toFixed(2)}:1`, w.textContent = String(e).toUpperCase();
+				bt = await _t.computeDuration(), S.textContent = Sa(bt), C.textContent = yt ? `${vt}x${Z} (container says ${o}x${s})` : `${vt}x${Z}`, w.textContent = `${(vt / Z).toFixed(2)}:1`, T.textContent = String(e).toUpperCase();
 				try {
 					let e = await i.computePacketStats(300);
-					e && e.averagePacketRate ? (xt = e.averagePacketRate, T.textContent = `${e.averagePacketRate.toFixed(2)} fps`, console.log(`Computed original FPS estimate: ${e.averagePacketRate} fps from prefix stats.`)) : T.textContent = "Unknown";
+					e && e.averagePacketRate ? (xt = e.averagePacketRate, E.textContent = `${e.averagePacketRate.toFixed(2)} fps`, console.log(`Computed original FPS estimate: ${e.averagePacketRate} fps from prefix stats.`)) : E.textContent = "Unknown";
 				} catch (e) {
-					console.warn("Could not compute primary video packet stats for FPS metadata:", e), T.textContent = "Unknown";
+					console.warn("Could not compute primary video packet stats for FPS metadata:", e), E.textContent = "Unknown";
 				}
-				St = r.length > 0, E.textContent = r.length > 0 ? `${r.length} track(s)` : "Muted / None", console.log(`Video details: ${t}x${n} coded dimensions, display size ${vt}x${yt}, natural rotation: ${a}°`), L.value = String(vt), R.value = String(yt), dn = {
+				St = r.length > 0, D.textContent = r.length > 0 ? `${r.length} track(s)` : "Muted / None", console.log(`Video details: ${t}x${n} coded dimensions, display size ${vt}x${Z}, natural rotation: ${a}°`), L.value = String(vt), R.value = String(Z), fn = {
 					w: vt,
-					h: yt
-				}, L.max = String(vt * 2), R.max = String(yt * 2), Jt.setDuration(bt), gn();
-			} else console.warn("No video track detected inside this clip! Options might behave differently."), S.textContent = "Audio Only", C.textContent = "-", w.textContent = "-";
+					h: Z
+				}, L.max = String(vt * 2), R.max = String(Z * 2), Yt.setDuration(bt), vn();
+			} else console.warn("No video track detected inside this clip! Options might behave differently."), C.textContent = "Audio Only", w.textContent = "-", T.textContent = "-";
 			try {
 				let e = await _t.getMetadataTags(), t = {};
 				for (let [n, r] of Object.entries(e)) t[n] = r instanceof Uint8Array ? `[Binary Array: ${xa(r.length)}]` : Array.isArray(r) ? `[Array of ${r.length} entries]` : r;
 				let n = Object.keys(t).length > 0 ? JSON.stringify(t, null, 2) : "No tags parsed from metadata container.";
-				D.textContent = n;
+				k.textContent = n;
 			} catch {
-				D.textContent = "Unabled to parse metadata block tags.";
+				k.textContent = "Unabled to parse metadata block tags.";
 			}
-			Rt(), On.onVideoLoaded(), An.onVideoLoaded(), se.checked || delete se.dataset.touched, an(), yn();
+			Rt(), An.onVideoLoaded(), Mn.onVideoLoaded(), le.checked || delete le.dataset.touched, on(), xn();
 		} catch (e) {
 			console.error("An error occurred during video analysis profiling: ", e), alert(`Could not process video metadata: ${e.message || e}`);
 		}
 	}
-	let Jt = Za({
-		media: g,
-		enable: A,
-		controlsGroup: j,
-		startInput: M,
-		endInput: N,
-		startLabel: P,
-		endLabel: te,
-		selectionBar: ne,
+	let Yt = Za({
+		media: _,
+		enable: j,
+		controlsGroup: M,
+		startInput: N,
+		endInput: P,
+		startLabel: te,
+		endLabel: ne,
+		selectionBar: F,
 		sectionList: e.getElementById("trim-section-list"),
 		addSectionButton: e.getElementById("trim-add-section"),
 		totalLabel: e.getElementById("trim-total"),
 		fineSecondsPerPixel: () => 1 / (xt || 30),
 		onChange: () => {
-			Tt?.invalidateTimeline(), yn();
+			Tt?.invalidateTimeline(), xn();
 		}
-	}), Yt = () => {
-		if (!g.videoWidth || g.readyState < 2) return;
-		let e = Math.min(640, g.videoWidth), t = Math.round(e * g.videoHeight / g.videoWidth);
-		(_.width !== e || _.height !== t) && (_.width = e, _.height = t), _.getContext("2d")?.drawImage(g, 0, 0, e, t);
+	}), Xt = () => {
+		if (!_.videoWidth || _.readyState < 2) return;
+		let e = Math.min(640, _.videoWidth), t = Math.round(e * _.videoHeight / _.videoWidth);
+		(v.width !== e || v.height !== t) && (v.width = e, v.height = t), v.getContext("2d")?.drawImage(_, 0, 0, e, t);
 	};
-	g.addEventListener("seeked", Yt), g.addEventListener("timeupdate", () => {
-		g.paused && Yt();
-	}), A.addEventListener("change", () => {
-		A.checked && Yt();
+	_.addEventListener("seeked", Xt), _.addEventListener("timeupdate", () => {
+		_.paused && Xt();
+	}), j.addEventListener("change", () => {
+		j.checked && Xt();
 	}), e.getElementById("panel-trim").addEventListener("toggle", (e) => {
-		e.currentTarget.open && Yt();
+		e.currentTarget.open && Xt();
 	}), ut.addEventListener("click", (e) => {
 		let t = dt;
 		if (!t || !window.matchMedia("(pointer: coarse)").matches || !navigator.share) return;
@@ -14387,13 +15190,13 @@ function vl(e, { themeElement: t }) {
 			n.href = ut.href, n.download = t.name, n.click();
 		}));
 	});
-	function Xt() {
-		let e = He.checked;
-		Y.style.display = e ? "block" : "none", K.disabled = e, q.style.opacity = e ? "0.4" : "", he.style.opacity = e ? "0.4" : "";
+	function Zt() {
+		let e = X.checked;
+		He.style.display = e ? "block" : "none", J.disabled = e, me.style.opacity = e ? "0.4" : "", he.style.opacity = e ? "0.4" : "";
 	}
-	He.addEventListener("change", () => {
-		Xt(), yn();
-	}), Xt(), Ue.addEventListener("input", () => {
+	X.addEventListener("change", () => {
+		Zt(), xn();
+	}), Zt(), Ue.addEventListener("input", () => {
 		let e = parseInt(Ue.value);
 		if (!isNaN(e) && e > 0) {
 			let t = e / 1e6;
@@ -14402,100 +15205,100 @@ function vl(e, { themeElement: t }) {
 	}), ke.addEventListener("change", () => {
 		Ae.style.display = ke.checked ? "block" : "none";
 	});
-	function Zt() {
-		if (se.checked) {
-			let e = parseFloat(ue.value);
+	function Qt() {
+		if (le.checked) {
+			let e = parseFloat(fe.value);
 			return e > 0 && e !== 1 ? e : null;
 		}
 		if (!Pe.checked) return null;
 		let e = Ie.value === "custom" ? parseFloat(Re.value) : parseFloat(Ie.value);
 		return e > 0 && e !== 1 ? e : null;
 	}
-	function Qt() {
-		if (se.checked) return nn();
+	function $t() {
+		if (le.checked) return rn();
 		if (ke.checked) {
 			let e = parseInt(je.value);
 			if (e > 0) return e;
 		}
 		return Math.min(60, Math.round(xt) || 30);
 	}
-	function $t() {
-		Fe.style.display = Pe.checked ? "block" : "none", Le.style.display = Ie.value === "custom" ? "" : "none", Ne.style.display = Zt() ? "none" : "";
+	function en() {
+		Fe.style.display = Pe.checked ? "block" : "none", Le.style.display = Ie.value === "custom" ? "" : "none", Ne.style.display = Qt() ? "none" : "";
 	}
 	[
 		Pe,
 		Ie,
 		Re
-	].forEach((e) => e.addEventListener(e === Re ? "input" : "change", $t));
-	function en() {
-		return se.checked ? H.value : Be.value;
+	].forEach((e) => e.addEventListener(e === Re ? "input" : "change", en));
+	function tn() {
+		return le.checked ? pe.value : Be.value;
 	}
-	let tn = (e) => `${Math.abs(e - Math.round(e)) < .01 ? Math.round(e) : e.toFixed(2)} fps`;
-	function nn() {
-		return de.value === "source" ? xt || 30 : parseInt(de.value);
+	let nn = (e) => `${Math.abs(e - Math.round(e)) < .01 ? Math.round(e) : e.toFixed(2)} fps`;
+	function rn() {
+		return B.value === "source" ? xt || 30 : parseInt(B.value);
 	}
-	function rn(e) {
+	function an(e) {
 		Tt?.invalidateTimeline();
 		let t = xt || 30;
-		e === "smooth" ? (ue.value = "1", de.value = t < 50 ? "60" : "120") : (ue.value = "0.5", de.value = "source"), an(), yn();
+		e === "smooth" ? (fe.value = "1", B.value = t < 50 ? "60" : "120") : (fe.value = "0.5", B.value = "source"), on(), xn();
 	}
-	function an() {
-		let e = se.checked && !_e.checked;
-		ce.style.display = se.checked ? "block" : "none", me.style.display = e || _e.checked ? "none" : "", $t();
-		let t = xt || 0;
-		le.textContent = t ? tn(t) : "unknown (assuming 30 fps)";
-		let n = parseFloat(ue.value) || 1;
-		pe.setAttribute("aria-pressed", String(n === 1 && de.value === ((t || 30) < 50 ? "60" : "120"))), U.setAttribute("aria-pressed", String(n === .5 && de.value === "source")), V.style.display = n === 1 ? "none" : "";
-		let r = nn(), i = r / ((t || 30) * n), a = Math.round(i) - 1, o = `${tn(t || 30)} source → ${n === 1 ? "same speed" : `${n}× speed`} at ${tn(r)}: `;
-		i <= 1.01 ? (o += "no in-between frames are needed — RIFE won't add anything. Lower the speed or raise the frame rate.", fe.classList.add("warn")) : (o += Math.abs(i - Math.round(i)) < .05 ? `RIFE adds ${a} new frame${a === 1 ? "" : "s"} between each source pair (${Math.round(i)}× frames).` : `RIFE synthesizes ~${(i - 1).toFixed(1)} new frames per source frame (${i.toFixed(2)}× frames).`, fe.classList.remove("warn")), bt && n !== 1 && (o += ` Length ${Sa(bt)} → ${Sa(bt / n)}.`), fe.textContent = o;
-	}
-	se.addEventListener("change", () => {
-		se.checked && !se.dataset.touched && (se.dataset.touched = "1", rn((xt || 30) >= 50 ? "slowmo" : "smooth")), an();
-	}), [ue, de].forEach((e) => e.addEventListener("change", an)), pe.addEventListener("click", () => rn("smooth")), U.addEventListener("click", () => rn("slowmo")), F.addEventListener("change", () => {
-		re.style.display = F.checked ? "block" : "none";
-	});
 	function on() {
-		let e = ie.checked ? 2 : 1;
-		return J.checked && Z.width && Z.height ? {
-			w: Z.width * e,
-			h: Z.height * e
+		let e = le.checked && !_e.checked;
+		ue.style.display = le.checked ? "block" : "none", G.style.display = e || _e.checked ? "none" : "", en();
+		let t = xt || 0;
+		de.textContent = t ? nn(t) : "unknown (assuming 30 fps)";
+		let n = parseFloat(fe.value) || 1;
+		U.setAttribute("aria-pressed", String(n === 1 && B.value === ((t || 30) < 50 ? "60" : "120"))), W.setAttribute("aria-pressed", String(n === .5 && B.value === "source")), V.style.display = n === 1 ? "none" : "";
+		let r = rn(), i = r / ((t || 30) * n), a = Math.round(i) - 1, o = `${nn(t || 30)} source → ${n === 1 ? "same speed" : `${n}× speed`} at ${nn(r)}: `;
+		i <= 1.01 ? (o += "no in-between frames are needed — RIFE won't add anything. Lower the speed or raise the frame rate.", H.classList.add("warn")) : (o += Math.abs(i - Math.round(i)) < .05 ? `RIFE adds ${a} new frame${a === 1 ? "" : "s"} between each source pair (${Math.round(i)}× frames).` : `RIFE synthesizes ~${(i - 1).toFixed(1)} new frames per source frame (${i.toFixed(2)}× frames).`, H.classList.remove("warn")), bt && n !== 1 && (o += ` Length ${Sa(bt)} → ${Sa(bt / n)}.`), H.textContent = o;
+	}
+	le.addEventListener("change", () => {
+		le.checked && !le.dataset.touched && (le.dataset.touched = "1", an((xt || 30) >= 50 ? "slowmo" : "smooth")), on();
+	}), [fe, B].forEach((e) => e.addEventListener("change", on)), U.addEventListener("click", () => an("smooth")), W.addEventListener("click", () => an("slowmo")), re.addEventListener("change", () => {
+		ie.style.display = re.checked ? "block" : "none";
+	});
+	function sn() {
+		let e = oe.checked ? 2 : 1;
+		return ve.checked && mn.width && mn.height ? {
+			w: mn.width * e,
+			h: mn.height * e
 		} : {
 			w: vt * e,
-			h: yt * e
+			h: Z * e
 		};
 	}
-	async function sn() {
-		if (fn(), yn(), !ie.checked) return;
+	async function cn() {
+		if (pn(), xn(), !oe.checked) return;
 		let e = await Ra();
-		oe.textContent = e === "webgpu" ? "Every frame is upscaled on your GPU, so expect well below real time. Applied after crop and before resize; the model downloads once and is cached." : "⚠️ WebGPU isn't available in this browser, so every frame would be upscaled on the CPU — extremely slow.";
+		ce.textContent = e === "webgpu" ? "Every frame is upscaled on your GPU, so expect well below real time. Applied after crop and before resize; the model downloads once and is cached." : "⚠️ WebGPU isn't available in this browser, so every frame would be upscaled on the CPU — extremely slow.";
 	}
-	ie.addEventListener("change", sn);
-	let cn = (e) => Math.max(2, Math.round(e / 2) * 2);
-	function ln(e) {
-		let { w: t, h: n } = on();
-		return !t || !n ? e : cn(e / (t / n));
-	}
+	oe.addEventListener("change", cn);
+	let ln = (e) => Math.max(2, Math.round(e / 2) * 2);
 	function un(e) {
-		let { w: t, h: n } = on();
-		return !t || !n ? e : cn(t / n * e);
+		let { w: t, h: n } = sn();
+		return !t || !n ? e : ln(e / (t / n));
 	}
-	let dn = {
+	function dn(e) {
+		let { w: t, h: n } = sn();
+		return !t || !n ? e : ln(t / n * e);
+	}
+	let fn = {
 		w: 0,
 		h: 0
 	};
-	function fn() {
-		let e = on(), t = parseInt(L.value), n = parseInt(R.value);
-		!t || !n || t === dn.w && n === dn.h ? (L.value = String(e.w), R.value = String(e.h)) : z.checked && (R.value = String(ln(t))), dn = e;
+	function pn() {
+		let e = sn(), t = parseInt(L.value), n = parseInt(R.value);
+		!t || !n || t === fn.w && n === fn.h ? (L.value = String(e.w), R.value = String(e.h)) : z.checked && (R.value = String(un(t))), fn = e;
 	}
 	L.addEventListener("input", () => {
 		if (z.checked && L.value) {
 			let e = parseInt(L.value);
-			e > 0 && (R.value = String(ln(e)));
+			e > 0 && (R.value = String(un(e)));
 		}
 	}), R.addEventListener("input", () => {
 		if (z.checked && R.value) {
 			let e = parseInt(R.value);
-			e > 0 && (L.value = String(un(e)));
+			e > 0 && (L.value = String(dn(e)));
 		}
 	}), I.addEventListener("change", () => {
 		let e = I.value;
@@ -14505,54 +15308,54 @@ function vl(e, { themeElement: t }) {
 			L.value = String(t), R.value = String(t), z.checked = !1;
 		} else {
 			let t = parseInt(e);
-			L.value = String(t), R.value = String(ln(t)), z.checked = !0;
+			L.value = String(t), R.value = String(un(t)), z.checked = !0;
 		}
 	}), z.addEventListener("change", () => {
 		if (z.checked && L.value) {
 			let e = parseInt(L.value);
-			e > 0 && (R.value = String(ln(e)));
+			e > 0 && (R.value = String(un(e)));
 		}
 	});
-	let Z = {
+	let mn = {
 		x: 0,
 		y: 0,
 		width: 0,
 		height: 0
-	}, pn = (e) => Math.floor(e / 2) * 2;
-	function mn(e) {
-		let t = vt, n = yt, r = Math.max(0, Math.min(Math.round(e.x), Math.max(0, t - 8))), i = Math.max(0, Math.min(Math.round(e.y), Math.max(0, n - 8)));
+	}, Q = (e) => Math.floor(e / 2) * 2;
+	function hn(e) {
+		let t = vt, n = Z, r = Math.max(0, Math.min(Math.round(e.x), Math.max(0, t - 8))), i = Math.max(0, Math.min(Math.round(e.y), Math.max(0, n - 8)));
 		return {
 			x: r,
 			y: i,
-			width: pn(Math.max(8, Math.min(Math.round(e.width), t - r))),
-			height: pn(Math.max(8, Math.min(Math.round(e.height), n - i)))
+			width: Q(Math.max(8, Math.min(Math.round(e.width), t - r))),
+			height: Q(Math.max(8, Math.min(Math.round(e.height), n - i)))
 		};
 	}
-	let Q = Na({
-		container: g.parentElement,
+	let gn = Na({
+		container: _.parentElement,
 		getSourceSize: () => ({
 			width: vt,
-			height: yt
+			height: Z
 		}),
-		getCrop: () => Z,
-		setCrop: (e) => hn(e),
-		getLoupeSource: () => g.videoWidth ? g : null,
+		getCrop: () => mn,
+		setCrop: (e) => _n(e),
+		getLoupeSource: () => _.videoWidth ? _ : null,
 		minSize: 8
 	});
-	function hn(e) {
-		Z = mn(e), be.value = String(Z.x), xe.value = String(Z.y), Se.value = String(Z.width), Ce.value = String(Z.height), Q.render(), fn(), yn();
+	function _n(e) {
+		mn = hn(e), be.value = String(mn.x), xe.value = String(mn.y), Se.value = String(mn.width), Ce.value = String(mn.height), gn.render(), pn(), xn();
 	}
-	function gn() {
-		hn({
+	function vn() {
+		_n({
 			x: 0,
 			y: 0,
 			width: vt,
-			height: yt
+			height: Z
 		});
 	}
-	J.addEventListener("change", () => {
-		let e = J.checked;
-		ye.style.display = e ? "block" : "none", !e || Z.width && Z.height || gn(), Q.setVisible(e), fn(), yn();
+	ve.addEventListener("change", () => {
+		let e = ve.checked;
+		ye.style.display = e ? "block" : "none", !e || mn.width && mn.height || vn(), gn.setVisible(e), pn(), xn();
 	}), [
 		be,
 		xe,
@@ -14560,81 +15363,81 @@ function vl(e, { themeElement: t }) {
 		Ce
 	].forEach((e) => {
 		e.addEventListener("input", () => {
-			hn({
+			_n({
 				x: parseInt(be.value) || 0,
 				y: parseInt(xe.value) || 0,
 				width: parseInt(Se.value) || 8,
 				height: parseInt(Ce.value) || 8
 			});
 		});
-	}), we.addEventListener("click", () => gn()), Te.addEventListener("click", () => {
-		let e = Math.min(vt, yt);
-		hn({
+	}), we.addEventListener("click", () => vn()), Te.addEventListener("click", () => {
+		let e = Math.min(vt, Z);
+		_n({
 			x: Math.floor((vt - e) / 2),
-			y: Math.floor((yt - e) / 2),
+			y: Math.floor((Z - e) / 2),
 			width: e,
 			height: e
 		});
-	}), W.addEventListener("change", () => {
-		ka(G, W.value);
+	}), K.addEventListener("change", () => {
+		ka(q, K.value);
 	});
-	function _n() {
-		let e = parseInt(K.value);
-		q.textContent = wa[e] || "Medium", he && (he.textContent = Ea[e] || ""), ge.textContent = Ta[e] || "";
-	}
-	K.addEventListener("input", _n), _n();
-	let vn = e.getElementById("size-estimate");
 	function yn() {
-		if (!vn) return;
+		let e = parseInt(J.value);
+		me.textContent = wa[e] || "Medium", he && (he.textContent = Ea[e] || ""), ge.textContent = Ta[e] || "";
+	}
+	J.addEventListener("input", yn), yn();
+	let bn = e.getElementById("size-estimate");
+	function xn() {
+		if (!bn) return;
 		if (_e.checked) {
-			vn.textContent = "≈ source size (stream copy, no re-encode)";
+			bn.textContent = "≈ source size (stream copy, no re-encode)";
 			return;
 		}
 		if (!bt) {
-			vn.textContent = "—";
+			bn.textContent = "—";
 			return;
 		}
-		let e = bt, t = Jt.getRanges();
+		let e = bt, t = Yt.getRanges();
 		t && (e = t.reduce((e, t) => e + (t.end - t.start), 0));
-		let n = vt, r = yt;
-		if (J.checked && Z.width && Z.height && (n = Z.width, r = Z.height), ie.checked && (n *= 2, r *= 2), F.checked) {
+		let n = vt, r = Z;
+		if (ve.checked && mn.width && mn.height && (n = mn.width, r = mn.height), oe.checked && (n *= 2, r *= 2), re.checked) {
 			let e = parseInt(L.value), t = parseInt(R.value);
 			e > 0 && (n = e), t > 0 && (r = t);
 		}
 		let i = xt || 30;
-		if (se.checked) i = nn();
+		if (le.checked) i = rn();
 		else if (ke.checked) {
 			let e = parseInt(je.value);
 			e > 0 && (i = e);
 		}
-		let a = Zt();
-		a && (e /= a, i = Qt()), Ve.textContent = Sa(e) + (a ? ` at ${a}×` : "");
+		let a = Qt();
+		a && (e /= a, i = $t()), Ve.textContent = Sa(e) + (a ? ` at ${a}×` : "");
 		let o;
-		if (He.checked) o = parseInt(Ue.value) || 0;
+		if (X.checked) o = parseInt(Ue.value) || 0;
 		else {
-			let e = Da[parseInt(K.value)] ?? 3.5, t = n && r ? n * r / 2073600 : 1, a = i / 30;
+			let e = Da[parseInt(J.value)] ?? 3.5, t = n && r ? n * r / 2073600 : 1, a = i / 30;
 			o = e * 1e6 * t * a;
 		}
 		let s = 0;
 		Tt?.isEnabled() ? s = 128e3 : Ke.checked ? s = parseInt(Xe.value) || 0 : Ge.checked && St && (s = 128e3);
 		let c = (o + s) * e / 8;
-		vn.textContent = "≈ " + xa(c);
+		bn.textContent = "≈ " + xa(c);
 	}
-	k.addEventListener("input", yn), k.addEventListener("change", yn), ["input", "change"].forEach((e) => k.addEventListener(e, (e) => {
+	A.addEventListener("input", xn), A.addEventListener("change", xn), ["input", "change"].forEach((e) => A.addEventListener(e, (e) => {
 		e.target instanceof Element && e.target.closest("#panel-video-audio") || Tt?.invalidateTimeline();
 	}));
-	function bn() {
+	function Sn() {
 		let t = _e.checked;
-		ve.forEach((e) => {
+		Y.forEach((e) => {
 			e && (e.style.display = t ? "none" : "");
 		}), Ee && (Ee.style.display = t ? "none" : "");
 		let n = Tt?.isEnabled() ?? !1;
-		$e.panel && ($e.panel.style.display = t || n ? "none" : ""), e.getElementById("panel-audio").style.display = n ? "none" : "", k.querySelectorAll(".settings-group").forEach((e) => {
+		$e.panel && ($e.panel.style.display = t || n ? "none" : ""), e.getElementById("panel-audio").style.display = n ? "none" : "", A.querySelectorAll(".settings-group").forEach((e) => {
 			let t = Array.from(e.querySelectorAll(":scope > details"));
 			e.style.display = t.every((e) => e.style.display === "none") ? "none" : "";
-		}), t && Ke.checked && (Ge.checked = !0, Je.style.display = "none"), an();
+		}), t && Ke.checked && (Ge.checked = !0, Je.style.display = "none"), on();
 	}
-	_e.addEventListener("change", bn), bn(), Ge.addEventListener("change", () => Je.style.display = "none"), qe.addEventListener("change", () => Je.style.display = "none"), Ke.addEventListener("change", () => Je.style.display = "block"), k.addEventListener("submit", async (e) => {
+	_e.addEventListener("change", Sn), Sn(), Ge.addEventListener("change", () => Je.style.display = "none"), qe.addEventListener("change", () => Je.style.display = "none"), Ke.addEventListener("change", () => Je.style.display = "block"), A.addEventListener("submit", async (e) => {
 		if (e.preventDefault(), !gt || !_t) {
 			alert("Please load a source media file before executing transcription.");
 			return;
@@ -14646,54 +15449,54 @@ function vl(e, { themeElement: t }) {
 		let t = Tt?.isEnabled() ?? !1;
 		Et = new AbortController();
 		let n = Et.signal, r = null;
-		Tt?.setExporting(!0), Nt(), et.style.display = "none", nt.style.display = "inline-block", rt.style.display = "block", lt.style.display = "none", mt.style.display = "none", it.textContent = "🐰 Initializing conversion pipeline...", at.textContent = "0%", ot.value = 0, st.textContent = "Processed Time: 0s / 0s";
+		Tt?.setExporting(!0), Ft(), tt.style.display = "none", nt.style.display = "inline-block", rt.style.display = "block", lt.style.display = "none", mt.style.display = "none", it.textContent = "🐰 Initializing conversion pipeline...", at.textContent = "0%", ot.value = 0, st.textContent = "Processed Time: 0s / 0s";
 		let i = performance.now();
 		try {
-			let e = W.value === "mp4", a = e ? new Oi() : new Mi(), o = new ii(), s = new Wi({
+			let e = K.value === "mp4", a = e ? new Oi() : new Mi(), o = new ii(), s = new Wi({
 				format: a,
 				target: o
-			}), c = {}, l = null, u = _e.checked, d = !u && ie.checked, f = null;
+			}), c = {}, l = null, u = _e.checked, d = !u && oe.checked, f = null;
 			if (u) console.log("⚡ Fast Copy trim mode enabled. Omitting size / quality alterations."), c.forceTranscode = !1;
 			else {
-				if (c.forceTranscode = !0, c.codec = G.value, He.checked) {
+				if (c.forceTranscode = !0, c.codec = q.value, X.checked) {
 					let e = parseInt(Ue.value);
-					!isNaN(e) && e > 1e3 ? (c.bitrate = e, console.log(`Using custom target video bitrate: ${(e / 1e6).toFixed(2)} Mbps (${e} bps)`)) : (c.bitrate = Pt, console.log("Custom bitrate was invalid. Defaulting to Medium Preset Quality."));
+					!isNaN(e) && e > 1e3 ? (c.bitrate = e, console.log(`Using custom target video bitrate: ${(e / 1e6).toFixed(2)} Mbps (${e} bps)`)) : (c.bitrate = Nt, console.log("Custom bitrate was invalid. Defaulting to Medium Preset Quality."));
 				} else {
-					let e = parseInt(K.value);
-					c.bitrate = Ca[e] || Pt, console.log(`Using video quality preset level: ${e} (${wa[e] || "Medium"})`);
+					let e = parseInt(J.value);
+					c.bitrate = Ca[e] || Nt, console.log(`Using video quality preset level: ${e} (${wa[e] || "Medium"})`);
 				}
-				if (J.checked ? (window.matchMedia("(pointer: coarse)").matches ? l = {
-					x: Z.x,
-					y: Z.y,
-					width: Z.width,
-					height: Z.height
+				if (ve.checked ? (window.matchMedia("(pointer: coarse)").matches ? l = {
+					x: mn.x,
+					y: mn.y,
+					width: mn.width,
+					height: mn.height
 				} : c.crop = {
-					left: Z.x,
-					top: Z.y,
-					width: Z.width,
-					height: Z.height
-				}, console.log(`Cropping frame to ${Z.width}x${Z.height} at (${Z.x}, ${Z.y})${l ? " via canvas (touch device)" : ""}.`)) : !F.checked && (X || vt % 2 || yt % 2) && (c.crop = {
+					left: mn.x,
+					top: mn.y,
+					width: mn.width,
+					height: mn.height
+				}, console.log(`Cropping frame to ${mn.width}x${mn.height} at (${mn.x}, ${mn.y})${l ? " via canvas (touch device)" : ""}.`)) : !re.checked && (yt || vt % 2 || Z % 2) && (c.crop = {
 					left: 0,
 					top: 0,
-					width: pn(vt),
-					height: pn(yt)
-				}, console.log(`Pinning output to ${c.crop.width}x${c.crop.height} (decoded ${vt}x${yt}).`)), F.checked && d) {
+					width: Q(vt),
+					height: Q(Z)
+				}, console.log(`Pinning output to ${c.crop.width}x${c.crop.height} (decoded ${vt}x${Z}).`)), re.checked && d) {
 					let e = parseInt(L.value), t = parseInt(R.value);
 					(e > 0 || t > 0) && (f = {
-						width: cn(e > 0 ? e : un(t)),
-						height: cn(t > 0 ? t : ln(e)),
-						fit: B.value
+						width: ln(e > 0 ? e : dn(t)),
+						height: ln(t > 0 ? t : un(e)),
+						fit: ae.value
 					}, console.log(`Resizing upscaled frames to ${f.width}x${f.height} (${f.fit})`));
-				} else F.checked && (L.value && (c.width = cn(parseInt(L.value))), R.value && (c.height = cn(parseInt(R.value))), c.fit = B.value, console.log(`Setting resize dimensions: ${c.width}x${c.height} (${c.fit})`));
-				let e = Zt();
-				if (se.checked) {
-					let t = nn(), n = await ul((e) => {
+				} else re.checked && (L.value && (c.width = ln(parseInt(L.value))), R.value && (c.height = ln(parseInt(R.value))), c.fit = ae.value, console.log(`Setting resize dimensions: ${c.width}x${c.height} (${c.fit})`));
+				let e = Qt();
+				if (le.checked) {
+					let t = rn(), n = await wl((e) => {
 						it.textContent = `✨ ${e}`;
 					});
-					c.process = dl(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${tn(xt || 30)} source → ${e ?? 1}× speed at ${tn(t)}.`);
+					c.process = Tl(n, t, e ?? 1), console.log(`✨ ${n.label} frame interpolation: ${nn(xt || 30)} source → ${e ?? 1}× speed at ${nn(t)}.`);
 				} else if (e) {
-					let t = Qt(), n = ze.value;
-					c.process = $o(e, t, n), console.log(`Time-lapse: ${e}× speed at ${t} FPS (${n} frames).`);
+					let t = $t(), n = ze.value;
+					c.process = ps(e, t, n), console.log(`Time-lapse: ${e}× speed at ${t} FPS (${n} frames).`);
 				} else if (ke.checked) {
 					let e = parseInt(je.value);
 					if (!isNaN(e) && e > 0) {
@@ -14731,7 +15534,7 @@ function vl(e, { themeElement: t }) {
 			let m = {};
 			if (t) m.discard = !0;
 			else if (qe.checked) console.log("🔇 Mutex setting: Stripping entire audio stream from output."), m.discard = !0;
-			else if (!u && Zt() && en() === "remove") console.log("🔇 Speed change is on with audio set to Remove: dropping the audio track."), m.discard = !0;
+			else if (!u && Qt() && tn() === "remove") console.log("🔇 Speed change is on with audio set to Remove: dropping the audio track."), m.discard = !0;
 			else if (Ge.checked) console.log("⚡ Audio block: Direct pass-through copy selected."), m.forceTranscode = !1;
 			else if (Ke.checked) {
 				m.forceTranscode = !0, m.codec = Ye.value, m.bitrate = parseInt(Xe.value);
@@ -14740,19 +15543,19 @@ function vl(e, { themeElement: t }) {
 				let t = parseInt(Qe.value);
 				t > 0 && (m.sampleRate = t), console.log(`Transcoding Audio Stream: ${m.codec} at ${parseInt(Xe.value) / 1e3}kbps, SampleRate: ${t || "Original"}, Channels: ${e || "Original"}`);
 			}
-			let h = {}, g = Jt.getRanges(), _ = bt;
+			let h = {}, g = Yt.getRanges(), _ = bt;
 			if (g && (h.start = g[0].start, h.end = g[g.length - 1].end, _ = g.reduce((e, t) => e + (t.end - t.start), 0), console.log(`Clip window enabled: ${g.map((e) => `${e.start.toFixed(2)}s–${e.end.toFixed(2)}s`).join(", ")} (output duration: ${_.toFixed(2)}s)`)), g && g.length > 1) {
 				if (u) throw Error("Joining multiple sections requires re-encoding. Turn off Fast Copy, or use a single section.");
-				let e = Io(g), t = c.process;
+				let e = Lo(g), t = c.process;
 				c.process = (n) => {
 					let r = e(n.timestamp);
 					return r === null ? null : (n.setTimestamp(r), t ? t(n) : n);
 				}, !m.discard && Ge.checked && console.log("Audio will be re-encoded to join sections.");
 			}
-			let v = u ? null : Zt();
+			let v = u ? null : Qt();
 			if (!m.discard) {
-				let e = en();
-				m.process = Ro(g, v, e), v && console.log(`Audio ${e === "stretch" ? "time-stretched (pitch kept)" : "resampled (pitch shifts)"} to ${v}× speed.`);
+				let e = tn();
+				m.process = zo(g, v, e), v && console.log(`Audio ${e === "stretch" ? "time-stretched (pitch kept)" : "resampled (pitch shifts)"} to ${v}× speed.`);
 			}
 			let y = !u && !m.discard && St ? $e.getOptions() : null;
 			if (y) {
@@ -14774,23 +15577,23 @@ function vl(e, { themeElement: t }) {
 				}
 			}
 			if (d) {
-				let e = ae.value, t = await za(e, (e) => {
+				let e = se.value, t = await za(e, (e) => {
 					it.textContent = `✨ ${e}`;
 				});
-				c.process = ol(t, c.process, f);
-				let n = c.crop ?? l, r = n?.width ?? vt, i = n?.height ?? yt;
+				c.process = bl(t, c.process, f);
+				let n = c.crop ?? l, r = n?.width ?? vt, i = n?.height ?? Z;
 				n || p !== 90 && p !== 270 || ([r, i] = [i, r]), c.processedWidth = f?.width ?? r * 2, c.processedHeight = f?.height ?? i * 2, console.log(`✨ AI upscale (${t.label}): ${r}x${i} → ${r * 2}x${i * 2}` + (f ? `, then resized to ${f.width}x${f.height}` : ""));
 			}
-			let b = An.getBurnIn();
+			let b = Mn.getBurnIn();
 			if (b && u) console.log("💬 Captions not burned in: Fast Copy doesn't re-encode the video.");
 			else if (b) {
 				let e = h.start ?? Math.max(0, await _t.getFirstTimestamp());
-				c.process = Ks(b.cues, b.style, (t) => b.toCaptionTime(t + e), c.process), console.log(`💬 Burning in ${b.cues.length} captions.`);
+				c.process = oc(b.cues, b.style, (t) => b.toCaptionTime(t + e), c.process), console.log(`💬 Burning in ${b.cues.length} captions.`);
 			}
-			l && (c.process = Qo(l, c.process), d || (c.processedWidth = l.width, c.processedHeight = l.height));
+			l && (c.process = fs(l, c.process), d || (c.processedWidth = l.width, c.processedHeight = l.height));
 			let x = null, S = null;
 			if (t && Tt) {
-				x = await Tt.prepare(n, (e) => it.textContent = e), n.throwIfAborted(), r = s, S = new Ft({
+				x = await Tt.prepare(n, (e) => it.textContent = e), n.throwIfAborted(), r = s, S = new Pt({
 					codec: e ? "aac" : "opus",
 					bitrate: 128e3
 				}), s.addAudioTrack(S);
@@ -14802,7 +15605,7 @@ function vl(e, { themeElement: t }) {
 				output: s,
 				video: c,
 				audio: m,
-				trim: A.checked ? h : void 0,
+				trim: j.checked ? h : void 0,
 				composable: t
 			}), !Ct.isValid) throw console.error("Transcode pipeline validation failed!"), Ct.discardedTracks.forEach((e) => {
 				console.warn(`Track ${e.track.id} discarded. Reason: ${e.reason}`);
@@ -14825,22 +15628,22 @@ function vl(e, { themeElement: t }) {
 			if (!w) throw Error("Conversion processed but target buffer remains empty!");
 			let T = e ? "video/mp4" : "video/webm", E = e ? "mp4" : "webm", D = new Blob([w], { type: T }), O = URL.createObjectURL(D);
 			ut.href = O;
-			let k = gt.name.lastIndexOf("."), j = k > 0 ? gt.name.slice(0, k) : gt.name;
-			ut.download = `${j}_web_export.${E}`, dt = {
+			let k = gt.name.lastIndexOf("."), A = k > 0 ? gt.name.slice(0, k) : gt.name;
+			ut.download = `${A}_web_export.${E}`, dt = {
 				blob: D,
 				name: ut.download
 			}, ft.textContent = `Size: ${xa(D.size)}`, pt.src = O, console.log(`🎉 Transcoding successfully finished! Outfile Size: ${xa(D.size)}.`), lt.style.display = "block", lt.scrollIntoView({ behavior: "smooth" });
 		} catch (e) {
 			n.aborted || e.name === "AbortError" || e.name === "ConversionCanceledError" || e.message?.includes("canceled") ? console.warn("Transcoding canceled by the operator.") : (console.error("Transcoder failure: ", e), alert(`Conversion failure: ${e.message || e}`));
 		} finally {
-			r && r.state !== "finalized" && r.state !== "canceled" && (Ct && await Ct.cancel(), await r.cancel()), Et = null, Tt?.setExporting(!1), Nt(), et.style.display = "inline-block", nt.style.display = "none", rt.style.display = "none", lt.style.display === "none" && (mt.style.display = ""), Ct = null;
+			r && r.state !== "finalized" && r.state !== "canceled" && (Ct && await Ct.cancel(), await r.cancel()), Et = null, Tt?.setExporting(!1), Ft(), tt.style.display = "inline-block", nt.style.display = "none", rt.style.display = "none", lt.style.display === "none" && (mt.style.display = ""), Ct = null;
 		}
 	}), nt.addEventListener("click", async () => {
 		wt = !0, Et?.abort(), Ct && (console.log("Requesting cancellation of active codec processors..."), await Ct.cancel());
 	});
-	let xn = e.getElementById("extract-format"), Sn = e.getElementById("extract-bitrate"), Cn = e.getElementById("extract-export-btn"), $ = e.getElementById("extract-edit-btn"), wn = e.getElementById("extract-status"), Tn = null, En = () => Sn.disabled = !!qa[xn.value]?.lossless;
-	xn.addEventListener("change", En), Ja(xn).then(En);
-	async function Dn(e) {
+	let Cn = e.getElementById("extract-format"), $ = e.getElementById("extract-bitrate"), wn = e.getElementById("extract-export-btn"), Tn = e.getElementById("extract-edit-btn"), En = e.getElementById("extract-status"), Dn = null, On = () => $.disabled = !!qa[Cn.value]?.lossless;
+	Cn.addEventListener("change", On), Ja(Cn).then(On);
+	async function kn(e) {
 		if (!gt || !_t) {
 			alert("Please load a video first.");
 			return;
@@ -14849,15 +15652,15 @@ function vl(e, { themeElement: t }) {
 			alert("This video has no audio track.");
 			return;
 		}
-		let t = e === "edit" ? qa.wav : qa[xn.value] || qa.mp3, n = e === "export" && !_e.checked ? $e.getOptions() : null, r = gt.name.lastIndexOf("."), i = `${r > 0 ? gt.name.slice(0, r) : gt.name}_audio`;
-		wt = !1, Cn.disabled = $.disabled = et.disabled = !0, nt.style.display = "inline-block", rt.style.display = "block", mt.style.display = "none", it.textContent = "🎵 Extracting audio...", at.textContent = "0%", ot.value = 0, st.textContent = "", ct.textContent = "", wn.textContent = "";
+		let t = e === "edit" ? qa.wav : qa[Cn.value] || qa.mp3, n = e === "export" && !_e.checked ? $e.getOptions() : null, r = gt.name.lastIndexOf("."), i = `${r > 0 ? gt.name.slice(0, r) : gt.name}_audio`;
+		wt = !1, wn.disabled = Tn.disabled = tt.disabled = !0, nt.style.display = "inline-block", rt.style.display = "block", mt.style.display = "none", it.textContent = "🎵 Extracting audio...", at.textContent = "0%", ot.value = 0, st.textContent = "", ct.textContent = "", En.textContent = "";
 		try {
-			let r = await ds({
+			let r = await Ts({
 				input: _t,
 				baseName: i,
 				spec: t,
-				bitrate: parseInt(Sn.value) || 192e3,
-				ranges: Jt.getRanges(),
+				bitrate: parseInt($.value) || 192e3,
+				ranges: Yt.getRanges(),
 				enhance: n,
 				onStatus: (e) => it.textContent = e,
 				onProgress: (e) => {
@@ -14868,88 +15671,88 @@ function vl(e, { themeElement: t }) {
 				isCancelled: () => wt
 			});
 			if (console.log(`🎵 Extracted audio: ${r.name} (${xa(r.size)}).`), e === "edit") {
-				await Kt(r);
+				await qt(r);
 				return;
 			}
-			Tn && URL.revokeObjectURL(Tn), Tn = URL.createObjectURL(r);
+			Dn && URL.revokeObjectURL(Dn), Dn = URL.createObjectURL(r);
 			let a = document.createElement("a");
-			a.href = Tn, a.download = r.name, a.textContent = "Download again", wn.replaceChildren(`Saved ${r.name} (${xa(r.size)}). `, a), a.click();
+			a.href = Dn, a.download = r.name, a.textContent = "Download again", En.replaceChildren(`Saved ${r.name} (${xa(r.size)}). `, a), a.click();
 		} catch (e) {
 			e.name === "ConversionCanceledError" || e.message?.includes("canceled") ? console.warn("Audio extraction canceled.") : (console.error("Audio extraction failed: ", e), alert(`Audio extraction failed: ${e.message || e}`));
 		} finally {
-			Cn.disabled = $.disabled = et.disabled = !1, nt.style.display = "none", rt.style.display = "none", lt.style.display === "none" && (mt.style.display = ""), Ct = null;
+			wn.disabled = Tn.disabled = tt.disabled = !1, nt.style.display = "none", rt.style.display = "none", lt.style.display === "none" && (mt.style.display = ""), Ct = null;
 		}
 	}
-	Cn.addEventListener("click", () => void Dn("export")), $.addEventListener("click", () => void Dn("edit"));
-	let On = Ts(e, {
+	wn.addEventListener("click", () => void kn("export")), Tn.addEventListener("click", () => void kn("edit"));
+	let An = zs(e, {
 		getInput: () => _t,
 		getFileName: () => gt?.name ?? null,
 		getSourceDuration: () => bt,
-		getRegion: () => !_t || !vt ? null : J.checked && Z.width && Z.height ? { ...Z } : {
+		getRegion: () => !_t || !vt ? null : ve.checked && mn.width && mn.height ? { ...mn } : {
 			x: 0,
 			y: 0,
 			width: vt,
-			height: yt
+			height: Z
 		},
-		getRanges: () => Jt.getRanges(),
-		getSpeed: () => Zt()
+		getRanges: () => Yt.getRanges(),
+		getSpeed: () => Qt()
 	});
-	function kn() {
+	function jn() {
 		if (!_t) throw Error("Load a video before adding audio.");
-		let e = Jt.getRanges(), t = _e.checked ? 1 : Zt() ?? 1, n = (e ? e.reduce((e, t) => e + t.end - t.start, 0) : bt) / t;
+		let e = Yt.getRanges(), t = _e.checked ? 1 : Qt() ?? 1, n = (e ? e.reduce((e, t) => e + t.end - t.start, 0) : bt) / t;
 		return {
 			input: _t,
 			ranges: e,
 			speed: t,
-			speedAudio: en(),
+			speedAudio: tn(),
 			duration: n
 		};
 	}
-	let An = Nc(e, {
+	let Mn = qc(e, {
 		getInput: () => _t,
 		getFileName: () => gt?.name ?? null,
-		getTimeline: () => _t ? kn() : null,
+		getTimeline: () => _t ? jn() : null,
 		getAddedAudio: () => Tt?.getCaptionAudio() ?? null,
 		isAddedAudioBusy: () => Tt?.isLoading() ?? !1,
-		video: g,
+		video: _,
 		getFrame: () => !_t || !vt ? null : {
-			region: J.checked && Z.width && Z.height ? { ...Z } : {
+			region: ve.checked && mn.width && mn.height ? { ...mn } : {
 				x: 0,
 				y: 0,
 				width: vt,
-				height: yt
+				height: Z
 			},
 			width: vt,
-			height: yt
+			height: Z
 		}
 	});
-	Tt = ls(e, {
-		video: g,
-		getTimeline: kn,
+	Tt = Cs(e, {
+		video: _,
+		getTimeline: jn,
 		onChange: () => {
-			bn(), yn(), An.onAudioChanged();
+			Sn(), xn(), Mn.onAudioChanged();
 		}
 	});
-	let jn = e.getElementById("home-link");
-	function Mn() {
-		Et?.abort(), Tt?.reset(), On.dispose(), An.dispose(), Ct && Ct.cancel(), Dt?.setActive(!1), Ot?.setActive(!1), Dt?.dispose(), Ot?.dispose(), kt?.dispose(), At?.dispose(), jt?.dispose(), _t &&= (_t.dispose(), null), gt = null, g.pause(), g.src && URL.revokeObjectURL(g.src), g.removeAttribute("src"), _.getContext("2d")?.clearRect(0, 0, _.width, _.height), pt.src && URL.revokeObjectURL(pt.src), pt.removeAttribute("src"), lt.style.display = "none", ht.style.display = "none", c.value = "", l.style.display = "none", t.scrollIntoView({
+	let Nn = e.getElementById("home-link");
+	function Pn() {
+		zt.isMoving() ? alert("Finish or cancel the file move before leaving Organize files.") : (zt.setActive(!1), Et?.abort(), Tt?.reset(), An.dispose(), Mn.dispose(), Ct && Ct.cancel(), Dt?.setActive(!1), Ot?.setActive(!1), Dt?.dispose(), Ot?.dispose(), kt?.dispose(), At?.dispose(), jt?.dispose(), _t &&= (_t.dispose(), null), gt = null, _.pause(), _.src && URL.revokeObjectURL(_.src), _.removeAttribute("src"), v.getContext("2d")?.clearRect(0, 0, v.width, v.height), pt.src && URL.revokeObjectURL(pt.src), pt.removeAttribute("src"), lt.style.display = "none", ht.style.display = "none", c.value = "", l.style.display = "none", t.scrollIntoView({
 			behavior: "smooth",
 			block: "start"
-		});
+		}));
 	}
-	jn.addEventListener("click", (e) => {
-		e.preventDefault(), Mn();
+	Nn.addEventListener("click", (e) => {
+		e.preventDefault(), Pn();
 	});
 }
 // src/component.ts
-var yl = Xt.replace(/:root\b/g, ":host"), bl = "\n:host { display: block; }\n.mb-app {\n  font-family: var(--pico-font-family, system-ui, sans-serif);\n  font-size: 1rem;\n  line-height: var(--pico-line-height, 1.5);\n  color: var(--pico-color);\n  background-color: var(--pico-background-color);\n  -webkit-font-smoothing: antialiased;\n  padding: 0.5rem 1.5rem 2rem;\n}\n", xl = class extends HTMLElement {
+var Nl = Yt.replace(/:root\b/g, ":host"), Pl = "\n:host { display: block; }\n.mb-app {\n  font-family: var(--pico-font-family, system-ui, sans-serif);\n  font-size: 1rem;\n  line-height: var(--pico-line-height, 1.5);\n  color: var(--pico-color);\n  background-color: var(--pico-background-color);\n  -webkit-font-smoothing: antialiased;\n  padding: 0.5rem 1.5rem 2rem;\n}\n", Fl = class extends HTMLElement {
 	connectedCallback() {
 		if (this.shadowRoot) return;
 		let e = this.attachShadow({ mode: "open" }), t = document.createElement("style");
-		t.textContent = yl + bl, e.appendChild(t);
+		t.textContent = Nl + Pl, e.appendChild(t);
 		let n = document.createElement("div");
-		n.className = "mb-app", n.setAttribute("data-theme", this.getAttribute("theme") || "dark"), n.innerHTML = Qt, e.appendChild(n), vl(e, { themeElement: n });
+		n.className = "mb-app", n.setAttribute("data-theme", this.getAttribute("theme") || "dark"), n.innerHTML = Zt, e.appendChild(n), Ml(e, { themeElement: n });
 	}
 };
-customElements.get("media-converter") || customElements.define("media-converter", xl), customElements.get("mediabunny-toolkit") || customElements.define("mediabunny-toolkit", class extends xl {});
-export { xl as MediaConverter };
+customElements.get("media-converter") || customElements.define("media-converter", Fl), customElements.get("mediabunny-toolkit") || customElements.define("mediabunny-toolkit", class extends Fl {});
+export { Fl as MediaConverter };

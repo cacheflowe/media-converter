@@ -13,7 +13,8 @@
 // (MediaStreamTrackProcessor, e.g. Chrome). Elsewhere (Safari, iOS, Firefox)
 // frames are copied from the preview <video> onto a canvas instead: Mediabunny's
 // own fallback for Safari posts the track to a worker without transferring it,
-// which fails there with "The object cannot be cloned".
+// which fails there with "The object cannot be cloned". Dual-camera layouts
+// always composite the two previews onto a canvas.
 
 import {
   Output,
@@ -32,6 +33,7 @@ import { createRecordingIndicator } from "./screenCapture";
 import { formatBytes, formatDuration } from "./shared";
 
 export type Framing = "original" | "portrait" | "square";
+type CameraLayout = "single" | "pip" | "split";
 
 /** Width / height of each cropped framing. */
 const FRAMING_ASPECT: Record<Exclude<Framing, "original">, number> = { portrait: 9 / 16, square: 1 };
@@ -71,6 +73,7 @@ function createFramePump(
   source: CanvasSource,
   framing: Framing,
   onError: (err: unknown) => void,
+  secondary?: { video: HTMLVideoElement; layout: Exclude<CameraLayout, "single"> },
 ) {
   const ctx = canvas.getContext("2d")!;
   let startedAt = 0;
@@ -79,6 +82,35 @@ function createFramePump(
   let pending: Promise<void> | null = null;
 
   function draw() {
+    if (secondary) {
+      if (video.readyState < 2 || secondary.video.readyState < 2
+        || !video.videoWidth || !secondary.video.videoWidth) return false;
+      const { width, height } = canvas;
+      const cover = (input: HTMLVideoElement, x: number, y: number, w: number, h: number) => {
+        const sw = input.videoWidth;
+        const sh = input.videoHeight;
+        const scale = Math.max(w / sw, h / sh);
+        const cropWidth = w / scale;
+        const cropHeight = h / scale;
+        ctx.drawImage(input, (sw - cropWidth) / 2, (sh - cropHeight) / 2,
+          cropWidth, cropHeight, x, y, w, h);
+      };
+      if (secondary.layout === "split") {
+        cover(video, 0, 0, width / 2, height);
+        cover(secondary.video, width / 2, 0, width / 2, height);
+      } else {
+        cover(video, 0, 0, width, height);
+        const x = width * 0.67;
+        const y = height * 0.67;
+        const w = width * 0.30;
+        const h = height * 0.30;
+        ctx.fillStyle = "white";
+        const border = Math.max(2, width * 0.003);
+        ctx.fillRect(x, y, w, h);
+        cover(secondary.video, x + border, y + border, w - border * 2, h - border * 2);
+      }
+      return true;
+    }
     const sw = video.videoWidth;
     const sh = video.videoHeight;
     if (!sw || !sh || video.readyState < 2) return false;
@@ -156,9 +188,13 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
   const panel = get<HTMLElement>("camera-panel");
   const stage = get<HTMLElement>("camera-stage");
   let preview = get<HTMLVideoElement>("camera-preview");
+  const secondPreview = get<HTMLVideoElement>("camera-secondary-preview");
   const recBadge = get<HTMLElement>("camera-rec-badge");
   const options = get<HTMLElement>("camera-options");
   const camSelect = get<HTMLSelectElement>("camera-device");
+  const secondSelect = get<HTMLSelectElement>("camera-secondary-device");
+  const secondRow = get<HTMLElement>("camera-secondary-row");
+  const layoutSelect = get<HTMLSelectElement>("camera-layout");
   const framingSelect = get<HTMLSelectElement>("camera-framing");
   const mic = get<HTMLInputElement>("camera-mic");
   const micRow = get<HTMLElement>("camera-mic-row");
@@ -178,6 +214,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
   if (savedFraming && [...framingSelect.options].some((o) => o.value === savedFraming)) framingSelect.value = savedFraming;
 
   let stream: MediaStream | null = null;
+  let secondStream: MediaStream | null = null;
   let stopMeter: (() => void) | null = null;
   // Bumped on every open/close, so a slow getUserMedia from an earlier request is dropped
   let seq = 0;
@@ -225,11 +262,14 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
     stopMeter = null;
     stream?.getTracks().forEach((t) => t.stop());
     stream = null;
+    secondStream?.getTracks().forEach((t) => t.stop());
+    secondStream = null;
     preview.srcObject = null;
+    secondPreview.srcObject = null;
   }
 
   /** Opens (or re-opens, after a device change) the camera and mic. */
-  async function open() {
+  async function open(fallbackMessage = "") {
     release();
     const mine = seq;
     status.textContent = "Opening camera…";
@@ -267,23 +307,90 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
       preview.replaceWith(fresh);
       preview = fresh;
       preview.srcObject = s;
-      void preview.play().catch(() => {});
+      await preview.play();
+      if (mine !== seq) return;
+      const layout = layoutSelect.value as CameraLayout;
+      secondRow.hidden = layout === "single";
+      secondPreview.hidden = layout === "single";
+      stage.dataset.layout = layout;
+      if (layout !== "single") {
+        const currentId = videoTrack?.getSettings().deviceId;
+        const devices = (await navigator.mediaDevices.enumerateDevices())
+          .filter(device => device.kind === "videoinput" && device.deviceId && device.deviceId !== currentId);
+        if (mine !== seq) return;
+        if (!currentId || !devices.length) throw new Error("A second distinct camera is unavailable.");
+        const previous = secondSelect.value;
+        secondSelect.replaceChildren(...devices.map((device, index) => {
+          const option = document.createElement("option");
+          option.value = device.deviceId;
+          option.textContent = device.label || `Camera ${index + 2}`;
+          return option;
+        }));
+        if (devices.some(device => device.deviceId === previous)) secondSelect.value = previous;
+        const extra = await navigator.mediaDevices.getUserMedia({
+          video: { deviceId: { exact: secondSelect.value }, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: FPS } },
+          audio: false,
+        });
+        if (mine !== seq) { extra.getTracks().forEach(track => track.stop()); return; }
+        secondStream = extra;
+        const secondTrack = extra.getVideoTracks()[0];
+        if (!secondTrack || secondTrack.getSettings().deviceId === currentId) {
+          throw new Error("The browser did not open a distinct second camera.");
+        }
+        secondPreview.srcObject = extra;
+        await secondPreview.play();
+        if (mine !== seq) return;
+        await new Promise<void>((resolve, reject) => {
+          const start = performance.now();
+          const check = () => {
+            if (mine !== seq) { resolve(); return; }
+            if (videoTrack.readyState !== "live" || secondTrack.readyState !== "live") {
+              reject(new Error("This device cannot keep both cameras active."));
+            } else if (!videoTrack.muted && !secondTrack.muted && preview.readyState >= 2 && secondPreview.readyState >= 2
+              && preview.videoWidth && secondPreview.videoWidth) resolve();
+            else if (performance.now() - start > 5000) reject(new Error("Both cameras could not stay active."));
+            else window.setTimeout(check, 100);
+          };
+          check();
+        });
+        if (mine !== seq) return;
+        stage.classList.remove("is-mirrored");
+        const cameraLost = () => {
+          if (mine !== seq) return;
+          status.textContent = "A camera stopped. Dual-camera recording ended.";
+          if (session) void stop("A camera stopped. Recording ended early.");
+          else {
+            layoutSelect.value = "single";
+            void open("A camera stopped; switched back to one camera.");
+          }
+        };
+        videoTrack.addEventListener("ended", cameraLost, { once: true });
+        secondTrack.addEventListener("ended", cameraLost, { once: true });
+        videoTrack.addEventListener("mute", cameraLost, { once: true });
+        secondTrack.addEventListener("mute", cameraLost, { once: true });
+      }
+      if (mine !== seq) return;
       stopMeter = audioTrack ? startLevelMeter(new MediaStream([audioTrack]), micLevel) : null;
       panel.style.display = "";
       openBtn.style.display = "none";
       micRow.style.display = audioTrack ? "" : "none";
       startBtn.disabled = false;
-      status.textContent = "";
+      status.textContent = fallbackMessage;
     } catch (err: any) {
       if (mine !== seq) return;
+      if (layoutSelect.value !== "single") {
+        console.warn("Dual-camera capture unavailable:", err);
+        layoutSelect.value = "single";
+        await open(`Two cameras unavailable: ${err?.message || err}. Switched back to one camera.`);
+        return;
+      }
+      release();
       status.textContent =
         err?.name === "NotAllowedError"
           ? "Camera access was blocked. Allow it in the browser's site settings, then try again."
           : `Camera unavailable: ${err?.message || err}`;
-      if (!stream) {
-        panel.style.display = "none";
-        openBtn.style.display = "";
-      }
+      panel.style.display = "none";
+      openBtn.style.display = "";
     }
   }
 
@@ -300,7 +407,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
     stopBtn.style.display = recording ? "" : "none";
     recBadge.style.display = recording ? "" : "none";
     options.classList.toggle("is-locked", recording);
-    camSelect.disabled = micSelect.disabled = framingSelect.disabled = mic.disabled = recording;
+    camSelect.disabled = secondSelect.disabled = layoutSelect.disabled = micSelect.disabled = framingSelect.disabled = mic.disabled = recording;
     bar.classList.toggle("is-recording", recording);
   }
 
@@ -310,6 +417,11 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
     const audioTrack = stream.getAudioTracks()[0];
     if (!videoTrack || videoTrack.readyState !== "live") {
       status.textContent = "The camera stopped. Close it and open it again.";
+      return;
+    }
+    if (layoutSelect.value !== "single"
+      && (!secondStream?.getVideoTracks()[0] || secondStream.getVideoTracks()[0].readyState !== "live")) {
+      status.textContent = "The second camera stopped. Close the camera and try again.";
       return;
     }
     try {
@@ -337,7 +449,8 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
         status.textContent = `Recording error: ${err?.message || err}`;
         void stop();
       };
-      if (typeof (window as any).MediaStreamTrackProcessor !== "undefined") {
+      const layout = layoutSelect.value as CameraLayout;
+      if (layout === "single" && typeof (window as any).MediaStreamTrackProcessor !== "undefined") {
         // Read frames straight from the camera and let Mediabunny crop them
         const needsResize = !crop && (outW !== width || outH !== height);
         const videoSource = new MediaStreamVideoTrackSource(
@@ -362,7 +475,8 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
         canvas.height = outH;
         const canvasSource = new CanvasSource(canvas, { codec: videoCodec, bitrate: QUALITY_HIGH, contentHint: "motion" });
         output.addVideoTrack(canvasSource, { frameRate: FPS });
-        pump = createFramePump(preview, canvas, canvasSource, framing(), onError);
+        pump = createFramePump(preview, canvas, canvasSource, framing(), onError,
+          layout === "single" ? undefined : { video: secondPreview, layout });
       }
 
       if (audioTrack) {
@@ -410,7 +524,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
     }
   }
 
-  async function stop() {
+  async function stop(reason = "") {
     if (!session || stopping) return;
     stopping = true;
     const s = session;
@@ -446,7 +560,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
     link.href = lastUrl;
     link.download = file.name;
     link.textContent = "Download recording";
-    status.replaceChildren(`Recorded ${formatBytes(file.size)} — loaded below for editing. `, link);
+    status.replaceChildren(`${reason ? `${reason} ` : ""}Recorded ${formatBytes(file.size)} — loaded below for editing. `, link);
     console.log(`Camera recording finished: ${file.name}, ${formatBytes(file.size)}.`);
     await onCaptured(file);
   }
@@ -458,6 +572,15 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
   camSelect.addEventListener("change", () => {
     write(CAMERA_KEY, camSelect.value);
     void open();
+  });
+  secondSelect.addEventListener("change", () => void open());
+  layoutSelect.addEventListener("change", () => {
+    const layout = layoutSelect.value as CameraLayout;
+    if (layout !== "single" && secondStream) {
+      stage.dataset.layout = layout;
+    } else {
+      void open();
+    }
   });
   micSelect.addEventListener("change", () => {
     write(MIC_KEY, micSelect.value);

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Camera capture regression tests</title></head>
+  <body>
+    <h1>Camera capture regression tests</h1>
+    <p>Uses generated canvas streams; no real cameras or microphones are opened. Keep this page visible.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { createCameraCapture } from "../src/cameraCapture.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import css from "../src/style.css?inline";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (value, message) => { if (!value) throw new Error(message); };
+      const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+      async function until(predicate, message) {
+        const deadline = performance.now() + 12000;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await sleep(20);
+        }
+      }
+      if (document.hidden) await new Promise(resolve => {
+        document.addEventListener("visibilitychange", function visible() {
+          if (!document.hidden) { document.removeEventListener("visibilitychange", visible); resolve(); }
+        });
+      });
+
+      const media = navigator.mediaDevices;
+      const getDescriptor = Object.getOwnPropertyDescriptor(media, "getUserMedia");
+      const enumerateDescriptor = Object.getOwnPropertyDescriptor(media, "enumerateDevices");
+      const streams = [];
+      let rejectSecond = false;
+      let captured = null;
+      let failure = null;
+      let host;
+      const fakeDevices = [
+        { kind: "videoinput", deviceId: "rear", label: "Rear camera" },
+        { kind: "videoinput", deviceId: "front", label: "Front camera" },
+      ];
+      try {
+        Object.defineProperty(media, "enumerateDevices", { configurable: true, value: async () => fakeDevices });
+        Object.defineProperty(media, "getUserMedia", { configurable: true, value: async constraints => {
+          const requested = constraints.video.deviceId;
+          const id = typeof requested === "object" ? requested.exact || requested.ideal || "rear" : requested || "rear";
+          if (id === "front" && rejectSecond) throw new DOMException("Second camera blocked", "NotReadableError");
+          const canvas = document.createElement("canvas");
+          canvas.width = 320; canvas.height = 240;
+          const context = canvas.getContext("2d");
+          context.fillStyle = id === "rear" ? "#ff0000" : "#0000ff";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          const stream = canvas.captureStream(30);
+          const track = stream.getVideoTracks()[0];
+          const getSettings = track.getSettings.bind(track);
+          track.getSettings = () => ({ ...getSettings(), deviceId: id, facingMode: id === "rear" ? "environment" : "user" });
+          streams.push(stream);
+          return stream;
+        } });
+        host = document.createElement("div");
+        document.body.append(host);
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = `<style>${css.replaceAll(":root", ":host")}</style>${TOOLKIT_MARKUP}`;
+        const get = id => root.getElementById(`camera-${id}`);
+        const capture = createCameraCapture({ root, onCaptured: file => { captured = file; } });
+        get("mic").checked = false;
+        get("open").click();
+        await until(() => !get("start").disabled && get("panel").style.display !== "none", "Single camera did not open");
+        assert(get("secondary-row").hidden && get("secondary-preview").hidden, "Single mode shows a second camera");
+        const changeLayout = async layout => {
+          get("layout").value = layout;
+          get("layout").dispatchEvent(new Event("change"));
+          await until(() => !get("start").disabled && get("stage").dataset.layout === layout, `${layout} did not open`);
+        };
+        await changeLayout("pip");
+        assert(!get("secondary-preview").hidden && get("secondary-device").value === "front",
+          "Dual mode did not select a distinct camera");
+        assert(get("stage").dataset.layout === "pip", "PIP preview did not use PIP layout");
+        async function record(layout) {
+          captured = null;
+          get("start").click();
+          await until(() => get("stop").style.display !== "none", `${layout} recording did not start`);
+          await sleep(700);
+          get("stop").click();
+          await until(() => captured, `${layout} recording did not finish`);
+          const url = URL.createObjectURL(captured);
+          const video = document.createElement("video");
+          video.muted = true; video.src = url;
+          try {
+            await video.play();
+            await until(() => video.readyState >= 2 && video.videoWidth > 0, "Recording could not be decoded");
+            const canvas = document.createElement("canvas");
+            canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(video, 0, 0);
+            const pixel = (x, y) => [...ctx.getImageData(Math.floor(canvas.width * x), Math.floor(canvas.height * y), 1, 1).data];
+            const left = pixel(0.2, 0.5), right = pixel(0.8, layout === "pip" ? 0.8 : 0.5);
+            assert(left[0] > left[2] + 80 && (layout === "single"
+              ? right[0] > right[2] + 80 : right[2] > right[0] + 80),
+              `${layout} output did not contain both camera colors: ${left} / ${right}`);
+          } finally { video.pause(); video.removeAttribute("src"); video.load(); URL.revokeObjectURL(url); }
+        }
+        await record("pip");
+        get("open").click();
+        await until(() => !get("start").disabled && get("panel").style.display !== "none", "Reopening camera failed");
+        await changeLayout("split");
+        await record("split");
+        assert(streams.every(stream => stream.getTracks().every(track => track.readyState === "ended")),
+          "Recording left a camera running");
+        passed.push("PIP and split record both generated camera feeds; streams are released");
+
+        get("layout").value = "single";
+        get("open").click();
+        await until(() => !get("start").disabled && get("panel").style.display !== "none", "Fallback setup failed");
+        rejectSecond = true;
+        get("layout").value = "pip"; get("layout").dispatchEvent(new Event("change"));
+        await until(() => get("layout").value === "single" && !get("start").disabled
+          && get("status").textContent.includes("Switched back to one camera"), "Dual failure did not restore one camera");
+        assert(get("secondary-preview").hidden && get("secondary-row").hidden,
+          "Failed dual mode retained the second preview or selector");
+        await record("single");
+        assert(captured.size > 0, "Single-camera recording was empty after fallback");
+        get("open").click();
+        await until(() => !get("start").disabled && get("panel").style.display !== "none", "Final camera reopen failed");
+        capture.close();
+        assert(streams.every(stream => stream.getTracks().every(track => track.readyState === "ended")),
+          "Fallback or close left a camera running");
+        passed.push("Unavailable second camera reports an error, falls back to working single-camera recording, and releases streams");
+      } catch (error) {
+        failure = error;
+        console.error(error);
+      } finally {
+        streams.forEach(stream => stream.getTracks().forEach(track => track.stop()));
+        host?.remove();
+        if (getDescriptor) Object.defineProperty(media, "getUserMedia", getDescriptor);
+        else delete media.getUserMedia;
+        if (enumerateDescriptor) Object.defineProperty(media, "enumerateDevices", enumerateDescriptor);
+        else delete media.enumerateDevices;
+        window.__cameraCaptureResults = { passed, error: failure?.stack ?? null };
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n")
+          + (failure ? `\nFAIL ${failure.stack}` : `\nAll ${passed.length} camera capture groups passed.`);
+      }
+    </script>
+  </body>
+</html>

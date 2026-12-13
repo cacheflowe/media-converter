@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>File organizer regression tests</title></head>
+  <body>
+    <h1>File organizer regression tests</h1>
+    <p>Uses only generated files in a uniquely named private browser-storage folder. No user folders or pickers. Keep this page visible to test video playback.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { moveOrganizerFile, createOrganizerFolder } from "../src/fileOrganizer.ts";
+      import { createFileOrganizerWorkflow } from "../src/fileOrganizerWorkflow.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { createVideoThumbnail } from "../src/videoThumbnail.ts";
+      import { createOrganizerDestinationStore, requestOrganizerDirectoryAccess } from "../src/organizerDestinations.ts";
+      import toolkitCss from "../src/style.css?inline";
+      import { BufferTarget, CanvasSource, Mp4OutputFormat, Output, WebMOutputFormat, canEncodeVideo } from "mediabunny";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const signal = () => new AbortController().signal;
+      const tick = () => new Promise(resolve => setTimeout(resolve, 10));
+      async function until(predicate, message) {
+        const deadline = performance.now() + 10000;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await tick();
+        }
+      }
+      async function write(directory, name, data) {
+        const handle = await directory.getFileHandle(name, { create: true });
+        const writable = await handle.createWritable();
+        await writable.write(data); await writable.close();
+        return handle;
+      }
+      async function text(directory, name) {
+        return (await directory.getFileHandle(name)).getFile().then(file => file.text());
+      }
+      async function exists(directory, name) {
+        try { await directory.getFileHandle(name); return true; }
+        catch (error) { if (error.name === "NotFoundError") return false; throw error; }
+      }
+      async function rejects(action, pattern) {
+        let error = null;
+        try { await action(); } catch (caught) { error = caught; }
+        assert(error && pattern.test(error.message), `Expected ${pattern}, got ${error?.message ?? "success"}`);
+      }
+      function override(object, name, value) {
+        Object.defineProperty(object, name, { configurable: true, value });
+        return () => { delete object[name]; };
+      }
+      async function videoFile(codec) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 96; canvas.height = 64;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ff0000"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const target = new BufferTarget();
+        const output = new Output({ target, format: codec === "avc" ? new Mp4OutputFormat() : new WebMOutputFormat() });
+        const frames = new CanvasSource(canvas, { codec, bitrate: 250000 });
+        output.addVideoTrack(frames);
+        await output.start();
+        await frames.add(0, 0.1); await frames.add(0.1, 0.1);
+        frames.close(); await output.finalize();
+        return new File([target.buffer], codec === "avc" ? "native.mp4" : "clip.webm",
+          { type: codec === "avc" ? "video/mp4" : "video/webm" });
+      }
+
+      let storage = null;
+      let fixture = null;
+      let workflow = null;
+      let host = null;
+      let restoreObserver = () => {};
+      const fixtureName = `media-organizer-regression-${crypto.randomUUID()}`;
+      const destinationStore = createOrganizerDestinationStore(fixtureName);
+      let failure = null;
+      if (document.hidden) {
+        results.textContent = "Waiting for a visible tab: browsers pause background video playback.";
+        await new Promise(resolve => {
+          document.addEventListener("visibilitychange", function visible() {
+            if (document.hidden) return;
+            document.removeEventListener("visibilitychange", visible);
+            resolve();
+          });
+        });
+      }
+      try {
+        storage = await navigator.storage.getDirectory();
+        fixture = await storage.getDirectoryHandle(fixtureName, { create: true });
+        const source = await fixture.getDirectoryHandle("source", { create: true });
+        const destination = await fixture.getDirectoryHandle("destination", { create: true });
+        const payload = new Uint8Array(2 * 1024 * 1024 + 17);
+        for (let index = 0; index < payload.length; index++) payload[index] = index % 251;
+        const original = await write(source, "large.bin", payload);
+        const stages = [];
+        await moveOrganizerFile(source, original, destination, "renamed.bin", signal(),
+          (stage, fraction) => stages.push([stage, fraction]));
+        assert(!await exists(source, "large.bin"), "Successful move retained its source");
+        const copied = new Uint8Array(await (await destination.getFileHandle("renamed.bin")).getFile().then(file => file.arrayBuffer()));
+        assert(copied.length === payload.length && copied.every((byte, index) => byte === payload[index]), "Real streamed copy differs");
+        assert(stages.some(([stage, fraction]) => stage === "verifying" && fraction > 0 && fraction < 1)
+          && stages.at(-1)[0] === "deleting", "Chunked verification did not precede deletion");
+        const empty = await write(source, "empty.bin", "");
+        await moveOrganizerFile(source, empty, destination, "empty.bin", signal());
+        assert(!await exists(source, "empty.bin") && (await (await destination.getFileHandle("empty.bin")).getFile()).size === 0,
+          "Zero-byte file was not moved");
+        passed.push("Real multi-chunk streaming, byte verification, rename, and zero-byte moves");
+
+        const retained = await write(source, "keep.txt", "original data");
+        await write(destination, "keep.txt", "existing data");
+        await rejects(() => moveOrganizerFile(source, retained, destination, "keep.txt", signal()), /already exists/);
+        assert(await text(source, "keep.txt") === "original data" && await text(destination, "keep.txt") === "existing data",
+          "Collision overwrote a file or removed the original");
+        await destination.getDirectoryHandle("a-folder", { create: true });
+        await rejects(() => moveOrganizerFile(source, retained, destination, "a-folder", signal()), /already exists/);
+        await rejects(() => moveOrganizerFile(source, retained, source, "other.txt", signal()), /different from the source/);
+        for (const name of ["", "..", "../escape", "nested\\escape"]) {
+          await rejects(() => moveOrganizerFile(source, retained, destination, name, signal()), /not a path/);
+        }
+        await rejects(() => createOrganizerFolder(destination, "a-folder"), /already exists/);
+        assert(await text(source, "keep.txt") === "original data", "Invalid destination removed the source");
+        passed.push("File/folder collisions, same-folder moves, and invalid paths never overwrite or delete");
+
+        for (const stageToCancel of ["before", "copying", "verifying", "deleting"]) {
+          const name = `cancel-${stageToCancel}.bin`;
+          const handle = await write(source, name, payload);
+          const controller = new AbortController();
+          if (stageToCancel === "before") controller.abort();
+          await rejects(() => moveOrganizerFile(source, handle, destination, name, controller.signal, (stage, fraction) => {
+            if (stage === stageToCancel && (fraction > 0 || stage === "deleting")) controller.abort();
+          }), /Move canceled/);
+          assert(await exists(source, name), `Cancellation during ${stageToCancel} deleted the source`);
+        }
+        passed.push("Cancellation before, during copy, during verification, and just before removal retains the source");
+
+        const nativeGetFile = destination.getFileHandle.bind(destination);
+        let restore = override(destination, "getFileHandle", async (...args) => {
+          const handle = await nativeGetFile(...args);
+          const getFile = handle.getFile.bind(handle);
+          let reads = 0;
+          override(handle, "getFile", async () => {
+            const file = await getFile();
+            return ++reads > 1 ? new File(["wrong bytes!!"], file.name, { lastModified: file.lastModified }) : file;
+          });
+          return handle;
+        });
+        try {
+          await rejects(() => moveOrganizerFile(source, retained, destination, "corrupt.txt", signal()), /contents do not match/);
+        } finally { restore(); }
+        assert(await text(source, "keep.txt") === "original data", "Verification failure removed its source");
+
+        restore = override(destination, "getFileHandle", async (...args) => {
+          const handle = await nativeGetFile(...args);
+          override(handle, "createWritable", async () => new WritableStream({
+            write() { throw new DOMException("Test disk full", "QuotaExceededError"); },
+          }));
+          return handle;
+        });
+        try {
+          await rejects(() => moveOrganizerFile(source, retained, destination, "full.txt", signal()), /Test disk full/);
+        } finally { restore(); }
+        assert(await text(source, "keep.txt") === "original data", "Write failure removed its source");
+        passed.push("Same-size corrupt copies and failed writes retain originals and report explicit errors");
+
+        const changing = await write(source, "changing.txt", "before");
+        const nativeSourceGet = source.getFileHandle.bind(source);
+        restore = override(source, "getFileHandle", async (...args) => {
+          const handle = await nativeSourceGet(...args);
+          const writable = await handle.createWritable();
+          await writable.write("changed after verification"); await writable.close();
+          return handle;
+        });
+        try {
+          await rejects(() => moveOrganizerFile(source, changing, destination, "changing-copy.txt", signal()), /changed during the move/);
+        } finally { restore(); }
+        assert(await text(source, "changing.txt") === "changed after verification", "A changed source was removed");
+
+        restore = override(source, "removeEntry", async () => { throw new DOMException("Test removal denied", "NotAllowedError"); });
+        try {
+          await rejects(() => moveOrganizerFile(source, retained, destination, "delete-denied.txt", signal()),
+            /Verified copy saved.*source removal failed/);
+        } finally { restore(); }
+        assert(await text(source, "keep.txt") === "original data"
+          && await text(destination, "delete-denied.txt") === "original data", "Removal failure lost a copy");
+        passed.push("Source-change guard prevents deletion; removal errors preserve both copies with accurate status");
+
+        const uiSource = await fixture.getDirectoryHandle("unsorted", { create: true });
+        const uiDestination = await fixture.getDirectoryHandle("projects", { create: true });
+        const alpha = await uiDestination.getDirectoryHandle("Alpha", { create: true });
+        const beta = await uiDestination.getDirectoryHandle("Beta", { create: true });
+        await alpha.getDirectoryHandle("Social", { create: true });
+        const nested = await uiSource.getDirectoryHandle("Nested", { create: true });
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 32;
+        canvas.getContext("2d").fillRect(0, 0, 32, 32);
+        const png = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        await write(uiSource, "a.png", png);
+        await write(uiSource, "b.png", png);
+        await write(uiSource, "notes.txt", "Keep this too");
+        await write(nested, "nested.png", png);
+        await write(alpha, "a.png", "Existing project file");
+        host = document.createElement("div");
+        document.body.append(host);
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = `<style>${toolkitCss.replaceAll(":root", ":host")}[hidden]{display:none!important}</style>${TOOLKIT_MARKUP}`;
+        root.getElementById("loaded-file-section").style.display = "block";
+        const get = id => root.getElementById(`organizer-${id}`);
+        const services = {
+          pickDirectory: async side => side === "source" ? uiSource : uiDestination,
+          destinationStore,
+        };
+        workflow = createFileOrganizerWorkflow({ root }, services);
+        get("workspace").style.display = "block";
+        workflow.setActive(true);
+        const idle = () => get("workspace").getAttribute("aria-busy") === "false";
+        const choose = async side => {
+          get(side).click();
+          await until(idle, `Choosing ${side} did not finish`);
+        };
+        await choose("source"); await choose("destination");
+        await until(() => !get("saved-add").disabled, "Saved destination storage did not load");
+        assert(get("files").children.length === 2, "Media filter included non-media or omitted images");
+        await until(() => get("image").naturalWidth === 32, "Real selected-file image preview did not load");
+        const moveAlpha = () => get("destinations").querySelector('[aria-label="Move to Alpha"]');
+        assert(moveAlpha().disabled && get("move-here").disabled, "Destructive moves enabled without acknowledgment");
+        moveAlpha().click();
+        assert(await exists(uiSource, "a.png"), "Disabled move removed a file");
+        get("consent").checked = true; get("consent").dispatchEvent(new Event("change"));
+        moveAlpha().click();
+        await until(idle, "Collision did not finish");
+        assert(/already exists/.test(get("status").textContent) && get("filename").value === "a.png"
+          && get("files").children.length === 2 && !get("history").children.length, "Collision advanced the queue or logged success");
+        get("filename").value = "portfolio.png";
+        get("filename").dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true }));
+        await tick();
+        assert(!workflow.isMoving() && await exists(uiSource, "a.png"), "Typing a digit in filename triggered a move");
+        moveAlpha().focus(); moveAlpha().click();
+        await until(() => idle() && get("files").children.length === 1, "Renamed UI move did not finish");
+        assert(await exists(alpha, "portfolio.png") && !await exists(uiSource, "a.png"), "UI move did not persist on disk");
+        assert(get("filename").value === "b.png", "Successful move did not advance to the next file");
+        assert(root.activeElement === moveAlpha(), "Successful move did not restore project button focus");
+        assert(get("history").children.length === 1, "Completed move missing from recent history");
+        passed.push("Shadow-root UI: native image preview, filtering, consent gate, collision recovery, rename, queue advance and focus");
+
+        get("project-name").value = "Portfolio";
+        get("create-project").click();
+        await until(idle, "Creating project did not finish");
+        assert(get("destinations").children.length === 3, "New project missing from destinations");
+        get("search").value = "Beta"; get("search").dispatchEvent(new Event("input"));
+        const moveBeta = get("destinations").querySelector("[data-move]");
+        assert(moveBeta.textContent === "1Beta", "Filtered project shortcut numbering is incorrect");
+        moveBeta.focus();
+        moveBeta.dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true, composed: true }));
+        await until(() => idle() && !get("files").children.length, "Keyboard move did not finish");
+        assert(await exists(beta, "b.png") && !await exists(uiSource, "b.png"), "Shortcut used an unfiltered destination");
+        get("filter").value = "all"; get("filter").dispatchEvent(new Event("change"));
+        assert(get("filename").value === "notes.txt", "All-files filter did not reveal the remaining file");
+        get("source-folders").querySelector("button").click();
+        await until(idle, "Source subfolder navigation did not finish");
+        assert(get("filename").value === "nested.png", "Source subfolder did not load");
+        get("source-up").click(); await until(idle, "Source up navigation did not finish");
+        get("search").value = ""; get("search").dispatchEvent(new Event("input"));
+        get("destinations").querySelector('[aria-label="Open destination Alpha"]').click();
+        await until(idle, "Destination navigation did not finish");
+        assert(get("destination-path").textContent === "projects / Alpha"
+          && get("destinations").querySelector('[aria-label="Move to Social"]'), "Nested destination unavailable");
+        get("destination-up").click(); await until(idle, "Destination up did not finish");
+        passed.push("Project creation, filtered keyboard destinations, all-file mode, and nested source/destination navigation");
+
+        get("saved-current").click(); await until(idle, "Saving the current destination did not finish");
+        assert(get("saved-list").children.length === 1, "Current destination missing from saved list");
+        get("saved-current").click(); await until(idle, "Saving a duplicate did not finish");
+        assert((await destinationStore.list()).length === 1, "Duplicate destination created another bookmark");
+        services.pickDirectory = async side => side === "source" ? uiSource : beta;
+        get("saved-add").click(); await until(idle, "Adding another saved destination did not finish");
+        const restoredStore = createOrganizerDestinationStore(fixtureName);
+        const restored = await restoredStore.list();
+        assert(restored.length === 2 && await restored.find(entry => entry.label === "Beta").directory.isSameEntry(beta),
+          "Persisted handle did not survive reopening IndexedDB");
+        assert(get("destination-path").textContent === "projects", "Adding a bookmark changed the current destination");
+        const savedBetaMove = get("saved-list").querySelector('[aria-label="Move to saved Beta"]');
+        for (const row of get("saved-list").children) {
+          const bounds = [...row.children].map(button => button.getBoundingClientRect());
+          assert(bounds.every(rect => Math.abs(rect.top - bounds[0].top) < 1)
+            && bounds[1].left >= bounds[0].right && bounds[2].left >= bounds[1].right,
+            "Saved destination actions did not stay to the right on one row");
+        }
+        get("consent").checked = false; get("consent").dispatchEvent(new Event("change"));
+        assert(savedBetaMove.disabled, "Saved move bypassed permanent-deletion acknowledgment");
+        get("consent").checked = true; get("consent").dispatchEvent(new Event("change"));
+        savedBetaMove.dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true, composed: true }));
+        await tick();
+        assert(await exists(uiSource, "notes.txt") && !workflow.isMoving(), "Saved buttons triggered an unrelated numbered project move");
+        const restoreQuery = override(beta, "queryPermission", async () => "prompt");
+        const restoreRequest = override(beta, "requestPermission", async () => "denied");
+        try {
+          savedBetaMove.click(); await until(idle, "Denied saved-folder move stayed busy");
+          assert(get("status").textContent.includes("not granted") && await exists(uiSource, "notes.txt")
+            && !await exists(beta, "notes.txt"), "Denied permission modified the source or displayed success");
+        } finally { restoreQuery(); restoreRequest(); }
+        get("saved-list").querySelector('[aria-label="Open saved destination Beta"]').click();
+        await until(idle, "Opening saved destination did not finish");
+        assert(get("destination-path").textContent === "Beta", "Saved destination did not open");
+        get("filename").value = "saved-notes.txt";
+        get("saved-list").querySelector('[aria-label="Move to saved Beta"]').click();
+        await until(() => idle() && !get("files").children.length, "Moving to a saved destination did not finish");
+        assert(await text(beta, "saved-notes.txt") === "Keep this too" && !await exists(uiSource, "notes.txt"),
+          "Saved destination did not receive the verified move");
+        get("saved-list").querySelector('[aria-label="Remove saved destination Beta"]').click();
+        await until(idle, "Removing bookmark did not finish");
+        assert((await restoredStore.list()).length === 1 && await text(beta, "saved-notes.txt") === "Keep this too",
+          "Removing a bookmark deleted folder contents or failed to persist");
+        const anotherRoot = await fixture.getDirectoryHandle("another-root", { create: true });
+        const sameName = await anotherRoot.getDirectoryHandle("projects", { create: true });
+        services.pickDirectory = async () => sameName;
+        get("saved-add").click(); await until(idle, "Saving another same-named folder did not finish");
+        const sameNamedRecords = await restoredStore.list();
+        assert(sameNamedRecords.length === 2 && sameNamedRecords.every(entry => entry.label === "projects")
+          && !await sameNamedRecords[0].directory.isSameEntry(sameNamedRecords[1].directory),
+          "Distinct same-named folders were incorrectly deduplicated");
+        await anotherRoot.removeEntry("projects", { recursive: true });
+        get("saved-list").querySelectorAll('[aria-label="Open saved destination projects"]')[1].click();
+        await until(idle, "Missing saved folder stayed busy");
+        assert(get("status").classList.contains("organizer-error") && get("destination-path").textContent === "Beta",
+          "Missing folder was opened or failed silently");
+        passed.push("Saved destinations persist handles, deduplicate by identity, gate moves, reconnect, reject missing folders, and remove only bookmarks");
+
+        const permissionCalls = [];
+        await requestOrganizerDirectoryAccess({
+          name: "Granted", queryPermission: async () => "granted",
+          requestPermission: async () => { throw new Error("Granted access should not prompt"); },
+        });
+        await requestOrganizerDirectoryAccess({
+          name: "Reconnect", queryPermission: async options => { permissionCalls.push(options.mode); return "prompt"; },
+          requestPermission: async options => { permissionCalls.push(options.mode); return "granted"; },
+        });
+        assert(permissionCalls.join(",") === "readwrite,readwrite", "Reconnection did not request write access");
+        await rejects(() => requestOrganizerDirectoryAccess({
+          name: "Denied", queryPermission: async () => "prompt", requestPermission: async () => "denied",
+        }), /not granted/);
+        passed.push("Restored permissions are checked; granted access never prompts; reconnect and denial are explicit");
+
+        const bulkSource = await fixture.getDirectoryHandle("bulk-source", { create: true });
+        const bulkDestination = await fixture.getDirectoryHandle("bulk-destination", { create: true });
+        for (let index = 0; index < 40; index++) {
+          await write(bulkSource, `${String(index).padStart(2, "0")}.png`, png);
+        }
+        services.pickDirectory = async side => side === "source" ? bulkSource : bulkDestination;
+        get("filter").value = "image";
+        await choose("source"); await choose("destination");
+        const files = get("files");
+        const tileAt = index => files.children[index];
+        const clickFile = (index, modifiers = {}) => tileAt(index).dispatchEvent(new MouseEvent("click", { bubbles: true, ...modifiers }));
+        clickFile(10);
+        clickFile(12, { ctrlKey: true });
+        assert(files.querySelectorAll('[aria-pressed="true"]').length === 2 && get("filename").disabled,
+          "Ctrl-click failed to select two files or allowed bulk rename");
+        clickFile(12, { metaKey: true });
+        assert(files.querySelectorAll('[aria-pressed="true"]').length === 1 && !get("filename").disabled,
+          "Cmd-click failed to deselect a file");
+        clickFile(13, { shiftKey: true });
+        assert(files.querySelectorAll('[aria-pressed="true"]').length === 2,
+          "Shift-click did not select the range from the last toggled file");
+        get("clear-selection").click();
+        assert(!files.querySelector('[aria-pressed="true"]') && get("move-here").disabled,
+          "Clearing selection still allowed a move");
+        get("multiple").checked = true; get("multiple").dispatchEvent(new Event("change"));
+        clickFile(10); clickFile(12);
+        const survivor = tileAt(15);
+        await until(() => get("image").naturalWidth === 32, "Bulk preview did not load");
+        files.scrollTop = 400;
+        window.scrollTo(0, host.offsetTop + 100);
+        const gridTop = files.scrollTop, pageTop = window.scrollY;
+        get("move-here").focus({ preventScroll: true }); get("move-here").click();
+        await until(() => idle() && files.children.length === 38, "Bulk move did not finish");
+        await new Promise(requestAnimationFrame);
+        assert(await exists(bulkDestination, "10.png") && await exists(bulkDestination, "12.png")
+          && !await exists(bulkSource, "10.png") && !await exists(bulkSource, "12.png"),
+          "Bulk selection did not move exactly the selected files");
+        assert(survivor === files.children[13] && survivor.isConnected,
+          "Move rebuilt surviving source tiles");
+        assert(gridTop > 0 && Math.abs(files.scrollTop - gridTop) < 1 && Math.abs(window.scrollY - pageTop) < 1,
+          `Move lost scroll position: grid ${gridTop}/${files.scrollTop}, page ${pageTop}/${window.scrollY}`);
+        get("select-all").click();
+        assert(files.querySelectorAll('[aria-pressed="true"]').length === 38, "Select all omitted visible files");
+        get("clear-selection").click();
+        clickFile(0); clickFile(1); clickFile(2);
+        await write(bulkDestination, "01.png", "Existing");
+        get("move-here").click();
+        await until(() => idle() && files.children.length === 37, "Partial bulk failure did not finish");
+        assert(await exists(bulkDestination, "00.png") && !await exists(bulkSource, "00.png")
+          && await exists(bulkSource, "01.png") && await exists(bulkSource, "02.png")
+          && !await exists(bulkDestination, "02.png"), "Failed bulk move continued or undid a completed move");
+        assert(get("status").textContent.includes("1 of 3 files moved")
+          && get("status").textContent.includes('Stopped at "01.png"')
+          && files.querySelectorAll('[aria-pressed="true"]').length === 2,
+          "Partial failure did not report completion and retain remaining selections");
+        await bulkDestination.removeEntry("01.png");
+        const bulkReadDescriptor = Object.getOwnPropertyDescriptor(FileSystemFileHandle.prototype, "getFile");
+        override(FileSystemFileHandle.prototype, "getFile", async function() {
+          get("cancel").click();
+          throw new DOMException("Test cancellation", "AbortError");
+        });
+        try {
+          get("move-here").click();
+          await until(idle, "Canceled bulk move stayed busy");
+        } finally { Object.defineProperty(FileSystemFileHandle.prototype, "getFile", bulkReadDescriptor); }
+        assert(await exists(bulkSource, "01.png") && await exists(bulkSource, "02.png")
+          && files.querySelectorAll('[aria-pressed="true"]').length === 2
+          && get("status").textContent.includes("0 of 2 files moved"), "Cancellation lost remaining selections");
+        get("multiple").checked = false; get("multiple").dispatchEvent(new Event("change"));
+        passed.push("Multi-selection modifiers/toggling/all/clear, verified bulk moves, stable tiles and page/grid scroll, partial failures and cancellation");
+
+        const thumbnailSource = await fixture.getDirectoryHandle("video-thumbnails", { create: true });
+        const clip = await videoFile("vp8");
+        await write(thumbnailSource, clip.name, clip);
+        await write(thumbnailSource, "broken.mp4", "Not a video");
+        if (await canEncodeVideo("avc", { width: 96, height: 64 })) {
+          const nativeClip = await videoFile("avc");
+          window.__organizerTestVideo = nativeClip;
+          await write(thumbnailSource, nativeClip.name, nativeClip);
+          await write(thumbnailSource, "native-two.mp4", nativeClip);
+        }
+        services.pickDirectory = async side => side === "source" ? thumbnailSource : beta;
+        await choose("destination");
+        // Drive intersections explicitly: hidden browser test tabs do not emit them.
+        // Video decoding, file reads, and generated thumbnail pixels remain real.
+        const NativeObserver = window.IntersectionObserver;
+        const observations = [];
+        window.IntersectionObserver = class {
+          constructor(callback) { this.callback = callback; this.connected = true; observations.push(this); }
+          observe(target) { this.target = target; }
+          disconnect() { this.connected = false; }
+        };
+        restoreObserver = () => { window.IntersectionObserver = NativeObserver; };
+        const intersect = (target, isIntersecting = true) => {
+          const observer = observations.find(observer => observer.connected && observer.target === target);
+          assert(observer, "Thumbnail visibility observer is missing");
+          observer.callback([{ target, isIntersecting }], observer);
+        };
+        get("filter").value = "video";
+        await choose("source");
+        const tile = name => [...get("files").querySelectorAll("button")]
+          .find(button => button.textContent.includes(name));
+        const clipTile = tile("clip.webm");
+        intersect(clipTile, false);
+        await tick();
+        assert(!clipTile.querySelector("img").getAttribute("src"), "Offscreen video thumbnail decoded before becoming visible");
+        intersect(clipTile);
+        await until(() => clipTile.querySelector("img").naturalWidth === 96
+          && !clipTile.querySelector("img").hidden, "Video source tile never displayed a real frame");
+        const thumb = clipTile.querySelector("img");
+        canvas.getContext("2d").drawImage(thumb, 0, 0, 32, 32);
+        const pixel = canvas.getContext("2d").getImageData(16, 16, 1, 1).data;
+        assert(pixel[0] > 200 && pixel[1] < 40 && pixel[2] < 40, "Video thumbnail does not show the encoded red frame");
+        assert(clipTile.querySelector(".organizer-video-label")?.textContent === "VIDEO",
+          "Video thumbnail lost its media-type label");
+        const nativeTile = tile("native.mp4");
+        if (nativeTile) {
+          intersect(nativeTile);
+          await until(() => nativeTile.querySelector("img").naturalWidth === 96
+            && !nativeTile.querySelector("img").hidden, "MP4 thumbnail/native-player fallback failed");
+        }
+        const brokenTile = tile("broken.mp4");
+        intersect(brokenTile);
+        await until(() => brokenTile.textContent.includes("No preview"), "Unsupported video has no explicit thumbnail fallback");
+        assert(brokenTile.querySelector("img").hidden && !brokenTile.querySelector(".organizer-file-badge").hidden,
+          "Unsupported video left a broken image instead of its badge");
+        passed.push("Source video tiles show real decoded frames and VIDEO labels; MP4 works when available; corrupt videos keep a readable fallback");
+
+        const enter = target => {
+          target.scrollIntoView({ block: "center" });
+          target.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
+        };
+        const leave = target => target.dispatchEvent(new PointerEvent("pointerleave", { pointerType: "mouse" }));
+        brokenTile.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "touch" }));
+        await tick();
+        assert(!get("files").querySelector("video"), "Touching a video started hover playback");
+        enter(brokenTile);
+        await until(() => brokenTile.querySelector(".organizer-hover-status"), "Broken hover has no explicit fallback");
+        assert(!get("files").querySelector("video") && brokenTile.querySelector(".organizer-file-badge"),
+          "Failed hover left a player or removed the static fallback");
+
+        if (nativeTile) {
+          enter(nativeTile);
+          await until(() => nativeTile.querySelector("video")?.currentTime > 0.02,
+            "Native hover video did not actually play");
+          const player = nativeTile.querySelector("video");
+          assert(player.muted && player.loop && !player.hidden, "Hover video is audible, not looping, or invisible");
+          nativeTile.click();
+          await until(() => !get("video").hidden, "Selecting the hovered video did not open the center preview");
+          assert(get("video").paused && !get("video").autoplay, "Hover unexpectedly autoplayed the center preview");
+          const centerUrl = get("video").getAttribute("src");
+          const heldName = get("filename").value;
+          for (const [size, columns] of [["small", 3], ["medium", 2], ["large", 1]]) {
+            get("thumbnail-size").value = size;
+            get("thumbnail-size").dispatchEvent(new Event("change"));
+            assert(getComputedStyle(get("files")).gridTemplateColumns.split(" ").length === columns,
+              `Thumbnail size ${size} did not change the actual grid density`);
+            assert(get("filename").value === heldName && get("video").getAttribute("src") === centerUrl
+              && nativeTile.isConnected, "Thumbnail resizing reset selection, preview, or file tiles");
+          }
+          assert(player.paused && !player.getAttribute("src") && !player.isConnected,
+            "Resizing retained the live hover player's source");
+
+          enter(nativeTile);
+          await until(() => nativeTile.querySelector("video")?.currentTime > 0.02, "Hover did not restart");
+          const secondTile = tile("native-two.mp4");
+          enter(secondTile);
+          await until(() => secondTile.querySelector("video")?.currentTime > 0.02, "Second hovered video did not play");
+          assert(!nativeTile.querySelector("video") && get("files").querySelectorAll("video").length === 1,
+            "Multiple hover players remained active");
+          leave(secondTile);
+          assert(!get("files").querySelector("video") && player.paused && !player.getAttribute("src"),
+            "Leaving the tile retained playback");
+          nativeTile.focus();
+          if (nativeTile.matches(":focus-visible")) {
+            await until(() => nativeTile.querySelector("video")?.currentTime > 0.02, "Keyboard focus did not preview the video");
+          } else {
+            assert(!get("files").querySelector("video"), "Pointer-style focus unexpectedly started keyboard playback");
+          }
+          nativeTile.blur();
+          assert(!get("files").querySelector("video"), "Blur retained keyboard preview playback");
+
+          const pendingFile = await (await thumbnailSource.getFileHandle("native.mp4")).getFile();
+          const prototype = FileSystemFileHandle.prototype;
+          const descriptor = Object.getOwnPropertyDescriptor(prototype, "getFile");
+          let resolveFile;
+          Object.defineProperty(prototype, "getFile", { configurable: true, value: function () {
+            return this.name === "native.mp4" ? new Promise(resolve => { resolveFile = resolve; })
+              : descriptor.value.call(this);
+          } });
+          try {
+            enter(nativeTile);
+            assert(resolveFile, "Hover never requested its file");
+            leave(nativeTile);
+            resolveFile(pendingFile);
+            await tick();
+            assert(!get("files").querySelector("video"), "A late hover read restored canceled playback");
+          } finally {
+            resolveFile?.(pendingFile);
+            Object.defineProperty(prototype, "getFile", descriptor);
+          }
+
+          enter(nativeTile);
+          await until(() => nativeTile.querySelector("video")?.currentTime > 0.02, "Pre-move hover did not play");
+          get("move-here").click();
+          assert(player.paused && !player.getAttribute("src"), "Moving retained the source video player");
+          await until(idle, "Moving the hovered file did not finish");
+          assert(await exists(beta, "native.mp4") && !await exists(thumbnailSource, "native.mp4"),
+            "Hovered file did not complete its verified move");
+        } else {
+          for (const [size, columns] of [["small", 3], ["medium", 2], ["large", 1]]) {
+            get("thumbnail-size").value = size; get("thumbnail-size").dispatchEvent(new Event("change"));
+            assert(getComputedStyle(get("files")).gridTemplateColumns.split(" ").length === columns, "Grid density did not change");
+          }
+        }
+        passed.push("Hover/focus previews are muted, looping, single-player and cancellable; touch/errors stay static; sizes change density without resetting selection");
+
+        for (const before of [true, false]) {
+          const controller = new AbortController();
+          if (before) controller.abort();
+          const pending = createVideoThumbnail(clip, controller.signal);
+          if (!before) controller.abort();
+          await rejects(() => pending, /abort/i);
+        }
+        assert((await createVideoThumbnail(clip)).startsWith("data:image/jpeg"), "Aborted thumbnail poisoned later decoding");
+        get("filter").value = "image"; get("filter").dispatchEvent(new Event("change"));
+        await tick();
+        assert(!get("files").children.length, "Filtered videos reappeared after thumbnail decoding");
+        get("filter").value = "video"; get("filter").dispatchEvent(new Event("change"));
+        assert(get("files").children.length >= 2, "Video filtering cannot be restored after cancellation");
+        restoreObserver();
+        passed.push("Thumbnail cancellation rejects promptly without poisoning retries or restoring filtered-out videos");
+
+        const before = get("source-path").textContent;
+        let resolvePick;
+        services.pickDirectory = () => new Promise(resolve => { resolvePick = resolve; });
+        get("source").click(); get("cancel").click(); resolvePick(nested);
+        await until(idle, "Canceled picker did not finish");
+        assert(get("source-path").textContent === before, "Canceled picker replaced the source");
+        const heldFilename = get("filename").value;
+        workflow.setActive(false);
+        assert(!get("image").getAttribute("src") && !get("video").getAttribute("src")
+          && !get("audio").getAttribute("src") && !get("files").querySelector("video"), "Leaving retained media preview URLs");
+        workflow.setActive(true);
+        assert(get("filename").value === heldFilename, "Returning lost the current selection");
+        workflow.setActive(false); host.remove();
+        host = document.createElement("div"); document.body.append(host);
+        const unsupportedRoot = host.attachShadow({ mode: "open" }); unsupportedRoot.innerHTML = TOOLKIT_MARKUP;
+        workflow = createFileOrganizerWorkflow({ root: unsupportedRoot }, { pickDirectory: null, destinationStore });
+        assert(!unsupportedRoot.getElementById("organizer-unsupported").hidden
+          && unsupportedRoot.getElementById("organizer-source-fields").disabled, "Unsupported browser has no clear fallback");
+        passed.push("Canceled folder selection is transactional; leaving releases previews; unsupported browsers get explicit guidance");
+
+        workflow.setActive(false); host.remove();
+        host = document.createElement("div"); document.body.append(host);
+        const storageRoot = host.attachShadow({ mode: "open" }); storageRoot.innerHTML = TOOLKIT_MARKUP;
+        let reads = 0;
+        const failingStore = {
+          list: async () => {
+            if (++reads === 1) throw new Error("Test storage unavailable");
+            return [{ id: "existing", label: "Existing destination", directory: uiDestination }];
+          },
+          put: async () => { throw new Error("Test save denied"); },
+          remove: async () => { throw new Error("Test remove denied"); },
+        };
+        workflow = createFileOrganizerWorkflow({ root: storageRoot }, {
+          pickDirectory: async () => uiDestination, destinationStore: failingStore,
+        });
+        workflow.setActive(true);
+        const storageGet = id => storageRoot.getElementById(`organizer-${id}`);
+        await until(() => !storageGet("saved-retry").hidden, "Storage error has no retry action");
+        assert(storageGet("saved-status").textContent.includes("Test storage unavailable")
+          && !storageGet("destination").matches(":disabled"), "Storage error hid browsing or failed silently");
+        storageGet("saved-retry").click();
+        await until(() => !storageGet("saved-add").disabled, "Saved storage retry failed");
+        storageGet("saved-add").click();
+        await until(() => storageGet("workspace").getAttribute("aria-busy") === "false", "Failed save stayed busy");
+        assert(storageGet("status").textContent.includes("Test save denied")
+          && storageGet("saved-list").children.length === 1
+          && storageGet("saved-list").textContent.includes("Existing destination"), "Failed save changed stored bookmarks");
+        storageGet("saved-list").querySelector('[aria-label="Remove saved destination Existing destination"]').click();
+        await until(() => storageGet("workspace").getAttribute("aria-busy") === "false", "Failed removal stayed busy");
+        assert(storageGet("status").textContent.includes("Test remove denied")
+          && storageGet("saved-list").children.length === 1, "Failed bookmark removal appeared successful");
+        passed.push("Storage failures preserve browsing and bookmarks, offer retry, and never display failed saves/removals as successful");
+      } catch (error) {
+        failure = error;
+        console.error(error);
+      } finally {
+        restoreObserver();
+        workflow?.setActive(false);
+        host?.remove();
+        try {
+          await new Promise((resolve, reject) => {
+            const request = indexedDB.deleteDatabase(fixtureName);
+            request.onsuccess = resolve;
+            request.onerror = () => reject(request.error);
+            request.onblocked = () => reject(new Error("Test destination database cleanup blocked"));
+          });
+        } catch (error) { failure ??= error; console.error("Test database cleanup failed:", error); }
+        if (fixture && storage) {
+          try { await storage.removeEntry(fixtureName, { recursive: true }); }
+          catch (error) { failure ??= error; console.error("Test fixture cleanup failed:", error); }
+        }
+        window.__fileOrganizerResults = { passed, error: failure?.stack ?? null };
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n")
+          + (failure ? `\nFAIL ${failure.stack}` : `\nAll ${passed.length} file organizer groups passed.`);
+      }
+    </script>
+  </body>
+</html>

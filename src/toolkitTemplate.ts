@@ -104,7 +104,7 @@ export const TOOLKIT_MARKUP = /*html*/ `
     </nav>
 
     <main class="toolkit-main">
-      <!-- Starting points: convert media, capture a screen, or record a camera -->
+      <!-- Starting points: convert, capture, record, or organize media -->
       <div class="entry-grid">
       <div id="dropzone" role="button" tabindex="0">
         <div class="entry-intro">
@@ -302,12 +302,22 @@ export const TOOLKIT_MARKUP = /*html*/ `
           <!-- The live camera, cropped by CSS to the framing the recording will use -->
           <div id="camera-stage" class="camera-stage">
             <video id="camera-preview" muted playsinline autoplay aria-label="Camera preview"></video>
+            <video id="camera-secondary-preview" muted playsinline autoplay hidden aria-label="Second camera preview"></video>
             <span id="camera-rec-badge" class="camera-rec-badge" style="display: none">● REC</span>
           </div>
           <div id="camera-options" class="capture-options">
+            <select id="camera-layout" aria-label="Camera layout">
+              <option value="single">One camera</option>
+              <option value="pip">Two cameras: picture-in-picture</option>
+              <option value="split">Two cameras: split screen</option>
+            </select>
             <span class="capture-device-row">
               <span class="capture-device-label">📷</span>
-              <select id="camera-device" aria-label="Camera"></select>
+              <select id="camera-device" aria-label="Main camera"></select>
+            </span>
+            <span id="camera-secondary-row" class="capture-device-row" hidden>
+              <span class="capture-device-label">📷</span>
+              <select id="camera-secondary-device" aria-label="Second camera"></select>
             </span>
             <select id="camera-framing" aria-label="Framing" title="Crop the recording">
               <option value="original" selected>Camera's framing</option>
@@ -321,6 +331,7 @@ export const TOOLKIT_MARKUP = /*html*/ `
               <span class="capture-meter" title="Microphone level"><span id="camera-mic-level"></span></span>
             </span>
           </div>
+          <small class="capture-subtitle">Two cameras require compatible hardware and browser support; iPhone browsers may only allow one at a time. Choose the main and second camera after opening.</small>
           <div class="capture-actions">
             <button type="button" id="camera-start" class="secondary">⏺ Start Recording</button>
             <button type="button" id="camera-stop" class="contrast" style="display: none">⏹ Stop Recording</button>
@@ -329,10 +340,165 @@ export const TOOLKIT_MARKUP = /*html*/ `
         </div>
         <div id="camera-status" class="capture-status" aria-live="polite"></div>
       </div>
+      <div class="capture-card" role="region" aria-labelledby="organizer-entry-title">
+        <div class="entry-intro">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="40"
+            aria-hidden="true"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm5 7h8m-3-3l3 3-3 3"
+            />
+          </svg>
+          <div>
+            <h3 id="organizer-entry-title">Organize your files</h3>
+            <p class="capture-subtitle">Sort a disorganized folder into projects for your portfolio or social posts. Files stay on your device. Requires desktop Chrome or Edge.</p>
+          </div>
+        </div>
+        <button type="button" id="organizer-open" class="secondary">Organize files</button>
+      </div>
       </div>
 
       <!-- Loaded media: 3-column workflow (info | settings | output) -->
       <section id="loaded-file-section" style="display: none">
+        <section id="organizer-workspace" style="display: none" aria-labelledby="organizer-title">
+          <h2 id="organizer-title">Organize files</h2>
+          <p class="organizer-hint">Pick a source folder and a destination with project subfolders. Preview a file, then click its new home.</p>
+          <p id="organizer-unsupported" class="organizer-notice" hidden>
+            Folder access requires desktop Chrome or Edge over HTTPS or localhost.
+            If folder access is blocked in an embed, open the standalone app instead.
+          </p>
+          <div class="organizer-feedback">
+            <p id="organizer-status" role="status" aria-live="polite">Choose your source and destination folders to get started.</p>
+            <button type="button" id="organizer-cancel" class="secondary outline" hidden>Cancel</button>
+          </div>
+          <div class="organizer-progress"><progress id="organizer-progress" max="1" hidden aria-label="File move progress"></progress></div>
+          <div class="workshop-layout organizer-columns">
+            <div class="workshop-sidebar">
+              <h3 class="column-heading"><span class="column-step">1</span>Source folder</h3>
+              <article class="info-card">
+                <header class="card-header">Files to sort</header>
+                <fieldset id="organizer-source-fields">
+                  <button type="button" id="organizer-source" class="secondary organizer-wide">Choose source folder</button>
+                  <p id="organizer-source-path" class="organizer-path"></p>
+                  <div class="organizer-actions">
+                    <button type="button" id="organizer-source-up" class="secondary outline">Up a folder</button>
+                    <button type="button" id="organizer-refresh" class="secondary outline">Refresh files</button>
+                  </div>
+                  <div id="organizer-source-folders" class="organizer-source-folders" aria-label="Source subfolders"></div>
+                  <div class="organizer-view-options">
+                    <div>
+                      <label for="organizer-filter">Show files</label>
+                      <select id="organizer-filter">
+                        <option value="media" selected>Images, video &amp; audio</option>
+                        <option value="image">Images</option>
+                        <option value="video">Video</option>
+                        <option value="audio">Audio</option>
+                        <option value="all">All files</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="organizer-thumbnail-size">Thumbnail size</label>
+                      <select id="organizer-thumbnail-size">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p id="organizer-summary" class="organizer-hint"></p>
+                  <label class="organizer-consent"><input type="checkbox" id="organizer-multiple" /> Select multiple files</label>
+                  <div class="organizer-actions">
+                    <button type="button" id="organizer-select-all" class="secondary outline">Select all shown</button>
+                    <button type="button" id="organizer-clear-selection" class="secondary outline">Clear selection</button>
+                  </div>
+                  <div id="organizer-files" class="organizer-files" data-thumbnail-size="medium" role="group" aria-label="Source files"></div>
+                  <small class="organizer-hint">Click to select and preview. Ctrl/Cmd-click toggles selection; Shift-click selects a range. Enable Select multiple files to toggle with ordinary clicks. Hover or keyboard-focus videos for muted playback.</small>
+                </fieldset>
+              </article>
+            </div>
+            <div class="workshop-main">
+              <h3 class="column-heading"><span class="column-step">2</span>Preview &amp; choose</h3>
+              <article class="info-card">
+                <header class="card-header" id="organizer-preview-name">Select a file</header>
+                <div class="organizer-preview">
+                  <img id="organizer-image" alt="Selected file preview" hidden />
+                  <video id="organizer-video" controls playsinline preload="metadata" hidden aria-label="Selected video preview"></video>
+                  <audio id="organizer-audio" controls preload="metadata" hidden aria-label="Selected audio preview"></audio>
+                  <p id="organizer-preview-fallback">Choose a file on the left to preview it.</p>
+                </div>
+                <p id="organizer-preview-info" class="organizer-hint"></p>
+                <fieldset id="organizer-preview-fields">
+                  <div class="organizer-actions">
+                    <button type="button" id="organizer-previous" class="secondary outline">Previous</button>
+                    <button type="button" id="organizer-next" class="secondary outline">Next / skip</button>
+                  </div>
+                  <label for="organizer-filename">Destination filename</label>
+                  <input type="text" id="organizer-filename" autocomplete="off" spellcheck="false" />
+                  <small class="organizer-hint">Rename when one file is selected. Multiple files keep their original names.</small>
+                </fieldset>
+                <small class="organizer-hint">Use left/right arrows to browse. Keys 1-9 move to the numbered project folders when focus is in this workspace, outside text fields and players.</small>
+              </article>
+              <details class="config-card">
+                <summary class="card-header">Recent moves (this session)</summary>
+                <div class="config-card-body">
+                  <ol id="organizer-history" class="organizer-history"></ol>
+                  <small class="organizer-hint">Last 10 completed moves. There is no automatic undo.</small>
+                </div>
+              </details>
+            </div>
+            <div class="workshop-output">
+              <h3 class="column-heading"><span class="column-step">3</span>Project destinations</h3>
+              <article class="info-card">
+                <header class="card-header">Move into a project</header>
+                <fieldset id="organizer-destination-fields">
+                  <button type="button" id="organizer-destination" class="secondary organizer-wide">Choose destination folder</button>
+                  <p id="organizer-destination-path" class="organizer-path"></p>
+                  <button type="button" id="organizer-destination-up" class="secondary outline organizer-wide">Up a folder</button>
+                  <p id="organizer-safety" class="organizer-notice">
+                    Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin.
+                    Existing filenames are blocked, not overwritten. Keep this tab open and avoid editing either folder during a move.
+                    Canceled or failed moves may leave a destination copy.
+                  </p>
+                  <label class="organizer-consent">
+                    <input type="checkbox" id="organizer-consent" aria-describedby="organizer-safety" />
+                    Enable moves: I understand that source deletion is permanent.
+                  </label>
+                  <section class="organizer-saved" aria-labelledby="organizer-saved-title">
+                    <h4 id="organizer-saved-title">Saved destinations</h4>
+                    <div class="organizer-actions">
+                      <button type="button" id="organizer-saved-add" class="secondary outline">Add folder...</button>
+                      <button type="button" id="organizer-saved-current" class="secondary outline">Save this folder</button>
+                    </div>
+                    <p id="organizer-saved-status" class="organizer-hint" role="status"></p>
+                    <button type="button" id="organizer-saved-retry" class="secondary outline" hidden>Retry saved folders</button>
+                    <div id="organizer-saved-list" class="organizer-destinations" role="group" aria-label="Saved destinations"></div>
+                    <small class="organizer-hint">Saved folders survive reloads on this browser. Open reconnects or browses; Remove only removes the bookmark. Numbered shortcuts apply to the current subfolders below, not this list.</small>
+                  </section>
+                  <button type="button" id="organizer-move-here" class="secondary outline organizer-wide">Move into this folder</button>
+                  <label for="organizer-search">Find a project in this folder</label>
+                  <input type="search" id="organizer-search" placeholder="Filter project folders..." />
+                  <div id="organizer-destinations" class="organizer-destinations" role="group" aria-label="Project destinations"></div>
+                  <label for="organizer-project-name">New project folder</label>
+                  <div class="organizer-create">
+                    <input type="text" id="organizer-project-name" placeholder="Project name" autocomplete="off" />
+                    <button type="button" id="organizer-create-project" class="secondary outline">Create</button>
+                  </div>
+                  <small class="organizer-hint">Click a project name to move all selected files. Moves run one at a time and stop on the first failure or cancellation; remaining files stay selected. Use Open to browse or Save this folder for future visits.</small>
+                </fieldset>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <div id="video-workspace" class="workshop-layout">
           <!-- Column 1: input / info -->
           <div class="workshop-sidebar">
@@ -2132,14 +2298,15 @@ None detected</pre
                 <header class="card-header">
                   Batch Input (<span id="vbatch-input-count">0</span>)
                 </header>
+                <div class="batch-mode-toggle" role="group" aria-label="Video processing mode">
+                  <button type="button" class="outline secondary" id="vbatch-mode-batch" aria-pressed="true">Batch</button>
+                  <button type="button" class="outline secondary" id="vbatch-join" aria-pressed="false">Join</button>
+                </div>
+                <small class="help-text">Batch converts each video separately. Join combines trimmed clips into one video.</small>
                 <div id="vbatch-thumbs" class="batch-thumbs"></div>
                 <small style="display: block; margin-top: 0.75rem; color: var(--pico-muted-color)">
                   Total input size: <strong id="vbatch-total-size">-</strong>
                 </small>
-                <div class="sequence-entry">
-                  <p>Convert these videos separately, or join them into one video with per-clip trims.</p>
-                  <button type="button" id="vbatch-join" class="outline">Join these clips</button>
-                </div>
               </article>
             </div>
             <!-- Column 2: shared settings applied to every video -->
@@ -2259,16 +2426,19 @@ None detected</pre
               <h3 class="column-heading"><span class="column-step">1</span>Clip sequence</h3>
               <article class="info-card">
                 <header class="card-header">Join video clips</header>
-                <p id="sequence-summary">Add clips to get started.</p>
                 <fieldset id="sequence-queue-fields">
+                  <div class="batch-mode-toggle" role="group" aria-label="Video processing mode">
+                    <button type="button" id="sequence-batch" class="outline secondary" aria-pressed="false">Batch</button>
+                    <button type="button" id="sequence-mode-join" class="outline secondary" aria-pressed="true">Join</button>
+                  </div>
+                  <p id="sequence-summary">Add clips to get started.</p>
                   <div class="sequence-actions">
                     <button type="button" id="sequence-add" class="outline">Add clips</button>
-                    <button type="button" id="sequence-batch" class="outline secondary">Convert separately</button>
                   </div>
                   <input type="file" id="sequence-files" accept="video/*,.mp4,.mov,.webm,.mkv,.avi" multiple hidden />
                   <ol id="sequence-list" class="sequence-list" aria-label="Video clip order"></ol>
                 </fieldset>
-                <small class="help-text">Use Move up / Move down to set the order. Simple cuts only; no transitions or overlapping tracks.</small>
+                <small class="help-text">Use Move up / Move down to set the order. Simple cuts only; no transitions or overlapping tracks. Switching to Batch uses full files and clears clip trims.</small>
               </article>
             </div>
             <div class="workshop-main settings-stack">

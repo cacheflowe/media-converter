@@ -61,8 +61,9 @@ Features:
   loudness normalization).
 - **Batch**: drop several images or several videos to convert them with shared
   settings and download everything as one ZIP.
-- **Join videos**: drop multiple videos, then choose **Join these clips** in the
-  Batch Input preview card. Add/remove clips, move them up/down, and preview or trim each
+- **Join videos**: drop multiple videos, then select **Join** in the
+  **Batch / Join** toggle in the input card. The active mode is highlighted in
+  both workspaces. Add/remove clips, move them up/down, and preview or trim each
   independently. Export one MP4 or WebM with a shared size, quality, and frame
   rate; differing aspect ratios are letterboxed, not stretched. Original clip
   audio follows its trim, with silence for silent clips or missing tails, and
@@ -70,7 +71,7 @@ Features:
   Simple cuts only; no transitions or overlapping tracks. Video is re-encoded,
   and audio preparation/output buffering use memory. **Edit joined video** opens
   the result in the main editor for narration, captions, and other edits.
-  **Convert separately** returns the ordered files to batch mode (without trims).
+  Switching back to **Batch** returns the ordered full files and clears clip trims.
 - **Screen capture**: record a screen, window, or tab to MP4 (with tab/system
   audio and mic, and an optional **webcam picture-in-picture** in any corner;
   pick the mic and webcam with a live level meter and preview first),
@@ -82,8 +83,30 @@ Features:
   actions. Opening the settings does not start a recording or request permissions.
 - **Camera recording**: record just yourself (no screen) with a webcam or phone
   camera, in the camera's own framing or cropped to **portrait 9:16** or
-  **square**; pick the camera and mic first. Works on phones.
+  **square**; pick the camera and mic first. Optional two-camera
+  picture-in-picture and split-screen layouts combine both cameras into one
+  recording, using the main camera's framing and one microphone. Availability
+  depends on the device and browser; iPhone Safari may not support simultaneous
+  cameras. If opening both fails, the app returns to one camera.
 - **Input**: drag & drop, file picker, or paste an image from the clipboard.
+- **Organize files**: open a source folder and a destination with project
+  subfolders, preview images/video/audio, then click a project to move the
+  selected file and advance to the next. Browse nested folders, filter projects,
+  create a new project folder, and optionally rename the destination file.
+  Left/right arrows browse; keys 1–9 move to the currently numbered destinations
+  while focus is in the workspace, outside text fields and players. Non-media
+  files are available under **All files**. Requires desktop Chrome/Edge with
+  directory-picker support on HTTPS or localhost; folder permissions are requested
+  only when choosing or reconnecting a folder. No file uploads or directory access on page load.
+  The source grid shows image and video thumbnails; video frames are decoded
+  lazily, two at a time, and released when leaving or changing folders. Unsupported
+  videos keep a **No preview** badge and can still be moved.
+  Hover over or keyboard-focus a video tile for a muted, looping preview; only
+  one tile plays at a time. Leaving the tile, filtering, moving, or leaving the
+  workspace releases playback. Unsupported/blocked playback keeps the still
+  thumbnail with a **No hover preview** notice. The center preview stays manual.
+  **Thumbnail size** changes the grid to three columns (Small), two (Medium,
+  the default), or one (Large), without changing the selected file.
 - Live output-size estimate, original/output comparison, a diagnostics console,
   and a light/dark theme. Click the `<media-converter>` title to return to the
   start screen.
@@ -97,6 +120,66 @@ The conversion button and processed video preview stay together above
 **Additional exports** (Extract Audio and GIF).
 The stream-copy toggle lives in **Output Format & Codec** and keeps its panel
 accessible while hiding settings that require video re-encoding.
+
+### Safe file organizing
+
+Open **Organize files** from its starting card alongside conversion, screen capture,
+and camera recording. The four cards share a row on desktop, use two columns on
+medium screens, and stack on mobile; the organizer card notes its desktop browser requirement. Choose both folders,
+then acknowledge permanent source deletion to enable project buttons and move
+shortcuts. Project-name buttons move files; **Open** browses deeper without moving.
+**Move into this folder** targets the displayed destination itself.
+
+Click a file to select and preview it. Ctrl/Cmd-click toggles individual selections;
+Shift-click selects a range. **Select multiple files** enables ordinary-click toggling,
+including on touch screens; **Select all shown** and **Clear selection** manage the
+current filtered list. The count shows how many files will move. Rename is available
+only for a single selected file; multiple files keep their original names.
+Selected files move sequentially, stopping at the first error or cancellation.
+Completed moves stay completed; remaining files stay selected for retry.
+Moves preserve the source grid's scroll and the surrounding page position, bounded
+by the remaining content, without rebuilding surviving thumbnails.
+
+**Saved destinations** keeps a list of folder bookmarks across reloads. Use
+**Add folder...** to pick any destination, or **Save this folder** while browsing
+a project. Save multiple projects, then move directly to one of their saved
+buttons without choosing a destination root each time. **Open** reconnects access
+if needed and browses that folder's subfolders. **Remove** deletes only the bookmark,
+never the folder or its files. Both actions sit to the right of the folder name on
+one row. Saving the same folder twice updates its bookmark
+rather than duplicating it. Numbered shortcuts still target the current subfolder
+list, not saved destinations.
+
+Bookmarks store directory handles in IndexedDB on this browser/origin, not file
+contents. They are restored without opening folders or requesting permission.
+On a later visit, Open or Move may prompt for read/write access; if access is
+denied or the folder is missing, the operation reports an error and does not move
+the source. Saved folders are not synced between browsers/devices and can be lost
+if site data is cleared or evicted. Storage errors are shown explicitly, with a
+retry button; ordinary folder browsing remains available.
+
+Moves stream-copy the file, close the writer, and compare every byte in bounded
+chunks before removing the source. They do not transcode or intentionally change
+file contents, but filesystem timestamps/permissions are not preserved. Existing
+file or folder names are rejected rather than overwritten; edit **Destination
+filename** or choose another project to resolve a collision.
+
+This is not an atomic filesystem rename: large files need copy/verification time
+and free disk space. Keep the tab open and do not change either folder from another
+app during a move. The browser has no portable exclusive-create/transaction API,
+so simultaneous external changes cannot be fully prevented. Cancellation and
+copy/verification failures do not delete the source, but can leave an empty or
+completed destination file. A source-removal error leaves the verified destination
+copy and reports the error; check both folders before retrying.
+
+Deletion bypasses the Recycle Bin; there is no automatic undo. The workspace
+shows the last ten completed moves for this page session. Folder handles and the
+current selection survive returning Home. Only saved destination bookmarks persist
+across page reloads; choose the source folder again and re-enable permanent moves.
+Navigating within the app is blocked during a move until it finishes or is
+canceled; closing the tab warns while moving, but browsers cannot guarantee that
+an interrupted operation will finish. Unsupported browsers show guidance rather
+than substituting downloads for real file moves.
 
 ## Three ways to ship it
 
@@ -126,6 +209,9 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/neuralDenoise.ts` | AI noise reduction: Resemble denoiser (ONNX) with a JS STFT/ISTFT, run as a pre-pass. |
 | `src/imageBatchWorkflow.ts`, `src/videoBatchWorkflow.ts`, `src/batchShared.ts` | Batch modes on a shared queue / thumbnail / ZIP engine (`src/zip.ts`). |
 | `src/videoSequence.ts`, `src/videoSequenceWorkflow.ts` | Clip inspection, trimmed/letterboxed video joining, synchronized clip audio, and the lightweight sequence workspace. |
+| `src/fileOrganizer.ts`, `src/fileOrganizerWorkflow.ts` | Local folder browsing, media previews, project destinations, and collision-checked, byte-verified copy-before-delete moves. |
+| `src/organizerDestinations.ts` | IndexedDB saved-folder bookmarks and user-initiated permission reconnection. |
+| `src/videoThumbnail.ts` | Cancellable first-frame thumbnails shared by the organizer and video batch input, with native-player fallback for codecs unavailable to WebCodecs. |
 | `src/screenCapture.ts` | Screen recording (Mediabunny MediaStream sources → MP4) and screenshots. |
 | `src/cameraCapture.ts` | Camera-only recording: one camera + mic stream for the preview and the recording, CSS-cropped preview, Mediabunny crop transform for portrait / square. |
 | `src/gifPanel.ts`, `src/gifExport.ts`, `src/gifEncode.ts` | Video → GIF: panel UI + presets + URL params; frame pulling (trim / crop / speed) and box downsampling; palette, frame differencing and GIF writing ([gifenc](https://github.com/mattdesl/gifenc), lazy-loaded). |
@@ -177,6 +263,18 @@ trims, exact cut duration, letterboxing, normalized PCM/silent audio, cancellati
 and sequence controls/lifecycle. VP8 encoding/decoding is required; MP4/H.264 is
 also tested when encoding is available. Compressed AAC/Opus export depends on
 browser support/policy; the audio regressions use lossless PCM instead.
+Open `/tests/cameraCapture.html` for single- and dual-camera recording and
+fallback tests using generated canvas streams, without opening real cameras.
+Keep the page visible while recording.
+Open `/tests/fileOrganizer.html` for safe-move and organizer UI regressions:
+real streamed copies and byte verification, collision handling, cancellation,
+write/removal failures, source changes, project navigation, keyboard shortcuts,
+preview cleanup, generated-video thumbnails/cancellation, hover playback/cleanup,
+thumbnail sizing, IndexedDB destination
+bookmarks, permission denial, and storage error recovery. These tests use
+uniquely named private browser-storage folders/databases, remove them afterward, and never
+open or modify user-selected folders. Keep the organizer test page visible;
+browsers pause background video playback, so these tests wait for a visible tab.
 
 ## Build
 
