@@ -12,6 +12,7 @@
       import { createCaptionProcess, findCue, toSrt, toVtt } from "../src/captions.ts";
       import { audioBufferToMono16k, transcribeAudioBuffer } from "../src/transcribe.ts";
       import { createCaptionPanel } from "../src/captionPanel.ts";
+      import { createTranscriptPanel } from "../src/transcriptPanel.ts";
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
 
       const results = document.querySelector("#results");
@@ -258,6 +259,91 @@
         panel.onVideoLoaded();
         assert(source.value === "original" && !panel.getBurnIn(), "New video retained previous captions");
         passed.push("Cancel, replacement, removal, source switches and new videos reject stale captions and permit retry");
+
+        for (const prefix of ["audio", "video"]) {
+          const transcriptTemplate = document.createElement("template");
+          transcriptTemplate.innerHTML = TOOLKIT_MARKUP;
+          root.append(transcriptTemplate.content.querySelector(`#panel-${prefix}-transcript`));
+          const getTranscript = name => get(`${prefix}-transcript-${name}`);
+          let resolveTranscript;
+          let result = { text: "Hello, world.\nこんにちは。", words: [
+            word("Hello,", 0.1, 0.4), word("world.", 0.5, 0.9), word("こんにちは。", 2, 2.8),
+          ] };
+          let seenOptions;
+          let seenVtt;
+          let audioTrack = { canDecode: async () => true };
+          const transcriptPanel = createTranscriptPanel(root, prefix, {
+            getInput: () => ({ getPrimaryAudioTrack: async () => audioTrack }),
+            getFileName: () => "my.recording.mp4",
+          }, async (inputTrack, options, withVtt) => {
+            assert(inputTrack === audioTrack, "Wrong track sent to transcript");
+            seenOptions = options;
+            seenVtt = withVtt;
+            options.onProgress("Working", 0.5);
+            return result === null ? new Promise(resolve => { resolveTranscript = resolve; }) : result;
+          });
+          getTranscript("model").value = "base";
+          getTranscript("language").value = "japanese";
+          getTranscript("start").click();
+          await until(() => !getTranscript("start").disabled, "Text export did not finish");
+          const link = getTranscript("download");
+          assert(link.download === "my.recording_transcript.txt", "Wrong transcript filename");
+          const vttLink = getTranscript("download-vtt");
+          assert(await (await fetch(link.href)).text() === `${result.text}\n`, "Text export lost transcript content");
+          assert(seenOptions.model === "base" && seenOptions.language === "japanese", "Transcript options not forwarded");
+          assert(!seenVtt && !vttLink.hasAttribute("href"), "VTT was created without opting in");
+          getTranscript("include-vtt").checked = true;
+          getTranscript("start").click();
+          await until(() => !getTranscript("start").disabled, "VTT export did not finish");
+          const vtt = await (await fetch(vttLink.href)).text();
+          assert(seenVtt && vttLink.download === "my.recording_transcript.vtt", "VTT option or filename is wrong");
+          assert(vtt.startsWith("WEBVTT\n\n") && vtt.includes("00:00:00.100 --> 00:00:01.150") &&
+            vtt.includes("Hello, world.") && vtt.includes("こんにちは。"), "VTT timings or speech are wrong");
+          assert(await (await fetch(link.href)).text() === `${result.text}\n`, "VTT generation lost plain text");
+          result = { text: "Words without timestamps", words: [] };
+          getTranscript("start").click();
+          await until(() => !getTranscript("start").disabled, "Missing timestamps did not finish");
+          assert(getTranscript("status").textContent.includes("word timestamps") && !vttLink.hasAttribute("href") &&
+            !link.hasAttribute("href"), "Missing timestamps exposed incomplete output");
+          result = { text: "", words: [] };
+          getTranscript("start").click();
+          await until(() => !getTranscript("start").disabled, "Empty transcript did not finish");
+          assert(getTranscript("status").textContent === "No speech found." && !link.hasAttribute("href"),
+            "Empty transcript exposed an old download");
+          audioTrack = null;
+          getTranscript("start").click();
+          await until(() => !getTranscript("start").disabled, "Missing audio did not finish");
+          assert(getTranscript("status").textContent.includes("no audio track"), "Missing audio was not reported");
+          audioTrack = { canDecode: async () => false };
+          getTranscript("start").click();
+          await until(() => !getTranscript("start").disabled, "Undecodable audio did not finish");
+          assert(getTranscript("status").textContent.includes("can't decode"), "Undecodable audio was not reported");
+          audioTrack = { canDecode: async () => true };
+          result = null;
+          getTranscript("start").click();
+          await until(() => resolveTranscript, "Deferred text export did not start");
+          getTranscript("cancel").click();
+          assert(seenOptions.isCancelled(), "Cancel did not reach the transcriber");
+          resolveTranscript({ text: "Cancelled.", words: [word("Cancelled.", 0, 1)] });
+          resolveTranscript = null;
+          await until(() => !getTranscript("start").disabled, "Cancelled text export stayed busy");
+          assert(!link.hasAttribute("href") && getTranscript("status").textContent.includes("cancelled"),
+            "Cancelled text was made downloadable");
+          getTranscript("start").click();
+          await until(() => resolveTranscript, "Stale text export did not start");
+          const finishOld = resolveTranscript;
+          resolveTranscript = null;
+          transcriptPanel.reset();
+          result = { text: "New source.", words: [word("New", 0, 0.4), word("source.", 0.4, 1)] };
+          getTranscript("start").click();
+          await until(() => !getTranscript("start").disabled, "New text export did not finish");
+          finishOld({ text: "Old source.", words: [word("Old source.", 0, 1)] });
+          await pause();
+          assert(await (await fetch(link.href)).text() === "New source.\n", "Old source overwrote new transcript");
+          transcriptPanel.reset();
+          assert(!link.hasAttribute("href") && !vttLink.hasAttribute("href"), "Reset retained a transcript download");
+        }
+        passed.push("Audio and video transcript exports handle UTF-8, options, errors, cancellation and source replacement");
         document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");
       } catch (error) {

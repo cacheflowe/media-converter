@@ -55,6 +55,51 @@ const enhanceVoiceCard = (prefix: string) => /*html*/ `
                 </div>
               </details>`;
 
+const transcriptExportCard = (prefix: "audio" | "video") => /*html*/ `
+<details class="config-card" id="panel-${prefix}-transcript">
+  <summary class="card-header">📝 Export transcript (.txt / .vtt)</summary>
+  <div class="config-card-body">
+    <small>Transcribes the entire original ${prefix === "video" ? "soundtrack" : "audio"} in your browser with Whisper.
+      Trims${prefix === "video" ? ", enhancements, added audio, and caption edits are" : " and enhancements are"} not applied.
+      The model downloads on first use and is cached (Fast ~80 MB CPU / ~200 MB GPU;
+      Accurate ~250 MB CPU / ~600 MB GPU).</small>
+    <div class="grid">
+      <div>
+        <label for="${prefix}-transcript-model">Model</label>
+        <select id="${prefix}-transcript-model">
+          <option value="small" selected>Accurate (Whisper small)</option>
+          <option value="base">Fast (Whisper base)</option>
+        </select>
+      </div>
+      <div>
+        <label for="${prefix}-transcript-language">Language</label>
+        <select id="${prefix}-transcript-language">
+          <option value="" selected>Detect</option>
+          <option value="english">English</option>
+          <option value="spanish">Spanish</option>
+          <option value="french">French</option>
+          <option value="german">German</option>
+          <option value="italian">Italian</option>
+          <option value="portuguese">Portuguese</option>
+          <option value="dutch">Dutch</option>
+          <option value="japanese">Japanese</option>
+          <option value="korean">Korean</option>
+          <option value="chinese">Chinese</option>
+        </select>
+      </div>
+    </div>
+    <label for="${prefix}-transcript-include-vtt">
+      <input type="checkbox" id="${prefix}-transcript-include-vtt" /> Also generate timed subtitles (.vtt)
+    </label>
+    <button type="button" id="${prefix}-transcript-start" class="secondary">Transcribe</button>
+    <button type="button" id="${prefix}-transcript-cancel" class="secondary outline" style="display: none">Cancel</button>
+    <progress id="${prefix}-transcript-progress" max="1" style="display: none"></progress>
+    <small id="${prefix}-transcript-status" role="status"></small>
+    <a id="${prefix}-transcript-download" role="button" class="secondary outline" style="display: none" download>Download .txt</a>
+    <a id="${prefix}-transcript-download-vtt" role="button" class="secondary outline" style="display: none" download>Download .vtt</a>
+  </div>
+</details>`;
+
 export const TOOLKIT_MARKUP = /*html*/ `
 <nav class="brand-nav">
       <ul>
@@ -1597,6 +1642,7 @@ None detected</pre
         </ins>
       </section>
 
+            ${transcriptExportCard("video")}
             <div id="video-extra-exports" class="export-stack settings-stack"></div>
 
             <details class="config-card log-section">
@@ -2129,6 +2175,11 @@ None detected</pre
                   Rough estimate (bitrate × duration; trim-aware).
                 </small>
               </div>
+            </div>
+
+            <div class="export-stack settings-stack">
+              <h4 class="settings-group-heading export-group-heading">Additional exports</h4>
+              ${transcriptExportCard("audio")}
             </div>
 
             <div id="audio-output-placeholder" class="output-shell">

@@ -59,6 +59,11 @@ Features:
   optional **Enhance Voice** pass for voiceovers (AI noise reduction with the
   Resemble denoiser, low-cut, warmth/presence EQ, compressor, gentle noise gate,
   loudness normalization).
+- **Text transcript**: use **Export transcript (.txt / .vtt)** in the audio or video
+  workspace to transcribe the entire original audio track locally with Whisper.
+  Optionally generate a timed WebVTT subtitle file alongside the UTF-8 text file.
+  Neither download applies trims, enhancements, added audio, or caption edits.
+  The model downloads on first use and is cached.
 - **Batch**: drop several images or several videos to convert them with shared
   settings and download everything as one ZIP.
 - **Join videos**: drop multiple videos, then select **Join** in the

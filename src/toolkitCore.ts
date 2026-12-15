@@ -33,6 +33,7 @@ import { createVideoAudioPanel } from "./videoAudioPanel";
 import { extractAudio } from "./audioExtract";
 import { createGifPanel } from "./gifPanel";
 import { createCaptionPanel } from "./captionPanel";
+import { createTranscriptPanel } from "./transcriptPanel";
 import { createCaptionProcess } from "./captions";
 import { AUDIO_FORMATS, markSupportedAudioFormats } from "./audioFormats";
 import { createScreenCapture } from "./screenCapture";
@@ -192,7 +193,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       panelIds: ["panel-video-audio", "panel-captions"],
     },
   ]);
-  moveExportPanels(root, "video-extra-exports", "Additional exports", ["panel-extract-audio", "panel-gif"]);
+  moveExportPanels(root, "video-extra-exports", "Additional exports", ["panel-extract-audio", "panel-gif", "panel-video-transcript"]);
 
   organizePanels(root, "image-form", [
     {
@@ -407,6 +408,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   // --- State Management ---
   let currentFile: File | null = null;
   let currentSourceInput: Input | null = null;
+  const videoTranscript = createTranscriptPanel(root, "video", {
+    getInput: () => currentSourceInput,
+    getFileName: () => currentFile?.name ?? null,
+  });
   let sourceVideoWidth: number = 0;
   let sourceVideoHeight: number = 0;
   // True when the container's declared frame size disagrees with the decoded frames
@@ -647,6 +652,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     const images = files.filter((f) => detectMediaKind(f) === "image");
     const videos = files.filter((f) => detectMediaKind(f) === "video");
     const disposeSingles = () => {
+      videoTranscript.reset();
       imageWorkflow?.dispose();
       audioWorkflow?.dispose();
       if (currentSourceInput) {
@@ -692,6 +698,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   function setWorkspaceMode(kind: MediaKind) {
     if (kind !== "video") {
+      videoTranscript.reset();
       previewVideo.pause();
       outputVideo.pause();
       audioMixAbort?.abort();
@@ -741,6 +748,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   // --- Loaded Video Processing & Attributes Checking ---
   async function handleVideoLoad(file: File) {
+    videoTranscript.reset();
     audioMixAbort?.abort();
     addedAudioPanel?.reset();
     currentFile = file;
@@ -2165,6 +2173,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     addedAudioPanel?.reset();
     gifPanel.dispose();
     captionPanel.dispose();
+    videoTranscript.reset();
     if (currentActiveConversion) void currentActiveConversion.cancel();
     imageWorkflow?.setActive(false);
     audioWorkflow?.setActive(false);

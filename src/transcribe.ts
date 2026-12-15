@@ -217,7 +217,17 @@ export async function transcribeTrack(
   track: InputAudioTrack,
   opts: TranscriptionOptions,
 ): Promise<CaptionWord[] | null> {
-  return transcribeAudio(() => decodeMono16k(track, opts.isCancelled), opts);
+  const result = await transcribeAudio(() => decodeMono16k(track, opts.isCancelled), opts, true);
+  return result?.words ?? null;
+}
+
+/** Transcribes the original audio track, optionally including word timestamps. */
+export async function transcribeTrackTranscript(
+  track: InputAudioTrack,
+  opts: TranscriptionOptions,
+  wordTimestamps: boolean,
+): Promise<{ text: string; words: CaptionWord[] } | null> {
+  return transcribeAudio(() => decodeMono16k(track, opts.isCancelled), opts, wordTimestamps, wordTimestamps);
 }
 
 export async function audioBufferToMono16k(buffer: AudioBuffer): Promise<Float32Array> {
@@ -231,13 +241,16 @@ export async function audioBufferToMono16k(buffer: AudioBuffer): Promise<Float32
 }
 
 export async function transcribeAudioBuffer(buffer: AudioBuffer, opts: TranscriptionOptions) {
-  return transcribeAudio(() => audioBufferToMono16k(buffer), opts);
+  const result = await transcribeAudio(() => audioBufferToMono16k(buffer), opts, true);
+  return result?.words ?? null;
 }
 
 async function transcribeAudio(
   decode: () => Promise<Float32Array | null>,
   opts: TranscriptionOptions,
-): Promise<CaptionWord[] | null> {
+  wordTimestamps: boolean,
+  requireTimestamps = false,
+): Promise<{ words: CaptionWord[]; text: string } | null> {
   const { model, language, onProgress, isCancelled } = opts;
   if (isCancelled()) return null;
   const transcriber = await loadTranscriber(model, onProgress);
@@ -249,19 +262,27 @@ async function transcribeAudio(
 
   const segments = segmentBounds(pcm);
   const words: CaptionWord[] = [];
+  const text: string[] = [];
   for (let i = 0; i < segments.length; i++) {
     if (isCancelled()) return null;
     onProgress(`Transcribing… ${Math.round((i / segments.length) * 100)}%`, i / segments.length);
     const [from, to] = segments[i];
     if (rms(pcm, from, to) < SILENT_SEGMENT_RMS) continue;
     const result = await transcriber(pcm.slice(from, to), {
-      return_timestamps: "word",
+      return_timestamps: wordTimestamps ? "word" : false,
       task: "transcribe",
       ...(language ? { language } : {}),
     });
     if (isCancelled()) return null;
-    words.push(...toWords(result.chunks ?? [], from / SAMPLE_RATE, to / SAMPLE_RATE));
+    if (wordTimestamps) {
+      const segmentWords = toWords(result.chunks ?? [], from / SAMPLE_RATE, to / SAMPLE_RATE);
+      if (requireTimestamps && result.text.trim() && !segmentWords.length) {
+        throw new Error("Whisper did not return word timestamps for part of the transcript.");
+      }
+      words.push(...segmentWords);
+    }
+    if (result.text.trim()) text.push(result.text.trim());
   }
   onProgress("Transcribing… 100%", 1);
-  return words;
+  return { words, text: text.join("\n") };
 }

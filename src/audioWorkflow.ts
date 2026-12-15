@@ -11,6 +11,7 @@ import { AUDIO_FORMATS, markSupportedAudioFormats } from "./audioFormats";
 import { formatDuration } from "./shared";
 import { createTrimController } from "./trimController";
 import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
+import { createTranscriptPanel } from "./transcriptPanel";
 
 type CreateAudioWorkflowOptions = {
   /** Root to query into: `document` (standalone) or a `ShadowRoot` (component). */
@@ -70,6 +71,10 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
   let cancelRequested = false;
   let objectUrl: string | null = null;
   let outputUrl: string | null = null;
+  const transcript = createTranscriptPanel(root, "audio", {
+    getInput: () => currentInput,
+    getFileName: () => currentFile?.name ?? null,
+  });
 
   // Waveform state
   let peaks: { min: number; max: number }[] = [];
@@ -428,6 +433,7 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
   });
 
   function dispose() {
+    transcript.reset();
     if (currentInput) {
       currentInput.dispose();
       currentInput = null;
