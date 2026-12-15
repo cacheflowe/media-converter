@@ -48,6 +48,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
   const imgMetaType = getElement<HTMLSpanElement>("img-meta-type", "span#img-meta-type");
 
   // Crop and canvas tool controls
+  const imgRotation = getElement<HTMLSelectElement>("img-rotation", "select#img-rotation");
   const imgEnableCrop = getElement<HTMLInputElement>("img-enable-crop", "input#img-enable-crop");
   const imgToolCrop = getElement<HTMLInputElement>("img-tool-crop", "input#img-tool-crop");
   const imgToolPaint = getElement<HTMLInputElement>("img-tool-paint", "input#img-tool-paint");
@@ -113,6 +114,8 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
 
   let currentFile: File | null = null;
   let sourceImageBitmap: ImageBitmap | null = null;
+  let rotatedImage: HTMLCanvasElement | null = null;
+  let rotation = 0;
   let sourceImageMaskCanvas: HTMLCanvasElement | null = null;
   let sourceImageMaskCtx: CanvasRenderingContext2D | null = null;
   let sourceImageWidth = 0;
@@ -145,7 +148,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       syncImageOutputFromCrop();
       cropEditor.render();
     },
-    getLoupeSource: () => sourceImageBitmap,
+    getLoupeSource: () => rotatedImage ?? sourceImageBitmap,
     minSize: CROP_MIN_SIZE,
   });
 
@@ -271,7 +274,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     // Draw image at full canvas resolution
     const pctx = imagePreviewCanvas.getContext("2d")!;
     pctx.clearRect(0, 0, drawWidth, drawHeight);
-    pctx.drawImage(sourceImageBitmap, 0, 0, drawWidth, drawHeight);
+    pctx.drawImage(rotatedImage ?? sourceImageBitmap, 0, 0, drawWidth, drawHeight);
 
     // The crop box is a DOM overlay (shared crop editor), shown when cropping is enabled
     cropEditor.setVisible(imgEnableCrop.checked);
@@ -460,7 +463,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     return "jpg";
   }
 
-  /** Applies crop, redaction mask, AI upscale, and resize (in that order) and returns the resulting canvas. */
+  /** Applies rotation, crop, redaction mask, AI upscale, and resize. */
   async function buildFinalCanvas(): Promise<HTMLCanvasElement> {
     if (!sourceImageBitmap) throw new Error("Please load an image first.");
 
@@ -469,7 +472,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     cropCanvas.width = crop.width;
     cropCanvas.height = crop.height;
     const cropCtx = cropCanvas.getContext("2d")!;
-    cropCtx.drawImage(sourceImageBitmap, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
+    cropCtx.drawImage(rotatedImage ?? sourceImageBitmap, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
 
     if (imgEnableBlur.checked && sourceImageMaskCanvas && sourceImageMaskCtx) {
       const effectStrength = Math.max(BLUR_RADIUS_MIN, parseInt(imgBlurStrength.value) || BLUR_RADIUS_DEFAULT);
@@ -551,12 +554,14 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     const label = imageProcessBtn.textContent;
     imageProcessBtn.disabled = true;
     imageCopyBase64Btn.disabled = true;
+    imgRotation.disabled = true;
     imageProcessBtn.setAttribute("aria-busy", "true");
     try {
       return await task();
     } finally {
       imageProcessBtn.disabled = false;
       imageCopyBase64Btn.disabled = false;
+      imgRotation.disabled = false;
       imageProcessBtn.removeAttribute("aria-busy");
       imageProcessBtn.textContent = label;
       if (imgEnableUpscale.checked) void updateUpscaleStatus();
@@ -594,6 +599,9 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     }
     sourceImageMaskCanvas = null;
     sourceImageMaskCtx = null;
+    rotatedImage = null;
+    rotation = 0;
+    imgRotation.value = "0";
     sourceImageWidth = 0;
     sourceImageHeight = 0;
     currentFile = null;
@@ -647,6 +655,75 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     isActive = active;
     updateImageToolMode();
   }
+
+  function rotateCanvas(source: CanvasImageSource, width: number, height: number, turns: number) {
+    const canvas = document.createElement("canvas");
+    canvas.width = turns % 2 ? height : width;
+    canvas.height = turns % 2 ? width : height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Unable to create the rotated image.");
+    if (turns === 1) ctx.setTransform(0, 1, -1, 0, height, 0);
+    else if (turns === 2) ctx.setTransform(-1, 0, 0, -1, width, height);
+    else if (turns === 3) ctx.setTransform(0, -1, 1, 0, 0, width);
+    ctx.drawImage(source, 0, 0);
+    ctx.resetTransform();
+    return canvas;
+  }
+
+  imgRotation.addEventListener("change", () => {
+    if (!sourceImageBitmap || !sourceImageMaskCanvas) return;
+    const nextRotation = Number(imgRotation.value);
+    const turns = ((nextRotation - rotation + 360) % 360) / 90;
+    if (!turns) return;
+    const oldWidth = sourceImageWidth;
+    const oldHeight = sourceImageHeight;
+    let crop = {
+      x: clampInt(parseInt(imgCropX.value) || 0, 0, oldWidth - 1),
+      y: clampInt(parseInt(imgCropY.value) || 0, 0, oldHeight - 1),
+      width: 0,
+      height: 0,
+    };
+    crop.width = clampInt(parseInt(imgCropWidth.value) || oldWidth, 1, oldWidth - crop.x);
+    crop.height = clampInt(parseInt(imgCropHeight.value) || oldHeight, 1, oldHeight - crop.y);
+    let width = oldWidth;
+    let height = oldHeight;
+    for (let i = 0; i < turns; i++) {
+      crop = { x: height - crop.y - crop.height, y: crop.x, width: crop.height, height: crop.width };
+      [width, height] = [height, width];
+    }
+
+    let nextImage: HTMLCanvasElement | null;
+    let nextMask: HTMLCanvasElement;
+    let nextMaskCtx: CanvasRenderingContext2D;
+    try {
+      nextImage = nextRotation
+        ? rotateCanvas(sourceImageBitmap, sourceImageBitmap.width, sourceImageBitmap.height, nextRotation / 90)
+        : null;
+      nextMask = rotateCanvas(sourceImageMaskCanvas, oldWidth, oldHeight, turns);
+      const context = nextMask.getContext("2d");
+      if (!context) throw new Error("Unable to rotate the redaction mask.");
+      nextMaskCtx = context;
+    } catch (error) {
+      imgRotation.value = String(rotation);
+      console.error("Image rotation failed:", error);
+      alert(`Image rotation failed: ${error instanceof Error ? error.message : String(error)}`);
+      return;
+    }
+    rotatedImage = nextImage;
+    sourceImageMaskCanvas = nextMask;
+    sourceImageMaskCtx = nextMaskCtx;
+    sourceImageWidth = width;
+    sourceImageHeight = height;
+    rotation = nextRotation;
+    clampCropAndSync(crop);
+    if (imgEnableResize.checked) {
+      if (turns % 2) [imgOutWidth.value, imgOutHeight.value] = [imgOutHeight.value, imgOutWidth.value];
+      updateResizeStatus();
+    } else {
+      syncImageOutputFromCrop();
+    }
+    renderImageWorkspace();
+  });
 
   [imgCropX, imgCropY, imgCropWidth, imgCropHeight].forEach((el) => {
     el.addEventListener("input", () => {

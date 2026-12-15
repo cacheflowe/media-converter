@@ -198,7 +198,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   organizePanels(root, "image-form", [
     {
       title: "Editing",
-      panelIds: ["panel-img-crop", "panel-img-upscale", "panel-img-resize", "panel-img-redact"],
+      panelIds: ["panel-img-rotation", "panel-img-crop", "panel-img-upscale", "panel-img-resize", "panel-img-redact"],
     },
     {
       title: "Image output",

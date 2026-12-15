@@ -1726,6 +1726,19 @@ None detected</pre
           <div class="workshop-main">
             <h3 class="column-heading"><span class="column-step">2</span>Edit & Configure</h3>
             <form id="image-form" class="settings-stack" style="margin-bottom: 0">
+              <details class="config-card" id="panel-img-rotation">
+                <summary class="card-header">🔄 Rotate Image</summary>
+                <div class="config-card-body">
+                  <label for="img-rotation">Rotation clockwise</label>
+                  <select id="img-rotation">
+                    <option value="0" selected>None</option>
+                    <option value="90">90°</option>
+                    <option value="180">180°</option>
+                    <option value="270">270°</option>
+                  </select>
+                  <small>Rotation happens before crop and resize. Quarter turns swap the output width and height.</small>
+                </div>
+              </details>
               <details class="config-card" id="panel-img-crop">
                   <summary class="card-header">✂️ Crop Region</summary>
                   <div class="config-card-body">

@@ -51,10 +51,12 @@ Features:
   soundtrack; use **Prepare mix preview** in Add Audio to hear added audio.
 - **AI for video**: 2x upscaling (Real-ESRGAN) and **RIFE** frame interpolation for
   smoother frame rates or slow motion — see below.
-- **Image**: crop (drag handles + loupe), resize/scale presets, redaction brush
+- **Image**: rotate in 90° increments, crop (drag handles + loupe), resize/scale presets, redaction brush
   (blur / pixelate / solid), **AI upscale 2x**, format + quality export
   (JPEG/PNG/WebP/AVIF), and a "lightweight Base64 PNG" (palette-quantized) copy.
   HEIC/HEIF photos are decoded on demand.
+  Rotation precedes crop and resize; quarter turns swap the output dimensions
+  and preserve the selected crop and redaction mask.
 - **Audio**: waveform with trim, transcode to MP3/M4A/Opus/WAV/FLAC, and an
   optional **Enhance Voice** pass for voiceovers (AI noise reduction with the
   Resemble denoiser, low-cut, warmth/presence EQ, compressor, gentle noise gate,
@@ -263,6 +265,8 @@ Open `/tests/captionSources.html` to check caption source routing, trim/offset a
 section/speed timing, subtitle files, burn-in, editing, and stale-result cancellation.
 It uses deterministic transcripts instead of downloading Whisper models, plus real
 PCM resampling and frame drawing.
+Open `/tests/imageRotation.html` to check image rotation, output sizes, crop, and
+redaction against generated image pixels.
 Open `/tests/videoSequence.html` for generated-video joining tests: clip order,
 trims, exact cut duration, letterboxing, normalized PCM/silent audio, cancellation,
 and sequence controls/lifecycle. VP8 encoding/decoding is required; MP4/H.264 is
