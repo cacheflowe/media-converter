@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Background removal regression tests</title></head>
+  <body>
+    <h1>Background removal regression tests</h1>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { applyBackgroundFill } from "../src/backgroundRemoval.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { createImageWorkflow } from "../src/imageWorkflow.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+
+      try {
+        // 1. applyBackgroundFill preserves alpha for "transparent" and composites onto solid colors
+        const cutout = document.createElement("canvas");
+        cutout.width = 4;
+        cutout.height = 4;
+        const cctx = cutout.getContext("2d");
+        cctx.clearRect(0, 0, 4, 4);
+        cctx.fillStyle = "rgba(255, 0, 0, 1)";
+        cctx.fillRect(0, 0, 2, 4); // left half opaque red, right half transparent
+
+        const transparentOut = applyBackgroundFill(cutout, "transparent");
+        assert(transparentOut === cutout, "Transparent fill did not return original cutout");
+        assert(transparentOut.getContext("2d").getImageData(3, 1, 1, 1).data[3] === 0, "Transparent pixel lost alpha");
+
+        const whiteOut = applyBackgroundFill(cutout, "white");
+        const whiteBgPx = [...whiteOut.getContext("2d").getImageData(3, 1, 1, 1).data];
+        const whiteFgPx = [...whiteOut.getContext("2d").getImageData(0, 1, 1, 1).data];
+        assert(whiteBgPx[0] === 255 && whiteBgPx[1] === 255 && whiteBgPx[2] === 255 && whiteBgPx[3] === 255,
+          `White background pixel wrong: ${whiteBgPx}`);
+        assert(whiteFgPx[0] === 255 && whiteFgPx[1] === 0 && whiteFgPx[2] === 0 && whiteFgPx[3] === 255,
+          `White foreground pixel wrong: ${whiteFgPx}`);
+
+        const blackOut = applyBackgroundFill(cutout, "black");
+        const blackBgPx = [...blackOut.getContext("2d").getImageData(3, 1, 1, 1).data];
+        assert(blackBgPx[0] === 0 && blackBgPx[1] === 0 && blackBgPx[2] === 0 && blackBgPx[3] === 255,
+          `Black background pixel wrong: ${blackBgPx}`);
+
+        const customOut = applyBackgroundFill(cutout, "custom", "#00ff00");
+        const customBgPx = [...customOut.getContext("2d").getImageData(3, 1, 1, 1).data];
+        assert(customBgPx[0] === 0 && customBgPx[1] === 255 && customBgPx[2] === 0 && customBgPx[3] === 255,
+          `Custom background pixel wrong: ${customBgPx}`);
+        passed.push("applyBackgroundFill preserves alpha for transparent cutouts and composites white/black/custom colors");
+
+        // 2. Image workspace UI wiring: JPEG -> PNG auto-switch, JPEG warning, custom color picker visibility
+        const host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = TOOLKIT_MARKUP;
+        document.body.append(host);
+        const get = id => root.getElementById(id);
+        createImageWorkflow({ root, formatBytes: String, revealLoadedSection() {} });
+
+        assert(get("img-out-format").value === "image/jpeg", "Initial format was not JPEG");
+        assert(get("img-bg-remove-jpeg-warn").hidden, "JPEG warning visible while disabled");
+        assert(get("img-bg-remove-color-wrap").hidden, "Custom color picker visible by default");
+
+        get("img-enable-bg-remove").checked = true;
+        get("img-enable-bg-remove").dispatchEvent(new Event("change"));
+        assert(get("img-out-format").value === "image/png", "Enabling background removal did not auto-switch JPEG to PNG");
+        assert(get("img-bg-remove-jpeg-warn").hidden, "JPEG warning visible after switching to PNG");
+
+        get("img-out-format").value = "image/jpeg";
+        get("img-out-format").dispatchEvent(new Event("change"));
+        assert(!get("img-bg-remove-jpeg-warn").hidden, "JPEG warning did not appear when JPEG selected with transparent fill");
+
+        get("img-bg-remove-fill").value = "custom";
+        get("img-bg-remove-fill").dispatchEvent(new Event("change"));
+        assert(!get("img-bg-remove-color-wrap").hidden, "Custom color picker did not appear");
+        assert(get("img-bg-remove-jpeg-warn").hidden, "JPEG warning stayed visible with solid custom fill");
+
+        host.remove();
+        passed.push("Image workspace auto-switches JPEG to PNG, warns on transparent JPEG, and toggles custom fill color");
+        results.dataset.result = "passed";
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+      } catch (error) {
+        results.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error?.stack ?? error}`;
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>

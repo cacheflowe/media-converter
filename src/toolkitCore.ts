@@ -198,7 +198,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   organizePanels(root, "image-form", [
     {
       title: "Editing",
-      panelIds: ["panel-img-rotation", "panel-img-crop", "panel-img-upscale", "panel-img-resize", "panel-img-redact"],
+      panelIds: ["panel-img-rotation", "panel-img-crop", "panel-img-upscale", "panel-img-bg-remove", "panel-img-resize", "panel-img-redact"],
     },
     {
       title: "Image output",
@@ -1125,13 +1125,13 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     let text = `${formatFps(src || 30)} source → ${speed === 1 ? "same speed" : `${speed}× speed`} at ${formatFps(outFps)}: `;
     if (ratio <= 1.01) {
       text += "no in-between frames are needed — RIFE won't add anything. Lower the speed or raise the frame rate.";
-      rifeSummary.classList.add("warn");
+      rifeSummary.classList.add("ui-callout--warn");
     } else {
       text +=
         Math.abs(ratio - Math.round(ratio)) < 0.05
           ? `RIFE adds ${newPerPair} new frame${newPerPair === 1 ? "" : "s"} between each source pair (${Math.round(ratio)}× frames).`
           : `RIFE synthesizes ~${(ratio - 1).toFixed(1)} new frames per source frame (${ratio.toFixed(2)}× frames).`;
-      rifeSummary.classList.remove("warn");
+      rifeSummary.classList.remove("ui-callout--warn");
     }
     if (sourceVideoDuration && speed !== 1) {
       text += ` Length ${formatDuration(sourceVideoDuration)} → ${formatDuration(sourceVideoDuration / speed)}.`;

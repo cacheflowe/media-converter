@@ -2,6 +2,7 @@ import type { VideoCodec } from "mediabunny";
 import { formatBytes, formatDuration, populateVideoCodecs } from "./shared";
 import { exportVideoSequence, inspectSequenceClip, sequenceDuration, type SequenceClip, type SequenceSettings } from "./videoSequence";
 import type { ToolkitRoot } from "./toolkitCore";
+import { uiButton } from "./uiKit";
 
 interface SequenceWorkflowOptions {
   root: ToolkitRoot;
@@ -169,18 +170,11 @@ export function createVideoSequenceWorkflow(
       choose.append(thumbnail, label);
       choose.addEventListener("click", () => selectClip(clip));
       const actions = document.createElement("div");
-      actions.className = "sequence-clip-actions";
+      actions.className = "ui-toolbar ui-toolbar--compact";
       for (const [action, title, disabled] of [
         ["up", "Move up", index === 0], ["down", "Move down", index === clips.length - 1], ["remove", "Remove", false],
       ] as const) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "outline secondary";
-        button.textContent = title;
-        button.dataset.action = action;
-        button.setAttribute("aria-label", `${title}: ${clip.file.name}`);
-        button.disabled = disabled;
-        button.addEventListener("click", () => {
+        const button = uiButton(title, () => {
           invalidateResult();
           if (action === "remove") {
             clips.splice(index, 1);
@@ -192,7 +186,10 @@ export function createVideoSequenceWorkflow(
           }
           message("Sequence updated. Export again to apply changes.");
           renderList();
-        });
+        }, "outline secondary");
+        button.dataset.action = action;
+        button.setAttribute("aria-label", `${title}: ${clip.file.name}`);
+        button.disabled = disabled;
         actions.append(button);
       }
       row.append(choose, actions);

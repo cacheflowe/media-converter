@@ -1,6 +1,10 @@
 import UPNG from "upng-js";
 import { drawResizedHighQuality, decodeImageFile } from "./shared";
 import { createCropEditor } from "./cropEditor";
+import {
+  applyBackgroundFill, getBgRemovalBackendForModel, removeBackgroundCanvas,
+  type BgFillOption, type BgRemovalModelId,
+} from "./backgroundRemoval";
 import { getUpscaleBackend, OUTPUT_SCALE, upscaleCanvas, type UpscaleModelId } from "./upscaler";
 
 // Canvas drags in crop mode: move the box, or draw a new one. Corner resizing
@@ -67,6 +71,15 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
   const imgMaxDimPreset = getElement<HTMLSelectElement>("img-maxdim-preset", "select#img-maxdim-preset");
   const imgLockAspect = getElement<HTMLInputElement>("img-lock-aspect", "input#img-lock-aspect");
   const imgResizeStatus = getElement<HTMLElement>("img-resize-status", "small#img-resize-status");
+
+  // AI background removal controls
+  const imgEnableBgRemove = getElement<HTMLInputElement>("img-enable-bg-remove", "input#img-enable-bg-remove");
+  const imgBgRemoveModel = getElement<HTMLSelectElement>("img-bg-remove-model", "select#img-bg-remove-model");
+  const imgBgRemoveFill = getElement<HTMLSelectElement>("img-bg-remove-fill", "select#img-bg-remove-fill");
+  const imgBgRemoveColorWrap = getElement<HTMLElement>("img-bg-remove-color-wrap", "div#img-bg-remove-color-wrap");
+  const imgBgRemoveColor = getElement<HTMLInputElement>("img-bg-remove-color", "input#img-bg-remove-color");
+  const imgBgRemoveJpegWarn = getElement<HTMLElement>("img-bg-remove-jpeg-warn", "p#img-bg-remove-jpeg-warn");
+  const imgBgRemoveStatus = getElement<HTMLElement>("img-bg-remove-status", "small#img-bg-remove-status");
 
   // AI upscale controls
   const imgEnableUpscale = getElement<HTMLInputElement>("img-enable-upscale", "input#img-enable-upscale");
@@ -540,6 +553,16 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       });
     }
 
+    if (imgEnableBgRemove.checked) {
+      const modelId = imgBgRemoveModel.value as BgRemovalModelId;
+      const cutout = await removeBackgroundCanvas(finalCanvas, modelId, (message, fraction) => {
+        imgBgRemoveStatus.textContent = message;
+        imageProcessBtn.textContent =
+          fraction === undefined ? message : `${message.replace(/….*$/, "…")} ${Math.round(fraction * 100)}%`;
+      });
+      finalCanvas = applyBackgroundFill(cutout, imgBgRemoveFill.value as BgFillOption, imgBgRemoveColor.value);
+    }
+
     if (imgEnableResize.checked) {
       const outW = Math.max(1, parseInt(imgOutWidth.value) || finalCanvas.width);
       const outH = Math.max(1, parseInt(imgOutHeight.value) || finalCanvas.height);
@@ -565,6 +588,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       imageProcessBtn.removeAttribute("aria-busy");
       imageProcessBtn.textContent = label;
       if (imgEnableUpscale.checked) void updateUpscaleStatus();
+      if (imgEnableBgRemove.checked) void updateBgRemoveStatus();
     }
   }
 
@@ -574,6 +598,24 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       backend === "webgpu"
         ? "Runs locally on your GPU (WebGPU). The model downloads once on first use and is cached."
         : "⚠️ WebGPU isn't available in this browser, so upscaling will run on the CPU and be very slow.";
+  }
+
+  async function updateBgRemoveStatus() {
+    const modelId = imgBgRemoveModel.value as BgRemovalModelId;
+    const backend = await getBgRemovalBackendForModel(modelId);
+    imgBgRemoveStatus.textContent =
+      backend === "webgpu"
+        ? "Runs locally on your GPU (WebGPU). The model downloads once on first use and is cached."
+        : "Runs locally on the CPU (WASM) for this model/GPU; downloads once on first use and is cached.";
+  }
+
+  function syncBgRemoveUI() {
+    imgBgRemoveColorWrap.hidden = imgBgRemoveFill.value !== "custom";
+    imgBgRemoveJpegWarn.hidden = !(
+      imgEnableBgRemove.checked &&
+      imgBgRemoveFill.value === "transparent" &&
+      imgOutFormat.value === "image/jpeg"
+    );
   }
 
   async function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality?: number) {
@@ -770,6 +812,23 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     if (imgEnableUpscale.checked) void updateUpscaleStatus();
   });
 
+  imgEnableBgRemove.addEventListener("change", () => {
+    if (imgEnableBgRemove.checked) {
+      if (imgBgRemoveFill.value === "transparent" && imgOutFormat.value === "image/jpeg") {
+        imgOutFormat.value = "image/png";
+        imgOutFormat.dispatchEvent(new Event("change"));
+      }
+      void updateBgRemoveStatus();
+    }
+    syncBgRemoveUI();
+  });
+
+  imgBgRemoveModel.addEventListener("change", () => {
+    if (imgEnableBgRemove.checked) void updateBgRemoveStatus();
+  });
+
+  imgBgRemoveFill.addEventListener("change", syncBgRemoveUI);
+
   imgScalePreset.addEventListener("change", () => {
     const value = parseFloat(imgScalePreset.value);
     if (!Number.isNaN(value)) {
@@ -817,6 +876,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
 
   imgOutFormat.addEventListener("change", () => {
     updateQualityLabel();
+    syncBgRemoveUI();
   });
 
   imgQuality.addEventListener("input", () => {
@@ -972,6 +1032,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
 
   updateQualityLabel();
   updateToolAvailability();
+  syncBgRemoveUI();
 
   return {
     load,

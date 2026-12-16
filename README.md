@@ -52,7 +52,7 @@ Features:
 - **AI for video**: 2x upscaling (Real-ESRGAN) and **RIFE** frame interpolation for
   smoother frame rates or slow motion — see below.
 - **Image**: rotate in 90° increments, crop (drag handles + loupe), resize/scale presets, redaction brush
-  (blur / pixelate / solid), **AI upscale 2x**, format + quality export
+  (blur / pixelate / solid), **AI background removal** (ORMBG or MODNet on WebGPU/CPU with transparent or solid fill), **AI upscale 2x**, format + quality export
   (JPEG/PNG/WebP/AVIF), and a "lightweight Base64 PNG" (palette-quantized) copy.
   HEIC/HEIF photos are decoded on demand.
   Rotation precedes crop and resize; quarter turns swap the output dimensions
@@ -100,8 +100,8 @@ Features:
   subfolders, preview images/video/audio, then click a project to move the
   selected file and advance to the next. Browse nested folders, filter projects,
   create a new project folder, and optionally rename the destination file.
-  Left/right arrows browse; keys 1–9 move to the currently numbered destinations
-  while focus is in the workspace, outside text fields and players. Non-media
+  Left/right arrows browse; **R** replays the current preview; keys 1–9 transfer to the currently numbered destinations
+  when focus is outside text fields and players; **Ctrl/Cmd+Z** (or **Undo**) reverses recent moves or unchanged copies. Non-media
   files are available under **All files**. Requires desktop Chrome/Edge with
   directory-picker support on HTTPS or localhost; folder permissions are requested
   only when choosing or reconnecting a folder. No file uploads or directory access on page load.
@@ -109,15 +109,18 @@ Features:
   lazily, two at a time, and released when leaving or changing folders. Unsupported
   videos keep a **No preview** badge and can still be moved.
   **Audio samples** mode shows audio files in a single-column list and
-  automatically previews the selected sample as you navigate or copy it; you can
+  automatically previews the selected sample as you navigate or transfer it; you can
   turn auto-play off. If the browser blocks auto-play, use the audio player.
   **Restart** plays the current audio or video preview again from the beginning.
-  Audio mode enables **Copy files (keep originals)** by default. Copy mode also
-  works in standard mode: it verifies the destination, never deletes the source,
-  blocks existing filenames, and advances to the next file. Switching back to
-  moving requires acknowledging permanent deletion again and may request write
-  access if the source was opened in copy mode. Failed or canceled
-  copies may leave a destination file that must be checked before retrying.
+  A **Move / Copy** toggle at the top of the organizer lets you choose whether
+  sending files moves or copies them, independent of whether you are working on
+  **Images &amp; video** or **Audio samples**. **Move** is the default and requires
+  acknowledging permanent source deletion; switching back to **Move** clears and
+  re-requires that acknowledgment, and may request write access if the source was
+  opened in Copy mode. **Copy** verifies the destination byte for byte, never
+  deletes the source, blocks existing filenames, and advances to the next file.
+  Failed or canceled copies may leave a destination file that must be checked
+  before retrying.
   Hover over or keyboard-focus a video tile for a muted, looping preview; only
   one tile plays at a time. Leaving the tile, filtering, moving, or leaving the
   workspace releases playback. Unsupported/blocked playback keeps the still
@@ -143,9 +146,10 @@ accessible while hiding settings that require video re-encoding.
 Open **Organize files** from its starting card alongside conversion, screen capture,
 and camera recording. The four cards share a row on desktop, use two columns on
 medium screens, and stack on mobile; the organizer card notes its desktop browser requirement. Choose both folders,
-then acknowledge permanent source deletion to enable project buttons and move
-shortcuts. Project-name buttons move files; **Open** browses deeper without moving.
-**Move into this folder** targets the displayed destination itself.
+pick **Move** or **Copy** at the top of the workspace (Move defaults on and requires
+acknowledging permanent source deletion to enable project buttons and shortcuts).
+Project-name buttons transfer files; **Open** browses deeper without transferring.
+**Move into this folder** / **Copy into this folder** targets the displayed destination itself.
 
 Click a file to select and preview it. Ctrl/Cmd-click toggles individual selections;
 Shift-click selects a range. **Select multiple files** enables ordinary-click toggling,
@@ -236,10 +240,12 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/timelapse.ts`, `src/audioStretch.ts` | Speed change / time-lapse video process hook and pitch-preserving audio stretch. |
 | `src/onnxRuntime.ts` | Shared ML runtime: lazy onnxruntime-web, WebGPU detection, model download + Cache API, session reuse. |
 | `src/upscaler.ts`, `src/videoUpscale.ts` | Real-ESRGAN tiling upscaler, and its video process hook. |
+| `src/backgroundRemoval.ts` | AI background removal (ORMBG / MODNet via `@huggingface/transformers`, WebGPU with quantized CPU fallback) and background fill compositing. |
 | `src/frameInterpolation.ts` | RIFE interpolator and its video process hook. |
 | `src/captionPanel.ts`, `src/transcribe.ts`, `src/captions.ts`, `src/captionEdit.ts` | Captions: panel UI + player preview + caption editor; Whisper word-timestamp transcription ([transformers.js](https://github.com/huggingface/transformers.js), lazy-loaded); caption grouping, highlight-style drawing, .srt / .vtt, and the burn-in video process hook; pure edit operations (text with word-timing alignment, split, merge, retime, add, delete). |
 | `src/shared.ts` | Formatters, quality maps, codec/format helpers, image decoding (incl. HEIC). |
-| `src/style.css` | Styles (imports Pico CSS). |
+| `src/style.css`, `src/ui-kit.css` | Styles (imports Pico CSS and the shared `.ui-*` component kit). |
+| `src/uiKit.ts` | Small DOM and SVG icon helpers (`uiButton`, `uiHint`, `uiIcon`) paired with `src/ui-kit.css`. |
 | `src/main.ts` | **Standalone entry** — injects the markup into the page, mounts on `document`. |
 | `src/component.ts` | **Web-component entry** — defines `<media-converter>`, mounts inside a shadow root with Pico's `:root` tokens rescoped to `:host`. |
 
@@ -257,6 +263,20 @@ Secondary and contrast colors retain Pico's defaults.
 Use the optional `small` attribute on a container for extra-compact text inputs,
 selects, buttons, and textareas. It preserves select arrows and textarea height,
 and does not shrink checkboxes, radios, file inputs, or range sliders.
+
+### UI kit
+
+Shared controls live in `src/ui-kit.css` (imported by `src/style.css`, so they
+work identically in both the standalone page and `<media-converter>`'s shadow
+root) and `src/uiKit.ts`. New controls and workspaces should use these classes
+and helpers rather than adding one-off styles:
+
+- `.ui-field-label`, `.ui-section-title`, `.ui-hint` — form labels, divided headings, muted helper copy.
+- `.ui-segmented` + `.ui-segmented-item` (optional `data-tone="danger"`) — segmented button (`aria-pressed`) or radio groups.
+- `.ui-toolbar` (`.ui-toolbar--compact`), `.ui-btn-sm` — evenly spaced button rows and compact buttons.
+- `.ui-callout` (`--warn`, `--danger`, `--success`) — left-accented notice banners.
+- `.ui-path`, `.ui-chip-list` / `.ui-chip`, `.ui-switch`, `details.ui-disclosure`, `.ui-stack`.
+- `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
 
 ## Develop
 
@@ -277,6 +297,8 @@ It uses deterministic transcripts instead of downloading Whisper models, plus re
 PCM resampling and frame drawing.
 Open `/tests/imageRotation.html` to check image rotation, output sizes, crop, and
 redaction against generated image pixels.
+Open `/tests/backgroundRemoval.html` to check background fill compositing and
+background-removal format/UI guards.
 Open `/tests/videoSequence.html` for generated-video joining tests: clip order,
 trims, exact cut duration, letterboxing, normalized PCM/silent audio, cancellation,
 and sequence controls/lifecycle. VP8 encoding/decoding is required; MP4/H.264 is
@@ -294,6 +316,8 @@ bookmarks, permission denial, and storage error recovery. These tests use
 uniquely named private browser-storage folders/databases, remove them afterward, and never
 open or modify user-selected folders. Keep the organizer test page visible;
 browsers pause background video playback, so these tests wait for a visible tab.
+Open `/tests/uiKit.html` for a live gallery of all shared `.ui-*` components in
+dark and light themes.
 
 ## Build
 

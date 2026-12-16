@@ -233,6 +233,7 @@
         };
         await choose("source"); await choose("destination");
         await until(() => !get("saved-add").disabled, "Saved destination storage did not load");
+        assert(get("transfer-move").checked && !get("consent-label").hidden, "Move was not the default transfer method");
         assert(get("files").children.length === 2, "Media filter included non-media or omitted images");
         await until(() => get("image").naturalWidth === 32, "Real selected-file image preview did not load");
         assert(get("restart").disabled, "Restart was enabled for an image preview");
@@ -369,9 +370,11 @@
         await write(samples, "ignore.png", png);
         services.pickDirectory = async side => side === "source" ? samples : sampleDestination;
         assert(get("audio-guide").hidden && !get("video-hint").hidden, "Standard mode showed audio-specific guidance");
-        get("mode").value = "audio"; get("mode").dispatchEvent(new Event("change"));
-        assert(get("copy").checked && get("consent-label").hidden && get("filter").value === "audio",
-          "Audio mode did not default to safe copying and audio filtering");
+        get("mode-audio").click();
+        assert(get("transfer-move").checked && !get("transfer-copy").checked && get("filter").value === "audio",
+          "Audio mode changed the transfer method or skipped audio filtering");
+        get("transfer-copy").click();
+        assert(get("consent-label").hidden, "Copy mode still asked for deletion consent");
         assert(!get("audio-guide").hidden && get("video-hint").hidden,
           "Audio mode did not show its instructions or hide video-only guidance");
         const playCalls = [];
@@ -439,7 +442,7 @@
           await until(() => get("playback-status").textContent.includes("Could not restart playback"),
             "Restart playback failure was not reported");
           get("autoplay").checked = false; get("autoplay").dispatchEvent(new Event("change"));
-          get("copy").checked = false; get("copy").dispatchEvent(new Event("change"));
+          get("transfer-move").click();
           assert(!get("consent").checked && !get("consent-label").hidden
             && get("destinations").querySelector('[aria-label="Move to Samples"]').disabled,
             "Switching back to move bypassed explicit deletion consent");
@@ -454,11 +457,14 @@
           } finally { restoreSampleQuery(); restoreSampleRequest(); }
         } finally { restorePlay(); }
         get("multiple").checked = false; get("multiple").dispatchEvent(new Event("change"));
-        get("mode").value = "standard"; get("mode").dispatchEvent(new Event("change"));
-        assert(get("audio-guide").hidden && !get("video-hint").hidden,
-          "Standard mode did not restore its guidance");
+        get("transfer-copy").click();
+        get("mode-standard").click();
+        assert(get("transfer-copy").checked && get("consent-label").hidden && get("audio-guide").hidden && !get("video-hint").hidden,
+          "Standard mode changed the transfer method or did not restore its guidance");
+        get("transfer-move").click();
+        assert(!get("consent").checked && !get("consent-label").hidden, "Switching to move skipped deletion consent");
         get("consent").checked = true; get("consent").dispatchEvent(new Event("change"));
-        passed.push("Audio sample mode filters to one column, previews on advance, copies without deleting, and restores move safety");
+        passed.push("Audio sample mode filters to one column, previews on advance, keeps transfer method independent of mode, and restores move safety");
 
         const bulkSource = await fixture.getDirectoryHandle("bulk-source", { create: true });
         const bulkDestination = await fixture.getDirectoryHandle("bulk-destination", { create: true });
@@ -756,6 +762,75 @@
         assert(storageGet("status").textContent.includes("Test remove denied")
           && storageGet("saved-list").children.length === 1, "Failed bookmark removal appeared successful");
         passed.push("Storage failures preserve browsing and bookmarks, offer retry, and never display failed saves/removals as successful");
+
+        workflow.setActive(false); host.remove();
+        const undoSource = await fixture.getDirectoryHandle("undo-source", { create: true });
+        const undoDest = await fixture.getDirectoryHandle("undo-dest", { create: true });
+        const undoAlpha = await undoDest.getDirectoryHandle("Alpha", { create: true });
+        const undoBeta = await undoDest.getDirectoryHandle("Beta", { create: true });
+        await write(undoSource, "copy-me.wav", wav);
+        await write(undoSource, "move-me.wav", wav);
+        host = document.createElement("div"); document.body.append(host);
+        const undoRoot = host.attachShadow({ mode: "open" });
+        undoRoot.innerHTML = `<style>${toolkitCss.replaceAll(":root", ":host")}[hidden]{display:none!important}</style>${TOOLKIT_MARKUP}`;
+        undoRoot.getElementById("loaded-file-section").style.display = "block";
+        const undoGet = id => undoRoot.getElementById(`organizer-${id}`);
+        workflow = createFileOrganizerWorkflow({ root: undoRoot }, {
+          pickDirectory: async side => side === "source" ? undoSource : undoDest,
+          destinationStore,
+        });
+        undoGet("workspace").style.display = "block";
+        workflow.setActive(true);
+        const undoIdle = () => undoGet("workspace").getAttribute("aria-busy") === "false";
+        const undoPlays = [];
+        const restoreUndoPlay = override(undoGet("audio"), "play", () => { undoPlays.push(1); return Promise.resolve(); });
+        try {
+          undoGet("source").click(); await until(undoIdle, "Undo source did not load");
+          undoGet("destination").click(); await until(undoIdle, "Undo destination did not load");
+          undoGet("consent").checked = true; undoGet("consent").dispatchEvent(new Event("change"));
+          await until(() => !undoGet("audio").hidden, "Undo audio preview did not load");
+          assert(undoGet("undo").disabled, "Undo button enabled before any transfer");
+          undoGet("audio").currentTime = 0.5;
+          const playsBeforeR = undoPlays.length;
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "r", bubbles: true }));
+          assert(undoGet("audio").currentTime === 0 && undoPlays.length === playsBeforeR + 1, "R shortcut did not replay preview");
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+          await until(() => undoGet("filename").value === "move-me.wav" && !undoGet("audio").hidden, "ArrowRight did not advance from window");
+          undoGet("filename").dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true, composed: true }));
+          await tick();
+          assert(!await exists(undoAlpha, "move-me.wav"), "Digit inside filename input triggered move");
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true }));
+          await until(() => undoIdle() && undoGet("files").children.length === 1, "Window 1 shortcut did not move file");
+          assert(await exists(undoAlpha, "move-me.wav") && !await exists(undoSource, "move-me.wav") && !undoGet("undo").disabled,
+            "Move did not persist or enable Undo");
+          undoGet("undo").click();
+          await until(() => undoIdle() && undoGet("undo").disabled, "Undo move did not finish");
+          assert(await exists(undoSource, "move-me.wav") && !await exists(undoAlpha, "move-me.wav")
+            && undoGet("files").children.length === 2 && undoGet("filename").value === "move-me.wav",
+            "Undo move did not restore file and selection");
+          undoGet("transfer-copy").click();
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+          await until(() => undoGet("filename").value === "copy-me.wav", "ArrowLeft did not return to copy-me.wav");
+          undoGet("destinations").querySelector('[aria-label="Copy to Beta"]').click();
+          await until(() => undoIdle() && !undoGet("undo").disabled, "Copy did not finish or enable Undo");
+          assert(await exists(undoBeta, "copy-me.wav") && await exists(undoSource, "copy-me.wav"), "Copy files missing");
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true }));
+          await until(() => undoIdle() && undoGet("undo").disabled, "Ctrl+Z did not undo copy");
+          assert(!await exists(undoBeta, "copy-me.wav") && await exists(undoSource, "copy-me.wav"),
+            "Ctrl+Z copy undo did not remove destination copy or affected source");
+          undoGet("files").children[0].click();
+          await until(() => undoGet("filename").value === "copy-me.wav", "Could not re-select copy-me.wav");
+          undoGet("destinations").querySelector('[aria-label="Copy to Beta"]').click();
+          await until(() => undoIdle() && !undoGet("undo").disabled, "Second copy did not finish");
+          await write(undoBeta, "copy-me.wav", "modified externally");
+          undoGet("undo").click();
+          await until(undoIdle, "Modified-copy undo check stayed busy");
+          assert(undoGet("status").classList.contains("organizer-error")
+            && undoGet("status").textContent.includes("changed since it was copied")
+            && await text(undoBeta, "copy-me.wav") === "modified externally",
+            "Undo deleted an externally modified destination copy");
+          passed.push("Undo reverses verified moves and copies, refuses modified copies, and R/arrows/1-9/Ctrl+Z shortcuts work across the workspace");
+        } finally { restoreUndoPlay(); }
       } catch (error) {
         failure = error;
         console.error(error);

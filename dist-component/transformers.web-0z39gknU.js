@@ -15812,4 +15812,4 @@ async function jD(e, t = null, { progress_callback: n = null, config: r = null, 
 	return new te(ee);
 }
 E.IS_PROCESS_AVAILABLE, Object.keys(Co);
-export { jD as pipeline };
+export { ml as RawImage, jD as pipeline };

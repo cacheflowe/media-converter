@@ -1,5 +1,6 @@
 // Shared UI markup — single source of truth for both the standalone site
 // (src/main.ts) and the web component (src/component.ts). Edit the markup here.
+import { uiIcon } from "./uiKit";
 
 /** "Enhance Voice" card, used by both the video and audio workspaces (IDs are `${prefix}-enhance-*`). */
 const enhanceVoiceCard = (prefix: string) => /*html*/ `
@@ -377,7 +378,7 @@ export const TOOLKIT_MARKUP = /*html*/ `
             </span>
           </div>
           <small class="capture-subtitle">Two cameras require compatible hardware and browser support; iPhone browsers may only allow one at a time. Choose the main and second camera after opening.</small>
-          <div class="capture-actions">
+          <div class="ui-toolbar">
             <button type="button" id="camera-start" class="secondary">⏺ Start Recording</button>
             <button type="button" id="camera-stop" class="contrast" style="display: none">⏹ Stop Recording</button>
             <button type="button" id="camera-close" class="secondary outline">Close Camera</button>
@@ -431,13 +432,56 @@ export const TOOLKIT_MARKUP = /*html*/ `
       <section id="loaded-file-section" style="display: none">
         <section id="organizer-workspace" style="display: none" aria-labelledby="organizer-title">
           <h2 id="organizer-title">Organize files</h2>
-          <p class="organizer-hint">Pick a source folder and a destination with project subfolders. Preview a file, then move or copy it to a project.</p>
-          <p id="organizer-unsupported" class="organizer-notice" hidden>
+          <p class="ui-hint">Pick a source folder and a destination with project subfolders. Preview a file, then move or copy it to a project.</p>
+          <p id="organizer-unsupported" class="ui-callout ui-callout--warn" hidden>
             Folder access requires desktop Chrome or Edge over HTTPS or localhost.
             If folder access is blocked in an embed, open the standalone app instead.
           </p>
+          <article class="info-card organizer-settings">
+            <fieldset id="organizer-settings-fields">
+              <div class="organizer-setting">
+                <span class="ui-field-label" id="organizer-mode-label">Working on</span>
+                <div class="ui-segmented" role="radiogroup" aria-labelledby="organizer-mode-label" aria-describedby="organizer-mode-hint">
+                  <label class="ui-segmented-item">
+                    <input type="radio" name="organizer-mode" id="organizer-mode-standard" value="standard" checked />
+                    <span>${uiIcon("media")}Images &amp; video</span>
+                  </label>
+                  <label class="ui-segmented-item">
+                    <input type="radio" name="organizer-mode" id="organizer-mode-audio" value="audio" />
+                    <span>${uiIcon("audio")}Audio samples</span>
+                  </label>
+                </div>
+                <p id="organizer-mode-hint" class="ui-hint">Audio samples lists audio in one column and auditions each sound as you browse.</p>
+              </div>
+              <div class="organizer-setting">
+                <span class="ui-field-label" id="organizer-transfer-label">When sending files</span>
+                <div class="ui-segmented" role="radiogroup" aria-labelledby="organizer-transfer-label">
+                  <label class="ui-segmented-item" data-tone="danger">
+                    <input type="radio" name="organizer-transfer" id="organizer-transfer-move" value="move" checked />
+                    <span>Move</span>
+                    <small>Removes originals after verifying</small>
+                  </label>
+                  <label class="ui-segmented-item">
+                    <input type="radio" name="organizer-transfer" id="organizer-transfer-copy" value="copy" />
+                    <span>Copy</span>
+                    <small>Keeps originals</small>
+                  </label>
+                </div>
+                <p id="organizer-safety" class="ui-callout ui-callout--danger">
+                  Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin.
+                  Existing filenames are blocked, not overwritten. Keep this tab open and avoid editing either folder during a move.
+                  Canceled or failed moves may leave a destination copy.
+                </p>
+                <label id="organizer-consent-label" class="organizer-consent">
+                  <input type="checkbox" id="organizer-consent" aria-describedby="organizer-safety" />
+                  Enable moves: I understand that source deletion is permanent.
+                </label>
+              </div>
+            </fieldset>
+          </article>
           <div class="organizer-feedback">
             <p id="organizer-status" role="status" aria-live="polite">Choose your source and destination folders to get started.</p>
+            <button type="button" id="organizer-undo" class="secondary outline ui-btn-sm" disabled>${uiIcon("undo")}Undo <kbd class="ui-kbd">Ctrl+Z</kbd></button>
             <button type="button" id="organizer-cancel" class="secondary outline" hidden>Cancel</button>
           </div>
           <div class="organizer-progress"><progress id="organizer-progress" max="1" hidden aria-label="File transfer progress"></progress></div>
@@ -447,31 +491,25 @@ export const TOOLKIT_MARKUP = /*html*/ `
               <article class="info-card">
                 <header class="card-header">Files to sort</header>
                 <fieldset id="organizer-source-fields">
-                  <label for="organizer-mode">Organizer mode</label>
-                  <select id="organizer-mode" aria-describedby="organizer-mode-hint">
-                    <option value="standard" selected>Standard</option>
-                    <option value="audio">Audio samples</option>
-                  </select>
-                  <p id="organizer-mode-hint" class="organizer-hint">Use Audio samples to audition sounds and collect favorites from sample packs.</p>
-                  <div id="organizer-audio-guide" class="organizer-hint organizer-audio-guide" hidden>
-                    <strong>How to collect samples</strong>
-                    <ol>
+                  <details id="organizer-audio-guide" class="ui-disclosure organizer-audio-guide" hidden open>
+                    <summary>How to collect samples</summary>
+                    <ol class="ui-hint">
                       <li>Choose a source folder and browse its subfolders. The list shows audio files in the current folder.</li>
                       <li>Select a sound to preview it. Use Previous / Next or the left and right arrow keys to audition others. If auto-play is blocked, press play in the audio player.</li>
                       <li>Choose a destination folder, then click a project folder to send your selection. After a successful copy, the next sample is selected.</li>
                     </ol>
-                    <p>Copy files is enabled when you switch to Audio samples, so originals stay in the source folder. Uncheck it to move files instead; moves require confirmation.</p>
+                    <p class="ui-hint">Pick <strong>Copy</strong> above to keep originals in the sample pack, or <strong>Move</strong> to take them out.</p>
+                  </details>
+                  <button type="button" id="organizer-source" class="secondary organizer-wide">📂 Choose source folder</button>
+                  <p id="organizer-source-path" class="ui-path"></p>
+                  <div class="ui-toolbar ui-toolbar--compact">
+                    <button type="button" id="organizer-source-up" class="secondary outline">${uiIcon("arrow-up")}Up a folder</button>
+                    <button type="button" id="organizer-refresh" class="secondary outline">${uiIcon("refresh")}Refresh</button>
                   </div>
-                  <button type="button" id="organizer-source" class="secondary organizer-wide">Choose source folder</button>
-                  <p id="organizer-source-path" class="organizer-path"></p>
-                  <div class="organizer-actions">
-                    <button type="button" id="organizer-source-up" class="secondary outline">Up a folder</button>
-                    <button type="button" id="organizer-refresh" class="secondary outline">Refresh files</button>
-                  </div>
-                  <label id="organizer-autoplay-label" class="organizer-consent" hidden>
-                    <input type="checkbox" id="organizer-autoplay" checked /> Auto-play selected audio
+                  <label id="organizer-autoplay-label" class="ui-switch" hidden>
+                    <input type="checkbox" role="switch" id="organizer-autoplay" checked /> Auto-play selected audio
                   </label>
-                  <div id="organizer-source-folders" class="organizer-source-folders" aria-label="Source subfolders"></div>
+                  <div id="organizer-source-folders" class="ui-chip-list" aria-label="Source subfolders"></div>
                   <div class="organizer-view-options">
                     <div>
                       <label for="organizer-filter">Show files</label>
@@ -492,14 +530,19 @@ export const TOOLKIT_MARKUP = /*html*/ `
                       </select>
                     </div>
                   </div>
-                  <p id="organizer-summary" class="organizer-hint"></p>
-                  <label class="organizer-consent"><input type="checkbox" id="organizer-multiple" /> Select multiple files</label>
-                  <div class="organizer-actions">
-                    <button type="button" id="organizer-select-all" class="secondary outline">Select all shown</button>
-                    <button type="button" id="organizer-clear-selection" class="secondary outline">Clear selection</button>
+                  <div class="organizer-selection">
+                    <p id="organizer-summary" class="ui-hint"></p>
+                    <label class="ui-switch"><input type="checkbox" role="switch" id="organizer-multiple" /> Select multiple files</label>
+                    <div class="ui-toolbar ui-toolbar--compact">
+                      <button type="button" id="organizer-select-all" class="secondary outline">Select all shown</button>
+                      <button type="button" id="organizer-clear-selection" class="secondary outline">Clear selection</button>
+                    </div>
                   </div>
                   <div id="organizer-files" class="organizer-files" data-thumbnail-size="medium" role="group" aria-label="Source files"></div>
-                  <small class="organizer-hint">Click to select and preview. Ctrl/Cmd-click toggles selection; Shift-click selects a range. Enable Select multiple files to toggle with ordinary clicks. <span id="organizer-video-hint">Hover or keyboard-focus videos for muted playback.</span></small>
+                  <details class="ui-disclosure">
+                    <summary>Selection tips</summary>
+                    <small class="ui-hint">Click to select and preview. Ctrl/Cmd-click toggles selection; Shift-click selects a range. Enable Select multiple files to toggle with ordinary clicks. <span id="organizer-video-hint">Hover or keyboard-focus videos for muted playback.</span></small>
+                  </details>
                 </fieldset>
               </article>
             </div>
@@ -513,25 +556,28 @@ export const TOOLKIT_MARKUP = /*html*/ `
                   <audio id="organizer-audio" controls preload="metadata" hidden aria-label="Selected audio preview"></audio>
                   <p id="organizer-preview-fallback">Choose a file on the left to preview it.</p>
                 </div>
-                <p id="organizer-preview-info" class="organizer-hint"></p>
-                <p id="organizer-playback-status" class="organizer-hint" role="status"></p>
+                <p id="organizer-preview-info" class="ui-hint"></p>
+                <p id="organizer-playback-status" class="ui-hint" role="status"></p>
                 <fieldset id="organizer-preview-fields">
-                  <div class="organizer-actions">
-                    <button type="button" id="organizer-previous" class="secondary outline">Previous</button>
-                    <button type="button" id="organizer-restart" class="secondary outline">Restart</button>
-                    <button type="button" id="organizer-next" class="secondary outline">Next / skip</button>
+                  <div class="ui-toolbar">
+                    <button type="button" id="organizer-previous" class="secondary outline">${uiIcon("prev")}Previous <kbd class="ui-kbd">←</kbd></button>
+                    <button type="button" id="organizer-restart" class="secondary outline">${uiIcon("restart")}Restart <kbd class="ui-kbd">R</kbd></button>
+                    <button type="button" id="organizer-next" class="secondary outline">Next${uiIcon("next")} <kbd class="ui-kbd">→</kbd></button>
                   </div>
                   <label for="organizer-filename">Destination filename</label>
                   <input type="text" id="organizer-filename" autocomplete="off" spellcheck="false" />
-                  <small class="organizer-hint">Rename when one file is selected. Multiple files keep their original names.</small>
+                  <small class="ui-hint">Rename when one file is selected. Multiple files keep their original names.</small>
                 </fieldset>
-                <small class="organizer-hint">Use left/right arrows to browse. Keys 1-9 send files to the numbered project folders when focus is in this workspace, outside text fields and players.</small>
+                <details class="ui-disclosure">
+                  <summary>Keyboard shortcuts</summary>
+                  <small class="ui-hint"><kbd>←</kbd>/<kbd>→</kbd> previous/next file · <kbd>R</kbd> replay preview · <kbd>1</kbd>–<kbd>9</kbd> send to numbered project folders · <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> undo last transfer.</small>
+                </details>
               </article>
               <details class="config-card">
                 <summary class="card-header">Recent transfers (this session)</summary>
                 <div class="config-card-body">
                   <ol id="organizer-history" class="organizer-history"></ol>
-                  <small class="organizer-hint">Last 10 completed transfers. There is no automatic undo.</small>
+                  <small class="ui-hint">Last 10 completed transfers. Use Undo (Ctrl/Cmd+Z) to reverse recent moves or copies in this session.</small>
                 </div>
               </details>
             </div>
@@ -540,33 +586,24 @@ export const TOOLKIT_MARKUP = /*html*/ `
               <article class="info-card">
                 <header class="card-header">Send to a project</header>
                 <fieldset id="organizer-destination-fields">
-                  <button type="button" id="organizer-destination" class="secondary organizer-wide">Choose destination folder</button>
-                  <p id="organizer-destination-path" class="organizer-path"></p>
-                  <button type="button" id="organizer-destination-up" class="secondary outline organizer-wide">Up a folder</button>
-                  <label class="organizer-consent">
-                    <input type="checkbox" id="organizer-copy" /> Copy files (keep originals)
-                  </label>
-                  <p id="organizer-safety" class="organizer-notice">
-                    Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin.
-                    Existing filenames are blocked, not overwritten. Keep this tab open and avoid editing either folder during a move.
-                    Canceled or failed moves may leave a destination copy.
-                  </p>
-                  <label id="organizer-consent-label" class="organizer-consent">
-                    <input type="checkbox" id="organizer-consent" aria-describedby="organizer-safety" />
-                    Enable moves: I understand that source deletion is permanent.
-                  </label>
+                  <button type="button" id="organizer-destination" class="secondary organizer-wide">📂 Choose destination folder</button>
+                  <p id="organizer-destination-path" class="ui-path"></p>
+                  <div class="ui-toolbar ui-toolbar--compact">
+                    <button type="button" id="organizer-destination-up" class="secondary outline">${uiIcon("arrow-up")}Up a folder</button>
+                  </div>
+                  <button type="button" id="organizer-move-here" class="secondary organizer-wide">Move into this folder</button>
                   <section class="organizer-saved" aria-labelledby="organizer-saved-title">
-                    <h4 id="organizer-saved-title">Saved destinations</h4>
-                    <div class="organizer-actions">
+                    <h4 id="organizer-saved-title" class="ui-section-title">Saved destinations</h4>
+                    <div class="ui-toolbar ui-toolbar--compact">
                       <button type="button" id="organizer-saved-add" class="secondary outline">Add folder...</button>
                       <button type="button" id="organizer-saved-current" class="secondary outline">Save this folder</button>
                     </div>
-                    <p id="organizer-saved-status" class="organizer-hint" role="status"></p>
+                    <p id="organizer-saved-status" class="ui-hint" role="status"></p>
                     <button type="button" id="organizer-saved-retry" class="secondary outline" hidden>Retry saved folders</button>
                     <div id="organizer-saved-list" class="organizer-destinations" role="group" aria-label="Saved destinations"></div>
-                    <small class="organizer-hint">Saved folders survive reloads on this browser. Open reconnects or browses; Remove only removes the bookmark. Numbered shortcuts apply to the current subfolders below, not this list.</small>
+                    <small class="ui-hint">Saved folders survive reloads on this browser. Open reconnects or browses; Remove only removes the bookmark. Numbered shortcuts apply to the current subfolders below, not this list.</small>
                   </section>
-                  <button type="button" id="organizer-move-here" class="secondary outline organizer-wide">Move into this folder</button>
+                  <h4 class="ui-section-title">Projects</h4>
                   <label for="organizer-search">Find a project in this folder</label>
                   <input type="search" id="organizer-search" placeholder="Filter project folders..." />
                   <div id="organizer-destinations" class="organizer-destinations" role="group" aria-label="Project destinations"></div>
@@ -575,7 +612,7 @@ export const TOOLKIT_MARKUP = /*html*/ `
                     <input type="text" id="organizer-project-name" placeholder="Project name" autocomplete="off" />
                     <button type="button" id="organizer-create-project" class="secondary outline">Create</button>
                   </div>
-                  <small class="organizer-hint">Click a project name to transfer all selected files. Transfers run one at a time and stop on the first failure or cancellation; remaining files stay selected. Use Open to browse or Save this folder for future visits.</small>
+                  <small class="ui-hint">Click a project name to transfer all selected files. Transfers run one at a time and stop on the first failure or cancellation; remaining files stay selected. Use Open to browse or Save this folder for future visits.</small>
                 </fieldset>
               </article>
             </div>
@@ -746,7 +783,7 @@ None detected</pre
                       </div>
                       <ol id="trim-section-list" class="trim-section-list"></ol>
                       <button type="button" id="trim-add-section" class="secondary outline">+ Add Section</button>
-                      <small class="trim-sections-help">
+                      <small class="ui-hint">
                         Click a section to edit it with the handles. Multiple sections are joined in time order;
                         new sections start at the player's current position.
                       </small>
@@ -897,7 +934,7 @@ None detected</pre
                         <input type="checkbox" id="fast-copy-tag" name="fast-copy-tag" />
                         Copy original video stream (no re-encoding)
                       </label>
-                      <small class="help-text">
+                      <small class="ui-hint">
                         Trim without quality loss. Video transforms and encoding settings are unavailable while copying.
                       </small>
                     </fieldset>
@@ -1017,9 +1054,9 @@ None detected</pre
                   </fieldset>
                   <div id="rife-controls-group" style="display: none">
                     <p class="rife-source">Source frame rate: <strong id="rife-source-fps">-</strong></p>
-                    <div class="rife-presets" role="group" aria-label="Frame interpolation presets">
-                      <button type="button" class="outline secondary" id="rife-preset-smooth" aria-pressed="false" title="Same speed, higher frame rate">Smoother</button>
-                      <button type="button" class="outline secondary" id="rife-preset-slowmo" aria-pressed="false" title="Same frame rate, slowed down">Slow motion</button>
+                    <div class="rife-presets ui-segmented" role="group" aria-label="Frame interpolation presets">
+                      <button type="button" class="ui-segmented-item" id="rife-preset-smooth" aria-pressed="false" title="Same speed, higher frame rate">Smoother</button>
+                      <button type="button" class="ui-segmented-item" id="rife-preset-slowmo" aria-pressed="false" title="Same frame rate, slowed down">Slow motion</button>
                     </div>
                     <div class="rife-grid">
                       <div>
@@ -1054,7 +1091,7 @@ None detected</pre
                         </select>
                       </div>
                     </div>
-                    <small id="rife-summary" class="rife-summary"></small>
+                    <small id="rife-summary" class="ui-callout"></small>
                     <small style="display: block; color: var(--pico-muted-color); font-size: 0.8rem">
                       RIFE synthesizes in-between frames from motion on your GPU (21 MB model, downloaded once).
                       It takes over frame timing, so the Speed &amp; Frame Rate panel is hidden while it's on.
@@ -1155,7 +1192,7 @@ None detected</pre
                     <fieldset id="video-audio-fields">
                       <label for="video-audio-file">Import an audio file</label>
                       <input type="file" id="video-audio-file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.opus,.aac,.weba" />
-                      <p id="video-audio-name" class="audio-mix-hint"></p>
+                      <p id="video-audio-name" class="ui-hint"></p>
                       <div id="video-audio-controls" hidden>
                         <label><input type="checkbox" id="video-audio-enable" /> Use added audio</label>
                         <label for="video-audio-mode">Combine with video audio</label>
@@ -1188,17 +1225,17 @@ None detected</pre
                             <input type="number" id="video-audio-fade-out" min="0" step="any" value="0" />
                           </label>
                         </div>
-                        <p class="audio-mix-hint">
+                        <p class="ui-hint">
                           Placement is on the final timeline, after video trims and speed changes. Video length stays
                           unchanged; excess audio is cut off, and the added audio plays at its original speed.
                           Fades apply to its audible portion. Lower the levels if mixing causes clipping.
                         </p>
-                        <p class="audio-mix-hint">
+                        <p class="ui-hint">
                           When enabled, this replaces the audio output and Enhance Voice settings:
                           stereo 48 kHz, 128 kbps AAC (MP4) or Opus (WebM).
                           Choose the caption source in Captions below. Extract Audio still uses the original video's audio.
                         </p>
-                        <div class="audio-mix-actions">
+                        <div class="ui-toolbar">
                           <button type="button" id="video-audio-preview-button" class="outline">Prepare mix preview</button>
                           <button type="button" id="video-audio-remove" class="outline secondary">Remove audio</button>
                         </div>
@@ -1206,7 +1243,7 @@ None detected</pre
                     </fieldset>
                     <div class="audio-narration">
                       <h5>Record narration</h5>
-                      <p class="audio-mix-hint">
+                      <p class="ui-hint">
                         Record from the current playhead while a muted preview follows the edited speed and kept
                         sections. Recording stops at the end of the video. Keeping a take replaces any added audio;
                         discarding it leaves your existing audio unchanged.
@@ -1219,16 +1256,16 @@ None detected</pre
                         </div>
                         <div class="capture-meter" title="Narration microphone level"><span id="video-narration-level"></span></div>
                       </div>
-                      <div class="audio-mix-actions">
+                      <div class="ui-toolbar">
                         <button type="button" id="video-narration-record" class="outline">Record narration</button>
                         <button type="button" id="video-narration-stop" hidden>Stop &amp; use narration</button>
                         <button type="button" id="video-narration-discard" class="outline secondary" hidden>Discard take</button>
                       </div>
-                      <p id="video-narration-status" class="audio-mix-hint" role="status" aria-live="polite"></p>
+                      <p id="video-narration-status" class="ui-hint" role="status" aria-live="polite"></p>
                       <div id="video-narration-preview" class="audio-mix-preview"></div>
                     </div>
                     <button type="button" id="video-audio-cancel" class="outline secondary" hidden>Cancel audio preparation</button>
-                    <p id="video-audio-status" class="audio-mix-hint" role="status" aria-live="polite"></p>
+                    <p id="video-audio-status" class="ui-hint" role="status" aria-live="polite"></p>
                     <div id="video-audio-preview" class="audio-mix-preview"></div>
                   </div>
                 </details>
@@ -1324,7 +1361,7 @@ None detected</pre
                       <option value="original">Original soundtrack</option>
                       <option value="added" disabled>Added audio / narration (add audio first)</option>
                     </select>
-                    <small id="caption-source-hint" class="help-text">
+                    <small id="caption-source-hint" class="ui-hint">
                       Editor times refer to the original video. Preview, subtitle downloads, and burn-in follow the edited video.
                     </small>
                     <div class="grid" style="margin-bottom: 0.25rem">
@@ -1713,20 +1750,20 @@ None detected</pre
                 <canvas id="image-preview-canvas"></canvas>
                 <canvas id="image-mask-canvas"></canvas>
               </div>
-              <div class="canvas-tool-picker" role="radiogroup" aria-label="Canvas Tool">
-                <span class="canvas-tool-label">Canvas Tool</span>
-                <div>
-                  <label>
+              <div class="canvas-tool-picker">
+                <span class="ui-field-label" id="img-canvas-tool-label">Canvas Tool</span>
+                <div class="ui-segmented" role="radiogroup" aria-labelledby="img-canvas-tool-label">
+                  <label class="ui-segmented-item">
                     <input type="radio" name="img-canvas-tool" value="crop" id="img-tool-crop" checked />
-                    ✂️ Crop
+                    <span>${uiIcon("crop")}Crop</span>
                   </label>
-                  <label>
+                  <label class="ui-segmented-item">
                     <input type="radio" name="img-canvas-tool" value="paint" id="img-tool-paint" />
-                    🙈 Redaction
+                    <span>${uiIcon("redact")}Redaction</span>
                   </label>
                 </div>
               </div>
-              <small style="display: block; text-align: center; margin-top: 0.5rem; color: var(--pico-muted-color)">
+              <small class="ui-hint" style="text-align: center; margin-top: 0.5rem">
                 Enable Crop or Redaction to activate a tool. Drag crop corners directly on the preview, or paint
                 redactions over sensitive areas.
               </small>
@@ -1831,6 +1868,35 @@ None detected</pre
                 <small id="img-upscale-status" style="display: block; color: var(--pico-muted-color)"
                   >Runs locally in your browser. The model downloads once on first use and is cached.</small
                 >
+                  </div>
+                </details>
+
+              <details class="config-card" id="panel-img-bg-remove">
+                  <summary class="card-header">${uiIcon("bg-remove")} Remove Background (AI)</summary>
+                  <div class="config-card-body">
+                  <label class="ui-switch" for="img-enable-bg-remove">
+                    <input type="checkbox" role="switch" id="img-enable-bg-remove" /> Remove background
+                  </label>
+                  <label for="img-bg-remove-model">Model</label>
+                  <select id="img-bg-remove-model">
+                    <option value="quality" selected>Quality — ORMBG (objects, portraits &amp; fine edges)</option>
+                    <option value="fast">Fast — MODNet (lightweight, best for portraits)</option>
+                  </select>
+                  <label for="img-bg-remove-fill">Background fill</label>
+                  <select id="img-bg-remove-fill">
+                    <option value="transparent" selected>Transparent</option>
+                    <option value="white">Solid white</option>
+                    <option value="black">Solid black</option>
+                    <option value="custom">Custom color…</option>
+                  </select>
+                  <div id="img-bg-remove-color-wrap" hidden>
+                    <label for="img-bg-remove-color">Fill color</label>
+                    <input type="color" id="img-bg-remove-color" value="#ffffff" />
+                  </div>
+                  <p id="img-bg-remove-jpeg-warn" class="ui-callout ui-callout--warn" hidden>
+                    JPEG does not support transparency. Switch Output Format to PNG, WebP, or AVIF — or choose a solid background fill above.
+                  </p>
+                  <small id="img-bg-remove-status" class="ui-hint">Runs locally in your browser. The model downloads once on first use and is cached.</small>
                   </div>
                 </details>
 
@@ -2400,11 +2466,11 @@ None detected</pre
                 <header class="card-header">
                   Batch Input (<span id="vbatch-input-count">0</span>)
                 </header>
-                <div class="batch-mode-toggle" role="group" aria-label="Video processing mode">
-                  <button type="button" class="outline secondary" id="vbatch-mode-batch" aria-pressed="true">Batch</button>
-                  <button type="button" class="outline secondary" id="vbatch-join" aria-pressed="false">Join</button>
+                <div class="batch-mode-toggle ui-segmented" role="group" aria-label="Video processing mode">
+                  <button type="button" class="ui-segmented-item" id="vbatch-mode-batch" aria-pressed="true">Batch</button>
+                  <button type="button" class="ui-segmented-item" id="vbatch-join" aria-pressed="false">Join</button>
                 </div>
-                <small class="help-text">Batch converts each video separately. Join combines trimmed clips into one video.</small>
+                <small class="ui-hint">Batch converts each video separately. Join combines trimmed clips into one video.</small>
                 <div id="vbatch-thumbs" class="batch-thumbs"></div>
                 <small style="display: block; margin-top: 0.75rem; color: var(--pico-muted-color)">
                   Total input size: <strong id="vbatch-total-size">-</strong>
@@ -2529,18 +2595,18 @@ None detected</pre
               <article class="info-card">
                 <header class="card-header">Join video clips</header>
                 <fieldset id="sequence-queue-fields">
-                  <div class="batch-mode-toggle" role="group" aria-label="Video processing mode">
-                    <button type="button" id="sequence-batch" class="outline secondary" aria-pressed="false">Batch</button>
-                    <button type="button" id="sequence-mode-join" class="outline secondary" aria-pressed="true">Join</button>
+                  <div class="batch-mode-toggle ui-segmented" role="group" aria-label="Video processing mode">
+                    <button type="button" id="sequence-batch" class="ui-segmented-item" aria-pressed="false">Batch</button>
+                    <button type="button" id="sequence-mode-join" class="ui-segmented-item" aria-pressed="true">Join</button>
                   </div>
                   <p id="sequence-summary">Add clips to get started.</p>
-                  <div class="sequence-actions">
+                  <div class="ui-toolbar">
                     <button type="button" id="sequence-add" class="outline">Add clips</button>
                   </div>
                   <input type="file" id="sequence-files" accept="video/*,.mp4,.mov,.webm,.mkv,.avi" multiple hidden />
                   <ol id="sequence-list" class="sequence-list" aria-label="Video clip order"></ol>
                 </fieldset>
-                <small class="help-text">Use Move up / Move down to set the order. Simple cuts only; no transitions or overlapping tracks. Switching to Batch uses full files and clears clip trims.</small>
+                <small class="ui-hint">Use Move up / Move down to set the order. Simple cuts only; no transitions or overlapping tracks. Switching to Batch uses full files and clears clip trims.</small>
               </article>
             </div>
             <div class="workshop-main settings-stack">
@@ -2555,7 +2621,7 @@ None detected</pre
                     <label>Trim start (s)<input type="number" id="sequence-start" min="0" step="any" /></label>
                     <label>Trim end (s)<input type="number" id="sequence-end" min="0" step="any" /></label>
                   </div>
-                  <div class="sequence-actions">
+                  <div class="ui-toolbar">
                     <button type="button" id="sequence-set-start" class="outline secondary">Start at playhead</button>
                     <button type="button" id="sequence-set-end" class="outline secondary">End at playhead</button>
                     <button type="button" id="sequence-play" class="outline">Preview trim</button>
@@ -2583,7 +2649,7 @@ None detected</pre
                         <option value="1080x1080">Square 1080 x 1080</option>
                       </select>
                     </label>
-                    <small id="sequence-dimensions" class="help-text"></small>
+                    <small id="sequence-dimensions" class="ui-hint"></small>
                     <div class="grid">
                       <label>Frame rate
                         <select id="sequence-fps"><option value="24">24 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select>
@@ -2596,7 +2662,7 @@ None detected</pre
                       </label>
                     </div>
                     <label><input type="checkbox" id="sequence-audio" checked /> Keep clip audio</label>
-                    <small class="help-text">Audio is normalized to stereo 48 kHz, 128 kbps AAC (MP4) or Opus (WebM). Silent clips stay silent. Video is re-encoded; audio preparation and the output use memory.</small>
+                    <small class="ui-hint">Audio is normalized to stereo 48 kHz, 128 kbps AAC (MP4) or Opus (WebM). Silent clips stay silent. Video is re-encoded; audio preparation and the output use memory.</small>
                   </fieldset>
                 </div>
               </details>

@@ -94,6 +94,25 @@ export async function copyOrganizerFile(
   return transferOrganizerFile(sourceDirectory, sourceHandle, destinationDirectory, name, signal, onProgress, false);
 }
 
+/** Removes a copied file from the destination only if its size and timestamp match the original copy. */
+export async function undoCopiedOrganizerFile(
+  destinationDirectory: OrganizerDirectory,
+  name: string,
+  expectedSize: number,
+  expectedLastModified: number,
+  signal: AbortSignal,
+) {
+  signal.throwIfAborted();
+  validateOrganizerName(name);
+  const handle = await destinationDirectory.getFileHandle(name);
+  const file = await handle.getFile();
+  signal.throwIfAborted();
+  if (file.size !== expectedSize || file.lastModified !== expectedLastModified) {
+    throw new Error(`"${name}" changed since it was copied. Remove it manually if you want to discard it.`);
+  }
+  await destinationDirectory.removeEntry(name);
+}
+
 async function transferOrganizerFile(
   sourceDirectory: OrganizerDirectory,
   sourceHandle: FileSystemFileHandle,
@@ -148,12 +167,12 @@ async function transferOrganizerFile(
       throw new Error(`A file changed during the ${removeSource ? "move" : "copy"}. Check both folders before retrying.`);
     }
     signal.throwIfAborted();
-    if (!removeSource) return { name, size: source.size };
+    if (!removeSource) return { name, size: source.size, lastModified: currentDestination.lastModified };
     onProgress("deleting", 1);
     signal.throwIfAborted();
     removingSource = true;
     await sourceDirectory.removeEntry(sourceHandle.name);
-    return { name, size: source.size };
+    return { name, size: source.size, lastModified: currentDestination.lastModified };
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     const message = removingSource

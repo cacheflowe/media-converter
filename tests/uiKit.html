@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Kit Gallery</title>
+  </head>
+  <body>
+    <main class="container">
+      <nav class="brand-nav">
+        <ul><li><strong>UI Kit Gallery</strong></li></ul>
+        <ul>
+          <li><button type="button" id="theme-toggle" class="secondary outline ui-btn-sm">Switch to light theme</button></li>
+        </ul>
+      </nav>
+
+      <div class="ui-stack">
+        <article class="info-card">
+          <header class="card-header">Segmented controls &amp; labels</header>
+
+          <span class="ui-field-label" id="lbl-mode">Radio segmented (default)</span>
+          <div class="ui-segmented" role="radiogroup" aria-labelledby="lbl-mode">
+            <label class="ui-segmented-item">
+              <input type="radio" name="demo-mode" value="standard" checked />
+              <span><span data-ui-icon="media"></span>Images &amp; video</span>
+            </label>
+            <label class="ui-segmented-item">
+              <input type="radio" name="demo-mode" value="audio" />
+              <span><span data-ui-icon="audio"></span>Audio samples</span>
+            </label>
+          </div>
+
+          <span class="ui-field-label" id="lbl-transfer">Radio segmented (danger tone + subtitle)</span>
+          <div class="ui-segmented" role="radiogroup" aria-labelledby="lbl-transfer">
+            <label class="ui-segmented-item" data-tone="danger">
+              <input type="radio" name="demo-transfer" value="move" checked />
+              <span>Move</span>
+              <small>Removes originals after verifying</small>
+            </label>
+            <label class="ui-segmented-item">
+              <input type="radio" name="demo-transfer" value="copy" />
+              <span>Copy</span>
+              <small>Keeps originals</small>
+            </label>
+          </div>
+
+          <span class="ui-field-label" id="lbl-buttons">Button segmented (aria-pressed)</span>
+          <div class="ui-segmented" role="group" aria-labelledby="lbl-buttons" id="demo-btn-group">
+            <button type="button" class="ui-segmented-item" aria-pressed="true">Batch</button>
+            <button type="button" class="ui-segmented-item" aria-pressed="false">Join</button>
+            <button type="button" class="ui-segmented-item" aria-pressed="false" disabled>Disabled</button>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <header class="card-header">Toolbars, paths, chips &amp; switches</header>
+
+          <h4 class="ui-section-title">Paths</h4>
+          <p class="ui-path">Projects / Audio / Drums</p>
+          <p class="ui-path" data-empty="true">No folder selected</p>
+
+          <h4 class="ui-section-title">Toolbars</h4>
+          <div class="ui-toolbar">
+            <button type="button" class="secondary outline"><span data-ui-icon="prev"></span>Previous</button>
+            <button type="button" class="secondary outline"><span data-ui-icon="restart"></span>Restart</button>
+            <button type="button" class="secondary outline">Next<span data-ui-icon="next"></span></button>
+          </div>
+          <div class="ui-toolbar ui-toolbar--compact">
+            <button type="button" class="secondary outline"><span data-ui-icon="arrow-up"></span>Up a folder</button>
+            <button type="button" class="secondary outline"><span data-ui-icon="refresh"></span>Refresh</button>
+          </div>
+
+          <h4 class="ui-section-title">Chips</h4>
+          <div class="ui-chip-list">
+            <button type="button" class="ui-chip">📁 Kicks</button>
+            <button type="button" class="ui-chip">📁 Snares</button>
+            <button type="button" class="ui-chip">📁 Field recordings</button>
+            <button type="button" class="ui-chip" disabled>📁 Locked</button>
+          </div>
+
+          <h4 class="ui-section-title">Switch, small button &amp; shortcut badge</h4>
+          <label class="ui-switch">
+            <input type="checkbox" role="switch" checked /> Auto-play selected audio
+          </label>
+          <button type="button" class="secondary outline ui-btn-sm">Compact action (.ui-btn-sm) <kbd class="ui-kbd">Ctrl+Z</kbd></button>
+        </article>
+
+        <article class="info-card">
+          <header class="card-header">Callouts, hints &amp; disclosures</header>
+
+          <p class="ui-callout">Default callout: informational guidance.</p>
+          <p class="ui-callout ui-callout--warn">Warning callout: browser or environment caveat.</p>
+          <p class="ui-callout ui-callout--danger">Danger callout: permanent deletion warning.</p>
+          <p class="ui-callout ui-callout--success">Success callout: verified copy keeps originals.</p>
+
+          <details class="ui-disclosure" open>
+            <summary>Inline disclosure tips</summary>
+            <p class="ui-hint">Helper text rendered with <code>.ui-hint</code> inside <code>details.ui-disclosure</code>.</p>
+          </details>
+        </article>
+
+        <article class="info-card">
+          <header class="card-header">SVG Icons (.ui-icon)</header>
+          <div id="demo-icons" class="ui-chip-list"></div>
+          <p class="ui-hint">Shared crisp stroke icons from <code>uiIcon()</code>; folder paths and chips intentionally keep the <code>📁</code> emoji for legibility.</p>
+        </article>
+      </div>
+    </main>
+
+    <script type="module">
+      import "../src/style.css";
+      import { UI_ICONS, uiIcon } from "../src/uiKit.ts";
+
+      for (const el of document.querySelectorAll("[data-ui-icon]")) {
+        el.outerHTML = uiIcon(el.dataset.uiIcon);
+      }
+
+      const iconGrid = document.getElementById("demo-icons");
+      iconGrid.innerHTML = Object.keys(UI_ICONS)
+        .map((name) => `<span class="ui-btn-sm" style="border: 1px solid var(--pico-muted-border-color); border-radius: var(--pico-border-radius)">${uiIcon(name)}<code>${name}</code></span>`)
+        .join("");
+
+      const toggle = document.getElementById("theme-toggle");
+      const syncLabel = () => {
+        const dark = document.documentElement.dataset.theme === "dark";
+        toggle.textContent = dark ? "Switch to light theme" : "Switch to dark theme";
+      };
+      toggle.addEventListener("click", () => {
+        document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        syncLabel();
+      });
+      syncLabel();
+
+      const btnGroup = document.getElementById("demo-btn-group");
+      btnGroup.addEventListener("click", (event) => {
+        const button = event.target.closest("button.ui-segmented-item");
+        if (!button || button.disabled) return;
+        for (const item of btnGroup.querySelectorAll("button.ui-segmented-item")) {
+          item.setAttribute("aria-pressed", String(item === button));
+        }
+      });
+    </script>
+  </body>
+</html>
