@@ -108,6 +108,16 @@ Features:
   The source grid shows image and video thumbnails; video frames are decoded
   lazily, two at a time, and released when leaving or changing folders. Unsupported
   videos keep a **No preview** badge and can still be moved.
+  **Audio samples** mode shows audio files in a single-column list and
+  automatically previews the selected sample as you navigate or copy it; you can
+  turn auto-play off. If the browser blocks auto-play, use the audio player.
+  **Restart** plays the current audio or video preview again from the beginning.
+  Audio mode enables **Copy files (keep originals)** by default. Copy mode also
+  works in standard mode: it verifies the destination, never deletes the source,
+  blocks existing filenames, and advances to the next file. Switching back to
+  moving requires acknowledging permanent deletion again and may request write
+  access if the source was opened in copy mode. Failed or canceled
+  copies may leave a destination file that must be checked before retrying.
   Hover over or keyboard-focus a video tile for a muted, looping preview; only
   one tile plays at a time. Leaving the tile, filtering, moving, or leaving the
   workspace releases playback. Unsupported/blocked playback keeps the still

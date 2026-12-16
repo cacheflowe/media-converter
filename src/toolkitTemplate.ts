@@ -405,18 +405,33 @@ export const TOOLKIT_MARKUP = /*html*/ `
           </svg>
           <div>
             <h3 id="organizer-entry-title">Organize your files</h3>
-            <p class="capture-subtitle">Sort a disorganized folder into projects for your portfolio or social posts. Files stay on your device. Requires desktop Chrome or Edge.</p>
+            <p class="capture-subtitle">Sort files into projects or copy audio samples without changing the originals. Requires desktop Chrome or Edge.</p>
           </div>
         </div>
         <button type="button" id="organizer-open" class="secondary">Organize files</button>
       </div>
       </div>
 
+      <section id="feature-overview" class="feature-overview" aria-labelledby="feature-overview-title">
+        <h2 id="feature-overview-title">What you can do</h2>
+        <p>Process media locally in your browser. AI models download on first use; some features depend on browser or device support.</p>
+        <ul class="feature-list">
+          <li><strong>Video</strong> Convert, trim and join sections, crop, rotate, resize, change speed, and export GIFs.</li>
+          <li><strong>Images</strong> Convert formats, rotate, crop, resize, redact, and copy a lightweight Base64 PNG.</li>
+          <li><strong>Audio</strong> Convert and trim audio, extract a soundtrack, and clean up or enhance voices.</li>
+          <li><strong>Audio for video</strong> Add or mix audio, record narration, and adjust timing, volume, and fades.</li>
+          <li><strong>Transcripts &amp; captions</strong> Transcribe speech to text or VTT; edit, download, or burn captions into video.</li>
+          <li><strong>AI tools</strong> Upscale images and video, interpolate video frames, and reduce voice noise.</li>
+          <li><strong>Batch &amp; join</strong> Convert multiple images or videos, download a ZIP, or join video clips.</li>
+          <li><strong>Capture &amp; organize</strong> Record your screen or camera, take screenshots, or sort files into project folders.</li>
+        </ul>
+      </section>
+
       <!-- Loaded media: 3-column workflow (info | settings | output) -->
       <section id="loaded-file-section" style="display: none">
         <section id="organizer-workspace" style="display: none" aria-labelledby="organizer-title">
           <h2 id="organizer-title">Organize files</h2>
-          <p class="organizer-hint">Pick a source folder and a destination with project subfolders. Preview a file, then click its new home.</p>
+          <p class="organizer-hint">Pick a source folder and a destination with project subfolders. Preview a file, then move or copy it to a project.</p>
           <p id="organizer-unsupported" class="organizer-notice" hidden>
             Folder access requires desktop Chrome or Edge over HTTPS or localhost.
             If folder access is blocked in an embed, open the standalone app instead.
@@ -425,19 +440,37 @@ export const TOOLKIT_MARKUP = /*html*/ `
             <p id="organizer-status" role="status" aria-live="polite">Choose your source and destination folders to get started.</p>
             <button type="button" id="organizer-cancel" class="secondary outline" hidden>Cancel</button>
           </div>
-          <div class="organizer-progress"><progress id="organizer-progress" max="1" hidden aria-label="File move progress"></progress></div>
+          <div class="organizer-progress"><progress id="organizer-progress" max="1" hidden aria-label="File transfer progress"></progress></div>
           <div class="workshop-layout organizer-columns">
             <div class="workshop-sidebar">
               <h3 class="column-heading"><span class="column-step">1</span>Source folder</h3>
               <article class="info-card">
                 <header class="card-header">Files to sort</header>
                 <fieldset id="organizer-source-fields">
+                  <label for="organizer-mode">Organizer mode</label>
+                  <select id="organizer-mode" aria-describedby="organizer-mode-hint">
+                    <option value="standard" selected>Standard</option>
+                    <option value="audio">Audio samples</option>
+                  </select>
+                  <p id="organizer-mode-hint" class="organizer-hint">Use Audio samples to audition sounds and collect favorites from sample packs.</p>
+                  <div id="organizer-audio-guide" class="organizer-hint organizer-audio-guide" hidden>
+                    <strong>How to collect samples</strong>
+                    <ol>
+                      <li>Choose a source folder and browse its subfolders. The list shows audio files in the current folder.</li>
+                      <li>Select a sound to preview it. Use Previous / Next or the left and right arrow keys to audition others. If auto-play is blocked, press play in the audio player.</li>
+                      <li>Choose a destination folder, then click a project folder to send your selection. After a successful copy, the next sample is selected.</li>
+                    </ol>
+                    <p>Copy files is enabled when you switch to Audio samples, so originals stay in the source folder. Uncheck it to move files instead; moves require confirmation.</p>
+                  </div>
                   <button type="button" id="organizer-source" class="secondary organizer-wide">Choose source folder</button>
                   <p id="organizer-source-path" class="organizer-path"></p>
                   <div class="organizer-actions">
                     <button type="button" id="organizer-source-up" class="secondary outline">Up a folder</button>
                     <button type="button" id="organizer-refresh" class="secondary outline">Refresh files</button>
                   </div>
+                  <label id="organizer-autoplay-label" class="organizer-consent" hidden>
+                    <input type="checkbox" id="organizer-autoplay" checked /> Auto-play selected audio
+                  </label>
                   <div id="organizer-source-folders" class="organizer-source-folders" aria-label="Source subfolders"></div>
                   <div class="organizer-view-options">
                     <div>
@@ -466,7 +499,7 @@ export const TOOLKIT_MARKUP = /*html*/ `
                     <button type="button" id="organizer-clear-selection" class="secondary outline">Clear selection</button>
                   </div>
                   <div id="organizer-files" class="organizer-files" data-thumbnail-size="medium" role="group" aria-label="Source files"></div>
-                  <small class="organizer-hint">Click to select and preview. Ctrl/Cmd-click toggles selection; Shift-click selects a range. Enable Select multiple files to toggle with ordinary clicks. Hover or keyboard-focus videos for muted playback.</small>
+                  <small class="organizer-hint">Click to select and preview. Ctrl/Cmd-click toggles selection; Shift-click selects a range. Enable Select multiple files to toggle with ordinary clicks. <span id="organizer-video-hint">Hover or keyboard-focus videos for muted playback.</span></small>
                 </fieldset>
               </article>
             </div>
@@ -481,39 +514,44 @@ export const TOOLKIT_MARKUP = /*html*/ `
                   <p id="organizer-preview-fallback">Choose a file on the left to preview it.</p>
                 </div>
                 <p id="organizer-preview-info" class="organizer-hint"></p>
+                <p id="organizer-playback-status" class="organizer-hint" role="status"></p>
                 <fieldset id="organizer-preview-fields">
                   <div class="organizer-actions">
                     <button type="button" id="organizer-previous" class="secondary outline">Previous</button>
+                    <button type="button" id="organizer-restart" class="secondary outline">Restart</button>
                     <button type="button" id="organizer-next" class="secondary outline">Next / skip</button>
                   </div>
                   <label for="organizer-filename">Destination filename</label>
                   <input type="text" id="organizer-filename" autocomplete="off" spellcheck="false" />
                   <small class="organizer-hint">Rename when one file is selected. Multiple files keep their original names.</small>
                 </fieldset>
-                <small class="organizer-hint">Use left/right arrows to browse. Keys 1-9 move to the numbered project folders when focus is in this workspace, outside text fields and players.</small>
+                <small class="organizer-hint">Use left/right arrows to browse. Keys 1-9 send files to the numbered project folders when focus is in this workspace, outside text fields and players.</small>
               </article>
               <details class="config-card">
-                <summary class="card-header">Recent moves (this session)</summary>
+                <summary class="card-header">Recent transfers (this session)</summary>
                 <div class="config-card-body">
                   <ol id="organizer-history" class="organizer-history"></ol>
-                  <small class="organizer-hint">Last 10 completed moves. There is no automatic undo.</small>
+                  <small class="organizer-hint">Last 10 completed transfers. There is no automatic undo.</small>
                 </div>
               </details>
             </div>
             <div class="workshop-output">
               <h3 class="column-heading"><span class="column-step">3</span>Project destinations</h3>
               <article class="info-card">
-                <header class="card-header">Move into a project</header>
+                <header class="card-header">Send to a project</header>
                 <fieldset id="organizer-destination-fields">
                   <button type="button" id="organizer-destination" class="secondary organizer-wide">Choose destination folder</button>
                   <p id="organizer-destination-path" class="organizer-path"></p>
                   <button type="button" id="organizer-destination-up" class="secondary outline organizer-wide">Up a folder</button>
+                  <label class="organizer-consent">
+                    <input type="checkbox" id="organizer-copy" /> Copy files (keep originals)
+                  </label>
                   <p id="organizer-safety" class="organizer-notice">
                     Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin.
                     Existing filenames are blocked, not overwritten. Keep this tab open and avoid editing either folder during a move.
                     Canceled or failed moves may leave a destination copy.
                   </p>
-                  <label class="organizer-consent">
+                  <label id="organizer-consent-label" class="organizer-consent">
                     <input type="checkbox" id="organizer-consent" aria-describedby="organizer-safety" />
                     Enable moves: I understand that source deletion is permanent.
                   </label>
@@ -537,7 +575,7 @@ export const TOOLKIT_MARKUP = /*html*/ `
                     <input type="text" id="organizer-project-name" placeholder="Project name" autocomplete="off" />
                     <button type="button" id="organizer-create-project" class="secondary outline">Create</button>
                   </div>
-                  <small class="organizer-hint">Click a project name to move all selected files. Moves run one at a time and stop on the first failure or cancellation; remaining files stay selected. Use Open to browse or Save this folder for future visits.</small>
+                  <small class="organizer-hint">Click a project name to transfer all selected files. Transfers run one at a time and stop on the first failure or cancellation; remaining files stay selected. Use Open to browse or Save this folder for future visits.</small>
                 </fieldset>
               </article>
             </div>

@@ -259,6 +259,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   const videoFileInput = root.getElementById("video-file-input") as HTMLInputElement;
 
   const loadedFileSection = root.getElementById("loaded-file-section") as HTMLElement;
+  const featureOverview = root.getElementById("feature-overview") as HTMLElement;
   const videoWorkspace = root.getElementById("video-workspace") as HTMLElement;
   const imageWorkspace = root.getElementById("image-workspace") as HTMLElement;
   const audioWorkspace = root.getElementById("audio-workspace") as HTMLElement;
@@ -494,6 +495,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   initializeTheme();
 
   function revealLoadedSection() {
+    featureOverview.hidden = true;
     loadedFileSection.style.display = "block";
     loadedFileSection.scrollIntoView({ behavior: "smooth" });
   }
@@ -564,7 +566,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   async function withLoadingIndicator(files: File[], load: () => Promise<void>) {
     if (fileOrganizerWorkflow.isMoving()) {
-      alert("Finish or cancel the file move before opening media.");
+      alert("Finish or cancel the file transfer before opening media.");
       return;
     }
     // Opening a file leaves the start screen, so turn off the camera if it's on
@@ -2165,7 +2167,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   function goHome() {
     if (fileOrganizerWorkflow.isMoving()) {
-      alert("Finish or cancel the file move before leaving Organize files.");
+      alert("Finish or cancel the file transfer before leaving Organize files.");
       return;
     }
     fileOrganizerWorkflow.setActive(false);
@@ -2200,6 +2202,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     // Allow re-selecting the same file(s) to fire "change" again
     videoFileInput.value = "";
     loadedFileSection.style.display = "none";
+    featureOverview.hidden = false;
     themeElement.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 

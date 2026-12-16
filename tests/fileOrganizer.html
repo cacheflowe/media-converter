@@ -6,7 +6,7 @@
     <p>Uses only generated files in a uniquely named private browser-storage folder. No user folders or pickers. Keep this page visible to test video playback.</p>
     <pre id="results" role="status">Running...</pre>
     <script type="module">
-      import { moveOrganizerFile, createOrganizerFolder } from "../src/fileOrganizer.ts";
+      import { copyOrganizerFile, moveOrganizerFile, createOrganizerFolder } from "../src/fileOrganizer.ts";
       import { createFileOrganizerWorkflow } from "../src/fileOrganizerWorkflow.ts";
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
       import { createVideoThumbnail } from "../src/videoThumbnail.ts";
@@ -103,6 +103,22 @@
         assert(!await exists(source, "empty.bin") && (await (await destination.getFileHandle("empty.bin")).getFile()).size === 0,
           "Zero-byte file was not moved");
         passed.push("Real multi-chunk streaming, byte verification, rename, and zero-byte moves");
+
+        const copySource = await write(source, "sample.wav", payload);
+        const copyStages = [];
+        await copyOrganizerFile(source, copySource, destination, "sample-copy.wav", signal(),
+          (stage, fraction) => copyStages.push([stage, fraction]));
+        const sampleCopy = new Uint8Array(await (await destination.getFileHandle("sample-copy.wav")).getFile().then(file => file.arrayBuffer()));
+        assert(await exists(source, "sample.wav") && sampleCopy.length === payload.length
+          && sampleCopy.every((byte, index) => byte === payload[index])
+          && copyStages.some(([stage]) => stage === "verifying") && !copyStages.some(([stage]) => stage === "deleting"),
+          "Copy did not preserve the source or verify the complete destination");
+        await rejects(() => copyOrganizerFile(source, copySource, destination, "sample-copy.wav", signal()), /already exists/);
+        const copyCancel = new AbortController();
+        await rejects(() => copyOrganizerFile(source, copySource, destination, "cancel-copy.wav", copyCancel.signal,
+          (stage, fraction) => { if (stage === "verifying" && fraction > 0) copyCancel.abort(); }), /Copy canceled/);
+        assert(await exists(source, "sample.wav"), "Failed or canceled copy removed the source");
+        passed.push("Verified copies retain originals, reject collisions and preserve sources on cancellation");
 
         const retained = await write(source, "keep.txt", "original data");
         await write(destination, "keep.txt", "existing data");
@@ -219,6 +235,7 @@
         await until(() => !get("saved-add").disabled, "Saved destination storage did not load");
         assert(get("files").children.length === 2, "Media filter included non-media or omitted images");
         await until(() => get("image").naturalWidth === 32, "Real selected-file image preview did not load");
+        assert(get("restart").disabled, "Restart was enabled for an image preview");
         const moveAlpha = () => get("destinations").querySelector('[aria-label="Move to Alpha"]');
         assert(moveAlpha().disabled && get("move-here").disabled, "Destructive moves enabled without acknowledgment");
         moveAlpha().click();
@@ -337,6 +354,111 @@
           name: "Denied", queryPermission: async () => "prompt", requestPermission: async () => "denied",
         }), /not granted/);
         passed.push("Restored permissions are checked; granted access never prompts; reconnect and denial are explicit");
+
+        const samples = await fixture.getDirectoryHandle("audio-samples", { create: true });
+        const sampleDestination = await fixture.getDirectoryHandle("sample-destination", { create: true });
+        const sampleProject = await sampleDestination.getDirectoryHandle("Samples", { create: true });
+        const wav = new Uint8Array(44 + 16000);
+        const header = new DataView(wav.buffer);
+        const stringAt = (offset, value) => [...value].forEach((ch, index) => header.setUint8(offset + index, ch.charCodeAt(0)));
+        stringAt(0, "RIFF"); header.setUint32(4, wav.length - 8, true); stringAt(8, "WAVE");
+        stringAt(12, "fmt "); header.setUint32(16, 16, true); header.setUint16(20, 1, true);
+        header.setUint16(22, 1, true); header.setUint32(24, 8000, true); header.setUint32(28, 16000, true);
+        header.setUint16(32, 2, true); header.setUint16(34, 16, true); stringAt(36, "data"); header.setUint32(40, 16000, true);
+        await write(samples, "01.wav", wav); await write(samples, "02.wav", wav); await write(samples, "03.wav", wav);
+        await write(samples, "ignore.png", png);
+        services.pickDirectory = async side => side === "source" ? samples : sampleDestination;
+        assert(get("audio-guide").hidden && !get("video-hint").hidden, "Standard mode showed audio-specific guidance");
+        get("mode").value = "audio"; get("mode").dispatchEvent(new Event("change"));
+        assert(get("copy").checked && get("consent-label").hidden && get("filter").value === "audio",
+          "Audio mode did not default to safe copying and audio filtering");
+        assert(!get("audio-guide").hidden && get("video-hint").hidden,
+          "Audio mode did not show its instructions or hide video-only guidance");
+        const playCalls = [];
+        const restorePlay = override(get("audio"), "play", function () {
+          playCalls.push(this.getAttribute("src"));
+          return Promise.resolve();
+        });
+        try {
+          await choose("source"); await choose("destination");
+          await until(() => playCalls.length && !get("audio").hidden, "Audio selection did not auto-play");
+          await until(() => get("audio").readyState >= 1, "Real WAV preview did not load");
+          get("audio").currentTime = 0.5;
+          const beforeRestart = playCalls.length;
+          get("restart").click();
+          assert(!get("restart").disabled && get("audio").currentTime === 0 && playCalls.length === beforeRestart + 1
+            && get("filename").value === "01.wav", "Restart did not replay the selected audio from the beginning");
+          assert(get("files").children.length === 3 && getComputedStyle(get("files")).gridTemplateColumns.split(" ").length === 1,
+            "Audio mode did not display only audio in one column");
+          const firstUrl = get("audio").getAttribute("src");
+          get("next").click();
+          await until(() => playCalls.length >= 2 && get("audio").getAttribute("src") !== firstUrl, "Next sample did not auto-play");
+          assert(get("filename").value === "02.wav", "Next sample did not advance");
+          const copyButton = () => get("destinations").querySelector('[aria-label="Copy to Samples"]');
+          assert(copyButton() && !copyButton().disabled && get("consent-label").hidden,
+            "Copy is incorrectly gated on permanent-deletion consent");
+          copyButton().click();
+          await until(() => idle() && get("filename").value === "03.wav", "Copy did not advance to the next sample");
+          assert(await exists(samples, "02.wav") && await exists(sampleProject, "02.wav")
+            && get("files").children.length === 3 && get("history").firstElementChild.textContent.startsWith("Copied"),
+            "Copy removed the original, removed the tile, or failed to record history");
+          await until(() => playCalls.length >= 3, "Sample after copying did not auto-play");
+          get("previous").click();
+          await until(() => get("filename").value === "02.wav" && !get("audio").hidden, "Could not return to copied sample");
+          copyButton().click(); await until(idle, "Copy collision did not finish");
+          assert(get("status").textContent.includes("already exists") && get("filename").value === "02.wav"
+            && await exists(samples, "02.wav"), "Copy collision advanced or removed the original");
+          get("autoplay").checked = false; get("autoplay").dispatchEvent(new Event("change"));
+          const beforeNext = playCalls.length;
+          get("next").click(); await until(() => !get("audio").hidden, "Manual preview did not load");
+          assert(playCalls.length === beforeNext, "Disabled auto-play still played the next sample");
+          get("multiple").checked = true; get("multiple").dispatchEvent(new Event("change"));
+          get("clear-selection").click();
+          get("files").children[0].click(); get("files").children[2].click();
+          await write(sampleProject, "03.wav", "collision");
+          copyButton().click(); await until(idle, "Partial copy did not finish");
+          assert(get("status").textContent.includes("1 of 2 files copied")
+            && await exists(samples, "01.wav") && await exists(samples, "03.wav")
+            && await exists(sampleProject, "01.wav") && await text(sampleProject, "03.wav") === "collision"
+            && get("files").querySelectorAll('[aria-pressed="true"]').length === 1,
+            "Partial copy did not preserve originals, stop on collision, and retain the remaining selection");
+          services.pickDirectory = async side => side === "source" ? samples : sampleProject;
+          get("saved-add").click(); await until(idle, "Saving audio destination did not finish");
+          const savedCopy = get("saved-list").querySelector('[aria-label="Copy to saved Samples"]');
+          assert(savedCopy && !savedCopy.disabled, "Saved copy destination was not available");
+          get("filename").value = "renamed.wav";
+          savedCopy.click(); await until(() => idle() && get("filename").value !== "renamed.wav", "Saved copy did not finish");
+          assert(await exists(samples, "03.wav") && await exists(sampleProject, "renamed.wav"),
+            "Saved destination copy lost the original or failed to copy");
+          Object.defineProperty(get("audio"), "play", { configurable: true, value: () =>
+            Promise.reject(new DOMException("Autoplay blocked", "NotAllowedError")) });
+          get("autoplay").checked = true; get("autoplay").dispatchEvent(new Event("change"));
+          await until(() => get("playback-status").textContent.includes("Auto-play was blocked"),
+            "Blocked audio auto-play did not provide a manual fallback");
+          get("restart").click();
+          await until(() => get("playback-status").textContent.includes("Could not restart playback"),
+            "Restart playback failure was not reported");
+          get("autoplay").checked = false; get("autoplay").dispatchEvent(new Event("change"));
+          get("copy").checked = false; get("copy").dispatchEvent(new Event("change"));
+          assert(!get("consent").checked && !get("consent-label").hidden
+            && get("destinations").querySelector('[aria-label="Move to Samples"]').disabled,
+            "Switching back to move bypassed explicit deletion consent");
+          const restoreSampleQuery = override(samples, "queryPermission", async () => "prompt");
+          const restoreSampleRequest = override(samples, "requestPermission", async () => "denied");
+          try {
+            get("consent").checked = true; get("consent").dispatchEvent(new Event("change"));
+            get("destinations").querySelector('[aria-label="Move to Samples"]').click();
+            await until(idle, "Denied source permission stayed busy");
+            assert(get("status").textContent.includes("not granted") && await exists(samples, "01.wav"),
+              "Move from a read-only source ignored denied write permission");
+          } finally { restoreSampleQuery(); restoreSampleRequest(); }
+        } finally { restorePlay(); }
+        get("multiple").checked = false; get("multiple").dispatchEvent(new Event("change"));
+        get("mode").value = "standard"; get("mode").dispatchEvent(new Event("change"));
+        assert(get("audio-guide").hidden && !get("video-hint").hidden,
+          "Standard mode did not restore its guidance");
+        get("consent").checked = true; get("consent").dispatchEvent(new Event("change"));
+        passed.push("Audio sample mode filters to one column, previews on advance, copies without deleting, and restores move safety");
 
         const bulkSource = await fixture.getDirectoryHandle("bulk-source", { create: true });
         const bulkDestination = await fixture.getDirectoryHandle("bulk-destination", { create: true });
@@ -488,6 +610,17 @@
           nativeTile.click();
           await until(() => !get("video").hidden, "Selecting the hovered video did not open the center preview");
           assert(get("video").paused && !get("video").autoplay, "Hover unexpectedly autoplayed the center preview");
+          let videoPosition = 0.1;
+          let videoPlayCalls = 0;
+          Object.defineProperty(get("video"), "currentTime", {
+            configurable: true, get: () => videoPosition, set: value => { videoPosition = value; },
+          });
+          const restoreVideoPlay = override(get("video"), "play", () => { videoPlayCalls++; return Promise.resolve(); });
+          try {
+            get("restart").click();
+            assert(!get("restart").disabled && videoPosition === 0 && videoPlayCalls === 1,
+              "Restart did not rewind and play the selected video");
+          } finally { restoreVideoPlay(); delete get("video").currentTime; }
           const centerUrl = get("video").getAttribute("src");
           const heldName = get("filename").value;
           for (const [size, columns] of [["small", 3], ["medium", 2], ["large", 1]]) {

@@ -80,6 +80,29 @@ export async function moveOrganizerFile(
   signal: AbortSignal,
   onProgress: (stage: OrganizerMoveStage, fraction: number) => void = () => {},
 ) {
+  return transferOrganizerFile(sourceDirectory, sourceHandle, destinationDirectory, name, signal, onProgress, true);
+}
+
+export async function copyOrganizerFile(
+  sourceDirectory: OrganizerDirectory,
+  sourceHandle: FileSystemFileHandle,
+  destinationDirectory: OrganizerDirectory,
+  name: string,
+  signal: AbortSignal,
+  onProgress: (stage: OrganizerMoveStage, fraction: number) => void = () => {},
+) {
+  return transferOrganizerFile(sourceDirectory, sourceHandle, destinationDirectory, name, signal, onProgress, false);
+}
+
+async function transferOrganizerFile(
+  sourceDirectory: OrganizerDirectory,
+  sourceHandle: FileSystemFileHandle,
+  destinationDirectory: OrganizerDirectory,
+  name: string,
+  signal: AbortSignal,
+  onProgress: (stage: OrganizerMoveStage, fraction: number) => void,
+  removeSource: boolean,
+) {
   let destinationCreated = false;
   let removingSource = false;
   try {
@@ -94,7 +117,7 @@ export async function moveOrganizerFile(
     const destinationHandle = await destinationDirectory.getFileHandle(name, { create: true });
     destinationCreated = true;
     if ((await destinationHandle.getFile()).size !== 0) {
-      throw new Error("The destination changed while preparing the move.");
+      throw new Error(`The destination changed while preparing the ${removeSource ? "move" : "copy"}.`);
     }
     signal.throwIfAborted();
     const writable = await destinationHandle.createWritable();
@@ -122,9 +145,10 @@ export async function moveOrganizerFile(
       currentSource.size !== source.size || currentSource.lastModified !== source.lastModified ||
       currentDestination.size !== destination.size || currentDestination.lastModified !== destination.lastModified
     ) {
-      throw new Error("A file changed during the move. Check both folders before retrying.");
+      throw new Error(`A file changed during the ${removeSource ? "move" : "copy"}. Check both folders before retrying.`);
     }
     signal.throwIfAborted();
+    if (!removeSource) return { name, size: source.size };
     onProgress("deleting", 1);
     signal.throwIfAborted();
     removingSource = true;
@@ -134,7 +158,7 @@ export async function moveOrganizerFile(
     const detail = error instanceof Error ? error.message : String(error);
     const message = removingSource
       ? `Verified copy saved as "${name}", but source removal failed: ${detail} Check both folders.`
-      : `${signal.aborted ? "Move canceled." : detail} The source was not deleted by this app.${
+      : `${signal.aborted ? `${removeSource ? "Move" : "Copy"} canceled.` : detail} The source was not deleted by this app.${
           destinationCreated ? ` A copy or empty file may remain at "${name}"; check it before retrying.` : ""
         }`;
     if (signal.aborted && !removingSource) throw new DOMException(message, "AbortError");

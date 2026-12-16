@@ -88,6 +88,6 @@ export async function requestOrganizerDirectoryAccess(directory: OrganizerDirect
   const options = { mode: "readwrite" } as const;
   if (await handle.queryPermission(options) === "granted") return;
   if (await handle.requestPermission(options) !== "granted") {
-    throw new Error(`Read/write access to "${directory.name}" was not granted. Click Open to reconnect, or choose the folder again.`);
+    throw new Error(`Read/write access to "${directory.name}" was not granted. Grant access when prompted or choose the folder again.`);
   }
 }

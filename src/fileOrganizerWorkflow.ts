@@ -1,5 +1,5 @@
 import {
-  createOrganizerFolder, moveOrganizerFile, organizerMediaKind, readOrganizerDirectory,
+  copyOrganizerFile, createOrganizerFolder, moveOrganizerFile, organizerMediaKind, readOrganizerDirectory,
   type OrganizerDirectory,
 } from "./fileOrganizer";
 import { formatBytes } from "./shared";
@@ -17,14 +17,17 @@ interface OrganizerServices {
 }
 
 const picker = (window as Window & {
-  showDirectoryPicker?: (options: { id: string; mode: "readwrite" }) => Promise<OrganizerDirectory>;
+  showDirectoryPicker?: (options: { id: string; mode: "read" | "readwrite" }) => Promise<OrganizerDirectory>;
 }).showDirectoryPicker;
 
 export function createFileOrganizerWorkflow(
   { root }: { root: ToolkitRoot },
   services: OrganizerServices = {
     pickDirectory: window.isSecureContext && picker
-      ? side => picker.call(window, { id: `media-organizer-${side}`, mode: "readwrite" })
+      ? side => picker.call(window, {
+        id: `media-organizer-${side}`,
+        mode: side === "source" && (root.getElementById("organizer-copy") as HTMLInputElement).checked ? "read" : "readwrite",
+      })
       : null,
   },
 ) {
@@ -44,6 +47,14 @@ export function createFileOrganizerWorkflow(
   const fileList = get<HTMLElement>("files");
   const summary = get<HTMLElement>("summary");
   const filter = get<HTMLSelectElement>("filter");
+  const mode = get<HTMLSelectElement>("mode");
+  const autoplay = get<HTMLInputElement>("autoplay");
+  const autoplayLabel = get<HTMLElement>("autoplay-label");
+  const audioGuide = get<HTMLElement>("audio-guide");
+  const videoHint = get<HTMLElement>("video-hint");
+  const copy = get<HTMLInputElement>("copy");
+  const consentLabel = get<HTMLElement>("consent-label");
+  const safety = get<HTMLElement>("safety");
   const thumbnailSize = get<HTMLSelectElement>("thumbnail-size");
   const multiple = get<HTMLInputElement>("multiple");
   const selectAll = get<HTMLButtonElement>("select-all");
@@ -58,12 +69,14 @@ export function createFileOrganizerWorkflow(
   const moveHere = get<HTMLButtonElement>("move-here");
   const createProject = get<HTMLButtonElement>("create-project");
   const previous = get<HTMLButtonElement>("previous");
+  const restart = get<HTMLButtonElement>("restart");
   const next = get<HTMLButtonElement>("next");
   const image = get<HTMLImageElement>("image");
   const video = get<HTMLVideoElement>("video");
   const audio = get<HTMLAudioElement>("audio");
   const previewName = get<HTMLElement>("preview-name");
   const previewInfo = get<HTMLElement>("preview-info");
+  const playbackStatus = get<HTMLElement>("playback-status");
   const previewFallback = get<HTMLElement>("preview-fallback");
   const status = get<HTMLElement>("status");
   const progress = get<HTMLProgressElement>("progress");
@@ -80,6 +93,7 @@ export function createFileOrganizerWorkflow(
   let savedError: string | null = null;
   let savedLoadVersion = 0;
   let sourceStack: OrganizerDirectory[] = [];
+  let sourceReadOnly = false;
   let destinationStack: OrganizerDirectory[] = [];
   let sourceEntries: Awaited<ReturnType<typeof readOrganizerDirectory>> = { files: [], folders: [] };
   let destinationEntries: OrganizerDirectory[] = [];
@@ -96,6 +110,7 @@ export function createFileOrganizerWorkflow(
   const thumbnailUrls: string[] = [];
   let thumbnailAbort: AbortController | null = null;
   let listVersion = 0;
+  let standardFilter = "media";
   const hoverVideo = document.createElement("video");
   hoverVideo.className = "organizer-hover-video";
   hoverVideo.muted = true;
@@ -112,6 +127,7 @@ export function createFileOrganizerWorkflow(
 
   const source = () => sourceStack.at(-1);
   const destination = () => destinationStack.at(-1);
+  const canTransfer = () => copy.checked || consent.checked;
 
   function message(text: string, error = false) {
     status.textContent = text;
@@ -125,21 +141,22 @@ export function createFileOrganizerWorkflow(
     sourceUp.disabled = busy || sourceStack.length < 2;
     destinationUp.disabled = busy || destinationStack.length < 2;
     refresh.disabled = busy || !source();
-    filter.disabled = busy || !source();
-    thumbnailSize.disabled = busy;
+    filter.disabled = busy || !source() || mode.value === "audio";
+    thumbnailSize.disabled = busy || mode.value === "audio";
     search.disabled = busy || !destination();
     projectName.disabled = createProject.disabled = busy || !destination();
-    moveHere.disabled = busy || !selection.size || !destination() || !consent.checked;
+    moveHere.disabled = busy || !selection.size || !destination() || !canTransfer();
     multiple.disabled = busy || !source();
     selectAll.disabled = busy || !visibleFiles.length;
     clearSelection.disabled = busy || !selection.size;
     filename.disabled = busy || selection.size !== 1;
     previous.disabled = next.disabled = busy || visibleFiles.length < 2;
+    restart.disabled = busy || (!!audio.hidden && !!video.hidden);
     destinations.querySelectorAll<HTMLButtonElement>("[data-move]").forEach(button => {
-      button.disabled = busy || !selection.size || !consent.checked;
+      button.disabled = busy || !selection.size || !canTransfer();
     });
     savedList.querySelectorAll<HTMLButtonElement>("button").forEach(button => {
-      button.disabled = busy || savedLoading || (button.hasAttribute("data-move") && (!selection.size || !consent.checked));
+      button.disabled = busy || savedLoading || (button.hasAttribute("data-move") && (!selection.size || !canTransfer()));
     });
     addSaved.disabled = busy || savedLoading || !!savedError;
     saveCurrent.disabled = busy || savedLoading || !!savedError || !destination();
@@ -147,6 +164,15 @@ export function createFileOrganizerWorkflow(
     cancel.hidden = !busy;
     progress.hidden = !busy;
     workspace.setAttribute("aria-busy", String(busy));
+    autoplayLabel.hidden = mode.value !== "audio";
+    audioGuide.hidden = mode.value !== "audio";
+    videoHint.hidden = mode.value === "audio";
+    fileList.dataset.mode = mode.value;
+    consentLabel.hidden = copy.checked;
+    safety.textContent = copy.checked
+      ? "Copies are verified byte for byte; the original stays in the source folder. Existing filenames are blocked, not overwritten. Canceled or failed copies may leave a destination file."
+      : "Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin. Existing filenames are blocked, not overwritten. Keep this tab open and avoid editing either folder during a move. Canceled or failed moves may leave a destination copy.";
+    moveHere.textContent = `${copy.checked ? "Copy" : "Move"} into this folder`;
     sourcePath.textContent = sourceStack.map(folder => folder.name).join(" / ") || "No source folder selected";
     destinationPath.textContent = destinationStack.map(folder => folder.name).join(" / ") || "No destination folder selected";
     summary.textContent = source()
@@ -167,6 +193,7 @@ export function createFileOrganizerWorkflow(
     image.hidden = true;
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     previewUrl = null;
+    playbackStatus.textContent = "";
     previewFallback.hidden = false;
   }
 
@@ -257,14 +284,25 @@ export function createFileOrganizerWorkflow(
       previewInfo.textContent = `${formatBytes(file.size)} - ${file.type || "File"}`;
       const kind = organizerMediaKind(file.name, file.type);
       if (kind === "file") {
-        previewFallback.textContent = "No preview for this file type. You can still move it.";
+        previewFallback.textContent = "No preview for this file type. You can still transfer it.";
         return;
       }
       const element = kind === "image" ? image : kind === "video" ? video : audio;
+      if (kind === "audio") audio.preload = mode.value === "audio" && autoplay.checked ? "auto" : "metadata";
       previewUrl = URL.createObjectURL(file);
       element.src = previewUrl;
       element.hidden = false;
       previewFallback.hidden = true;
+      sync();
+      if (kind === "audio" && mode.value === "audio" && autoplay.checked && !document.hidden) {
+        void audio.play().catch(error => {
+          if (version !== previewVersion || !active || document.hidden || !autoplay.checked || mode.value !== "audio") return;
+          console.warn("Audio sample auto-play failed:", error);
+          playbackStatus.textContent = "Auto-play was blocked or failed. Use the audio player to preview this file.";
+        });
+      } else if (kind === "audio" && mode.value === "audio" && autoplay.checked && document.hidden) {
+        playbackStatus.textContent = "Auto-play is paused while this tab is hidden. Use the audio player to preview this file.";
+      }
     } catch (error) {
       if (version === previewVersion && active) {
         console.error("Organizer preview failed:", error);
@@ -433,7 +471,7 @@ export function createFileOrganizerWorkflow(
       row.className = "organizer-destination";
       const move = button("", () => void moveTo(folder), "organizer-project");
       move.dataset.move = "";
-      move.setAttribute("aria-label", `Move to ${folder.name}`);
+      move.setAttribute("aria-label", `${copy.checked ? "Copy" : "Move"} to ${folder.name}`);
       if (index < 9) {
         const key = document.createElement("kbd");
         key.textContent = String(index + 1);
@@ -460,7 +498,7 @@ export function createFileOrganizerWorkflow(
   function renderSavedDestinations() {
     savedStatus.textContent = savedLoading ? "Loading saved destinations..."
       : savedError ? `Saved folders unavailable: ${savedError} Folder browsing still works.`
-      : savedDestinations.length ? "Saved on this browser. Open or move to a folder to reconnect if prompted."
+      : savedDestinations.length ? "Saved on this browser. Open or transfer to a folder to reconnect if prompted."
       : "No saved destinations yet. Add any folder, or save the current destination.";
     savedStatus.classList.toggle("organizer-error", !!savedError);
     savedRetry.hidden = !savedError;
@@ -469,7 +507,7 @@ export function createFileOrganizerWorkflow(
       row.className = "organizer-destination";
       const move = button(entry.label, () => void moveTo(entry.directory, true), "organizer-project");
       move.dataset.move = "";
-      move.setAttribute("aria-label", `Move to saved ${entry.label}`);
+      move.setAttribute("aria-label", `${copy.checked ? "Copy" : "Move"} to saved ${entry.label}`);
       const open = button("Open", () => {
         void run(async signal => {
           await requestOrganizerDirectoryAccess(entry.directory);
@@ -572,7 +610,7 @@ export function createFileOrganizerWorkflow(
       search.value = "";
       renderDestinations();
     }
-    message("Choose a file, then click a project folder to move it.");
+    message(`Choose a file, then click a project folder to ${copy.checked ? "copy" : "move"} it.`);
   }
 
   async function browse(side: DirectorySide, stack: OrganizerDirectory[]) {
@@ -586,16 +624,19 @@ export function createFileOrganizerWorkflow(
     const pickDirectory = services.pickDirectory;
     if (!pickDirectory) return;
     await run(async signal => {
+      const readOnly = side === "source" && copy.checked;
       const directory = await pickDirectory(side);
       signal.throwIfAborted();
       await readFolder(side, [directory], signal);
+      if (side === "source") sourceReadOnly = readOnly;
     });
   }
 
   async function moveTo(folder: OrganizerDirectory, reconnect = false) {
     const handles = visibleFiles.filter(handle => selection.has(handle));
     const parent = source();
-    if (operation || !handles.length || !parent || !consent.checked) return;
+    if (operation || !handles.length || !parent || !canTransfer()) return;
+    const copying = copy.checked;
     const name = handles.length === 1 ? filename.value : null;
     const index = selected ? visibleFiles.indexOf(selected) : 0;
     const focused = root.activeElement;
@@ -613,43 +654,53 @@ export function createFileOrganizerWorkflow(
       window.scrollTo({ left: pageX, top: pageY, behavior: "instant" });
     };
     let completed = 0;
+    let lastCopiedIndex = index;
     video.pause();
     audio.pause();
     await run(async signal => {
+      if (!copying && sourceReadOnly) await requestOrganizerDirectoryAccess(parent);
+      signal.throwIfAborted();
       if (reconnect) await requestOrganizerDirectoryAccess(folder);
       for (const handle of handles) {
         try {
           signal.throwIfAborted();
           cancel.disabled = false;
-          const result = await moveOrganizerFile(parent, handle, folder, name ?? handle.name, signal, (stage, fraction) => {
+          const transfer = copying ? copyOrganizerFile : moveOrganizerFile;
+          const result = await transfer(parent, handle, folder, name ?? handle.name, signal, (stage, fraction) => {
             const fileProgress = stage === "copying" ? fraction / 2 : stage === "verifying" ? 0.5 + fraction / 2 : 1;
             progress.value = (completed + fileProgress) / handles.length;
             cancel.disabled = stage === "deleting";
             message(`${completed + 1} of ${handles.length}: ${stage === "deleting" ? "Verified. Removing" : stage === "copying" ? "Copying" : "Verifying"} ${handle.name} - ${Math.round(fraction * 100)}%`);
           });
-          const tile = fileList.children[visibleFiles.indexOf(handle)];
-          tile?.remove();
-          sourceEntries.files = sourceEntries.files.filter(file => file !== handle);
-          visibleFiles = visibleFiles.filter(file => file !== handle);
+          if (copying) {
+            lastCopiedIndex = visibleFiles.indexOf(handle);
+          } else {
+            const tile = fileList.children[visibleFiles.indexOf(handle)];
+            tile?.remove();
+            sourceEntries.files = sourceEntries.files.filter(file => file !== handle);
+            visibleFiles = visibleFiles.filter(file => file !== handle);
+          }
           selection.delete(handle);
           completed++;
           const item = document.createElement("li");
-          item.textContent = `${handle.name} -> ${folder.name} / ${result.name} (${formatBytes(result.size)})`;
+          item.textContent = `${copying ? "Copied" : "Moved"} ${handle.name} -> ${folder.name} / ${result.name} (${formatBytes(result.size)})`;
           history.prepend(item);
           while (history.children.length > 10) history.lastElementChild?.remove();
           restoreScroll();
         } catch (error) {
           const detail = error instanceof Error ? error.message : String(error);
-          throw new Error(`${completed} of ${handles.length} files moved. Stopped at "${handle.name}". ${detail}`);
+          throw new Error(`${completed} of ${handles.length} files ${copying ? "copied" : "moved"}. Stopped at "${handle.name}". ${detail}`);
         }
       }
-      message(handles.length === 1 ? `Moved "${handles[0].name}" to ${folder.name} / ${name}.`
-        : `Moved ${completed} files to ${folder.name}.`);
+      const verb = copying ? "Copied" : "Moved";
+      message(handles.length === 1 ? `${verb} "${handles[0].name}" to ${folder.name} / ${name}.`
+        : `${verb} ${completed} files to ${folder.name}.`);
     }, true);
     if (active) {
       if (completed) {
         const nextSelection = visibleFiles.find(handle => selection.has(handle))
-          ?? (selected && visibleFiles.includes(selected) ? selected : visibleFiles[Math.min(index, visibleFiles.length - 1)])
+          ?? (copying ? visibleFiles[(lastCopiedIndex + 1) % visibleFiles.length]
+            : selected && visibleFiles.includes(selected) ? selected : visibleFiles[Math.min(index, visibleFiles.length - 1)])
           ?? null;
         selectFile(nextSelection, selection.size > 0);
       }
@@ -676,7 +727,8 @@ export function createFileOrganizerWorkflow(
         ? !media.complete || media.naturalWidth > 0 : !media.error)) return;
       media.hidden = true;
       previewFallback.hidden = false;
-      previewFallback.textContent = "This browser cannot preview this format. You can still move the original file.";
+      previewFallback.textContent = "This browser cannot preview this format. You can still transfer the original file.";
+      sync();
     });
   }
   get<HTMLButtonElement>("source").addEventListener("click", () => void pickFolder("source"));
@@ -699,6 +751,33 @@ export function createFileOrganizerWorkflow(
   sourceUp.addEventListener("click", () => void browse("source", sourceStack.slice(0, -1)));
   destinationUp.addEventListener("click", () => void browse("destination", destinationStack.slice(0, -1)));
   refresh.addEventListener("click", () => void browse("source", sourceStack));
+  mode.addEventListener("change", () => {
+    if (mode.value === "audio") {
+      standardFilter = filter.value;
+      filter.value = "audio";
+      copy.checked = true;
+    } else {
+      filter.value = standardFilter;
+    }
+    renderSource();
+    renderDestinations();
+    renderSavedDestinations();
+    sync();
+  });
+  copy.addEventListener("change", () => {
+    if (!copy.checked) consent.checked = false;
+    renderDestinations();
+    renderSavedDestinations();
+    sync();
+  });
+  autoplay.addEventListener("change", () => {
+    if (!autoplay.checked) {
+      audio.pause();
+      playbackStatus.textContent = "";
+    } else if (selected) {
+      selectFile(selected, true);
+    }
+  });
   filter.addEventListener("change", () => renderSource());
   thumbnailSize.addEventListener("change", () => {
     stopHoverPreview();
@@ -719,11 +798,29 @@ export function createFileOrganizerWorkflow(
   search.addEventListener("input", renderDestinations);
   consent.addEventListener("change", sync);
   previous.addEventListener("click", () => step(-1));
+  restart.addEventListener("click", () => {
+    const media = !audio.hidden ? audio : !video.hidden ? video : null;
+    if (!media || operation) return;
+    const version = previewVersion;
+    playbackStatus.textContent = "";
+    try {
+      media.currentTime = 0;
+      void media.play().catch(error => {
+        if (version !== previewVersion || !active) return;
+        console.warn("Organizer preview restart failed:", error);
+        playbackStatus.textContent = "Could not restart playback. Use the player controls to try again.";
+      });
+    } catch (error) {
+      console.warn("Organizer preview restart failed:", error);
+      playbackStatus.textContent = "Could not restart playback. Use the player controls to try again.";
+    }
+  });
   next.addEventListener("click", () => step(1));
   moveHere.addEventListener("click", () => { const folder = destination(); if (folder) void moveTo(folder); });
   cancel.addEventListener("click", () => {
     operation?.abort();
-    message("Canceling. The source will be kept unless its verified removal has already begun.");
+    message(copy.checked ? "Canceling. The source will be kept."
+      : "Canceling. The source will be kept unless its verified removal has already begun.");
   });
   createProject.addEventListener("click", () => {
     const parent = destination();
@@ -749,7 +846,7 @@ export function createFileOrganizerWorkflow(
     if (/^[1-9]$/.test(event.key)) {
       if (target.closest("#organizer-saved-list")) return;
       const folder = visibleDestinations[Number(event.key) - 1];
-      if (folder && selected && consent.checked) { event.preventDefault(); void moveTo(folder); }
+      if (folder && selected && canTransfer()) { event.preventDefault(); void moveTo(folder); }
     } else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
       step(event.key === "ArrowRight" ? 1 : -1);
@@ -759,6 +856,9 @@ export function createFileOrganizerWorkflow(
     if (!moving) return;
     event.preventDefault();
     event.returnValue = "";
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && mode.value === "audio") audio.pause();
   });
 
   get<HTMLElement>("unsupported").hidden = !!services.pickDirectory;
