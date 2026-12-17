@@ -39,7 +39,8 @@ import {
   type AddedCaptionAudio,
   type CaptionTimeline,
 } from "./captionTiming";
-import { transcribeAudioBuffer, transcribeTrack, type CaptionWord, type WhisperModelId } from "./transcribe";
+import { transcribeAudioBuffer, transcribeTrack, type CaptionWord, type TranscriptionOptions, type WhisperModelId } from "./transcribe";
+import { loudnessEnvelope } from "./transcriptEdit";
 
 export interface CaptionPanelDeps {
   getInput(): Input | null;
@@ -54,6 +55,8 @@ export interface CaptionPanelDeps {
    * frame) and the whole frame's size, in source pixels. Null with no video.
    */
   getFrame(): { region: { x: number; y: number; width: number; height: number }; width: number; height: number } | null;
+  /** A new transcript of the original soundtrack (for Edit by Transcript), with its loudness per 10 ms. */
+  onTranscribed?(words: CaptionWord[], levels: Float32Array | null): void;
 }
 
 const formatTime = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
@@ -593,8 +596,9 @@ export function createCaptionPanel(
     setRunning(true);
     progress.removeAttribute("value"); // indeterminate until there's a fraction
     const started = performance.now();
+    let levels: Float32Array | null = null;
     try {
-      const options = {
+      const options: TranscriptionOptions = {
         model: modelSelect.value as WhisperModelId,
         language: languageSelect.value || null,
         isCancelled,
@@ -605,6 +609,7 @@ export function createCaptionPanel(
           else progress.removeAttribute("value");
         },
       };
+      if (!usesAdded()) options.onAudio = (pcm, rate) => (levels = loudnessEnvelope(pcm, rate));
       let result: CaptionWord[] | null;
       if (usesAdded()) {
         const added = deps.getAddedAudio();
@@ -627,6 +632,7 @@ export function createCaptionPanel(
       }
       words = result;
       showResults();
+      if (!usesAdded()) deps.onTranscribed?.(words, levels);
       const seconds = ((performance.now() - started) / 1000).toFixed(1);
       status.textContent = words.length ? `Transcribed in ${seconds}s.` : "No speech found.";
       logger.log(`💬 Transcribed ${words.length} words into ${cues.length} captions in ${seconds}s.`);
@@ -699,6 +705,14 @@ export function createCaptionPanel(
       updateSourceControls();
       if (status.textContent?.startsWith("Fix audio settings to preview captions:")) status.textContent = "";
       render();
+    },
+    /** Takes a transcript of the original soundtrack made elsewhere, unless captions exist or one is running. */
+    useTranscript(next: CaptionWord[]) {
+      if (running || usesAdded() || words.length || cues.length || !next.length) return false;
+      words = next;
+      showResults();
+      status.textContent = "Using the transcript from Edit by Transcript.";
+      return true;
     },
     onVideoLoaded() {
       sourceSelect.value = "original";

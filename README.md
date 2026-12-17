@@ -82,6 +82,14 @@ Features:
   of selected scenes, so the main export re-stitches them with every other setting;
   **Download clips** saves the selected scenes as separate files (a ZIP for several)
   using the Output Format, codec and quality.
+- **Edit by transcript** (video): transcribe the soundtrack with Whisper and edit
+  the video like a document. Click a word to jump there; drag, Shift+click or
+  double-click (a sentence) to select, then Delete to cut or restore. Pauses (found
+  from the audio's loudness, adapting to room tone) show as chips between words;
+  **Cut pauses** and **Cut fillers** (um, uh, erm, …) remove them in one click,
+  with adjustable shortest pause and padding kept around each cut. Every edit
+  becomes Time Crop sections, so the trim timeline, preview playback, captions and
+  every export follow it. Captions and this panel share one transcript.
 - **Privacy pass** (on by default): every workspace's attributes card lists the
   identifying metadata found in the source — GPS location, device make/model,
   capture date, author, software, XMP/IPTC, title/comments — and exports drop it.
@@ -271,6 +279,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/frameInterpolation.ts` | RIFE interpolator and its video process hook. |
 | `src/captionPanel.ts`, `src/transcribe.ts`, `src/captions.ts`, `src/captionEdit.ts` | Captions: panel UI + player preview + caption editor; Whisper word-timestamp transcription ([transformers.js](https://github.com/huggingface/transformers.js), lazy-loaded); caption grouping, highlight-style drawing, .srt / .vtt, and the burn-in video process hook; pure edit operations (text with word-timing alignment, split, merge, retime, add, delete). |
 | `src/sceneDetect.ts`, `src/scenePanel.ts` | Scene (shot) detection from thumbnail-size frames (color histogram + RGB difference against a moving average), and its panel: scene list, keep-in-trim, clip downloads. |
+| `src/transcriptEdit.ts`, `src/transcriptEditPanel.ts` | Edit by transcript: loudness envelope and adaptive pause detection, filler matching, cut words/pauses to kept Time Crop sections; and its panel (transcript document, selection, cut/restore, undo). |
 | `src/privacy.ts` | Privacy pass: the shared "Remove metadata" setting, Mediabunny `tags` options, and metadata scanning (JPEG/PNG/WebP EXIF, GPS, XMP, IPTC; container tags). |
 | `src/shared.ts` | Formatters, quality maps, codec/format helpers, image decoding (incl. HEIC). |
 | `src/style.css`, `src/ui-kit.css` | Styles (imports Pico CSS and the shared `.ui-*` component kit). |
@@ -306,7 +315,8 @@ and helpers rather than adding one-off styles:
 - `.ui-callout` (`--warn`, `--danger`, `--success`) — left-accented notice banners.
 - `.ui-path`, `.ui-chip-list` / `.ui-chip`, `.ui-switch`, `details.ui-disclosure`, `.ui-stack`.
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
-  Icons include `shield` (privacy notice) and `scenes` (scene detection); the gallery lists them all.
+  Icons include `shield` (privacy notice), `scenes` (scene detection) and `transcript` (edit by
+  transcript); the gallery lists them all.
 - `createTimeline()` (`src/uiTimeline.ts`) with `.ui-timeline` — the shared trim / range editor used by
   video and audio trim, Join clip trims and Add Audio: a track with a filmstrip or waveform background
   (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a
@@ -330,7 +340,8 @@ and helpers rather than adding one-off styles:
   `<progress>` indeterminate until the first progress update.
 
 Settings panels are built with `configCard()` (a collapsible `details.config-card`)
-and `consoleCard()` from `src/templates/sharedCards.ts`; each workspace's markup
+and `consoleCard()` from `src/templates/sharedCards.ts` (which also has `whisperSettings()`, the
+Whisper model + language selects used by every transcription panel); each workspace's markup
 lives in its own fragment under `src/templates/`, composed by `src/toolkitTemplate.ts`.
 Output-size estimates share `src/sizeEstimate.ts`.
 
@@ -384,6 +395,9 @@ selection, keyboard sliders, time fields, and the video trim panel in the full t
 Open `/tests/sceneDetect.html` for the cut detector (spikes vs. steady and fast-moving
 footage, shortest scene) and a full-toolkit run on a generated three-scene clip:
 detection, keeping scenes in trim and re-stitching, and a single-scene clip download.
+Open `/tests/transcriptEdit.html` for edit by transcript: pause detection on generated
+audio, filler and sentence matching, cut words/pauses to kept sections with padding, and
+the panel (click/Shift/double-click selection, Delete, undo, settings, sharing with Captions).
 Open `/tests/privacy.html` for image metadata scanning (JPEG EXIF + GPS, PNG text,
 clean canvas output) and a tagged video exported with metadata removed and kept.
 Open `/tests/uiKit.html` for a live gallery of all shared `.ui-*` components in

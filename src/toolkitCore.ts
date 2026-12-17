@@ -40,6 +40,7 @@ import { extractAudio } from "./audioExtract";
 import { createGifPanel } from "./gifPanel";
 import { createScenePanel } from "./scenePanel";
 import { createCaptionPanel } from "./captionPanel";
+import { createTranscriptEditPanel } from "./transcriptEditPanel";
 import { createTranscriptPanel } from "./transcriptPanel";
 import { createCaptionProcess } from "./captions";
 import { AUDIO_FORMATS, markSupportedAudioFormats } from "./audioFormats";
@@ -138,7 +139,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   organizePanels(root, "conversion-form", [
     {
       title: "Editing",
-      panelIds: ["panel-trim", "panel-scenes", "panel-crop", "panel-video-social"],
+      panelIds: ["panel-trim", "panel-scenes", "panel-transcript-edit", "panel-crop", "panel-video-social"],
     },
     {
       title: "Video output",
@@ -953,6 +954,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       revealLoadedSection();
       gifPanel.onVideoLoaded();
       scenePanel.reset();
+      transcriptEdit.reset();
       captionPanel.onVideoLoaded();
       // A new source rate may suit a different RIFE preset the next time it's enabled
       if (!enableRife.checked) delete enableRife.dataset.touched;
@@ -2235,6 +2237,22 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
             width: sourceVideoWidth,
             height: sourceVideoHeight,
           },
+    onTranscribed: (words, levels) => transcriptEdit.useTranscript(words, levels),
+  });
+
+  // --- Edit by Transcript: cut words / pauses / fillers as Time Crop sections ---
+  const transcriptEdit = createTranscriptEditPanel(root, {
+    getInput: () => currentSourceInput,
+    getDuration: () => sourceVideoDuration,
+    media: previewVideo,
+    applyRanges: (ranges) => {
+      if (ranges) videoTrim.setRanges(ranges);
+      else if (enableTrim.checked) {
+        enableTrim.checked = false;
+        enableTrim.dispatchEvent(new Event("change"));
+      }
+    },
+    onTranscribed: (words) => captionPanel.useTranscript(words),
   });
 
   addedAudioPanel = createVideoAudioPanel(root, {
@@ -2260,6 +2278,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     addedAudioPanel?.reset();
     gifPanel.dispose();
     captionPanel.dispose();
+    transcriptEdit.reset();
     videoTranscript.reset();
     if (currentActiveConversion) void currentActiveConversion.cancel();
     imageWorkflow?.setActive(false);

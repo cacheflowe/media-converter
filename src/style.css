@@ -2051,3 +2051,74 @@ details.config-card#panel-captions {
   flex: none;
   margin: 0;
 }
+
+/* Edit by Transcript: the transcript as a selectable document */
+.transcript-doc {
+  position: relative; /* word offsetTop is measured from here when following playback */
+  max-height: 20rem;
+  overflow-y: auto;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--pico-form-element-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-form-element-background-color);
+  line-height: 1.85;
+  font-size: 0.95rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.transcript-doc:focus-visible {
+  outline: none;
+  border-color: var(--pico-primary-border);
+  box-shadow: 0 0 0 var(--pico-outline-width) var(--pico-primary-focus);
+}
+.transcript-doc p {
+  margin: 0 0 0.6rem;
+}
+.transcript-doc p:last-child {
+  margin-bottom: 0;
+}
+.transcript-word {
+  padding: 0.05rem 0.1rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.transcript-word:hover {
+  background: color-mix(in srgb, var(--pico-primary) 12%, transparent);
+}
+.transcript-word.is-filler {
+  text-decoration: underline dotted var(--pico-muted-color);
+  text-underline-offset: 3px;
+}
+.transcript-word.is-cut {
+  color: var(--pico-muted-color);
+  text-decoration: line-through var(--pico-del-color, #c62828);
+  opacity: 0.7;
+}
+.transcript-word.is-current {
+  box-shadow: inset 0 -2px 0 var(--pico-primary);
+}
+.transcript-word.is-selected {
+  background: color-mix(in srgb, var(--pico-primary) 28%, transparent);
+  color: var(--pico-color);
+}
+.transcript-pause {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px dashed var(--pico-muted-border-color);
+  border-radius: 999px;
+  color: var(--pico-muted-color);
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  vertical-align: 1px;
+  cursor: pointer;
+}
+.transcript-pause:hover {
+  border-color: var(--pico-muted-color);
+}
+.transcript-pause.is-cut {
+  border-style: solid;
+  text-decoration: line-through var(--pico-del-color, #c62828);
+  opacity: 0.6;
+}

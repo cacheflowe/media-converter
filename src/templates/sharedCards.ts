@@ -56,25 +56,22 @@ export const enhanceVoiceCard = (prefix: string) => /*html*/ `
                 </div>
               </details>`;
 
-export const transcriptExportCard = (prefix: "audio" | "video") => /*html*/ `
-<details class="config-card" id="panel-${prefix}-transcript">
-  <summary class="card-header">📝 Export transcript (.txt / .vtt)</summary>
-  <div class="config-card-body">
-    <small>Transcribes the entire original ${prefix === "video" ? "soundtrack" : "audio"} in your browser with Whisper.
-      Trims${prefix === "video" ? ", enhancements, added audio, and caption edits are" : " and enhancements are"} not applied.
-      The model downloads on first use and is cached (Fast ~80 MB CPU / ~200 MB GPU;
-      Accurate ~250 MB CPU / ~600 MB GPU).</small>
-    <div class="grid">
+/**
+ * Whisper model + language selects (`${prefix}-model`, `${prefix}-language`),
+ * shared by Captions, Edit by Transcript and the transcript exports.
+ */
+export const whisperSettings = (prefix: string) => /*html*/ `
+    <div class="grid" style="margin-bottom: 0.25rem">
       <div>
-        <label for="${prefix}-transcript-model">Model</label>
-        <select id="${prefix}-transcript-model">
+        <label for="${prefix}-model">Model</label>
+        <select id="${prefix}-model">
           <option value="small" selected>Accurate (Whisper small)</option>
           <option value="base">Fast (Whisper base)</option>
         </select>
       </div>
       <div>
-        <label for="${prefix}-transcript-language">Language</label>
-        <select id="${prefix}-transcript-language">
+        <label for="${prefix}-language">Language</label>
+        <select id="${prefix}-language">
           <option value="" selected>Detect</option>
           <option value="english">English</option>
           <option value="spanish">Spanish</option>
@@ -88,7 +85,17 @@ export const transcriptExportCard = (prefix: "audio" | "video") => /*html*/ `
           <option value="chinese">Chinese</option>
         </select>
       </div>
-    </div>
+    </div>`;
+
+export const transcriptExportCard = (prefix: "audio" | "video") => /*html*/ `
+<details class="config-card" id="panel-${prefix}-transcript">
+  <summary class="card-header">📝 Export transcript (.txt / .vtt)</summary>
+  <div class="config-card-body">
+    <small>Transcribes the entire original ${prefix === "video" ? "soundtrack" : "audio"} in your browser with Whisper.
+      Trims${prefix === "video" ? ", enhancements, added audio, and caption edits are" : " and enhancements are"} not applied.
+      The model downloads on first use and is cached (Fast ~80 MB CPU / ~200 MB GPU;
+      Accurate ~250 MB CPU / ~600 MB GPU).</small>
+    ${whisperSettings(`${prefix}-transcript`)}
     <label for="${prefix}-transcript-include-vtt">
       <input type="checkbox" id="${prefix}-transcript-include-vtt" /> Also generate timed subtitles (.vtt)
     </label>

@@ -30,6 +30,7 @@ export const UI_ICONS = {
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   scenes:
     '<rect x="2" y="6" width="6" height="12" rx="1"/><rect x="9" y="6" width="6" height="12" rx="1"/><rect x="16" y="6" width="6" height="12" rx="1"/>',
+  transcript: '<path d="M3 6h11M3 10h11M3 14h7M3 18h5"/><path d="M19 4v16M17 4h4M17 20h4"/>',
 } as const;
 
 export type UiIconName = keyof typeof UI_ICONS;

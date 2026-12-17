@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Edit by transcript tests</title></head>
+  <body>
+    <h1>Edit by transcript tests</h1>
+    <p>Synthetic audio and a fixed transcript; no model downloads.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import {
+        cutSpans, findPauses, isFiller, keptRanges, loudnessEnvelope, pauseSlots, sentenceAround, silenceThreshold,
+      } from "../src/transcriptEdit.ts";
+      import { createTranscriptEditPanel } from "../src/transcriptEditPanel.ts";
+      import { createCaptionPanel } from "../src/captionPanel.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const near = (a, b, message, tolerance = 0.0001) => assert(Math.abs(a - b) <= tolerance, `${message}: ${a} != ${b}`);
+      const sameRanges = (actual, expected, message, tolerance = 0.0001) => {
+        assert(actual && actual.length === expected.length, `${message}: ${JSON.stringify(actual)} != ${JSON.stringify(expected)}`);
+        actual.forEach((r, i) => {
+          near(r.start, expected[i][0], `${message} (section ${i + 1} start)`, tolerance);
+          near(r.end, expected[i][1], `${message} (section ${i + 1} end)`, tolerance);
+        });
+      };
+      const pause = () => new Promise((resolve) => setTimeout(resolve, 10));
+      async function until(predicate, message) {
+        const deadline = performance.now() + 5000;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await pause();
+        }
+      }
+
+      // 10 s at 16 kHz: speech-like tone 0.2–1.9 s and 3.5–5.6 s over faint noise
+      const RATE = 16000;
+      const pcm = new Float32Array(RATE * 10);
+      let seed = 1;
+      const noise = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 0.004;
+      for (let i = 0; i < pcm.length; i++) {
+        const t = i / RATE;
+        const speaking = (t >= 0.2 && t < 1.9) || (t >= 3.5 && t < 5.6);
+        pcm[i] = noise() + (speaking ? 0.3 * Math.sin(2 * Math.PI * 220 * t) : 0);
+      }
+      const w = (text, start, end) => ({ text, start, end });
+      const WORDS = [
+        w("So", 0.2, 0.5), w("um,", 0.6, 0.9), w("this", 1.0, 1.3), w("works.", 1.4, 1.9),
+        w("Second", 3.5, 4.0), w("uh", 4.1, 4.4), w("sentence", 4.5, 5.0), w("here.", 5.1, 5.6),
+      ];
+      const freshWords = () => WORDS.map((x) => ({ ...x }));
+
+      try {
+        // --- Pure functions ---
+        const levels = loudnessEnvelope(pcm, RATE);
+        assert(levels.length === 1000, `Expected 1000 frames of 10 ms, got ${levels.length}`);
+        const threshold = silenceThreshold(levels);
+        assert(threshold > -60 && threshold < -25, `Silence threshold should sit between noise and speech: ${threshold}`);
+        const pauses = findPauses(levels, 0.8);
+        sameRanges(pauses, [[1.9, 3.5], [5.6, 10]], "Pauses from loudness", 0.011);
+        assert(findPauses(levels, 2).length === 1, "Shortest-pause setting ignored");
+        assert(findPauses(levels, 0.1).length === 3, "Short leading silence not found with a low minimum");
+        passed.push("Loudness finds pauses with an adaptive threshold and a minimum length");
+
+        assert(isFiller("Um,") && isFiller("uh...") && isFiller("Hmm") && !isFiller("umbrella") && !isFiller("like"), "Filler matching");
+        assert(sentenceAround(WORDS, 6).join() === "4,7" && sentenceAround(WORDS, 0).join() === "0,3", "Sentence bounds");
+        assert(pauseSlots(WORDS, pauses).join() === "4,8", "Pauses sit before the next word (or at the end)");
+        passed.push("Fillers, sentence bounds and pause placement");
+
+        const base = { words: WORDS, cutWords: new Set(), pauses, cutPauses: new Set(), duration: 10, padding: 0.15 };
+        assert(keptRanges(base) === null, "Nothing cut should keep the whole video");
+        sameRanges(keptRanges({ ...base, cutWords: new Set([1]) }), [[0, 0.6], [0.9, 10]], "Cut a filler between close words");
+        sameRanges(keptRanges({ ...base, cutWords: new Set([1, 2, 3]) }), [[0, 0.6], [3.35, 10]], "A run takes the gap after it, minus padding", 0.011);
+        sameRanges(keptRanges({ ...base, cutWords: new Set([0]) }), [[0.5, 10]], "First word: cut from the start, padding kept before the next word");
+        sameRanges(keptRanges({ ...base, cutWords: new Set([7]) }), [[0, 5.1]], "Last word: cut to the end, padding kept after the word before");
+        sameRanges(keptRanges({ ...base, cutPauses: new Set([0, 1]) }), [[0, 2.05], [3.35, 5.75]], "Pauses keep padding inside, none at the end", 0.011);
+        sameRanges(keptRanges({ ...base, duration: 10.05, cutPauses: new Set([1]) }), [[0, 5.75]], "A pause that ends just before the video end runs to it", 0.011);
+        const everything = { ...base, padding: 0.2, cutWords: new Set(WORDS.map((_, i) => i)), cutPauses: new Set([1]) };
+        assert(keptRanges(everything).length === 0, "Cutting everything should keep nothing");
+        assert(cutSpans({ ...base, cutWords: new Set([1, 2, 3]), cutPauses: new Set([0]) }).length === 1, "Overlapping cuts should merge");
+        passed.push("Cut words and pauses become kept sections with padding");
+
+        // --- Panel ---
+        const host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        const template = document.createElement("template");
+        template.innerHTML = TOOLKIT_MARKUP;
+        const video = document.createElement("video");
+        root.append(video, template.content.querySelector("#panel-transcript-edit"), template.content.querySelector("#panel-captions"));
+        root.querySelector("#panel-transcript-edit").open = true;
+        document.body.append(host);
+        const get = (id) => root.getElementById(id);
+        const doc = get("transcript-edit-doc");
+        const applied = [];
+        const track = { canDecode: async () => true };
+        const input = { getPrimaryAudioTrack: async () => track };
+        let captions = null;
+        const edit = createTranscriptEditPanel(root, {
+          getInput: () => input,
+          getDuration: () => 10,
+          media: video,
+          applyRanges: (ranges) => applied.push(ranges),
+          onTranscribed: (words) => captions.useTranscript(words),
+        }, async (_track, opts) => {
+          opts.onAudio(pcm, RATE);
+          return freshWords();
+        });
+        captions = createCaptionPanel(root, {
+          getInput: () => input,
+          getFileName: () => "clip.mp4",
+          getTimeline: () => ({ ranges: null, speed: 1, duration: 10 }),
+          getAddedAudio: () => null,
+          isAddedAudioBusy: () => false,
+          video,
+          getFrame: () => null,
+          onTranscribed: (words, lv) => edit.useTranscript(words, lv),
+        }, {
+          track: async (_track, opts) => { opts.onAudio?.(pcm, RATE); return freshWords(); },
+          buffer: async () => [],
+        });
+
+        const word = (i) => doc.querySelector(`.transcript-word[data-i="${i}"]`);
+        const press = (el, init = {}) => el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "mouse", buttons: 1, ...init }));
+        const key = (k, init = {}) => doc.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
+        const last = () => applied.at(-1);
+
+        get("transcript-edit-transcribe").click();
+        await until(() => !get("transcript-edit-results").hidden && !get("transcript-edit-transcribe").disabled, "Transcription did not finish");
+        assert(doc.querySelectorAll(".transcript-word").length === 8, "Words not rendered");
+        assert(doc.querySelectorAll(".transcript-pause").length === 2, "Pause chips not rendered");
+        assert(doc.querySelectorAll(".transcript-word.is-filler").length === 2, "Fillers not marked");
+        assert(doc.querySelectorAll("p").length === 1, "The 1.6 s gap should not start a paragraph");
+        assert(get("transcript-edit-fillers").textContent.includes("Cut 2 fillers"), "Filler button count");
+        assert(applied.length === 0, "Transcribing should not touch Time Crop");
+        assert(get("caption-list").children.length > 0, "Captions did not receive the shared transcript");
+        assert(get("caption-status").textContent.includes("Edit by Transcript"), "Captions did not say where its transcript came from");
+        passed.push("Transcribing renders words, fillers and pauses, and shares the transcript with Captions");
+
+        press(word(1));
+        near(video.currentTime, 0.6, "Clicking a word seeks to it");
+        assert(word(1).classList.contains("is-selected"), "Clicked word not selected");
+        key("Delete");
+        sameRanges(last(), [[0, 0.6], [0.9, 10]], "Delete cuts the selected word");
+        assert(word(1).classList.contains("is-cut") && get("transcript-edit-toggle").textContent.includes("Restore"), "Cut state not shown");
+        key("Delete");
+        assert(last() === null && !word(1).classList.contains("is-cut"), "Delete again restores and turns Time Crop off");
+        key("z", { ctrlKey: true });
+        sameRanges(last(), [[0, 0.6], [0.9, 10]], "Undo brings the cut back");
+        get("transcript-edit-restore").click();
+        assert(last() === null, "Restore all");
+        passed.push("Click to seek and select, Delete toggles a cut, undo and restore all");
+
+        get("transcript-edit-fillers").click();
+        sameRanges(last(), [[0, 0.6], [0.9, 4.1], [4.4, 10]], "Cut fillers");
+        get("transcript-edit-pauses").click();
+        sameRanges(last(), [[0, 0.6], [0.9, 2.05], [3.35, 4.1], [4.4, 5.75]], "Cut pauses", 0.011);
+        assert(doc.querySelectorAll(".transcript-pause.is-cut").length === 2, "Pause chips not shown as cut");
+        press(word(2));
+        press(word(3), { shiftKey: true });
+        assert(get("transcript-edit-toggle").textContent.includes("Cut 2 words"), "Shift+click should select a range");
+        get("transcript-edit-toggle").click();
+        sameRanges(last(), [[0, 0.6], [3.35, 4.1], [4.4, 5.75]], "Cutting a range merges with the cut filler and pause", 0.011);
+        assert(get("transcript-edit-summary").textContent.includes("3 sections"), `Summary: ${get("transcript-edit-summary").textContent}`);
+        passed.push("Cut fillers, cut pauses and range selections combine into sections");
+
+        word(6).dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+        assert([4, 5, 6, 7].every((i) => word(i).classList.contains("is-selected")) && !word(3).classList.contains("is-selected"), "Double-click selects the sentence");
+        key("ArrowLeft");
+        assert(word(3).classList.contains("is-selected") && !word(4).classList.contains("is-selected"), "Arrow keys move the selection");
+        key("ArrowRight", { shiftKey: true });
+        assert(word(3).classList.contains("is-selected") && word(4).classList.contains("is-selected"), "Shift+arrow extends the selection");
+        passed.push("Double-click selects a sentence; arrow keys move and extend the selection");
+
+        const minPause = get("transcript-edit-pause-min");
+        minPause.value = "2";
+        minPause.dispatchEvent(new Event("input"));
+        assert(doc.querySelectorAll(".transcript-pause").length === 1 && doc.querySelector(".transcript-pause").classList.contains("is-cut"), "Pauses not re-found or lost their cut state");
+        const padding = get("transcript-edit-padding");
+        padding.value = "0";
+        padding.dispatchEvent(new Event("input"));
+        sameRanges(last(), [[0, 0.5], [3.5, 4.0], [4.5, 5.6]], "Padding change re-applies", 0.011);
+        passed.push("Pause length and padding settings update the cuts live");
+
+        assert(edit.useTranscript(freshWords(), null) === false, "A shared transcript should not replace one in use");
+        edit.reset();
+        assert(get("transcript-edit-results").hidden && !doc.children.length, "Reset did not clear the panel");
+        captions.onVideoLoaded();
+        get("caption-transcribe").click();
+        await until(() => !get("transcript-edit-results").hidden, "Captions transcript was not shared");
+        assert(doc.querySelectorAll(".transcript-pause").length === 1, "Pauses missing from a transcript shared by Captions");
+        assert(get("transcript-edit-status").textContent.includes("Captions"), "Panel did not say where its transcript came from");
+        passed.push("A Captions transcription fills the panel, with pauses");
+
+        results.textContent = passed.map((p) => `PASS ${p}`).join("\n");
+        document.body.dataset.result = "passed";
+      } catch (error) {
+        results.textContent = [...passed.map((p) => `PASS ${p}`), `FAIL ${error.stack || error}`].join("\n");
+        document.body.dataset.result = "failed";
+        document.body.dataset.errors = String(error);
+      }
+    </script>
+  </body>
+</html>

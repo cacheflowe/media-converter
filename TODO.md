@@ -4,11 +4,6 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Planned
 
-- [ ] **Edit video by transcript.**
-      Whisper already provides word timestamps and the caption editor exists. Delete words or
-      sentences in the transcript to produce trim sections; one-click "remove silences" and
-      "remove filler words" (um, uh, …) with an adjustable padding/threshold.
-
 - [ ] **Background removal for video.**
       Run the MODNet matting model (already used for images) per frame to blur or replace the
       background — for imported video and live in camera recording.
@@ -34,6 +29,10 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Done
 
+- [x] **Edit video by transcript** (`src/transcriptEdit.ts`, `src/transcriptEditPanel.ts`): the
+      transcript as a document — select words / sentences and cut them; pauses from the audio's
+      loudness (adaptive threshold) as cuttable chips; one-click cut pauses / fillers with shortest
+      pause and padding settings; edits become Time Crop sections; one transcript shared with Captions.
 - [x] **UI cleanup pass**: sliders moved to `uiRangeField()` (value chip, filled track, end
       labels), unit number fields to `uiNumberField()`, the timeline gained zoom / pan, and the
       caption editor retimes on a timeline with `m:ss.cc` fields and icon buttons instead of

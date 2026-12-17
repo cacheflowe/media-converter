@@ -25,6 +25,8 @@ export interface TranscriptionOptions {
   language: string | null;
   onProgress: ModelProgress;
   isCancelled: () => boolean;
+  /** Receives the decoded audio (mono, indexed from source time 0), e.g. to find pauses. */
+  onAudio?: (pcm: Float32Array, sampleRate: number) => void;
 }
 
 /** Multilingual, word-timestamp exports of Whisper, pinned to a commit. */
@@ -260,6 +262,7 @@ async function transcribeAudio(
   onProgress("Decoding audio…");
   const pcm = await decode();
   if (!pcm || isCancelled()) return null;
+  opts.onAudio?.(pcm, SAMPLE_RATE);
 
   const segments = segmentBounds(pcm);
   const words: CaptionWord[] = [];

@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiRangeField, uiNumberField } from "../uiKit";
-import { configCard, consoleCard, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice } from "./sharedCards";
+import { configCard, consoleCard, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings } from "./sharedCards";
 
 /** Single-video workspace: info | settings | output. */
 export const VIDEO_MARKUP = /*html*/ `        <div id="video-workspace" class="workshop-layout">
@@ -159,6 +159,46 @@ None detected</pre
                   <small class="ui-hint">
                     Keeping scenes turns on Time Crop with one section per run of selected scenes; the main export then
                     joins them with all your other settings. Clips use the Output Format, codec and quality only.
+                  </small>
+                </div>
+                `)}
+
+                ${configCard({ id: "panel-transcript-edit", title: `${uiIcon("transcript")} Edit by Transcript` }, /*html*/ `
+                <p class="ui-hint">
+                  Edit the video like a document: cut words, sentences, pauses and filler sounds from the transcript.
+                  Cuts become Time Crop sections, so the preview and every export follow them. Transcribed in your
+                  browser with Whisper; Captions and this panel share one transcript.
+                </p>
+                ${whisperSettings("transcript-edit")}
+                <div class="ui-toolbar ui-toolbar--compact">
+                  <button type="button" id="transcript-edit-transcribe" class="secondary">${uiIcon("transcript")}Transcribe</button>
+                  <button type="button" id="transcript-edit-cancel" class="secondary outline" hidden>Cancel</button>
+                </div>
+                <progress id="transcript-edit-progress" max="1" hidden></progress>
+                <p id="transcript-edit-status" class="ui-hint" aria-live="polite"></p>
+                <div id="transcript-edit-results" class="ui-stack" hidden>
+                  <div class="ui-toolbar ui-toolbar--compact">
+                    <button type="button" id="transcript-edit-fillers" class="secondary outline ui-btn-sm">${uiIcon("scissors")}Cut fillers</button>
+                    <button type="button" id="transcript-edit-pauses" class="secondary outline ui-btn-sm">${uiIcon("scissors")}Cut pauses</button>
+                    <button type="button" id="transcript-edit-undo" class="secondary outline ui-btn-sm" disabled>${uiIcon("undo")}Undo</button>
+                    <button type="button" id="transcript-edit-restore" class="secondary outline ui-btn-sm" disabled>${uiIcon("restart")}Restore all</button>
+                  </div>
+                  <div id="transcript-edit-doc" class="transcript-doc" tabindex="0" role="group" aria-label="Transcript" aria-describedby="transcript-edit-help"></div>
+                  <div class="ui-toolbar ui-toolbar--compact">
+                    <button type="button" id="transcript-edit-toggle" class="ui-btn-sm" disabled>${uiIcon("scissors")}Cut selection</button>
+                    <button type="button" id="transcript-edit-sentence" class="secondary outline ui-btn-sm" disabled>Select sentence</button>
+                  </div>
+                  <p id="transcript-edit-summary" class="ui-hint" aria-live="polite"></p>
+                  <details class="ui-disclosure">
+                    <summary>Pause and padding settings</summary>
+                    ${uiRangeField({ id: "transcript-edit-pause-min", label: "Pauses longer than", min: 0.3, max: 3, step: 0.1, value: 0.8, format: "{v} s" })}
+                    ${uiRangeField({ id: "transcript-edit-padding", label: "Keep around each cut", min: 0, max: 0.5, step: 0.05, value: 0.15, format: "{v} s" })}
+                  </details>
+                  <small id="transcript-edit-help" class="ui-hint">
+                    Click a word to jump there. Drag across words or <kbd>Shift</kbd>+click to select, double-click for a
+                    sentence, then <kbd>Delete</kbd> to cut (again to restore); arrow keys move the selection and
+                    <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes. Click a pause to cut it. Your cuts replace the Time Crop sections.
+                    Whisper often leaves out "um" and "uh", so Cut fillers only finds the ones it wrote down.
                   </small>
                 </div>
                 `)}
@@ -661,31 +701,7 @@ None detected</pre
                   <small id="caption-source-hint" class="ui-hint">
                     Editor times refer to the original video. Preview, subtitle downloads, and burn-in follow the edited video.
                   </small>
-                  <div class="grid" style="margin-bottom: 0.25rem">
-                    <div>
-                      <label for="caption-model">Model</label>
-                      <select id="caption-model">
-                        <option value="small" selected>Accurate (Whisper small)</option>
-                        <option value="base">Fast (Whisper base)</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label for="caption-language">Language</label>
-                      <select id="caption-language">
-                        <option value="" selected>Detect</option>
-                        <option value="english">English</option>
-                        <option value="spanish">Spanish</option>
-                        <option value="french">French</option>
-                        <option value="german">German</option>
-                        <option value="italian">Italian</option>
-                        <option value="portuguese">Portuguese</option>
-                        <option value="dutch">Dutch</option>
-                        <option value="japanese">Japanese</option>
-                        <option value="korean">Korean</option>
-                        <option value="chinese">Chinese</option>
-                      </select>
-                    </div>
-                  </div>
+                  ${whisperSettings("caption")}
                   <small style="color: var(--pico-muted-color); display: block; margin-bottom: 0.75rem">
                     Downloads the model on first use, then it's cached: base is about 80 MB (200 MB with a GPU), small
                     about 250 MB (600 MB with a GPU). Fast with a GPU (WebGPU); much slower without. Phones use the CPU, where Fast is the better pick.
