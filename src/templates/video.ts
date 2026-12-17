@@ -120,7 +120,7 @@ None detected</pre
                 `)}
 
                 ${configCard({ id: "panel-scenes", title: `${uiIcon("scenes")} Scene Detection` }, /*html*/ `
-                <p class="ui-hint">Finds the cuts between shots. Download scenes as separate clips, or keep some of them as Time Crop sections and export one re-stitched video.</p>
+                <p class="ui-hint">Finds the cuts between shots. Each scene can be played, downloaded as its own clip, or sent to Time Crop. Tick several to keep them as Time Crop sections and export one re-stitched video.</p>
                 <div class="grid" style="margin-bottom: 0">
                   <div>
                     <label for="scene-sensitivity">Sensitivity</label>
@@ -128,6 +128,7 @@ None detected</pre
                       <option value="low">Low (hard cuts only)</option>
                       <option value="medium" selected>Medium</option>
                       <option value="high">High (similar-looking shots too)</option>
+                      <option value="very-high">Very high (subtle changes; may split moving shots)</option>
                     </select>
                   </div>
                   <div>
@@ -154,11 +155,12 @@ None detected</pre
                   <ol id="scene-list" class="scene-list"></ol>
                   <div class="ui-toolbar ui-toolbar--compact">
                     <button type="button" id="scene-keep-btn">Keep selected in trim</button>
-                    <button type="button" id="scene-export-btn" class="secondary">Download clips</button>
+                    <button type="button" id="scene-export-btn" class="secondary">${uiIcon("download")}Download clips</button>
                   </div>
                   <small class="ui-hint">
                     Keeping scenes turns on Time Crop with one section per run of selected scenes; the main export then
-                    joins them with all your other settings. Clips use the Output Format, codec and quality only.
+                    joins them with all your other settings. <strong>Trim to scene</strong> keeps just that scene.
+                    Downloaded clips use the Output Format, codec and quality only.
                   </small>
                 </div>
                 `)}

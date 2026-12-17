@@ -9,7 +9,7 @@
       import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, Input, Output, WebMOutputFormat } from "mediabunny";
       import { mountToolkit } from "../src/toolkitCore.ts";
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
-      import { createCutDetector, frameDifference, frameSignature, SCENE_THRESHOLDS } from "../src/sceneDetect.ts";
+      import { createCutDetector, frameDifference, frameSignature, SCENE_CONTRAST, SCENE_THRESHOLDS } from "../src/sceneDetect.ts";
 
       const results = document.querySelector("#results");
       const passed = [];
@@ -84,6 +84,16 @@
         assert(cuts <= 1, `Constant fast motion produced ${cuts} cuts`);
         passed.push("Cut detector: spikes are cuts, steady and constant-motion footage are not, shortest scene respected");
 
+        // A subtle change (e.g. a similar shot or a lighting change) only registers at Very high
+        const subtle = { hist: 0.15, pixel: 0.07 };
+        const detects = (level) => {
+          const cut = createCutDetector(SCENE_THRESHOLDS[level], 0, SCENE_CONTRAST[level]);
+          for (let i = 0; i < 10; i++) cut(i * 0.1, { hist: 0.06, pixel: 0.03 });
+          return cut(1.0, subtle);
+        };
+        assert(!detects("high") && detects("very-high"), "Very high should catch a subtle change that High ignores");
+        passed.push("Very high sensitivity catches subtle changes that High ignores");
+
         // --- Full toolkit ---
         const host = document.createElement("div");
         const root = host.attachShadow({ mode: "open" });
@@ -145,6 +155,24 @@
         const clipDuration = await durationOf(clip);
         assert(close(clipDuration, 1.5, 0.25), `Scene 2 clip should be ~1.5 s, got ${clipDuration}`);
         passed.push(`Scene 2 downloads as its own ${clipDuration.toFixed(2)} s clip (${downloads[0].name})`);
+
+        // Per-scene row buttons: Download and Trim to scene, no checkboxes involved
+        const row3 = get("scene-list").children[2];
+        const rowButton = (row, label) => [...row.querySelectorAll("button")].find(b => b.textContent.trim() === label);
+        assert(rowButton(row3, "Play") && rowButton(row3, "Trim to scene") && rowButton(row3, "Download"),
+          "Scene rows should have Play, Trim to scene and Download buttons");
+        HTMLAnchorElement.prototype.click = function () { if (this.download) downloads.push({ href: this.href, name: this.download }); else originalClick.call(this); };
+        rowButton(row3, "Download").click();
+        await until(() => downloads.length === 2, "Per-scene download did not happen");
+        HTMLAnchorElement.prototype.click = originalClick;
+        assert(downloads[1].name === "scenes_scene03.webm", `Per-scene clip name is wrong: ${downloads[1].name}`);
+        const clip3 = await durationOf(await (await fetch(downloads[1].href)).blob());
+        assert(close(clip3, 1.5, 0.25), `Scene 3 clip should be ~1.5 s, got ${clip3}`);
+        rowButton(get("scene-list").children[1], "Trim to scene").click();
+        assert(get("enable-trim").checked && get("trim-section-list").children.length === 1,
+          `Trim to scene should leave one section, got ${get("trim-section-list").children.length}`);
+        assert(/only scene 2/.test(get("scene-status").textContent), `Status: ${get("scene-status").textContent}`);
+        passed.push(`Each scene row downloads its own clip (${downloads[1].name}, ${clip3.toFixed(2)} s) and trims to just that scene`);
 
         document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");

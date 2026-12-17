@@ -92,9 +92,12 @@ Features:
   the crop box to the target aspect (drag it to choose what stays in frame);
   **Fit whole frame** keeps everything and fills the bars with a blurred, darkened
   copy of the picture or a solid color. While on, it replaces the Resize panel.
-- **Scene detection** (video): finds the cuts between shots (Low / Medium / High
-  sensitivity, shortest scene 0.5–5 s) and lists each scene with a thumbnail and a
-  Play button. **Keep selected in trim** turns on Time Crop with one section per run
+- **Scene detection** (video): finds the cuts between shots (Low / Medium / High /
+  Very high sensitivity, shortest scene 0.5–5 s) and lists each scene with a
+  thumbnail and its own **Play**, **Trim to scene** (Time Crop keeps just that scene)
+  and **Download** (that scene as a clip) buttons. Very high also catches subtle
+  changes, but may split shots with steady camera motion. Tick several scenes and
+  **Keep selected in trim** to turn on Time Crop with one section per run
   of selected scenes, so the main export re-stitches them with every other setting;
   **Download clips** saves the selected scenes as separate files (a ZIP for several)
   using the Output Format, codec and quality.
@@ -334,7 +337,7 @@ and helpers rather than adding one-off styles:
 - `.ui-checkerboard` — checkerboard behind media that may be transparent (cutouts, background previews).
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
   Icons include `shield` (privacy notice), `scenes` (scene detection), `transcript` (edit by
-  transcript), `text-scan` (OCR and the Text tool) and `copy`; the gallery lists them all.
+  transcript), `text-scan` (OCR and the Text tool), `copy`, `play` and `download`; the gallery lists them all.
 - `createTimeline()` (`src/uiTimeline.ts`) with `.ui-timeline` — the shared trim / range editor used by
   video and audio trim, Join clip trims and Add Audio: a track with a filmstrip or waveform background
   (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a
@@ -424,7 +427,8 @@ editing (grips, moving a range, clamping, Shift fine drag), scrubbing and range
 selection, keyboard sliders, time fields, and the video trim panel in the full toolkit.
 Open `/tests/sceneDetect.html` for the cut detector (spikes vs. steady and fast-moving
 footage, shortest scene) and a full-toolkit run on a generated three-scene clip:
-detection, keeping scenes in trim and re-stitching, and a single-scene clip download.
+detection, keeping scenes in trim and re-stitching, single-scene clip downloads, the
+per-scene Trim to scene / Download buttons, and Very high sensitivity.
 Open `/tests/transcriptEdit.html` for edit by transcript: pause detection on generated
 audio, filler and sentence matching, cut words/pauses to kept sections with padding, and
 the panel (click/Shift/double-click selection, Delete, undo, settings, sharing with Captions).

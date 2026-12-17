@@ -13,10 +13,16 @@ export type Scene = {
   thumb: HTMLCanvasElement;
 };
 
-export type SceneSensitivity = "low" | "medium" | "high";
+export type SceneSensitivity = "low" | "medium" | "high" | "very-high";
 
 /** Histogram-difference thresholds (0–1); lower finds more cuts. */
-export const SCENE_THRESHOLDS: Record<SceneSensitivity, number> = { low: 0.5, medium: 0.33, high: 0.2 };
+export const SCENE_THRESHOLDS: Record<SceneSensitivity, number> = { low: 0.5, medium: 0.33, high: 0.2, "very-high": 0.12 };
+
+/**
+ * How far a change must stand out from the recent average to count as a cut.
+ * Very high relaxes it, so gradual changes during steady motion can register too.
+ */
+export const SCENE_CONTRAST: Record<SceneSensitivity, number> = { low: 3, medium: 3, high: 3, "very-high": 2 };
 
 export type DetectScenesOptions = {
   sensitivity?: SceneSensitivity;
@@ -73,12 +79,12 @@ export function frameDifference(a: FrameSignature, b: FrameSignature): { hist: n
  * Decides cuts from a stream of frame differences. Kept separate from decoding so
  * it can be tested with synthetic numbers.
  */
-export function createCutDetector(threshold: number, minLength: number) {
+export function createCutDetector(threshold: number, minLength: number, contrast = 3) {
   const recent: number[] = [];
   let lastCut = -Infinity;
   return (timestamp: number, diff: { hist: number; pixel: number }): boolean => {
     const average = recent.length ? recent.reduce((s, x) => s + x, 0) / recent.length : 0;
-    const candidate = diff.hist > threshold && diff.pixel > threshold / 3 && diff.hist > average * 3;
+    const candidate = diff.hist > threshold && diff.pixel > threshold / 3 && diff.hist > average * contrast;
     // Every difference joins the history, cuts included: constant fast motion then
     // raises the bar instead of reading as a cut on every frame
     recent.push(diff.hist);
@@ -112,7 +118,7 @@ export async function detectScenes(track: InputVideoTrack, options: DetectScenes
   sample.width = SAMPLE_W;
   sample.height = SAMPLE_H;
   const sampleCtx = sample.getContext("2d", { willReadFrequently: true })!;
-  const isCut = createCutDetector(SCENE_THRESHOLDS[sensitivity], minLength);
+  const isCut = createCutDetector(SCENE_THRESHOLDS[sensitivity], minLength, SCENE_CONTRAST[sensitivity]);
 
   const scenes: Scene[] = [];
   let previous: FrameSignature | null = null;

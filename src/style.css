@@ -2060,6 +2060,7 @@ details.config-card#panel-captions {
 }
 .scene-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem;
@@ -2068,7 +2069,8 @@ details.config-card#panel-captions {
   border-radius: var(--pico-border-radius);
 }
 .scene-pick {
-  flex: 1;
+  /* Wide enough for the thumbnail and times; the actions wrap below when they don't fit */
+  flex: 1 1 15rem;
   min-width: 0;
   display: flex;
   align-items: center;
@@ -2096,8 +2098,15 @@ details.config-card#panel-captions {
 .scene-text small {
   color: var(--pico-muted-color);
 }
-.scene-row > button {
-  flex: none;
+/* Per-scene Play / Trim to scene / Download; wraps under the scene when the column is narrow */
+.scene-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+.scene-actions > button {
+  width: auto;
   margin: 0;
 }
 

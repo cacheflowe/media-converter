@@ -1,6 +1,7 @@
-// "Scenes" panel in the video workspace: detect shot changes, then either keep
-// the selected scenes as trim sections (the main export re-stitches them with
-// every other setting) or download them as separate clips.
+// "Scenes" panel in the video workspace: detect shot changes, then play,
+// download or trim to any one scene from its row, or keep the ticked scenes as
+// trim sections (the main export re-stitches them with every other setting)
+// or download them as separate clips.
 import { logger } from "./logger";
 import {
   BufferTarget,
@@ -67,7 +68,24 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     keepBtn.disabled = n === 0 || controller !== null;
     exportBtn.disabled = n === 0 || controller !== null;
     keepBtn.textContent = n === scenes.length ? "Keep all in trim" : `Keep ${n} selected in trim`;
-    exportBtn.innerHTML = `${uiIcon("arrow-up")}Download ${n} clip${n === 1 ? "" : "s"}${n > 1 ? " (ZIP)" : ""}`;
+    exportBtn.innerHTML = `${uiIcon("download")}Download ${n} clip${n === 1 ? "" : "s"}${n > 1 ? " (ZIP)" : ""}`;
+    // Per-scene Trim / Download wait while detecting or exporting
+    for (const button of list.querySelectorAll<HTMLButtonElement>("button[data-idle-only]")) {
+      button.disabled = controller !== null;
+    }
+  }
+
+  const sceneLabel = (scene: Scene, index: number) => `scene ${index + 1} (${fmt(scene.start)} – ${fmt(scene.end)})`;
+
+  function rowButton(icon: "play" | "scissors" | "download", label: string, aria: string, onClick: () => void, idleOnly = false) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "secondary outline ui-btn-sm";
+    button.innerHTML = `${uiIcon(icon)}${label}`;
+    button.setAttribute("aria-label", aria);
+    if (idleOnly) button.dataset.idleOnly = "";
+    button.addEventListener("click", onClick);
+    return button;
   }
 
   function render() {
@@ -92,18 +110,22 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
       text.innerHTML = `<strong>Scene ${i + 1}</strong><small>${fmt(scene.start)} – ${fmt(scene.end)} · ${(scene.end - scene.start).toFixed(1)} s</small>`;
       label.append(box, scene.thumb, text);
 
-      const play = document.createElement("button");
-      play.type = "button";
-      play.className = "secondary outline ui-btn-sm";
-      play.textContent = "Play";
-      play.setAttribute("aria-label", `Play scene ${i + 1}`);
-      play.addEventListener("click", () => {
-        opts.media.currentTime = scene.start;
-        stopPreviewAt = scene.end;
-        void opts.media.play();
-      });
+      const actions = document.createElement("div");
+      actions.className = "scene-actions";
+      actions.append(
+        rowButton("play", "Play", `Play scene ${i + 1}`, () => {
+          opts.media.currentTime = scene.start;
+          stopPreviewAt = scene.end;
+          void opts.media.play();
+        }),
+        rowButton("scissors", "Trim to scene", `Trim the video to scene ${i + 1}`, () => {
+          opts.keepRanges([{ start: scene.start, end: scene.end }]);
+          status.textContent = `Time Crop now keeps only ${sceneLabel(scene, i)}. Export the video to save it with your other settings.`;
+        }, true),
+        rowButton("download", "Download", `Download scene ${i + 1} as a clip`, () => void exportScenes([{ scene, index: i }]), true),
+      );
 
-      row.append(label, play);
+      row.append(label, actions);
       list.append(row);
     });
     updateActions();
@@ -226,10 +248,14 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }
 
-  exportBtn.addEventListener("click", async () => {
+  exportBtn.addEventListener("click", () =>
+    void exportScenes(scenes.map((scene, index) => ({ scene, index })).filter((x) => selected.has(x.index))),
+  );
+
+  /** Encodes scenes as clips: one downloads as is, several as a ZIP. */
+  async function exportScenes(chosen: { scene: Scene; index: number }[]) {
     const input = opts.getInput();
-    const chosen = scenes.map((scene, index) => ({ scene, index })).filter((x) => selected.has(x.index));
-    if (!input || !chosen.length) return;
+    if (!input || !chosen.length || controller) return;
     controller = new AbortController();
     setBusy(true);
     progress.value = 0;
@@ -255,7 +281,7 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
       controller = null;
       setBusy(false);
     }
-  });
+  }
 
   return {
     /** A new video was loaded: forget the old scenes. */

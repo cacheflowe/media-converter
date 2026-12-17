@@ -33,6 +33,8 @@ export const UI_ICONS = {
   transcript: '<path d="M3 6h11M3 10h11M3 14h7M3 18h5"/><path d="M19 4v16M17 4h4M17 20h4"/>',
   "text-scan":
     '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 8h8"/><path d="M12 8v8"/>',
+  play: '<path d="M7 4v16l13-8z"/>',
+  download: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
   copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
 } as const;
 

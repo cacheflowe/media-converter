@@ -31,6 +31,8 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Done
 
+- [x] **Scene detection follow-ups**: per-scene Play / Trim to scene / Download buttons, and a Very
+      high sensitivity for subtle changes.
 - [x] **Extract text (OCR)** for images (`src/ocr.ts`, `src/ocrPanel.ts`): PaddleOCR PP-OCRv5 mobile
       on onnxruntime-web, line boxes over the preview, a Text canvas tool with click / drag / Shift
       selection, Copy and Download .txt.
