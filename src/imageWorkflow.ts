@@ -8,6 +8,7 @@ import { createCropEditor } from "./cropEditor";
 import { applyBackgroundFill, removeBackgroundCanvas } from "./backgroundRemoval";
 import { bindBgRemoveControls } from "./bgRemoveControls";
 import { getUpscaleBackend, OUTPUT_SCALE, upscaleCanvas, type UpscaleModelId } from "./upscaler";
+import { createOcrPanel } from "./ocrPanel";
 
 // Canvas drags in crop mode: move the box, or draw a new one. Corner resizing
 // is handled by the shared crop editor overlay.
@@ -59,6 +60,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
   const imgEnableCrop = getElement<HTMLInputElement>("img-enable-crop", "input#img-enable-crop");
   const imgToolCrop = getElement<HTMLInputElement>("img-tool-crop", "input#img-tool-crop");
   const imgToolPaint = getElement<HTMLInputElement>("img-tool-paint", "input#img-tool-paint");
+  const imgToolText = getElement<HTMLInputElement>("img-tool-text", "input#img-tool-text");
   const imgCropX = getElement<HTMLInputElement>("img-crop-x", "input#img-crop-x");
   const imgCropY = getElement<HTMLInputElement>("img-crop-y", "input#img-crop-y");
   const imgCropWidth = getElement<HTMLInputElement>("img-crop-width", "input#img-crop-width");
@@ -174,6 +176,21 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     },
     getLoupeSource: () => rotatedImage ?? sourceImageBitmap,
     minSize: CROP_MIN_SIZE,
+  });
+
+  // Extract Text (OCR): reads the image as displayed; its line boxes are the Text tool
+  const ocr = createOcrPanel({
+    root,
+    stage: imageCanvasStage,
+    getImage: () =>
+      sourceImageBitmap
+        ? { source: rotatedImage ?? sourceImageBitmap, width: sourceImageWidth, height: sourceImageHeight }
+        : null,
+    getFileName: () => currentFile?.name ?? "image",
+    onResults: (found) => {
+      if (found) imgToolText.checked = true;
+      updateToolAvailability();
+    },
   });
 
   function revokeImageUrls() {
@@ -374,9 +391,10 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     updateResizeStatus();
   }
 
-  function getCanvasTool(): "crop" | "paint" | null {
+  function getCanvasTool(): "crop" | "paint" | "text" | null {
     if (imgToolCrop.checked) return "crop";
     if (imgToolPaint.checked) return "paint";
+    if (imgToolText.checked) return "text";
     return null;
   }
 
@@ -386,15 +404,19 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     imageCanvasStage.classList.toggle("is-paint-mode", tool === "paint");
     // Crop handles only respond while the crop tool is active
     cropEditor.setInteractive(tool === "crop");
+    ocr.setActive(tool === "text");
   }
 
-  // A tool radio is only selectable when its corresponding feature is enabled.
+  // A tool radio is only selectable when its corresponding feature is enabled
+  // (the Text tool once Extract Text has found lines).
   // Keeps the active tool valid, switching or clearing it as features toggle.
   function updateToolAvailability() {
     const cropOn = imgEnableCrop.checked;
     const paintOn = imgEnableBlur.checked;
     imgToolCrop.disabled = !cropOn;
     imgToolPaint.disabled = !paintOn;
+    imgToolText.disabled = !ocr.hasResults();
+    if (imgToolText.checked && imgToolText.disabled) imgToolText.checked = false;
 
     if (imgToolCrop.checked && !cropOn) {
       imgToolCrop.checked = false;
@@ -404,7 +426,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       imgToolPaint.checked = false;
       if (cropOn) imgToolCrop.checked = true;
     }
-    if (!imgToolCrop.checked && !imgToolPaint.checked) {
+    if (!imgToolCrop.checked && !imgToolPaint.checked && !imgToolText.checked) {
       if (cropOn) imgToolCrop.checked = true;
       else if (paintOn) imgToolPaint.checked = true;
     }
@@ -668,6 +690,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     rotatedImage = null;
     rotation = 0;
     imgRotation.value = "0";
+    ocr.clear();
     sourceImageWidth = 0;
     sourceImageHeight = 0;
     currentFile = null;
@@ -787,6 +810,9 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     sourceImageWidth = width;
     sourceImageHeight = height;
     rotation = nextRotation;
+    // Line boxes no longer match the turned image
+    ocr.clear();
+    updateToolAvailability();
     clampCropAndSync(crop);
     if (imgEnableResize.checked) {
       if (turns % 2) [imgOutWidth.value, imgOutHeight.value] = [imgOutHeight.value, imgOutWidth.value];
@@ -814,6 +840,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
 
   imgToolCrop.addEventListener("change", updateImageToolMode);
   imgToolPaint.addEventListener("change", updateImageToolMode);
+  imgToolText.addEventListener("change", updateImageToolMode);
 
   imgCropFull.addEventListener("click", () => {
     resetImageCropToFull();

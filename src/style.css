@@ -1825,6 +1825,49 @@ button.organizer-project {
   cursor: crosshair;
 }
 
+/* OCR line boxes over the image preview (src/ocrPanel.ts), shown with the Text tool.
+   Sits above the crop overlay; drags draw a selection region. */
+.ocr-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.ocr-box {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--pico-primary) 70%, transparent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--pico-primary) 8%, transparent);
+  cursor: pointer;
+}
+
+.ocr-box:hover {
+  background: color-mix(in srgb, var(--pico-primary) 20%, transparent);
+}
+
+.ocr-box.is-selected {
+  border-color: var(--pico-primary);
+  background: color-mix(in srgb, var(--pico-primary) 32%, transparent);
+  box-shadow: 0 0 0 1px var(--pico-primary);
+}
+
+.ocr-marquee {
+  position: absolute;
+  border: 1px dashed var(--pico-primary);
+  background: color-mix(in srgb, var(--pico-primary) 12%, transparent);
+  pointer-events: none;
+}
+
+.ocr-text {
+  margin-bottom: 0;
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.85rem;
+  white-space: pre;
+}
+
 /* Captions panel (src/captionPanel.ts): preview drawn over the source player.
    Ignores the pointer so the player's controls and the crop overlay still work. */
 .caption-overlay {

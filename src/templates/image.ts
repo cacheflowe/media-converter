@@ -26,13 +26,42 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                     <input type="radio" name="img-canvas-tool" value="paint" id="img-tool-paint" />
                     <span>${uiIcon("redact")}Redaction</span>
                   </label>
+                  <label class="ui-segmented-item">
+                    <input type="radio" name="img-canvas-tool" value="text" id="img-tool-text" disabled />
+                    <span>${uiIcon("text-scan")}Text</span>
+                  </label>
                 </div>
               </div>
               <small class="ui-hint" style="text-align: center; margin-top: 0.5rem">
                 Enable Crop or Redaction to activate a tool. Drag crop corners directly on the preview, or paint
-                redactions over sensitive areas.
+                redactions over sensitive areas. After Extract Text, the Text tool selects lines to copy.
               </small>
             </article>
+
+            ${configCard({ id: "panel-img-ocr", title: `${uiIcon("text-scan")} Extract Text (OCR)` }, /*html*/ `
+            <p class="ui-hint">
+              Reads the text in the image, such as a screenshot, so you can copy all of it or just the lines you pick.
+              Runs in your browser with PaddleOCR; the models (about 12.5 MB) download once and are cached. Best with
+              English text.
+            </p>
+            <div class="ui-toolbar ui-toolbar--compact">
+              <button type="button" id="img-ocr-run" class="secondary">${uiIcon("text-scan")}Read text</button>
+            </div>
+            <progress id="img-ocr-progress" max="1" hidden></progress>
+            <p id="img-ocr-status" class="ui-hint" aria-live="polite"></p>
+            <div id="img-ocr-results" class="ui-stack" hidden>
+              <div class="ui-toolbar ui-toolbar--compact">
+                <button type="button" id="img-ocr-select-all" class="secondary outline ui-btn-sm">Select all</button>
+                <button type="button" id="img-ocr-select-none" class="secondary outline ui-btn-sm">Select none</button>
+              </div>
+              <label for="img-ocr-text" id="img-ocr-text-label" class="ui-field-label">All text</label>
+              <textarea id="img-ocr-text" class="ocr-text" rows="6" readonly spellcheck="false"></textarea>
+              <div class="ui-toolbar ui-toolbar--compact">
+                <button type="button" id="img-ocr-copy">${uiIcon("copy")}Copy</button>
+                <button type="button" id="img-ocr-download" class="secondary outline">Download .txt</button>
+              </div>
+            </div>
+            `)}
 
             <article class="info-card">
               <header class="card-header">

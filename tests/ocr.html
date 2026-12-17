@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>OCR tests</title></head>
+  <body>
+    <h1>OCR (Extract Text) tests</h1>
+    <p>Downloads the PaddleOCR models (about 12.5 MB) on first run.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { createImageWorkflow } from "../src/imageWorkflow.ts";
+      import { groupRows, linesToText, readText } from "../src/ocr.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const until = async (predicate, message, ms = 5000) => {
+        const deadline = performance.now() + ms;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await new Promise(resolve => setTimeout(resolve, 20));
+        }
+      };
+
+      // A small "screenshot": dark text on light, code, and a white-on-blue button
+      const PHRASES = ["Invoice #4821 - Due 2026-12-31", "Contact: support@example.com, +1 (555) 010-2234",
+        "const total = items.reduce((a, b) => a + b, 0);", "Download Report"];
+      const screenshot = document.createElement("canvas");
+      screenshot.width = 900;
+      screenshot.height = 300;
+      const ctx = screenshot.getContext("2d");
+      ctx.fillStyle = "#fafafa";
+      ctx.fillRect(0, 0, 900, 300);
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "#141414";
+      ctx.font = "22px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText(PHRASES[0], 20, 20);
+      ctx.fillText(PHRASES[1], 20, 70);
+      ctx.font = "16px Consolas, 'Courier New', monospace";
+      ctx.fillText(PHRASES[2], 20, 165);
+      ctx.fillStyle = "#1e3c8c";
+      ctx.fillRect(500, 140, 380, 60);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "22px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText(PHRASES[3], 520, 157);
+      const squash = (s) => s.replace(/\s+/g, "");
+
+      const host = document.createElement("div");
+      const root = host.attachShadow({ mode: "open" });
+      root.innerHTML = `<style>#image-canvas-stage { position: relative; width: 450px; }
+        #image-preview-canvas, #image-mask-canvas { position: absolute; }
+        .ocr-layer { position: absolute; inset: 0; z-index: 3; } .ocr-layer[hidden] { display: none; }
+        .ocr-box, .ocr-marquee { position: absolute; }</style>${TOOLKIT_MARKUP}`;
+      document.body.append(host);
+      const get = id => root.getElementById(id);
+      let workflow;
+
+      try {
+        // Reading order and text assembly, without the models
+        const box = (text, x, y, width = 50, height = 10) => ({ text, x, y, width, height, score: 1 });
+        const rows = groupRows([box("b", 70, 41), box("c", 0, 80), box("a", 0, 40), box("far", 300, 42)]);
+        assert(JSON.stringify(rows.map(r => r.map(l => l.text))) === '[["a","b","far"],["c"]]', `Rows were ${JSON.stringify(rows)}`);
+        assert(linesToText(rows.flat()) === "a b\tfar\nc", `Text was ${JSON.stringify(linesToText(rows.flat()))}`);
+        passed.push("Lines group into rows in reading order; wide gaps become tabs");
+
+        // The real models on the synthetic screenshot
+        const lines = await readText(screenshot, screenshot.width, screenshot.height);
+        assert(lines.length === 4, `Expected 4 lines, found ${lines.length}: ${lines.map(l => l.text).join(" | ")}`);
+        for (const phrase of PHRASES) {
+          const line = lines.find(l => squash(l.text) === squash(phrase));
+          assert(line, `Missing "${phrase}" in: ${lines.map(l => l.text).join(" | ")}`);
+          assert(line.score > 0.8, `Low confidence ${line.score} for "${phrase}"`);
+        }
+        const button = lines.find(l => l.text.includes("Download"));
+        assert(button.x >= 500 && button.x + button.width <= 885 && button.y >= 140 && button.y + button.height <= 205,
+          `Button text box is off: ${JSON.stringify(button)}`);
+        // The code line and the button share a row: left to right
+        assert(lines.every((l, i) => squash(l.text) === squash(PHRASES[i])),
+          `Lines are not in reading order: ${lines.map(l => l.text).join(" | ")}`);
+        passed.push("PaddleOCR reads every line of a screenshot (incl. code and white-on-color) with boxes");
+
+        // The image workspace: Read text, Text tool, click and drag selection
+        get("loaded-file-section").style.display = "block";
+        get("image-workspace").style.display = "block";
+        workflow = createImageWorkflow({ root, formatBytes: String, revealLoadedSection() {} });
+        const blob = await new Promise(resolve => screenshot.toBlob(resolve, "image/png"));
+        await workflow.load(new File([blob], "screen.png", { type: "image/png" }));
+        assert(get("img-tool-text").disabled, "Text tool should wait for OCR results");
+        get("img-ocr-run").click();
+        await until(() => !get("img-ocr-results").hidden, `OCR did not finish: ${get("img-ocr-status").textContent}`, 60000);
+        assert(!get("img-tool-text").disabled && get("img-tool-text").checked, "Results should select the Text tool");
+        const layer = get("image-canvas-stage").querySelector(".ocr-layer");
+        assert(layer && !layer.hidden, "Line boxes are not shown");
+        const boxes = [...layer.querySelectorAll(".ocr-box")];
+        assert(boxes.length === 4, `Expected 4 line boxes, found ${boxes.length}`);
+        assert(get("img-ocr-text-label").textContent === "All text: 4 lines", get("img-ocr-text-label").textContent);
+        assert(squash(get("img-ocr-text").value).includes(squash(PHRASES[1])), "All text is missing a line");
+        passed.push("Read text lists all lines and switches to the Text tool with a box per line");
+
+        layer.setPointerCapture = () => {};
+        layer.hasPointerCapture = () => false;
+        const fire = (type, x, y, extra = {}) => layer.dispatchEvent(new PointerEvent(type,
+          { clientX: x, clientY: y, button: 0, pointerId: 1, bubbles: true, ...extra }));
+        const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+        const buttonBox = boxes.find(b => b.title.includes("Download"));
+        fire("pointerdown", ...center(buttonBox));
+        fire("pointerup", ...center(buttonBox));
+        assert(buttonBox.classList.contains("is-selected"), "Clicking a line did not select it");
+        assert(squash(get("img-ocr-text").value) === squash(PHRASES[3]), `Selected text was ${get("img-ocr-text").value}`);
+        assert(get("img-ocr-text-label").textContent === "Selected text: 1 of 4 lines", get("img-ocr-text-label").textContent);
+        fire("pointerdown", ...center(buttonBox));
+        fire("pointerup", ...center(buttonBox));
+        assert(!buttonBox.classList.contains("is-selected") && get("img-ocr-text-label").textContent.startsWith("All text"),
+          "Clicking a selected line did not deselect it");
+        passed.push("Clicking a line selects it alone; clicking again deselects it");
+
+        // Drag a region over the two top lines (image y 0–110 of 300)
+        const rect = layer.getBoundingClientRect();
+        const at = (x, y) => [rect.left + (x / 900) * rect.width, rect.top + (y / 300) * rect.height];
+        fire("pointerdown", ...at(10, 5));
+        fire("pointermove", ...at(200, 60));
+        assert(!layer.querySelector(".ocr-marquee").hidden, "Dragging did not show the selection region");
+        fire("pointerup", ...at(200, 105));
+        const twoLines = get("img-ocr-text").value.split("\n");
+        assert(twoLines.length === 2 && twoLines[0].startsWith("Invoice") && twoLines[1].startsWith("Contact"),
+          `Region selected ${JSON.stringify(get("img-ocr-text").value)}`);
+        assert(layer.querySelector(".ocr-marquee").hidden, "Selection region stayed visible");
+        fire("pointerdown", ...center(buttonBox), { shiftKey: true });
+        fire("pointerup", ...center(buttonBox), { shiftKey: true });
+        assert(get("img-ocr-text-label").textContent === "Selected text: 3 of 4 lines", "Shift-click did not add a line");
+        get("img-ocr-select-none").click();
+        assert(get("img-ocr-text-label").textContent === "All text: 4 lines", "Select none did not clear the selection");
+        passed.push("Dragging selects the lines in a region, in reading order; Shift adds; Select none clears");
+
+        get("img-tool-crop").checked = true;
+        get("img-tool-crop").dispatchEvent(new Event("change"));
+        assert(layer.hidden, "Line boxes should hide with other tools");
+        const select = get("img-rotation");
+        select.value = "90";
+        select.dispatchEvent(new Event("change"));
+        assert(get("img-ocr-results").hidden && get("img-tool-text").disabled && !get("img-tool-text").checked,
+          "Rotating should clear OCR results and the Text tool");
+        passed.push("Other tools hide the boxes; rotating clears results");
+
+        document.body.dataset.result = "passed";
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+        console.error(error);
+      } finally {
+        workflow?.dispose();
+      }
+    </script>
+  </body>
+</html>

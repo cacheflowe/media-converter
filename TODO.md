@@ -13,6 +13,11 @@ Working list of planned work. Loosely ordered; not all required for a first rele
       Builds on Social format's crop to fill: track a face/subject so a 9:16 (or 1:1, 4:5) crop window follows
       it through a 16:9 source, with smoothing to avoid jitter.
 
+- [ ] **More OCR.** Follow-ups to Extract Text: a Privacy pass option that redacts detected text
+      (all, or just emails and phone numbers) through the existing redaction mask; an OCR step in the
+      image batch (a .txt per file or one CSV); reading the current video frame, or each detected scene
+      of a screen recording; a Latin (32 languages) recognizer option.
+
 ## To explore later
 
 - [ ] **Higher-quality tab capture via Chrome's `Page.startScreenRecording`.**
@@ -26,6 +31,9 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Done
 
+- [x] **Extract text (OCR)** for images (`src/ocr.ts`, `src/ocrPanel.ts`): PaddleOCR PP-OCRv5 mobile
+      on onnxruntime-web, line boxes over the preview, a Text canvas tool with click / drag / Shift
+      selection, Copy and Download .txt.
 - [x] **Background removal for video** (`src/videoBackground.ts`): per-frame MODNet / ORMBG matte
       on a small copy, scaled up and smoothed between frames; blur / color / image / transparent
       (WebM + VP9 with alpha) backgrounds; runs after crop, before captions, skipping trim gaps;

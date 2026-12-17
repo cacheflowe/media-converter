@@ -58,6 +58,10 @@ Features:
   (blur / pixelate / solid), **AI background removal** (ORMBG or MODNet on WebGPU/CPU with transparent or solid fill), **AI upscale 2x**, format + quality export
   (JPEG/PNG/WebP/AVIF), and a "lightweight Base64 PNG" (palette-quantized) copy.
   HEIC/HEIF photos are decoded on demand.
+- **Extract text (OCR)** from an image, such as a screenshot: PaddleOCR runs in the
+  browser and draws a box around each line on the preview. With the **Text** canvas
+  tool, click lines or drag across a region to pick what to copy (Shift adds); with
+  nothing selected, Copy and Download .txt use all the text — see below.
   Rotation precedes crop and resize; quarter turns swap the output dimensions
   and preserve the selected crop and redaction mask.
 - **Audio**: waveform with trim, transcode to MP3/M4A/Opus/WAV/FLAC, and an
@@ -287,6 +291,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/timelapse.ts`, `src/audioStretch.ts` | Speed change / time-lapse video process hook and pitch-preserving audio stretch. |
 | `src/onnxRuntime.ts` | Shared ML runtime: lazy onnxruntime-web, WebGPU detection, model download + Cache API, session reuse. |
 | `src/upscaler.ts`, `src/videoUpscale.ts` | Real-ESRGAN tiling upscaler, and its video process hook. |
+| `src/ocr.ts`, `src/ocrPanel.ts` | PaddleOCR text detection and recognition (onnxruntime-web), and the image workspace's Extract Text card with the Text tool's line selection. |
 | `src/backgroundRemoval.ts`, `src/videoBackground.ts`, `src/bgRemoveControls.ts` | AI background removal (ORMBG / MODNet via `@huggingface/transformers`, WebGPU with quantized CPU fallback) and background fill compositing; the per-frame video compositor and process hook (blur / color / image / transparent, matte smoothing); and the Remove Background card's wiring shared by four workspaces. |
 | `src/frameInterpolation.ts` | RIFE interpolator and its video process hook. |
 | `src/captionPanel.ts`, `src/transcribe.ts`, `src/captions.ts`, `src/captionEdit.ts` | Captions: panel UI + player preview + caption editor; Whisper word-timestamp transcription ([transformers.js](https://github.com/huggingface/transformers.js), lazy-loaded); caption grouping, highlight-style drawing, .srt / .vtt, and the burn-in video process hook; pure edit operations (text with word-timing alignment, split, merge, retime, add, delete). |
@@ -328,8 +333,8 @@ and helpers rather than adding one-off styles:
 - `.ui-path`, `.ui-chip-list` / `.ui-chip`, `.ui-switch`, `details.ui-disclosure`, `.ui-stack`.
 - `.ui-checkerboard` — checkerboard behind media that may be transparent (cutouts, background previews).
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
-  Icons include `shield` (privacy notice), `scenes` (scene detection) and `transcript` (edit by
-  transcript); the gallery lists them all.
+  Icons include `shield` (privacy notice), `scenes` (scene detection), `transcript` (edit by
+  transcript), `text-scan` (OCR and the Text tool) and `copy`; the gallery lists them all.
 - `createTimeline()` (`src/uiTimeline.ts`) with `.ui-timeline` — the shared trim / range editor used by
   video and audio trim, Join clip trims and Add Audio: a track with a filmstrip or waveform background
   (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a
@@ -382,6 +387,9 @@ Open `/tests/imageRotation.html` to check image rotation, output sizes, crop, an
 redaction against generated image pixels.
 Open `/tests/backgroundRemoval.html` to check background fill compositing and
 background-removal format/UI guards.
+Open `/tests/ocr.html` to check OCR on a generated screenshot with the real models
+(downloads ~12.5 MB): every line read, reading order, and click / drag / Shift
+selection with the Text tool.
 Open `/tests/videoSequence.html` for generated-video joining tests: clip order,
 trims, exact cut duration, letterboxing, normalized PCM/silent audio, cancellation,
 and sequence controls/lifecycle. VP8 encoding/decoding is required; MP4/H.264 is
@@ -540,6 +548,28 @@ loads on first use, so it costs nothing until someone enables it:
 
 See [src/upscaler.ts](src/upscaler.ts).
 
+## Extract text (OCR)
+
+The image workspace's **Extract Text (OCR)** card reads text with PaddleOCR's
+PP-OCRv5 mobile models on the same shared onnxruntime-web runtime (WebGPU, with a
+CPU fallback). Both models load on first use and are cached:
+
+| Step | Model | Download |
+|---|---|---|
+| Find text lines | PP-OCRv5 mobile detection — [webnn/PP-OCRv5-ONNX](https://huggingface.co/webnn/PP-OCRv5-ONNX) | 4.7 MB |
+| Read each line | `en_PP-OCRv5_mobile_rec` + dictionary — [monkt/paddleocr-onnx](https://huggingface.co/monkt/paddleocr-onnx) | 7.8 MB |
+
+- Built for screenshots and scans: line boxes are axis-aligned, so strongly
+  tilted text in photos may be missed. Recognition is tuned for English.
+- OCR reads the image as displayed (after rotation, before crop or redaction).
+  Rotating clears the results.
+- Copied text keeps rows on separate lines; boxes on one row are joined by a
+  space, or a tab across a wide gap so columns paste into spreadsheets.
+- A 1000×600 screenshot takes about 4 s on a desktop GPU, including the first
+  model download and setup.
+
+See [src/ocr.ts](src/ocr.ts) and [src/ocrPanel.ts](src/ocrPanel.ts).
+
 ## AI frame interpolation (RIFE)
 
 The **✨ AI Frame Interpolation (RIFE)** panel synthesizes in-between frames
@@ -621,8 +651,8 @@ the collapsible diagnostics console).
   (Chrome, Edge) have the most complete codec support; Safari and Firefox work
   with the codecs they expose (the codec menus only list what the browser can
   encode).
-- **WebGPU** powers AI upscale and RIFE. Without it they fall back to the CPU and
-  are very slow (the UI warns about this).
+- **WebGPU** powers AI upscale, RIFE and OCR. Without it they fall back to the CPU and
+  are slower (the UI warns about this for upscale and RIFE).
 - **Screen capture** needs `getDisplayMedia` (desktop browsers); the panel hides
   itself where it's unavailable. **Camera recording** only needs `getUserMedia`,
   so it's the way to record on a phone.
