@@ -1,3 +1,4 @@
+import { logger } from "./logger";
 import {
   Input,
   ALL_FORMATS,
@@ -9,9 +10,13 @@ import {
 } from "mediabunny";
 import { AUDIO_FORMATS, markSupportedAudioFormats } from "./audioFormats";
 import { formatDuration } from "./shared";
+import { estimateAudioBytes } from "./sizeEstimate";
+import { uiProgressEnd, uiProgressStart } from "./uiKit";
 import { createTrimController } from "./trimController";
+import { waveformPaint } from "./timelineBackgrounds";
 import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
 import { createTranscriptPanel } from "./transcriptPanel";
+import { bindPrivacySwitch, describeFindings, findingsFromTags, privacyTags, type PrivacyFinding } from "./privacy";
 
 type CreateAudioWorkflowOptions = {
   /** Root to query into: `document` (standalone) or a `ShadowRoot` (component). */
@@ -36,15 +41,15 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
   const metaSampleRate = getElement<HTMLSpanElement>("audio-meta-samplerate", "span");
   const metaChannels = getElement<HTMLSpanElement>("audio-meta-channels", "span");
   const metaBitrate = getElement<HTMLSpanElement>("audio-meta-bitrate", "span");
+  const privacyFound = getElement<HTMLElement>("audio-privacy-found", "p");
+  let privacyFindings: PrivacyFinding[] | null = null;
+  const showPrivacy = () => (privacyFound.textContent = describeFindings(privacyFindings, true));
+  bindPrivacySwitch(getElement<HTMLInputElement>("audio-privacy-strip", "input"), showPrivacy);
 
   const form = getElement<HTMLFormElement>("audio-form", "form#audio-form");
   const enableTrim = getElement<HTMLInputElement>("audio-enable-trim", "input");
   const trimControls = getElement<HTMLDivElement>("audio-trim-controls", "div");
-  const trimStart = getElement<HTMLInputElement>("audio-trim-start", "input");
-  const trimEnd = getElement<HTMLInputElement>("audio-trim-end", "input");
-  const trimStartVal = getElement<HTMLSpanElement>("audio-trim-start-val", "span");
-  const trimEndVal = getElement<HTMLSpanElement>("audio-trim-end-val", "span");
-  const trimSelectionBar = getElement<HTMLDivElement>("audio-trim-selection-bar", "div");
+  const trimTimelineHost = getElement<HTMLDivElement>("audio-trim-timeline", "div");
 
   const outFormat = getElement<HTMLSelectElement>("audio-out-format", "select");
   const outBitrate = getElement<HTMLSelectElement>("audio-out-bitrate", "select");
@@ -102,27 +107,16 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
       return;
     }
     let duration = sourceDuration;
-    if (enableTrim.checked) {
-      const s = parseFloat(trimStart.value);
-      const e = parseFloat(trimEnd.value);
-      if (!isNaN(s) && !isNaN(e) && e > s) duration = e - s;
-    }
+    const range = audioTrim.getRange();
+    if (range && range.end > range.start) duration = range.end - range.start;
 
-    const spec = currentFormatSpec();
-    let bytes: number;
-    if (spec.ext === "wav") {
-      // PCM: sampleRate × channels × 2 bytes × duration
-      const sr = parseInt(outSampleRate.value) || 44100;
-      const ch = parseInt(outChannels.value) || 2;
-      bytes = sr * ch * 2 * duration;
-    } else if (spec.lossless) {
-      // FLAC ~ roughly 60% of PCM
-      const sr = parseInt(outSampleRate.value) || 44100;
-      const ch = parseInt(outChannels.value) || 2;
-      bytes = sr * ch * 2 * duration * 0.6;
-    } else {
-      bytes = ((parseInt(outBitrate.value) || 192000) * duration) / 8;
-    }
+    const bytes = estimateAudioBytes({
+      duration,
+      spec: currentFormatSpec(),
+      bitrate: parseInt(outBitrate.value),
+      sampleRate: parseInt(outSampleRate.value),
+      channels: parseInt(outChannels.value),
+    });
     sizeEstimate.textContent = "≈ " + formatBytes(bytes);
   }
 
@@ -167,9 +161,10 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
     }
 
     // Dim the region outside the trim selection
-    if (enableTrim.checked && sourceDuration) {
-      const s = (parseFloat(trimStart.value) / sourceDuration) * w;
-      const e = (parseFloat(trimEnd.value) / sourceDuration) * w;
+    const range = audioTrim.getRange();
+    if (range && sourceDuration) {
+      const s = (range.start / sourceDuration) * w;
+      const e = (range.end / sourceDuration) * w;
       ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
       ctx.fillRect(0, 0, Math.max(0, s), h);
       ctx.fillRect(Math.min(w, e), 0, w - Math.min(w, e), h);
@@ -189,6 +184,7 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
   async function buildWaveform(file: File, token: number) {
     peaks = [];
     drawWaveform();
+    audioTrim.timeline.setBackground(null);
     try {
       const arr = await file.arrayBuffer();
       audioCtx ||= new (window.AudioContext || (window as any).webkitAudioContext)();
@@ -213,8 +209,9 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
       }
       peaks = next;
       drawWaveform();
+      audioTrim.timeline.setBackground(waveformPaint(peaks));
     } catch (err) {
-      console.warn("Could not render audio waveform (format may be undecodable by WebAudio):", err);
+      logger.warn("Could not render audio waveform (format may be undecodable by WebAudio):", err);
     }
   }
 
@@ -248,12 +245,23 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
     try {
       currentInput = new Input({ formats: ALL_FORMATS, source: new BlobSource(file) });
       const format = await currentInput.getFormat();
-      console.log(`Detected audio container: ${format.name} (${format.mimeType})`);
+      privacyFindings = null;
+      showPrivacy();
+      currentInput
+        .getMetadataTags()
+        .then((tags) => findingsFromTags(tags))
+        .catch(() => [])
+        .then((found) => {
+          if (currentFile !== file) return;
+          privacyFindings = found;
+          showPrivacy();
+        });
+      logger.log(`Detected audio container: ${format.name} (${format.mimeType})`);
 
       const track = await currentInput.getPrimaryAudioTrack();
       if (!track) {
         metaCodec.textContent = "No audio track";
-        console.warn("No audio track found in this file.");
+        logger.warn("No audio track found in this file.");
         revealLoadedSection();
         return;
       }
@@ -277,12 +285,12 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
       // Init trim range to the full clip
       audioTrim.setDuration(sourceDuration);
 
-      console.log(`Loaded audio: "${file.name}" — ${formatDuration(sourceDuration)}, ${track.sampleRate}Hz, ${track.numberOfChannels}ch.`);
+      logger.log(`Loaded audio: "${file.name}" — ${formatDuration(sourceDuration)}, ${track.sampleRate}Hz, ${track.numberOfChannels}ch.`);
       revealLoadedSection();
       updateFormatUI();
     } catch (error: any) {
-      console.error("Error analyzing audio file: ", error);
-      alert(`Could not read audio metadata: ${error.message || error}`);
+      logger.error("Error analyzing audio file: ", error);
+      throw error;
     }
   }
 
@@ -291,11 +299,8 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
     media: audioPreview,
     enable: enableTrim,
     controlsGroup: trimControls,
-    startInput: trimStart,
-    endInput: trimEnd,
-    startLabel: trimStartVal,
-    endLabel: trimEndVal,
-    selectionBar: trimSelectionBar,
+    host: trimTimelineHost,
+    label: "Audio trim",
     onChange: () => {
       drawWaveform();
       updateSizeEstimate();
@@ -325,8 +330,8 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
     progressSection.style.display = "block";
     resultSection.style.display = "none";
     outputPlaceholder.style.display = "none";
-    progressBar.value = 0;
-    progressPct.textContent = "0%";
+    uiProgressStart(progressSection, progressBar);
+    progressPct.textContent = "";
     progressTitle.textContent = "🎵 Initializing audio pipeline...";
 
     try {
@@ -345,9 +350,7 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
       if (ch > 0) audioConfig.numberOfChannels = ch;
 
       const trim =
-        enableTrim.checked && sourceDuration
-          ? { start: parseFloat(trimStart.value), end: parseFloat(trimEnd.value) }
-          : undefined;
+        sourceDuration ? (audioTrim.getRange() ?? undefined) : undefined;
 
       const enhance = enhanceControls.getOptions();
       if (enhance) {
@@ -363,21 +366,21 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
         });
         if (setup.sampleRate) {
           if (audioConfig.sampleRate && audioConfig.sampleRate !== setup.sampleRate) {
-            console.log(`🧠 AI noise reduction works at ${setup.sampleRate} Hz; overriding the ${audioConfig.sampleRate} Hz output setting.`);
+            logger.log(`🧠 AI noise reduction works at ${setup.sampleRate} Hz; overriding the ${audioConfig.sampleRate} Hz output setting.`);
           }
           audioConfig.sampleRate = setup.sampleRate;
         }
         audioConfig.process = setup.wrap(audioConfig.process);
-        console.log(
+        logger.log(
           `🎙️ Voice enhance on${setup.denoised ? " (AI noise reduction)" : ""}${enhance.targetDb !== null ? `, loudness gain ${setup.gainDb >= 0 ? "+" : ""}${setup.gainDb.toFixed(1)} dB` : ""}.`,
         );
         progressTitle.textContent = "🎵 Initializing audio pipeline...";
       }
 
-      currentConversion = await Conversion.init({ input: currentInput, output, audio: audioConfig, trim });
+      currentConversion = await Conversion.init({ input: currentInput, output, audio: audioConfig, trim, tags: privacyTags() });
 
       if (!currentConversion.isValid) {
-        currentConversion.discardedTracks.forEach((t) => console.warn(`Track discarded: ${t.reason}`));
+        currentConversion.discardedTracks.forEach((t) => logger.warn(`Track discarded: ${t.reason}`));
         throw new Error("This audio format/codec combination is not supported.");
       }
 
@@ -388,7 +391,7 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
         progressTitle.textContent = `🎵 Transcoding audio (${pct}%)`;
       };
 
-      console.log(`🚀 Converting audio to ${spec.ext.toUpperCase()} (${spec.codec})...`);
+      logger.log(`🚀 Converting audio to ${spec.ext.toUpperCase()} (${spec.codec})...`);
       await currentConversion.execute();
 
       const buffer = target.buffer;
@@ -405,20 +408,21 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
       outputPreview.src = outputUrl;
       outputSizeTag.textContent = `Size: ${formatBytes(blob.size)}`;
 
-      console.log(`🎉 Audio conversion complete! Output: ${formatBytes(blob.size)} (${spec.ext.toUpperCase()}).`);
+      logger.log(`🎉 Audio conversion complete! Output: ${formatBytes(blob.size)} (${spec.ext.toUpperCase()}).`);
       resultSection.style.display = "block";
       resultSection.scrollIntoView({ behavior: "smooth" });
     } catch (error: any) {
       if (error.name === "ConversionCanceledError" || error.message?.includes("canceled")) {
-        console.warn("Audio conversion canceled.");
+        logger.warn("Audio conversion canceled.");
       } else {
-        console.error("Audio conversion failed: ", error);
+        logger.error("Audio conversion failed: ", error);
         alert(`Audio conversion failed: ${error.message || error}`);
       }
     } finally {
       processBtn.style.display = "inline-block";
       cancelBtn.style.display = "none";
       progressSection.style.display = "none";
+      uiProgressEnd(progressSection);
       if (resultSection.style.display === "none") outputPlaceholder.style.display = "";
       currentConversion = null;
     }
@@ -427,7 +431,7 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
   cancelBtn.addEventListener("click", async () => {
     cancelRequested = true;
     if (currentConversion) {
-      console.log("Requesting cancellation of audio conversion...");
+      logger.log("Requesting cancellation of audio conversion...");
       await currentConversion.cancel();
     }
   });

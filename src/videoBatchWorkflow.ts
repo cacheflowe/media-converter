@@ -1,6 +1,7 @@
 // Batch video processing: shared codec/quality/resize/audio settings applied to
 // many videos via sequential mediabunny conversions (with per-file progress).
 // Queue, thumbnails, and ZIP "Download all" come from the generic batch engine.
+import { logger } from "./logger";
 import {
   Input,
   ALL_FORMATS,
@@ -14,6 +15,7 @@ import {
 } from "mediabunny";
 import { createBatchEngine } from "./batchShared";
 import { createVideoThumbnail } from "./videoThumbnail";
+import { bindBatchPrivacy, privacyTags } from "./privacy";
 import { QUALITY_MAP, QUALITY_LABELS, QUALITY_RATE, populateVideoCodecs, videoOutputSpec } from "./shared";
 
 type CreateVideoBatchOptions = {
@@ -33,6 +35,7 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
   const resizeControls = g<HTMLDivElement>("vbatch-resize-controls");
   const maxdimPreset = g<HTMLSelectElement>("vbatch-maxdim-preset");
   const maxdim = g<HTMLInputElement>("vbatch-maxdim");
+  bindBatchPrivacy(g<HTMLInputElement>("vbatch-privacy-strip"), g<HTMLElement>("vbatch-privacy-found"));
 
   function updateQualityUI() {
     const q = parseInt(quality.value);
@@ -85,7 +88,7 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
     zipName: "media-converter-videos.zip",
     processButtonLabel: (n) => `🎬 Process All Videos (${n})`,
     makeThumb: (file) => createVideoThumbnail(file).catch(error => {
-      console.warn(`Video thumbnail unavailable for "${file.name}":`, error);
+      logger.warn(`Video thumbnail unavailable for "${file.name}":`, error);
       return null;
     }),
     process: async (file, onProgress) => {
@@ -112,9 +115,9 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
 
         const audio: ConversionAudioOptions = mute.checked ? { discard: true } : { forceTranscode: false };
 
-        const conversion = await Conversion.init({ input, output, video, audio });
+        const conversion = await Conversion.init({ input, output, video, audio, tags: privacyTags() });
         if (!conversion.isValid) {
-          conversion.discardedTracks.forEach((t) => console.warn(`Track discarded: ${t.reason}`));
+          conversion.discardedTracks.forEach((t) => logger.warn(`Track discarded: ${t.reason}`));
           throw new Error("Unsupported codec/format combination for this file.");
         }
         conversion.onProgress = (p) => onProgress(p);

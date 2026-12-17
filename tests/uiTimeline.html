@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Timeline component tests</title></head>
+  <body>
+    <h1>Timeline component tests</h1>
+    <p>Time parsing, pointer and keyboard editing of <code>createTimeline()</code>, time fields, then the video trim panel in the full toolkit.</p>
+    <pre id="results" role="status">Running...</pre>
+    <div id="stage" style="width: 528px"></div>
+    <script type="module">
+      import "../src/style.css";
+      import { ALL_FORMATS, BufferTarget, CanvasSource, Output, WebMOutputFormat } from "mediabunny";
+      import { bindTimeField, createTimeline, formatTimecode, parseTimecode } from "../src/uiTimeline.ts";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const near = (a, b, tol = 0.02) => Math.abs(a - b) <= tol;
+      const until = async (predicate, message, ms = 30000) => {
+        const deadline = performance.now() + ms;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await new Promise(resolve => setTimeout(resolve, 25));
+        }
+      };
+      const pointer = (target, type, clientX, extra = {}) => target.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, cancelable: true, pointerId: 7, pointerType: "mouse", button: 0, clientX, clientY: 10, ...extra,
+      }));
+      const key = (target, k, extra = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...extra }));
+
+      try {
+        // --- Time formatting ---
+        assert(formatTimecode(75.5) === "1:15.50" && formatTimecode(3725) === "1:02:05.00" && formatTimecode(0.004) === "0:00.00",
+          `formatTimecode: ${formatTimecode(75.5)} ${formatTimecode(3725)}`);
+        assert(parseTimecode("1:15.5") === 75.5 && parseTimecode("62.5") === 62.5 && parseTimecode("1:02:05") === 3725
+          && parseTimecode(" 4s ") === 4 && Number.isNaN(parseTimecode("abc")) && Number.isNaN(parseTimecode("1:-2")),
+          "parseTimecode mismatch");
+        passed.push("Timecodes format as m:ss.cc / h:mm:ss.cc and parse from m:ss, h:mm:ss or seconds");
+
+        // --- Pointer editing (track is 500 px for 10 s: 50 px = 1 s) ---
+        const events = { input: 0, change: 0, seeks: [], selected: null };
+        const tl = createTimeline({
+          label: "Test", fineStep: () => 0.1,
+          onInput: () => events.input++, onChange: () => events.change++,
+          onSeek: (t, final) => events.seeks.push({ t, final }), onSelect: (i) => (events.selected = i),
+        });
+        document.getElementById("stage").append(tl.element);
+        tl.setDuration(10);
+        tl.setRanges([{ start: 2, end: 6 }, { start: 8, end: 9 }], 0);
+        const track = tl.element.querySelector(".ui-timeline-track");
+        const rect = track.getBoundingClientRect();
+        assert(Math.round(rect.width) === 500, `Track should be 500 px wide, is ${rect.width}`);
+        const x = (t) => rect.left + (t / 10) * rect.width;
+        const handle = (edge) => tl.element.querySelector(`.ui-timeline-region.is-active [data-edge="${edge}"]`);
+
+        pointer(handle("end"), "pointerdown", x(6));
+        pointer(track, "pointermove", x(6) + 50);
+        pointer(track, "pointerup", x(6) + 50);
+        let r = tl.getRanges()[0];
+        assert(near(r.end, 7) && r.start === 2, `End drag: ${JSON.stringify(r)}`);
+        assert(events.input > 0 && events.change === 1 && events.seeks.at(-1).final && near(events.seeks.at(-1).t, 7),
+          `End drag events: ${JSON.stringify(events)}`);
+
+        pointer(handle("start"), "pointerdown", x(2));
+        pointer(track, "pointermove", x(2) + 1000);
+        pointer(track, "pointerup", x(2) + 1000);
+        r = tl.getRanges()[0];
+        assert(near(r.start, 6.95) && near(r.end, 7), `Start can't pass the end: ${JSON.stringify(r)}`);
+        tl.setRanges([{ start: 2, end: 6 }, { start: 8, end: 9 }], 0);
+
+        const body = tl.element.querySelector(".ui-timeline-region.is-active");
+        pointer(body, "pointerdown", x(4));
+        pointer(track, "pointermove", x(4) - 50);
+        pointer(track, "pointerup", x(4) - 50);
+        r = tl.getRanges()[0];
+        assert(near(r.start, 1) && near(r.end, 5), `Range move: ${JSON.stringify(r)}`);
+        pointer(tl.element.querySelector(".ui-timeline-region.is-active"), "pointerdown", x(3));
+        pointer(track, "pointermove", x(3) - 500);
+        pointer(track, "pointerup", x(3) - 500);
+        r = tl.getRanges()[0];
+        assert(r.start === 0 && near(r.end, 4), `Range move should stop at 0: ${JSON.stringify(r)}`);
+        passed.push("Dragging handles and the range body edits, clamps and keeps the minimum length");
+
+        pointer(handle("end"), "pointerdown", x(4));
+        pointer(track, "pointermove", x(4) + 50, { shiftKey: true });
+        pointer(track, "pointerup", x(4) + 50);
+        r = tl.getRanges()[0];
+        assert(near(r.end, 9), `Shift drag should be 0.1 s/px (end 4 + 5 = 9): ${JSON.stringify(r)}`);
+        passed.push("Shift-drag switches to fine control (one step per pixel)");
+
+        events.seeks.length = 0;
+        pointer(track, "pointerdown", x(9.5));
+        assert(near(events.seeks[0].t, 9.5) && !events.seeks[0].final, `Scrub press: ${JSON.stringify(events.seeks)}`);
+        pointer(track, "pointerup", x(9.5));
+        assert(events.seeks.at(-1).final && near(tl.element.querySelector(".ui-timeline-playhead").style.left === "95%" ? 9.5 : -1, 9.5),
+          `Scrub release: ${JSON.stringify(events.seeks)} ${tl.element.querySelector(".ui-timeline-playhead").style.left}`);
+        tl.setRanges([{ start: 2, end: 6 }, { start: 8, end: 9.5 }], 0);
+        pointer(tl.element.querySelectorAll(".ui-timeline-region")[1], "pointerdown", x(8.5));
+        assert(events.selected === 1 && tl.getActive() === 1, "Clicking an inactive range did not select it");
+        assert(tl.element.querySelectorAll(".ui-timeline-dim").length === 3, "Gaps outside the ranges should be dimmed");
+        passed.push("Pressing the track scrubs; clicking a faint range selects it; gaps are dimmed");
+
+        // --- Keyboard ---
+        tl.setActive(0);
+        handle("end").focus();
+        key(handle("end"), "ArrowRight");
+        assert(near(tl.getRanges()[0].end, 6.1), "ArrowRight should step the end by 0.1");
+        key(tl.element.querySelector('.ui-timeline-region.is-active [data-edge="end"]'), "ArrowLeft", { shiftKey: true });
+        assert(near(tl.getRanges()[0].end, 5.1), "Shift+ArrowLeft should step by 1 s");
+        const focused = document.activeElement;
+        assert(focused?.dataset?.edge === "end", "Focus left the handle after a key press");
+        key(focused, "Home");
+        assert(near(tl.getRanges()[0].end, 2.05), "Home on the end handle should stop at start + min length");
+        key(track, "End");
+        assert(track.getAttribute("aria-valuenow") === "10", `Playhead End key: ${track.getAttribute("aria-valuenow")}`);
+        assert(handle("start").getAttribute("role") === "slider" && handle("start").getAttribute("aria-valuetext") === "0:02.00",
+          "Handles should be labelled sliders");
+        passed.push("Handles and playhead are keyboard sliders (arrows, Shift, Home/End) with readable values");
+
+        // --- Time field ---
+        const input = document.createElement("input");
+        document.getElementById("stage").append(input);
+        let committed = null;
+        const show = bindTimeField(input, { onCommit: (t) => { committed = t; show(t); }, step: () => 0.5 });
+        show(3);
+        assert(input.value === "0:03.00", `Time field display: ${input.value}`);
+        input.value = "1:02.5"; input.dispatchEvent(new Event("change"));
+        assert(committed === 62.5 && input.value === "1:02.50", `Time field commit: ${committed} ${input.value}`);
+        input.value = "nope"; input.dispatchEvent(new Event("change"));
+        assert(committed === 62.5 && input.value === "1:02.50", "Invalid text should revert");
+        key(input, "ArrowUp");
+        assert(committed === 63 && input.value === "1:03.00", `ArrowUp nudge: ${committed} ${input.value}`);
+        passed.push("Time fields parse m:ss / seconds, revert invalid text and nudge with arrow keys");
+        tl.destroy();
+        input.remove();
+
+        // --- Full toolkit: video trim panel ---
+        const canvas = document.createElement("canvas");
+        canvas.width = 160; canvas.height = 90;
+        const ctx = canvas.getContext("2d");
+        const target = new BufferTarget();
+        const output = new Output({ target, format: new WebMOutputFormat() });
+        const source = new CanvasSource(canvas, { codec: "vp8", bitrate: 300_000 });
+        output.addVideoTrack(source, { frameRate: 10 });
+        await output.start();
+        for (let f = 0; f < 30; f++) {
+          ctx.fillStyle = `hsl(${f * 12} 70% 50%)`; ctx.fillRect(0, 0, 160, 90);
+          await source.add(f / 10, 0.1);
+        }
+        source.close();
+        await output.finalize();
+        const host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = `<div id="theme">${TOOLKIT_MARKUP}</div>`;
+        document.body.append(host);
+        const get = id => root.getElementById(id);
+        mountToolkit(root, { themeElement: get("theme") });
+        const dt = new DataTransfer();
+        dt.items.add(new File([target.buffer], "clip.webm", { type: "video/webm" }));
+        get("video-file-input").files = dt.files;
+        get("video-file-input").dispatchEvent(new Event("change", { bubbles: true }));
+        await until(() => get("crop-w").value === "160", "Video did not load");
+        get("panel-trim").open = true;
+        get("enable-trim").checked = true;
+        get("enable-trim").dispatchEvent(new Event("change"));
+        const panelTimeline = get("trim-timeline").querySelector(".ui-timeline");
+        await until(() => panelTimeline.classList.contains("has-background"), "Filmstrip was not painted");
+        assert(get("trim-timeline-end").value === "0:03.00", `End field: ${get("trim-timeline-end").value}`);
+        get("trim-timeline-start").value = "0:00.5";
+        get("trim-timeline-start").dispatchEvent(new Event("change"));
+        get("trim-timeline-end").value = "2";
+        get("trim-timeline-end").dispatchEvent(new Event("change"));
+        const section = get("trim-section-list").textContent;
+        assert(/0:00\.50 – 0:02\.00 \(1\.50s\)/.test(section), `Section list after typing: ${section}`);
+        const region = panelTimeline.querySelector(".ui-timeline-region.is-active");
+        assert(near(parseFloat(region.style.left), 100 / 6, 0.1) && near(parseFloat(region.style.width), 50, 0.1),
+          `Region did not follow the fields: ${region.style.left} ${region.style.width}`);
+        root.querySelector('[aria-label="Set end to the playhead"]').click();
+        passed.push("Video trim panel: filmstrip background, typed Start/End update the range and the section list");
+
+        document.body.dataset.result = "passed";
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>

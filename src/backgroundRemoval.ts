@@ -1,6 +1,7 @@
 // In-browser AI background removal through @huggingface/transformers (ONNX,
 // WebGPU when available with CPU/WASM fallback).
 
+import { logger } from "./logger";
 import type { RawImage } from "@huggingface/transformers";
 import { getOrtBackend, type ModelProgress } from "./onnxRuntime";
 
@@ -68,7 +69,7 @@ async function createPipeline(
       }
     },
   });
-  console.log(`🪄 ${spec.label} ready on ${device} in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
+  logger.log(`🪄 ${spec.label} ready on ${device} in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
   return {
     device,
     run: segmenter as unknown as BgRemover,
@@ -89,7 +90,7 @@ async function loadRemover(
         return await createPipeline(modelId, device, onProgress);
       } catch (err) {
         if (forceDevice || device !== "webgpu") throw err;
-        console.warn("🪄 Background removal failed on WebGPU, retrying on CPU:", err);
+        logger.warn("🪄 Background removal failed on WebGPU, retrying on CPU:", err);
         return createPipeline(modelId, "wasm", onProgress);
       }
     })();
@@ -115,7 +116,7 @@ export async function removeBackgroundCanvas(
     result = await loaded.run(input);
   } catch (err) {
     if (loaded.device !== "webgpu") throw err;
-    console.warn(`🪄 ${label} inference failed on WebGPU, retrying on CPU:`, err);
+    logger.warn(`🪄 ${label} inference failed on WebGPU, retrying on CPU:`, err);
     void loaded.dispose?.().catch(() => {});
     onProgress(`GPU backend unsupported for ${label}, retrying on CPU…`);
     loaded = await loadRemover(modelId, onProgress, "wasm");

@@ -1,3 +1,4 @@
+import { logger } from "./logger";
 import type { Input } from "mediabunny";
 import type { ToolkitRoot } from "./toolkitCore";
 import { transcribeTrackTranscript, type WhisperModelId } from "./transcribe";
@@ -114,7 +115,7 @@ export function createTranscriptPanel(
     } catch (error) {
       if (generation !== run) return;
       clearDownload();
-      console.error("Transcript export failed:", error);
+      logger.error("Transcript export failed:", error);
       status.textContent = cancelled
         ? "Transcription cancelled."
         : `Transcription failed: ${error instanceof Error ? error.message : String(error)}`;

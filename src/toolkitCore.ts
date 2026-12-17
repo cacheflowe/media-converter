@@ -1,3 +1,4 @@
+import { addLogSink, captureConsole, clearLogSinks, logger } from "./logger";
 import {
   Input,
   ALL_FORMATS,
@@ -20,18 +21,24 @@ import { createImageWorkflow } from "./imageWorkflow";
 import { createAudioWorkflow } from "./audioWorkflow";
 import { createImageBatchWorkflow } from "./imageBatchWorkflow";
 import { createVideoBatchWorkflow } from "./videoBatchWorkflow";
+import { createAudioBatchWorkflow } from "./audioBatchWorkflow";
 import { createVideoSequenceWorkflow } from "./videoSequenceWorkflow";
 import { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
 import { createTrimController } from "./trimController";
+import { loadFilmstrip } from "./timelineBackgrounds";
 import { createCropEditor } from "./cropEditor";
 import { createCropProcess, type CropFrameRect } from "./cropProcess";
+import { aspectCropRect, createLetterboxProcess, lockRectAspect } from "./socialFormat";
+import { createSocialPanel } from "./socialPanel";
 import { createTimelapseProcess, type TimelapseFrameMode } from "./timelapse";
 import { createEditedAudioProcess, type AudioSpeedMode } from "./audioStretch";
 import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
 import { createSectionMapper } from "./sectionJoin";
+import { bindPrivacySwitch, describeFindings, findingsFromTags, privacyOutputTags, privacyTags, type PrivacyFinding } from "./privacy";
 import { createVideoAudioPanel } from "./videoAudioPanel";
 import { extractAudio } from "./audioExtract";
 import { createGifPanel } from "./gifPanel";
+import { createScenePanel } from "./scenePanel";
 import { createCaptionPanel } from "./captionPanel";
 import { createTranscriptPanel } from "./transcriptPanel";
 import { createCaptionProcess } from "./captions";
@@ -48,9 +55,10 @@ import {
   QUALITY_LABELS,
   QUALITY_DESC,
   QUALITY_RATE,
-  QUALITY_MBPS,
   populateVideoCodecs,
 } from "./shared";
+import { estimateStreamBytes, estimateVideoBitrate } from "./sizeEstimate";
+import { uiProgressEnd, uiProgressStart } from "./uiKit";
 
 /**
  * A root to query into. Both `Document` and `ShadowRoot` implement
@@ -63,6 +71,12 @@ export interface MountToolkitOptions {
   /** Element that carries the `data-theme` attribute (html element for the
    *  standalone site, an in-shadow wrapper for the web component). */
   themeElement: HTMLElement;
+  /**
+   * Mirror every console message (including the host page's and libraries')
+   * into the diagnostics panels. Off by default so an embedded component only
+   * shows its own logs; the standalone site turns it on.
+   */
+  captureConsole?: boolean;
 }
 
 interface PanelGroup {
@@ -112,63 +126,17 @@ function moveExportPanels(root: ToolkitRoot, targetId: string, headingText: stri
   });
 }
 
-// --- System Logging Interceptor (module singleton) ---
-// The console tee is installed once globally and fans out to every mounted
-// toolkit's log console. This keeps behavior sane when multiple components are
-// dropped onto the same page (no repeated re-wrapping of `console`).
-const logSinks: HTMLElement[] = [];
-let consolePatched = false;
-
-function stringifyArg(a: unknown): string {
-  if (typeof a !== "object" || a === null) return String(a);
-  try {
-    return JSON.stringify(a);
-  } catch {
-    return String(a);
-  }
-}
-
-function ensureConsolePatched() {
-  if (consolePatched) return;
-  consolePatched = true;
-
-  const originalLog = console.log;
-  const originalWarn = console.warn;
-  const originalError = console.error;
-
-  const tee = (type: "log" | "warn" | "error", args: any[], original: (...a: any[]) => void) => {
-    original.apply(console, args);
-    if (logSinks.length === 0) return;
-
-    const time = new Date().toLocaleTimeString();
-    const escapedMsg = args.map(stringifyArg).join(" ").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-    let color = "#a6e22e"; // green
-    if (type === "warn") color = "#fd971f"; // orange
-    if (type === "error") color = "#f92672"; // red
-
-    for (const sink of logSinks) {
-      sink.innerHTML += `<div style="color: ${color}">[${time}] ${escapedMsg}</div>`;
-      sink.scrollTop = sink.scrollHeight;
-    }
-  };
-
-  console.log = (...args: any[]) => tee("log", args, originalLog);
-  console.warn = (...args: any[]) => tee("warn", args, originalWarn);
-  console.error = (...args: any[]) => tee("error", args, originalError);
-}
-
 /**
  * Wire up the entire MediaBunny toolkit inside `root`. The markup (see
  * toolkitTemplate.ts) must already be present in `root` before calling this.
  */
-export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOptions) {
-  ensureConsolePatched();
+export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: captureAll = false }: MountToolkitOptions) {
+  if (captureAll) captureConsole();
 
   organizePanels(root, "conversion-form", [
     {
       title: "Editing",
-      panelIds: ["panel-trim", "panel-crop"],
+      panelIds: ["panel-trim", "panel-scenes", "panel-crop", "panel-video-social"],
     },
     {
       title: "Video output",
@@ -198,7 +166,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   organizePanels(root, "image-form", [
     {
       title: "Editing",
-      panelIds: ["panel-img-rotation", "panel-img-crop", "panel-img-upscale", "panel-img-bg-remove", "panel-img-resize", "panel-img-redact"],
+      panelIds: ["panel-img-rotation", "panel-img-crop", "panel-img-social", "panel-img-upscale", "panel-img-bg-remove", "panel-img-resize", "panel-img-redact"],
     },
     {
       title: "Image output",
@@ -231,8 +199,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     root.getElementById("log-console-audio"),
     root.getElementById("log-console-batch"),
     root.getElementById("log-console-vbatch"),
+    root.getElementById("log-console-abatch"),
   ].filter((el): el is HTMLPreElement => el != null);
-  logConsoles.forEach((el) => logSinks.push(el));
+  logConsoles.forEach((el) => addLogSink(el));
 
   const clearButtons = [
     root.getElementById("clear-console-btn"),
@@ -240,12 +209,11 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     root.getElementById("clear-console-btn-audio"),
     root.getElementById("clear-console-btn-batch"),
     root.getElementById("clear-console-btn-vbatch"),
+    root.getElementById("clear-console-btn-abatch"),
   ].filter((el): el is HTMLButtonElement => el != null);
   clearButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      logConsoles.forEach((el) => {
-        el.innerHTML = "System diagnostic logger cleared. Ready for next operation.";
-      });
+      clearLogSinks("System diagnostic logger cleared. Ready for next operation.");
     });
   });
 
@@ -256,6 +224,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   const dropzone = root.getElementById("dropzone") as HTMLDivElement;
   const dropzoneStatus = root.getElementById("dropzone-status") as HTMLParagraphElement;
+  const loadError = root.getElementById("load-error") as HTMLParagraphElement;
   const videoFileInput = root.getElementById("video-file-input") as HTMLInputElement;
 
   const loadedFileSection = root.getElementById("loaded-file-section") as HTMLElement;
@@ -265,6 +234,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   const audioWorkspace = root.getElementById("audio-workspace") as HTMLElement;
   const batchWorkspace = root.getElementById("batch-workspace") as HTMLElement;
   const videoBatchWorkspace = root.getElementById("video-batch-workspace") as HTMLElement;
+  const audioBatchWorkspace = root.getElementById("audio-batch-workspace") as HTMLElement;
   const videoSequenceWorkspace = root.getElementById("video-sequence-workspace") as HTMLElement;
   const organizerWorkspace = root.getElementById("organizer-workspace") as HTMLElement;
   const previewVideo = root.getElementById("preview-video") as HTMLVideoElement;
@@ -280,16 +250,15 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   const metaFps = root.getElementById("meta-fps") as HTMLSpanElement;
   const metaAtrack = root.getElementById("meta-atrack") as HTMLSpanElement;
   const metaTags = root.getElementById("meta-tags") as HTMLPreElement;
+  const videoPrivacyFound = root.getElementById("video-privacy-found") as HTMLElement;
+  let videoPrivacyFindings: PrivacyFinding[] | null = null;
+  const showVideoPrivacy = () => (videoPrivacyFound.textContent = describeFindings(videoPrivacyFindings, true));
+  bindPrivacySwitch(root.getElementById("video-privacy-strip") as HTMLInputElement, showVideoPrivacy);
 
   // Form Toggles & Groups
   const conversionForm = root.getElementById("conversion-form") as HTMLFormElement;
   const enableTrim = root.getElementById("enable-trim") as HTMLInputElement;
   const trimControlsGroup = root.getElementById("trim-controls-group") as HTMLDivElement;
-  const trimStart = root.getElementById("trim-start") as HTMLInputElement;
-  const trimEnd = root.getElementById("trim-end") as HTMLInputElement;
-  const trimStartVal = root.getElementById("trim-start-val") as HTMLSpanElement;
-  const trimEndVal = root.getElementById("trim-end-val") as HTMLSpanElement;
-  const trimSelectionBar = root.getElementById("trim-selection-bar") as HTMLDivElement;
 
   const enableResize = root.getElementById("enable-resize") as HTMLInputElement;
   const resizeControlsGroup = root.getElementById("resize-controls-group") as HTMLDivElement;
@@ -329,6 +298,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   // Settings panels/options hidden when Fast Copy (no re-encode) is active
   const encodingPanels = [
     "panel-crop",
+    "panel-video-social",
     "panel-upscale",
     "panel-rife",
     "panel-resize",
@@ -425,11 +395,12 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   let addedAudioPanel: ReturnType<typeof createVideoAudioPanel> | null = null;
   let audioMixAbort: AbortController | null = null;
 
-  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "sequence" | "organizer";
+  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "abatch" | "sequence" | "organizer";
   let imageWorkflow: ReturnType<typeof createImageWorkflow> | null = null;
   let audioWorkflow: ReturnType<typeof createAudioWorkflow> | null = null;
   let imageBatchWorkflow: ReturnType<typeof createImageBatchWorkflow> | null = null;
   let videoBatchWorkflow: ReturnType<typeof createVideoBatchWorkflow> | null = null;
+  let audioBatchWorkflow: ReturnType<typeof createAudioBatchWorkflow> | null = null;
   let videoSequenceWorkflow: ReturnType<typeof createVideoSequenceWorkflow> | null = null;
 
   // --- Frame Interpolation / Blending State ---
@@ -514,6 +485,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
   imageBatchWorkflow = createImageBatchWorkflow({ root });
   videoBatchWorkflow = createVideoBatchWorkflow({ root });
+  audioBatchWorkflow = createAudioBatchWorkflow({ root });
   const fileOrganizerWorkflow = createFileOrganizerWorkflow({ root });
   videoSequenceWorkflow = createVideoSequenceWorkflow({
     root,
@@ -549,7 +521,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   });
   root.getElementById("organizer-open")!.addEventListener("click", () => {
     if (isLoading || fileOrganizerWorkflow.isMoving()) return;
-    if (currentActiveConversion || videoBatchWorkflow?.isProcessing()) {
+    if (currentActiveConversion || videoBatchWorkflow?.isProcessing() || audioBatchWorkflow?.isProcessing()) {
       alert("Finish or cancel the current conversion before organizing files.");
       return;
     }
@@ -571,6 +543,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     }
     // Opening a file leaves the start screen, so turn off the camera if it's on
     cameraCapture.close();
+    loadError.hidden = true;
     isLoading = true;
     dropzoneStatus.textContent =
       files.length > 1 ? `Loading ${files.length} files…` : `Loading ${files[0].name} (${formatBytes(files[0].size)})…`;
@@ -579,10 +552,34 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
     try {
       await load();
+    } catch (error) {
+      // A file that can't be opened returns to the start screen with an explanation
+      logger.error("Could not open the file:", error);
+      dropzone.classList.remove("loading");
+      isLoading = false;
+      showLoadError(loadFailureMessage(files, error));
     } finally {
       dropzone.classList.remove("loading");
       isLoading = false;
     }
+  }
+
+  const SUPPORTED_HINT =
+    "Supported: video (MP4, WebM, MOV), images (PNG, JPG, WebP, AVIF, HEIC) and audio (MP3, WAV, M4A, FLAC, OGG).";
+
+  class UnsupportedFileError extends Error {}
+
+  function loadFailureMessage(files: File[], error: unknown) {
+    const name = files.length === 1 ? `“${files[0].name}”` : "These files";
+    if (error instanceof UnsupportedFileError) return `${name} isn't a media file this app can open. ${SUPPORTED_HINT}`;
+    const detail = error instanceof Error && error.message ? ` (${error.message})` : "";
+    return `Couldn't open ${name}${detail}. The file may be damaged, or it uses a format or codec this browser can't decode. ${SUPPORTED_HINT}`;
+  }
+
+  function showLoadError(message: string) {
+    goHome();
+    loadError.textContent = message;
+    loadError.hidden = false;
   }
 
   // --- Drag & Drop Operations ---
@@ -653,6 +650,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     }
     const images = files.filter((f) => detectMediaKind(f) === "image");
     const videos = files.filter((f) => detectMediaKind(f) === "video");
+    const audios = files.filter((f) => detectMediaKind(f) === "audio");
     const disposeSingles = () => {
       videoTranscript.reset();
       imageWorkflow?.dispose();
@@ -669,7 +667,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       videoBatchWorkflow?.start(videos);
       revealLoadedSection();
       if (videos.length < files.length) {
-        console.warn(`Video batch: ${files.length - videos.length} non-video file(s) were ignored.`);
+        logger.warn(`Video batch: ${files.length - videos.length} non-video file(s) were ignored.`);
       }
     } else if (images.length >= 2) {
       setWorkspaceMode("batch");
@@ -677,7 +675,15 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       imageBatchWorkflow?.start(images);
       revealLoadedSection();
       if (images.length < files.length) {
-        console.warn(`Image batch: ${files.length - images.length} non-image file(s) were ignored.`);
+        logger.warn(`Image batch: ${files.length - images.length} non-image file(s) were ignored.`);
+      }
+    } else if (audios.length >= 2) {
+      setWorkspaceMode("abatch");
+      disposeSingles();
+      audioBatchWorkflow?.start(audios);
+      revealLoadedSection();
+      if (audios.length < files.length) {
+        logger.warn(`Audio batch: ${files.length - audios.length} non-audio file(s) were ignored.`);
       }
     } else {
       // Not a multi-file batch of one type — just load the first file
@@ -711,6 +717,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     audioWorkspace.style.display = kind === "audio" ? "grid" : "none";
     batchWorkspace.style.display = kind === "batch" ? "block" : "none";
     videoBatchWorkspace.style.display = kind === "vbatch" ? "block" : "none";
+    audioBatchWorkspace.style.display = kind === "abatch" ? "block" : "none";
     videoSequenceWorkspace.style.display = kind === "sequence" ? "block" : "none";
     organizerWorkspace.style.display = kind === "organizer" ? "block" : "none";
     fileOrganizerWorkflow.setActive(kind === "organizer");
@@ -722,15 +729,13 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     audioWorkflow?.setActive(kind === "audio");
     if (kind !== "batch") imageBatchWorkflow?.dispose();
     if (kind !== "vbatch") videoBatchWorkflow?.dispose();
+    if (kind !== "abatch") audioBatchWorkflow?.dispose();
     if (kind !== "sequence") videoSequenceWorkflow?.dispose();
   }
 
   async function handleFileLoad(file: File) {
     const kind = detectMediaKind(file);
-    if (!kind) {
-      alert("Unsupported file type. Please load a video, image, or audio file.");
-      return;
-    }
+    if (!kind) throw new UnsupportedFileError(file.name);
     if (currentSourceInput && kind !== "video") {
       currentSourceInput.dispose();
       currentSourceInput = null;
@@ -755,7 +760,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     addedAudioPanel?.reset();
     currentFile = file;
     setWorkspaceMode("video");
-    console.log(`Loading video file: "${file.name}" (${formatBytes(file.size)})`);
+    logger.log(`Loading video file: "${file.name}" (${formatBytes(file.size)})`);
     imageWorkflow?.dispose();
     audioWorkflow?.dispose();
 
@@ -786,17 +791,17 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
       const isReadable = await currentSourceInput.canRead();
       if (!isReadable) {
-        console.warn("Input format is unrecognized by MediaBunny. Transcoding might fail depending on engine codecs.");
+        logger.warn("Input format is unrecognized by MediaBunny. Transcoding might fail depending on engine codecs.");
       }
 
       const format = await currentSourceInput.getFormat();
-      console.log(`Detected Container Format: ${format.name} (MimeType: ${format.mimeType})`);
+      logger.log(`Detected Container Format: ${format.name} (MimeType: ${format.mimeType})`);
 
       // Fetch tracks information
       const videoTracks = await currentSourceInput.getVideoTracks();
       const audioTracks = await currentSourceInput.getAudioTracks();
 
-      console.log(`Detected: ${videoTracks.length} video track(s) and ${audioTracks.length} audio track(s).`);
+      logger.log(`Detected: ${videoTracks.length} video track(s) and ${audioTracks.length} audio track(s).`);
 
       // Fetch primary video track parameters
       const primaryVideo = await currentSourceInput.getPrimaryVideoTrack();
@@ -823,7 +828,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
               sourceVideoWidth = firstSample.displayWidth;
               sourceVideoHeight = firstSample.displayHeight;
               sourceSizeMismatch = true;
-              console.warn(
+              logger.warn(
                 `Container declares ${metadataWidth}x${metadataHeight} but frames decode at ${sourceVideoWidth}x${sourceVideoHeight}. Using the decoded size.`,
               );
             }
@@ -845,12 +850,12 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
               trimMobileCanvas.height = mh;
               trimMobileCanvas.getContext("2d")?.drawImage(posterCanvas, 0, 0, mw, mh);
             } catch (err) {
-              console.warn("Could not draw the first frame as a poster:", err);
+              logger.warn("Could not draw the first frame as a poster:", err);
             }
             firstSample.close();
           }
         } catch (err) {
-          console.warn("Could not decode a frame to verify video dimensions:", err);
+          logger.warn("Could not decode a frame to verify video dimensions:", err);
         }
 
         sourceVideoDuration = await currentSourceInput.computeDuration();
@@ -869,19 +874,19 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
           if (stats && stats.averagePacketRate) {
             sourceFps = stats.averagePacketRate;
             metaFps.textContent = `${stats.averagePacketRate.toFixed(2)} fps`;
-            console.log(`Computed original FPS estimate: ${stats.averagePacketRate} fps from prefix stats.`);
+            logger.log(`Computed original FPS estimate: ${stats.averagePacketRate} fps from prefix stats.`);
           } else {
             metaFps.textContent = "Unknown";
           }
         } catch (err) {
-          console.warn("Could not compute primary video packet stats for FPS metadata:", err);
+          logger.warn("Could not compute primary video packet stats for FPS metadata:", err);
           metaFps.textContent = "Unknown";
         }
 
         sourceHasAudio = audioTracks.length > 0;
         metaAtrack.textContent = audioTracks.length > 0 ? `${audioTracks.length} track(s)` : "Muted / None";
 
-        console.log(
+        logger.log(
           `Video details: ${codedWidth}x${codedHeight} coded dimensions, display size ${sourceVideoWidth}x${sourceVideoHeight}, natural rotation: ${rotation}°`,
         );
 
@@ -892,21 +897,31 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         resizeWidth.max = String(sourceVideoWidth * 2);
         resizeHeight.max = String(sourceVideoHeight * 2);
 
-        // Initialize trim range to the full clip
+        // Initialize trim range to the full clip, with a filmstrip of this video behind it
         videoTrim.setDuration(sourceVideoDuration);
+        videoTrim.timeline.setBackground(null);
+        filmstripAbort?.abort();
+        const filmstripController = (filmstripAbort = new AbortController());
+        loadFilmstrip(primaryVideo, filmstripController.signal).then((paint) => {
+          if (!filmstripController.signal.aborted && paint) videoTrim.timeline.setBackground(paint);
+        });
 
         // Reset spatial crop to the full new frame
         resetVideoCropToFull();
       } else {
-        console.warn("No video track detected inside this clip! Options might behave differently.");
+        logger.warn("No video track detected inside this clip! Options might behave differently.");
         metaResolution.textContent = "Audio Only";
         metaAspect.textContent = "-";
         metaVcodec.textContent = "-";
       }
 
       // Try fetching metadata tags
+      videoPrivacyFindings = null;
+      showVideoPrivacy();
       try {
         const tags = await currentSourceInput.getMetadataTags();
+        videoPrivacyFindings = findingsFromTags(tags);
+        showVideoPrivacy();
         const cleanTags: Record<string, any> = {};
 
         for (const [key, val] of Object.entries(tags)) {
@@ -928,32 +943,33 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         metaTags.textContent = tagString;
       } catch {
         metaTags.textContent = "Unabled to parse metadata block tags.";
+        videoPrivacyFindings = [];
+        showVideoPrivacy();
       }
 
       // Reveal controls block
       revealLoadedSection();
       gifPanel.onVideoLoaded();
+      scenePanel.reset();
       captionPanel.onVideoLoaded();
       // A new source rate may suit a different RIFE preset the next time it's enabled
       if (!enableRife.checked) delete enableRife.dataset.touched;
       updateRifeUI();
       updateSizeEstimate();
     } catch (error: any) {
-      console.error("An error occurred during video analysis profiling: ", error);
-      alert(`Could not process video metadata: ${error.message || error}`);
+      logger.error("An error occurred during video analysis profiling: ", error);
+      throw error;
     }
   }
 
-  // --- Trim (dual-handle range + scrub), shared with the audio workspace ---
+  // --- Trim (timeline with filmstrip, sections), shared with the audio workspace ---
+  let filmstripAbort: AbortController | null = null;
   const videoTrim = createTrimController({
     media: previewVideo,
     enable: enableTrim,
     controlsGroup: trimControlsGroup,
-    startInput: trimStart,
-    endInput: trimEnd,
-    startLabel: trimStartVal,
-    endLabel: trimEndVal,
-    selectionBar: trimSelectionBar,
+    host: root.getElementById("trim-timeline") as HTMLElement,
+    label: "Video trim",
     sectionList: root.getElementById("trim-section-list") as HTMLElement,
     addSectionButton: root.getElementById("trim-add-section") as HTMLButtonElement,
     totalLabel: root.getElementById("trim-total") as HTMLElement,
@@ -1265,6 +1281,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   // --- Spatial Crop (frame region) ---
   // Crop region in source (native) pixels. Mediabunny crops after rotation and
   // before resizing (ConversionVideoOptions.crop).
+  // Target aspect while Social format "crop to fill" is on (set by the social panel)
+  let socialFillAspect: number | null = null;
   const CROP_MIN = 8;
   let videoCrop = { x: 0, y: 0, width: 0, height: 0 };
 
@@ -1293,6 +1311,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   });
 
   function setVideoCrop(c: { x: number; y: number; width: number; height: number }) {
+    // Social "crop to fill" keeps the box at the target aspect
+    if (socialFillAspect) c = lockRectAspect(c, socialFillAspect, { width: sourceVideoWidth, height: sourceVideoHeight });
     videoCrop = clampVideoCrop(c);
     cropX.value = String(videoCrop.x);
     cropY.value = String(videoCrop.y);
@@ -1328,6 +1348,23 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   });
 
   cropFullBtn.addEventListener("click", () => resetVideoCropToFull());
+
+  // --- Social format (fixed output size: crop to fill, or fit over a background) ---
+  const videoSocial = createSocialPanel(root, "video", (social) => {
+    const fillAspect = social?.mode === "fill" ? social.aspect : null;
+    const aspectChanged = fillAspect !== socialFillAspect;
+    socialFillAspect = fillAspect;
+    // Social sets the output size itself, so the Resize panel steps aside
+    enableResize.disabled = !!social;
+    if (fillAspect && aspectChanged && sourceVideoWidth && sourceVideoHeight) {
+      if (!enableCropVideo.checked) {
+        enableCropVideo.checked = true;
+        enableCropVideo.dispatchEvent(new Event("change"));
+      }
+      setVideoCrop(aspectCropRect(sourceVideoWidth, sourceVideoHeight, fillAspect));
+    }
+    updateSizeEstimate();
+  });
   cropSquareBtn.addEventListener("click", () => {
     const size = Math.min(sourceVideoWidth, sourceVideoHeight);
     setVideoCrop({
@@ -1390,7 +1427,11 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       w *= OUTPUT_SCALE;
       h *= OUTPUT_SCALE;
     }
-    if (enableResize.checked) {
+    const social = videoSocial.get();
+    if (social) {
+      w = social.target.width;
+      h = social.target.height;
+    } else if (enableResize.checked) {
       const rw = parseInt(resizeWidth.value);
       const rh = parseInt(resizeHeight.value);
       if (rw > 0) w = rw;
@@ -1410,16 +1451,13 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     }
     speedOutputLength.textContent = formatDuration(duration) + (speed ? ` at ${speed}×` : "");
 
-    // Video bitrate (bps)
-    let videoBps: number;
-    if (useCustomBitrate.checked) {
-      videoBps = parseInt(customBitrate.value) || 0;
-    } else {
-      const baseMbps = QUALITY_MBPS[parseInt(outQuality.value)] ?? 3.5;
-      const pixelFactor = w && h ? (w * h) / (1920 * 1080) : 1;
-      const fpsFactor = fps / 30;
-      videoBps = baseMbps * 1_000_000 * pixelFactor * fpsFactor;
-    }
+    const videoBps = estimateVideoBitrate({
+      quality: parseInt(outQuality.value),
+      width: w,
+      height: h,
+      fps,
+      customBitrate: useCustomBitrate.checked ? parseInt(customBitrate.value) || 0 : 0,
+    });
 
     // Audio bitrate (bps)
     let audioBps = 0;
@@ -1427,7 +1465,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     else if (audioModeTranscode.checked) audioBps = parseInt(audioBitrate.value) || 0;
     else if (audioModeCopy.checked && sourceHasAudio) audioBps = 128_000; // copy: assume ~128 kbps
 
-    const bytes = ((videoBps + audioBps) * duration) / 8;
+    const bytes = estimateStreamBytes(duration, videoBps, audioBps);
     sizeEstimateEl.textContent = "≈ " + formatBytes(bytes);
   }
 
@@ -1500,8 +1538,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
 
     // Progress presets initialization
     progressTitle.textContent = "🐰 Initializing conversion pipeline...";
-    progressPercentage.textContent = "0%";
-    conversionProgress.value = 0;
+    progressPercentage.textContent = "";
+    uiProgressStart(progressSection, conversionProgress);
     progressTimeProcessed.textContent = "Processed Time: 0s / 0s";
 
     const startTime = performance.now();
@@ -1523,11 +1561,12 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       let mobileCrop: CropFrameRect | null = null;
       const wantsFastCopy = fastCopyTag.checked;
       const wantsUpscale = !wantsFastCopy && enableUpscale.checked;
+      const social = wantsFastCopy ? null : videoSocial.get();
       // With AI upscale, resizing happens after it (in the process hook), not in Mediabunny
       let upscaleResize: UpscaleResizeTarget | null = null;
 
       if (wantsFastCopy) {
-        console.log("⚡ Fast Copy trim mode enabled. Omitting size / quality alterations.");
+        logger.log("⚡ Fast Copy trim mode enabled. Omitting size / quality alterations.");
         videoConfig.forceTranscode = false;
       } else {
         // General Transcoding path parameters matching
@@ -1538,15 +1577,15 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
           const rateBps = parseInt(customBitrate.value);
           if (!isNaN(rateBps) && rateBps > 1000) {
             videoConfig.bitrate = rateBps;
-            console.log(`Using custom target video bitrate: ${(rateBps / 1000000).toFixed(2)} Mbps (${rateBps} bps)`);
+            logger.log(`Using custom target video bitrate: ${(rateBps / 1000000).toFixed(2)} Mbps (${rateBps} bps)`);
           } else {
             videoConfig.bitrate = QUALITY_MEDIUM;
-            console.log("Custom bitrate was invalid. Defaulting to Medium Preset Quality.");
+            logger.log("Custom bitrate was invalid. Defaulting to Medium Preset Quality.");
           }
         } else {
           const qualLevel = parseInt(outQuality.value);
           videoConfig.bitrate = QUALITY_MAP[qualLevel] || QUALITY_MEDIUM;
-          console.log(`Using video quality preset level: ${qualLevel} (${QUALITY_LABELS[qualLevel] || "Medium"})`);
+          logger.log(`Using video quality preset level: ${qualLevel} (${QUALITY_LABELS[qualLevel] || "Medium"})`);
         }
 
         if (enableCropVideo.checked) {
@@ -1561,7 +1600,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
               height: videoCrop.height,
             };
           }
-          console.log(
+          logger.log(
             `Cropping frame to ${videoCrop.width}x${videoCrop.height} at (${videoCrop.x}, ${videoCrop.y})${mobileCrop ? " via canvas (touch device)" : ""}.`,
           );
         } else if (
@@ -1576,12 +1615,21 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
             width: floorEven(sourceVideoWidth),
             height: floorEven(sourceVideoHeight),
           };
-          console.log(
+          logger.log(
             `Pinning output to ${videoConfig.crop.width}x${videoConfig.crop.height} (decoded ${sourceVideoWidth}x${sourceVideoHeight}).`,
           );
         }
 
-        if (enableResize.checked && wantsUpscale) {
+        if (social?.mode === "fill") {
+          // Crop box is already at the target aspect; cover-fit absorbs even-size rounding
+          const { width, height } = social.target;
+          if (wantsUpscale) upscaleResize = { width, height, fit: "cover" };
+          // Phones crop in a process hook, which runs after Mediabunny's resize: size in the letterbox hook instead
+          else if (!mobileCrop) Object.assign(videoConfig, { width, height, fit: "cover" as const });
+          logger.log(`📱 Social format: ${social.preset.label}, crop to fill ${width}x${height}.`);
+        } else if (social) {
+          // "fit": sized by the letterbox hook below
+        } else if (enableResize.checked && wantsUpscale) {
           const rw = parseInt(resizeWidth.value);
           const rh = parseInt(resizeHeight.value);
           if (rw > 0 || rh > 0) {
@@ -1590,7 +1638,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
               height: roundEven(rh > 0 ? rh : calculateAspectHeight(rw)),
               fit: resizeFit.value as "fill" | "contain" | "cover",
             };
-            console.log(
+            logger.log(
               `Resizing upscaled frames to ${upscaleResize.width}x${upscaleResize.height} (${upscaleResize.fit})`,
             );
           }
@@ -1598,7 +1646,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
           if (resizeWidth.value) videoConfig.width = roundEven(parseInt(resizeWidth.value));
           if (resizeHeight.value) videoConfig.height = roundEven(parseInt(resizeHeight.value));
           videoConfig.fit = resizeFit.value as "fill" | "contain" | "cover";
-          console.log(`Setting resize dimensions: ${videoConfig.width}x${videoConfig.height} (${videoConfig.fit})`);
+          logger.log(`Setting resize dimensions: ${videoConfig.width}x${videoConfig.height} (${videoConfig.fit})`);
         }
 
         // RIFE and speed change / time-lapse retime and resample frames themselves,
@@ -1610,7 +1658,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
             progressTitle.textContent = `✨ ${message}`;
           });
           videoConfig.process = createInterpolationProcess(interp, outFps, speed ?? 1);
-          console.log(
+          logger.log(
             `✨ ${interp.label} frame interpolation: ${formatFps(sourceFps || 30)} source → ` +
               `${speed ?? 1}× speed at ${formatFps(outFps)}.`,
           );
@@ -1618,7 +1666,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
           const outFps = speedOutputFps();
           const frames = speedFrames.value as TimelapseFrameMode;
           videoConfig.process = createTimelapseProcess(speed, outFps, frames);
-          console.log(`Time-lapse: ${speed}× speed at ${outFps} FPS (${frames} frames).`);
+          logger.log(`Time-lapse: ${speed}× speed at ${outFps} FPS (${frames} frames).`);
         } else if (enableFps.checked) {
           // Handle custom target frame rate and resampling mode
           const fpsVal = parseInt(targetFps.value);
@@ -1629,7 +1677,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
               // Note: Since we manipulate the frame list and timestamps manually, we do NOT set 'videoConfig.frameRate'.
               // Setting 'videoConfig.frameRate' triggers MediaBunny's interior frame repeater.
               const frameInterval = 1 / fpsVal;
-              console.log(`Setting up hardware-accelerated Bidirectional Frame Blending at ${fpsVal} FPS.`);
+              logger.log(`Setting up hardware-accelerated Bidirectional Frame Blending at ${fpsVal} FPS.`);
 
               videoConfig.process = async (sample: any) => {
                 const width = sample.codedWidth;
@@ -1718,7 +1766,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
             } else {
               // Default Frame duplication mode
               videoConfig.frameRate = fpsVal;
-              console.log(`Setting output target frame rate: ${fpsVal} FPS (continuous repeating mode).`);
+              logger.log(`Setting output target frame rate: ${fpsVal} FPS (continuous repeating mode).`);
             }
           }
         }
@@ -1729,7 +1777,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       if (rVal !== 0) {
         videoConfig.rotate = rVal;
         videoConfig.forceTranscode = true; // Rotations require frame-by-frame renders
-        console.log(`Applying manual rotation adjustment: ${rVal}° CW.`);
+        logger.log(`Applying manual rotation adjustment: ${rVal}° CW.`);
       }
 
       videoConfig.allowRotationMetadata = allowRotMetadata.checked;
@@ -1740,13 +1788,13 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       if (hasAddedAudio) {
         audioConfig.discard = true;
       } else if (audioModeMute.checked) {
-        console.log("🔇 Mutex setting: Stripping entire audio stream from output.");
+        logger.log("🔇 Mutex setting: Stripping entire audio stream from output.");
         audioConfig.discard = true;
       } else if (!wantsFastCopy && getSpeed() && getSpeedAudioMode() === "remove") {
-        console.log("🔇 Speed change is on with audio set to Remove: dropping the audio track.");
+        logger.log("🔇 Speed change is on with audio set to Remove: dropping the audio track.");
         audioConfig.discard = true;
       } else if (audioModeCopy.checked) {
-        console.log("⚡ Audio block: Direct pass-through copy selected.");
+        logger.log("⚡ Audio block: Direct pass-through copy selected.");
         audioConfig.forceTranscode = false;
       } else if (audioModeTranscode.checked) {
         audioConfig.forceTranscode = true;
@@ -1759,7 +1807,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         const rate = parseInt(audioSamplerate.value);
         if (rate > 0) audioConfig.sampleRate = rate;
 
-        console.log(
+        logger.log(
           `Transcoding Audio Stream: ${audioConfig.codec} at ${parseInt(audioBitrate.value) / 1000}kbps, SampleRate: ${rate || "Original"}, Channels: ${chan || "Original"}`,
         );
       }
@@ -1774,7 +1822,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         trimConfig.start = ranges[0].start;
         trimConfig.end = ranges[ranges.length - 1].end;
         outputDuration = ranges.reduce((sum, r) => sum + (r.end - r.start), 0);
-        console.log(
+        logger.log(
           `Clip window enabled: ${ranges.map((r) => `${r.start.toFixed(2)}s–${r.end.toFixed(2)}s`).join(", ")} (output duration: ${outputDuration.toFixed(2)}s)`,
         );
       }
@@ -1795,7 +1843,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
           return innerVideoProcess ? innerVideoProcess(sample) : sample;
         };
 
-        if (!audioConfig.discard && audioModeCopy.checked) console.log("Audio will be re-encoded to join sections.");
+        if (!audioConfig.discard && audioModeCopy.checked) logger.log("Audio will be re-encoded to join sections.");
       }
 
       // Speed change: retime the audio to match the video (after any section
@@ -1804,7 +1852,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       if (!audioConfig.discard) {
         const mode = getSpeedAudioMode() as AudioSpeedMode;
         audioConfig.process = createEditedAudioProcess(ranges, audioSpeed, mode);
-        if (audioSpeed) console.log(`Audio ${mode === "stretch" ? "time-stretched (pitch kept)" : "resampled (pitch shifts)"} to ${audioSpeed}× speed.`);
+        if (audioSpeed) logger.log(`Audio ${mode === "stretch" ? "time-stretched (pitch kept)" : "resampled (pitch shifts)"} to ${audioSpeed}× speed.`);
       }
 
       // Voice enhancement runs last on the audio, after section joining and speed
@@ -1824,13 +1872,13 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
           });
           if (setup.sampleRate) {
             if (audioConfig.sampleRate && audioConfig.sampleRate !== setup.sampleRate) {
-              console.log(`🧠 AI noise reduction works at ${setup.sampleRate} Hz; overriding the ${audioConfig.sampleRate} Hz output setting.`);
+              logger.log(`🧠 AI noise reduction works at ${setup.sampleRate} Hz; overriding the ${audioConfig.sampleRate} Hz output setting.`);
             }
             audioConfig.sampleRate = setup.sampleRate;
           }
           audioConfig.forceTranscode = true;
           audioConfig.process = setup.wrap(audioConfig.process);
-          console.log(
+          logger.log(
             `🎙️ Voice enhance on (audio is re-encoded)${setup.denoised ? " with AI noise reduction" : ""}${enhance.targetDb !== null ? `, loudness gain ${setup.gainDb >= 0 ? "+" : ""}${setup.gainDb.toFixed(1)} dB` : ""}.`,
           );
         }
@@ -1852,10 +1900,28 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         if (!cropForFrames && (rVal === 90 || rVal === 270)) [frameW, frameH] = [frameH, frameW];
         videoConfig.processedWidth = upscaleResize?.width ?? frameW * OUTPUT_SCALE;
         videoConfig.processedHeight = upscaleResize?.height ?? frameH * OUTPUT_SCALE;
-        console.log(
+        logger.log(
           `✨ AI upscale (${upscaler.label}): ${frameW}x${frameH} → ${frameW * OUTPUT_SCALE}x${frameH * OUTPUT_SCALE}` +
             (upscaleResize ? `, then resized to ${upscaleResize.width}x${upscaleResize.height}` : ""),
         );
+      }
+
+      // Social "fit": letterbox the finished frames (after upscale) into the target size
+      const letterboxTarget =
+        social?.mode === "fit"
+          ? social.target
+          : social && mobileCrop && !wantsUpscale
+            ? { ...social.target, background: "#000000" }
+            : null;
+      if (social && letterboxTarget) {
+        videoConfig.process = createLetterboxProcess(letterboxTarget, videoConfig.process);
+        videoConfig.processedWidth = social.target.width;
+        videoConfig.processedHeight = social.target.height;
+        if (social.mode === "fit") {
+          logger.log(
+            `📱 Social format: ${social.preset.label}, fit over ${social.target.background === "blur" ? "a blurred background" : social.target.background}.`,
+          );
+        }
       }
 
       // Burned-in captions: drawn on each frame right after the crop (below), before
@@ -1864,20 +1930,20 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       // its timestamps at the trim start, or at the file's first timestamp without a trim.
       const captionBurn = captionPanel.getBurnIn();
       if (captionBurn && wantsFastCopy) {
-        console.log("💬 Captions not burned in: Fast Copy doesn't re-encode the video.");
+        logger.log("💬 Captions not burned in: Fast Copy doesn't re-encode the video.");
       } else if (captionBurn) {
         const base = trimConfig.start ?? Math.max(0, await currentSourceInput.getFirstTimestamp());
         videoConfig.process = createCaptionProcess(
           captionBurn.cues, captionBurn.style, (t) => captionBurn.toCaptionTime(t + base), videoConfig.process,
         );
-        console.log(`💬 Burning in ${captionBurn.cues.length} captions.`);
+        logger.log(`💬 Burning in ${captionBurn.cues.length} captions.`);
       }
 
       // Phone crop runs first in the frame chain (outermost hook). With AI upscale
       // on, the upscale step already set the processed size from the cropped frame.
       if (mobileCrop) {
         videoConfig.process = createCropProcess(mobileCrop, videoConfig.process);
-        if (!wantsUpscale) {
+        if (!wantsUpscale && !letterboxTarget) {
           videoConfig.processedWidth = mobileCrop.width;
           videoConfig.processedHeight = mobileCrop.height;
         }
@@ -1891,9 +1957,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         composedOutput = output;
         mixSource = new AudioBufferSource({ codec: isMp4 ? "aac" : "opus", bitrate: 128_000 });
         output.addAudioTrack(mixSource);
-        const { creationTime: _creationTime, ...tags } = await currentSourceInput.getMetadataTags();
-        output.setMetadataTags(tags);
-        if (mixedAudio.clipped) console.warn("The audio mix clips. Lower the original or added audio volume.");
+        output.setMetadataTags(privacyOutputTags(await currentSourceInput.getMetadataTags()));
+        if (mixedAudio.clipped) logger.warn("The audio mix clips. Lower the original or added audio volume.");
       }
 
       // Initialize the Conversion engine thread
@@ -1904,13 +1969,14 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         audio: audioConfig,
         trim: enableTrim.checked ? trimConfig : undefined,
         composable: hasAddedAudio,
+        tags: privacyTags(),
       });
 
       if (!currentActiveConversion.isValid) {
-        console.error("Transcode pipeline validation failed!");
+        logger.error("Transcode pipeline validation failed!");
         const discarded = currentActiveConversion.discardedTracks;
         discarded.forEach((track) => {
-          console.warn(`Track ${track.track.id} discarded. Reason: ${track.reason}`);
+          logger.warn(`Track ${track.track.id} discarded. Reason: ${track.reason}`);
         });
         throw new Error(`Chosen tracks make for an invalid or unsupported file conversion combination.`);
       }
@@ -1936,7 +2002,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         }
       };
 
-      console.log("🚀 Launching conversion backend. Please wait...");
+      logger.log("🚀 Launching conversion backend. Please wait...");
       mixSignal.throwIfAborted();
       if (mixSource && mixedAudio) {
         await output.start();
@@ -1975,16 +2041,16 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       // Set inline output compare sources
       outputVideo.src = outputUrl;
 
-      console.log(`🎉 Transcoding successfully finished! Outfile Size: ${formatBytes(outputBlob.size)}.`);
+      logger.log(`🎉 Transcoding successfully finished! Outfile Size: ${formatBytes(outputBlob.size)}.`);
 
       // Smooth transitions
       resultSection.style.display = "block";
       resultSection.scrollIntoView({ behavior: "smooth" });
     } catch (error: any) {
       if (mixSignal.aborted || error.name === "AbortError" || error.name === "ConversionCanceledError" || error.message?.includes("canceled")) {
-        console.warn("Transcoding canceled by the operator.");
+        logger.warn("Transcoding canceled by the operator.");
       } else {
-        console.error("Transcoder failure: ", error);
+        logger.error("Transcoder failure: ", error);
         alert(`Conversion failure: ${error.message || error}`);
       }
     } finally {
@@ -2001,6 +2067,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       convertBtn.style.display = "inline-block";
       cancelBtn.style.display = "none";
       progressSection.style.display = "none";
+      uiProgressEnd(progressSection);
       // Restore the placeholder if no result was produced (cancel/error)
       if (resultSection.style.display === "none") outputPlaceholder.style.display = "";
       currentActiveConversion = null;
@@ -2012,7 +2079,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     voiceCancelRequested = true;
     audioMixAbort?.abort();
     if (currentActiveConversion) {
-      console.log("Requesting cancellation of active codec processors...");
+      logger.log("Requesting cancellation of active codec processors...");
       await currentActiveConversion.cancel();
     }
   });
@@ -2050,8 +2117,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     progressSection.style.display = "block";
     outputPlaceholder.style.display = "none";
     progressTitle.textContent = "🎵 Extracting audio...";
-    progressPercentage.textContent = "0%";
-    conversionProgress.value = 0;
+    progressPercentage.textContent = "";
+    uiProgressStart(progressSection, conversionProgress);
     progressTimeProcessed.textContent = "";
     progressSpeed.textContent = "";
     extractStatus.textContent = "";
@@ -2074,7 +2141,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
         onConversion: (conversion) => (currentActiveConversion = conversion),
         isCancelled: () => voiceCancelRequested,
       });
-      console.log(`🎵 Extracted audio: ${file.name} (${formatBytes(file.size)}).`);
+      logger.log(`🎵 Extracted audio: ${file.name} (${formatBytes(file.size)}).`);
 
       if (mode === "edit") {
         await handleFileLoad(file);
@@ -2090,15 +2157,16 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
       link.click(); // start the download straight away; the link stays for another go
     } catch (error: any) {
       if (error.name === "ConversionCanceledError" || error.message?.includes("canceled")) {
-        console.warn("Audio extraction canceled.");
+        logger.warn("Audio extraction canceled.");
       } else {
-        console.error("Audio extraction failed: ", error);
+        logger.error("Audio extraction failed: ", error);
         alert(`Audio extraction failed: ${error.message || error}`);
       }
     } finally {
       extractExportBtn.disabled = extractEditBtn.disabled = convertBtn.disabled = false;
       cancelBtn.style.display = "none";
       progressSection.style.display = "none";
+      uiProgressEnd(progressSection);
       if (resultSection.style.display === "none") outputPlaceholder.style.display = "";
       currentActiveConversion = null;
     }
@@ -2107,6 +2175,21 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
   extractEditBtn.addEventListener("click", () => void runExtract("edit"));
 
   // --- Export as GIF: reads trim / crop / speed from the panels above ---
+  const scenePanel = createScenePanel(root, {
+    getInput: () => currentSourceInput,
+    getFileName: () => currentFile?.name ?? null,
+    media: previewVideo,
+    keepRanges: (ranges) => {
+      videoTrim.setRanges(ranges);
+      (root.getElementById("panel-trim") as HTMLDetailsElement).open = true;
+    },
+    getOutputSettings: () => ({
+      container: (root.getElementById("out-format") as HTMLSelectElement).value,
+      codec: (root.getElementById("out-vcodec") as HTMLSelectElement).value as VideoCodec,
+      quality: parseInt((root.getElementById("out-quality") as HTMLInputElement).value) || 3,
+    }),
+  });
+
   const gifPanel = createGifPanel(root, {
     getInput: () => currentSourceInput,
     getFileName: () => currentFile?.name ?? null,
@@ -2183,6 +2266,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement }: MountToolkitOp
     audioWorkflow?.dispose();
     imageBatchWorkflow?.dispose();
     videoBatchWorkflow?.dispose();
+    audioBatchWorkflow?.dispose();
     videoSequenceWorkflow?.dispose();
     if (currentSourceInput) {
       currentSourceInput.dispose();

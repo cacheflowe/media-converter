@@ -305,3 +305,299 @@ details.ui-disclosure[open] > summary {
   flex-direction: column;
   gap: 0.75rem;
 }
+
+/* Progress region (uiProgressStart/uiProgressEnd): aria-busy for assistive
+   tech without Pico's inline busy spinner; the <progress> shows the activity. */
+.ui-progress-region[aria-busy="true"]::before {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Timeline range editor (createTimeline() in src/uiTimeline.ts)
+   Track with a filmstrip / waveform canvas, kept ranges with handles,
+   dimmed gaps, playhead, ruler and a drag bubble.
+   --------------------------------------------------------------------------- */
+.ui-timeline {
+  --ui-timeline-height: 56px;
+  --ui-timeline-accent: var(--pico-primary-background);
+  --ui-timeline-grip: 14px;
+  position: relative;
+  /* Room for the drag bubble above and the grips, which sit outside the range */
+  padding: 1.6rem var(--ui-timeline-grip) 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ui-timeline-track {
+  position: relative;
+  height: var(--ui-timeline-height);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-code-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+  cursor: text;
+  touch-action: none;
+  outline: none;
+  overflow: visible;
+}
+
+.ui-timeline-track:focus-visible {
+  box-shadow: 0 0 0 2px var(--pico-primary-focus);
+}
+
+.ui-timeline-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  color: var(--ui-timeline-accent); /* waveform color */
+  pointer-events: none;
+}
+
+.ui-timeline-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ui-timeline-dim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* Fade the cut-away parts toward the page background (works in both themes) */
+  background: color-mix(in srgb, var(--pico-background-color) 68%, transparent);
+}
+
+.ui-timeline-region {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  border: 2px solid color-mix(in srgb, var(--ui-timeline-accent) 55%, transparent);
+  border-radius: 4px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ui-timeline-region.is-active {
+  border-color: var(--ui-timeline-accent);
+  border-width: 3px 0;
+  background: color-mix(in srgb, var(--ui-timeline-accent) 12%, transparent);
+  cursor: grab;
+}
+
+.ui-timeline.is-editing .ui-timeline-region.is-active {
+  cursor: grabbing;
+}
+
+/* Start/end grips: tabs on the outside edges of the active range */
+.ui-timeline-handle {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: var(--ui-timeline-grip);
+  background: var(--ui-timeline-accent);
+  cursor: ew-resize;
+  outline: none;
+  touch-action: none;
+}
+
+.ui-timeline-handle::after {
+  /* Two grip lines */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-left: 1.5px solid var(--pico-primary-inverse);
+  border-right: 1.5px solid var(--pico-primary-inverse);
+  opacity: 0.9;
+}
+
+.ui-timeline-handle--start {
+  left: calc(-1 * var(--ui-timeline-grip));
+  border-radius: 6px 0 0 6px;
+}
+
+.ui-timeline-handle--end {
+  right: calc(-1 * var(--ui-timeline-grip));
+  border-radius: 0 6px 6px 0;
+}
+
+.ui-timeline-handle:focus-visible,
+.ui-timeline-handle:hover {
+  box-shadow: 0 0 0 3px var(--pico-primary-focus);
+}
+
+/* Bigger touch targets on coarse pointers */
+@media (pointer: coarse) {
+  .ui-timeline {
+    --ui-timeline-grip: 22px;
+  }
+}
+
+.ui-timeline-playhead {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--pico-color);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ui-timeline.no-playhead .ui-timeline-playhead {
+  display: none;
+}
+
+.ui-timeline.no-playhead .ui-timeline-track {
+  cursor: default;
+}
+
+.ui-timeline-playhead-cap {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 12px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: var(--pico-color);
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+}
+
+.ui-timeline.is-scrubbing .ui-timeline-playhead,
+.ui-timeline.is-scrubbing .ui-timeline-playhead-cap {
+  background: var(--ui-timeline-accent);
+}
+
+.ui-timeline.is-fine .ui-timeline-playhead {
+  width: 4px;
+  margin-left: -2px;
+}
+
+.ui-timeline.is-fine .ui-timeline-handle {
+  box-shadow: 0 0 0 4px var(--pico-primary-focus);
+}
+
+.ui-timeline-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: var(--pico-contrast-background);
+  color: var(--pico-contrast-inverse);
+  font-family: var(--pico-font-family-monospace, monospace);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+  z-index: 3;
+}
+
+.ui-timeline.is-dragging .ui-timeline-bubble {
+  opacity: 1;
+}
+
+.ui-timeline-ruler {
+  position: relative;
+  height: 1.1rem;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  color: var(--pico-muted-color);
+  font-family: var(--pico-font-family-monospace, monospace);
+}
+
+.ui-timeline-tick {
+  position: absolute;
+  top: 0;
+  padding-left: 3px;
+  border-left: 1px solid var(--pico-muted-border-color);
+  line-height: 1.1rem;
+  white-space: nowrap;
+}
+
+.ui-timeline-tick.is-end {
+  transform: translateX(-100%);
+  padding: 0 3px 0 0;
+  border-left: 0;
+  border-right: 1px solid var(--pico-muted-border-color);
+}
+
+/* Controls under a timeline: [Start field + set] [◀ time ▶] [set + End field] in
+   one row when there's room, otherwise the edges on top and the transport below. */
+.ui-timeline-controls {
+  container-type: inline-size;
+}
+
+.ui-timeline-controls-row {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    "start end"
+    "transport transport";
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ui-timeline-edge {
+  grid-area: start;
+}
+
+.ui-timeline-edge--end {
+  grid-area: end;
+  justify-self: end;
+}
+
+.ui-timeline-transport {
+  grid-area: transport;
+  justify-self: center;
+}
+
+@container (min-width: 520px) {
+  .ui-timeline-controls-row {
+    grid-template-columns: auto auto auto;
+    grid-template-areas: "start transport end";
+  }
+}
+
+.ui-timeline-edge,
+.ui-timeline-transport {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ui-timeline-transport .time-val {
+  min-width: 5.5em;
+  text-align: center;
+}
+
+.ui-timeline-controls button {
+  margin: 0;
+}
+
+/* Time field (bindTimeField): compact monospace m:ss.cc input with an inline label */
+.ui-time-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+}
+
+input.ui-time-field {
+  width: 6.5em;
+  margin: 0;
+  padding: 0.2rem 0.4rem;
+  height: auto;
+  font-family: var(--pico-font-family-monospace, monospace);
+  font-size: 0.85rem;
+  text-align: center;
+}

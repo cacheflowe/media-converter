@@ -61,6 +61,12 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
     el.className = h === "move" ? "crop-move" : "crop-handle";
     el.dataset.handle = h;
     el.title = h === "move" ? "Drag to move the crop" : "Drag to resize (hold Shift for 1:1 precision)";
+    if (h === "move") {
+      // Keyboard access: the move grip is the crop box's focus target
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", "Crop box. Arrow keys move it; Shift+arrow keys resize it; hold Alt for 10-pixel steps.");
+    }
     box.append(el);
   }
   overlay.append(box);
@@ -246,6 +252,32 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
     loupe.style.display = "none";
   };
   box.addEventListener("pointerup", endDrag);
+
+  // Arrows move the box, Shift+arrows resize it (right/bottom edge); Alt = 10 px steps
+  box.addEventListener("keydown", (e) => {
+    const dir = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key];
+    if (!dir || (e.target as HTMLElement).dataset?.handle !== "move") return;
+    e.preventDefault();
+    const { width: W, height: H } = getSourceSize();
+    if (!W || !H) return;
+    const step = e.altKey ? 10 : 1;
+    const c = getCrop();
+    if (e.shiftKey) {
+      setCrop({
+        x: c.x,
+        y: c.y,
+        width: Math.max(minSize, Math.min(c.width + dir[0] * step, W - c.x)),
+        height: Math.max(minSize, Math.min(c.height + dir[1] * step, H - c.y)),
+      });
+    } else {
+      setCrop({
+        x: Math.max(0, Math.min(c.x + dir[0] * step, W - c.width)),
+        y: Math.max(0, Math.min(c.y + dir[1] * step, H - c.height)),
+        width: c.width,
+        height: c.height,
+      });
+    }
+  });
   box.addEventListener("pointercancel", endDrag);
 
   return {

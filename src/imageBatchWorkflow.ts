@@ -1,6 +1,7 @@
 // Batch image processing: shared format/quality/resize settings applied to many
 // images. Queue, thumbnails, and ZIP "Download all" are handled by the generic
 // batch engine; this module supplies the image-specific settings + processor.
+import { logger } from "./logger";
 import { createBatchEngine } from "./batchShared";
 import { drawResizedHighQuality, decodeImageFile, isHeicFile } from "./shared";
 
@@ -25,6 +26,7 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
   const resizeControls = g<HTMLDivElement>("batch-resize-controls");
   const maxdimPreset = g<HTMLSelectElement>("batch-maxdim-preset");
   const maxdim = g<HTMLInputElement>("batch-maxdim");
+  g<HTMLElement>("batch-privacy-found").textContent = "Every image is re-encoded without EXIF, GPS or XMP metadata.";
 
   function updateQualityLabel() {
     const isPng = outFormat.value === "image/png";
@@ -108,7 +110,7 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
         try {
           blob = await canvasToBlob(canvas, mime, q);
         } catch {
-          console.warn(`Format ${mime} unsupported for ${file.name}; falling back to JPEG.`);
+          logger.warn(`Format ${mime} unsupported for ${file.name}; falling back to JPEG.`);
           blob = await canvasToBlob(canvas, "image/jpeg", 0.9);
           ext = "jpg";
         }

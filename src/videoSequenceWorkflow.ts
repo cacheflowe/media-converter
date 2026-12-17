@@ -1,8 +1,11 @@
+import { logger } from "./logger";
 import type { VideoCodec } from "mediabunny";
 import { formatBytes, formatDuration, populateVideoCodecs } from "./shared";
 import { exportVideoSequence, inspectSequenceClip, sequenceDuration, type SequenceClip, type SequenceSettings } from "./videoSequence";
 import type { ToolkitRoot } from "./toolkitCore";
 import { uiButton } from "./uiKit";
+import { createTimeline, setSecondsField } from "./uiTimeline";
+import { loadFilmstripForFile } from "./timelineBackgrounds";
 
 interface SequenceWorkflowOptions {
   root: ToolkitRoot;
@@ -57,13 +60,34 @@ export function createVideoSequenceWorkflow(
   let exported: File | null = null;
   let trimmedPlayback = false;
 
+  // Visual trim on the shared timeline, kept in sync with the exact start/end fields
+  let filmstripAbort: AbortController | null = null;
+  const timeline = createTimeline({
+    label: "Clip trim",
+    minLength: 0.05,
+    fineStep: () => 1 / 30,
+    onInput: ({ ranges }) => {
+      setSecondsField(start, ranges[0].start);
+      setSecondsField(end, ranges[0].end);
+    },
+    onSeek: (time) => {
+      if (!selected || preview.readyState < 1) return;
+      preview.pause();
+      preview.currentTime = time;
+    },
+  });
+  get<HTMLElement>("timeline").append(timeline.element);
+  const syncTimeline = () => {
+    if (selected && selected.end > selected.start) timeline.setRanges([{ start: selected.start, end: selected.end }], 0);
+  };
+
   function message(text: string, error = false) {
     status.textContent = text;
     status.classList.toggle("sequence-error", error);
   }
 
   function report(error: unknown) {
-    console.error("Video sequence failed:", error);
+    logger.error("Video sequence failed:", error);
     message(error instanceof Error ? error.message : String(error), true);
   }
 
@@ -144,8 +168,20 @@ export function createVideoSequenceWorkflow(
       end.value = String(clip.end);
       previewUrl = URL.createObjectURL(clip.file);
       preview.src = previewUrl;
+      timeline.setDuration(clip.duration);
+      syncTimeline();
+      timeline.setPlayhead(clip.start);
     } else {
       start.value = end.value = "";
+      timeline.setDuration(0);
+    }
+    timeline.setBackground(null);
+    filmstripAbort?.abort();
+    if (clip) {
+      const controller = (filmstripAbort = new AbortController());
+      void loadFilmstripForFile(clip.file, controller.signal).then((paint) => {
+        if (!controller.signal.aborted && paint && selected === clip) timeline.setBackground(paint);
+      });
     }
     renderList();
   }
@@ -241,6 +277,7 @@ export function createVideoSequenceWorkflow(
     preview.pause();
     selected.start = start.valueAsNumber;
     selected.end = end.valueAsNumber;
+    syncTimeline();
     invalidateResult();
     message("Trim updated. Export again to apply changes.");
     sync();
@@ -256,13 +293,16 @@ export function createVideoSequenceWorkflow(
     previewStatus.hidden = true;
     sync();
   });
+  for (const event of ["timeupdate", "seeked"]) {
+    preview.addEventListener(event, () => timeline.setPlayhead(preview.currentTime));
+  }
   preview.addEventListener("timeupdate", () => {
     if (trimmedPlayback && selected && preview.currentTime >= selected.end) preview.pause();
   });
   preview.addEventListener("pause", () => { trimmedPlayback = false; });
   preview.addEventListener("error", () => {
     if (!selected || !preview.error) return;
-    console.error("Clip preview failed:", preview.error);
+    logger.error("Clip preview failed:", preview.error);
     previewStatus.textContent = "This browser cannot play this preview. You can still enter trim times and export.";
     previewStatus.hidden = false;
     sync();

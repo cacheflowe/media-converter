@@ -1,3 +1,4 @@
+import { logger } from "./logger";
 import { AudioSample, BufferTarget, Conversion, Input, Output, WavOutputFormat } from "mediabunny";
 import { createEditedAudioProcess, type AudioSpeedMode } from "./audioStretch";
 import type { TimeRange } from "./sectionJoin";
@@ -96,7 +97,7 @@ export async function decodeMixAudio(
     trim: timeline ? { start, end: ranges ? ranges[ranges.length - 1].end : undefined } : undefined,
   });
   if (!conversion.isValid) throw new Error("This browser cannot prepare this audio file for mixing.");
-  const cancel = () => { void conversion.cancel().catch((error: unknown) => console.error("Audio cancellation failed:", error)); };
+  const cancel = () => { void conversion.cancel().catch((error: unknown) => logger.error("Audio cancellation failed:", error)); };
   signal.addEventListener("abort", cancel, { once: true });
   try {
     signal.throwIfAborted();

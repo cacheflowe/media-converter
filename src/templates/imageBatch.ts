@@ -1,0 +1,98 @@
+// Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
+import { configCard, consoleCard, privacyNotice } from "./sharedCards";
+
+/** Image batch workspace (`src/imageBatchWorkflow.ts`). */
+export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" style="display: none">
+          <div class="workshop-layout">
+            <!-- Column 1: input previews -->
+            <div class="workshop-sidebar">
+              <h3 class="column-heading"><span class="column-step">1</span>Input</h3>
+              <article class="info-card">
+                <header class="card-header">
+                  Batch Input (<span id="batch-input-count">0</span>)
+                </header>
+                <div id="batch-thumbs" class="batch-thumbs"></div>
+                <small style="display: block; margin-top: 0.75rem; color: var(--pico-muted-color)">
+                  Total input size: <strong id="batch-total-size">-</strong>
+                </small>
+                ${privacyNotice("batch", false)}
+              </article>
+            </div>
+            <!-- Column 2: shared settings applied to every image -->
+            <div class="workshop-main">
+              <h3 class="column-heading"><span class="column-step">2</span>Conversion Settings</h3>
+              ${configCard({ id: "panel-batch-format", title: "💾 Output Format & Quality", open: true }, /*html*/ `
+                <div class="grid" style="margin-bottom: 0.5rem">
+                  <div>
+                    <label for="batch-out-format">Output Format</label>
+                    <select id="batch-out-format">
+                      <option value="image/jpeg" selected>JPEG (.jpg)</option>
+                      <option value="image/png">PNG (.png, lossless)</option>
+                      <option value="image/webp">WebP (.webp)</option>
+                      <option value="image/avif">AVIF (.avif)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="batch-quality">Compression Quality</label>
+                    <input type="range" id="batch-quality" min="0.1" max="1" value="0.86" step="0.01" />
+                    <small id="batch-quality-label">0.86</small>
+                  </div>
+                </div>
+              `)}
+
+              ${configCard({ id: "panel-batch-resize", title: "📐 Resize", open: true }, /*html*/ `
+                <fieldset>
+                  <label for="batch-enable-resize">
+                    <input type="checkbox" id="batch-enable-resize" />
+                    Enable Resize (applied to all)
+                  </label>
+                </fieldset>
+                <div id="batch-resize-controls" style="display: none">
+                  <div class="grid" style="margin-bottom: 0">
+                    <div>
+                      <label for="batch-maxdim-preset">Max Dimension Preset</label>
+                      <select id="batch-maxdim-preset">
+                        <option value="" selected>Choose a preset…</option>
+                        <option value="512">512 px</option>
+                        <option value="1024">1024 px</option>
+                        <option value="1280">1280 px</option>
+                        <option value="1920">1920 px</option>
+                        <option value="2560">2560 px</option>
+                        <option value="3840">3840 px</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="batch-maxdim">Max Dimension (px)</label>
+                      <input type="number" id="batch-maxdim" min="1" placeholder="e.g. 1920" />
+                    </div>
+                  </div>
+                  <small style="display: block; color: var(--pico-muted-color); margin-top: 0.5rem; font-size: 0.75rem">
+                    💡 Caps the longest side to this value (downscale only — never enlarged; aspect ratio preserved).
+                    Pick a preset or type an exact size.
+                  </small>
+                </div>
+              `)}
+
+            </div>
+
+            <!-- Column 3: actions, results queue, and logs -->
+            <div class="workshop-output">
+              <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+              <div class="output-actions">
+                <button type="button" id="batch-process-btn" class="contrast">🖼️ Process All Images</button>
+                <button type="button" id="batch-download-all" class="secondary" style="display: none">
+                  ⬇️ Download All (.zip)
+                </button>
+              </div>
+
+              <article class="info-card">
+                <header class="card-header">
+                  Batch Queue (<span id="batch-count">0</span>)
+                </header>
+                <div id="batch-queue"></div>
+              </article>
+
+              ${consoleCard("clear-console-btn-batch", "log-console-batch")}
+            </div>
+          </div>
+        </div>`;

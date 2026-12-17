@@ -1,4 +1,5 @@
 // Shared helpers used across the video, image, audio, and batch workflows.
+import { logger } from "./logger";
 import {
   QUALITY_VERY_LOW,
   QUALITY_LOW,
@@ -25,7 +26,7 @@ export async function decodeImageFile(file: File): Promise<ImageBitmap> {
     return await createImageBitmap(file);
   } catch (err) {
     if (!isHeicFile(file)) throw err;
-    console.log(`Decoding HEIC image "${file.name}" with libheif…`);
+    logger.log(`Decoding HEIC image "${file.name}" with libheif…`);
     const { heicTo } = await import("heic-to");
     return await heicTo({ blob: file, type: "bitmap" });
   }

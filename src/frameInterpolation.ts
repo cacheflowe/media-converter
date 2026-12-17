@@ -4,6 +4,7 @@
 // frame rate; output slots that fall between two source frames are synthesized
 // by RIFE at the matching timestep instead of repeating or cross-fading frames.
 
+import { logger } from "./logger";
 import { VideoSample, type ConversionVideoOptions } from "mediabunny";
 import { getModelSession, type ModelProgress, type OnnxModel } from "./onnxRuntime";
 
@@ -158,7 +159,7 @@ export function createInterpolationProcess(interp: FrameInterpolator, fps: numbe
 
     const step = time - prevTime;
     const isCut = interp.isSceneCut();
-    if (isCut && ++cuts <= 5) console.log(`RIFE: scene cut at ${sample.timestamp.toFixed(2)}s — using nearest frames.`);
+    if (isCut && ++cuts <= 5) logger.log(`RIFE: scene cut at ${sample.timestamp.toFixed(2)}s — using nearest frames.`);
 
     const out: VideoSample[] = [];
     while (nextSlot <= time + eps) {

@@ -1,3 +1,4 @@
+import { logger } from "./logger";
 import { ALL_FORMATS, AudioSample, BlobSource, BufferTarget, Input, MediaStreamAudioTrackSource, Output, WavOutputFormat } from "mediabunny";
 import { decodeMixAudio, sourceTimeToMixTime, type VideoAudioTimeline } from "./audioMix";
 import { closeAudioSource, createDevicePicker, deviceConstraint, startLevelMeter, VOICE_AUDIO } from "./capturePreview";
@@ -68,7 +69,7 @@ export function createVideoNarration(root: ToolkitRoot, options: NarrationOption
   }
 
   function report(error: unknown) {
-    console.error("Narration recording failed:", error);
+    logger.error("Narration recording failed:", error);
     message(error instanceof DOMException && error.name === "NotAllowedError"
       ? "Microphone access was blocked. Allow microphone access to record narration."
       : error instanceof Error ? error.message : String(error), true);
@@ -86,7 +87,7 @@ export function createVideoNarration(root: ToolkitRoot, options: NarrationOption
       stopPreviewMeter = stream ? startLevelMeter(stream, level) : null;
     },
     onError: (text) => {
-      console.error("Narration microphone:", text);
+      logger.error("Narration microphone:", text);
       message(text, true);
       mic.checked = false;
       picker?.release();

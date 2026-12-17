@@ -100,6 +100,32 @@
         </article>
 
         <article class="info-card">
+          <header class="card-header">Progress region (uiProgressStart / uiProgressEnd)</header>
+          <section id="demo-progress-region">
+            <progress id="demo-progress" value="40" max="100"></progress>
+          </section>
+          <div class="ui-toolbar ui-toolbar--compact">
+            <button type="button" class="secondary outline ui-btn-sm" id="demo-progress-start">Start (indeterminate)</button>
+            <button type="button" class="secondary outline ui-btn-sm" id="demo-progress-step">Report 60%</button>
+            <button type="button" class="secondary outline ui-btn-sm" id="demo-progress-end">End</button>
+          </div>
+          <p class="ui-hint">Start sets <code>aria-busy</code> on the region (no Pico spinner) and clears the bar's value until the first update.</p>
+        </article>
+
+        <article class="info-card">
+          <header class="card-header">Timeline (.ui-timeline, createTimeline())</header>
+          <div id="demo-timeline"></div>
+          <div class="ui-timeline-controls"><div class="ui-timeline-controls-row">
+            <div class="ui-timeline-edge"><label class="ui-time-label" for="demo-time-start">Start <input type="text" id="demo-time-start" /></label></div>
+            <div class="ui-timeline-transport"><span class="time-val" id="demo-time-playhead">0:00.00</span></div>
+            <div class="ui-timeline-edge ui-timeline-edge--end"><label class="ui-time-label" for="demo-time-end">End <input type="text" id="demo-time-end" /></label></div>
+          </div></div>
+          <p class="ui-hint">Two ranges over a waveform background. Drag the grips or the active range, click the faint range to select it, press the track to scrub (Shift = fine). Handles and track are keyboard sliders. Start / End are <code>bindTimeField()</code> inputs (<code>1:02.5</code> or <code>62.5</code>).</p>
+          <div id="demo-timeline-static"></div>
+          <p class="ui-hint"><code>playhead: false</code> variant (no scrubbing), as used for added audio.</p>
+        </article>
+
+        <article class="info-card">
           <header class="card-header">SVG Icons (.ui-icon)</header>
           <div id="demo-icons" class="ui-chip-list"></div>
           <p class="ui-hint">Shared crisp stroke icons from <code>uiIcon()</code>; folder paths and chips intentionally keep the <code>📁</code> emoji for legibility.</p>
@@ -109,11 +135,51 @@
 
     <script type="module">
       import "../src/style.css";
-      import { UI_ICONS, uiIcon } from "../src/uiKit.ts";
+      import { UI_ICONS, uiIcon, uiProgressEnd, uiProgressStart } from "../src/uiKit.ts";
+      import { bindTimeField, createTimeline, formatTimecode } from "../src/uiTimeline.ts";
+      import { waveformPaint } from "../src/timelineBackgrounds.ts";
+
+      const progressRegion = document.getElementById("demo-progress-region");
+      const progressBar = document.getElementById("demo-progress");
+      document.getElementById("demo-progress-start").addEventListener("click", () => uiProgressStart(progressRegion, progressBar));
+      document.getElementById("demo-progress-step").addEventListener("click", () => (progressBar.value = 60));
+      document.getElementById("demo-progress-end").addEventListener("click", () => uiProgressEnd(progressRegion));
 
       for (const el of document.querySelectorAll("[data-ui-icon]")) {
         el.outerHTML = uiIcon(el.dataset.uiIcon);
       }
+
+      // Timeline demo: synthetic waveform, two ranges, linked time fields
+      const peaks = Array.from({ length: 600 }, (_, i) => {
+        const v = Math.abs(Math.sin(i / 23)) * (0.35 + 0.6 * Math.abs(Math.sin(i / 97)));
+        return { min: -v, max: v };
+      });
+      let showStart, showEnd;
+      const syncFields = ({ ranges, active }) => { showStart(ranges[active].start); showEnd(ranges[active].end); };
+      const demo = createTimeline({
+        label: "Demo", fineStep: () => 1 / 30,
+        onInput: syncFields, onChange: syncFields,
+        onSelect: () => syncFields({ ranges: demo.getRanges(), active: demo.getActive() }),
+        onSeek: (t) => { demo.setPlayhead(t); document.getElementById("demo-time-playhead").textContent = formatTimecode(t); },
+      });
+      document.getElementById("demo-timeline").append(demo.element);
+      demo.setDuration(95);
+      demo.setRanges([{ start: 8, end: 31 }, { start: 52, end: 78 }], 0);
+      demo.setPlayhead(14);
+      demo.setBackground(waveformPaint(peaks));
+      const setEdge = (edge, t) => {
+        const ranges = demo.getRanges(); const r = ranges[demo.getActive()];
+        if (edge === "start") r.start = Math.max(0, Math.min(t, r.end - 0.05)); else r.end = Math.min(95, Math.max(t, r.start + 0.05));
+        demo.setRanges(ranges); syncFields({ ranges, active: demo.getActive() });
+      };
+      showStart = bindTimeField(document.getElementById("demo-time-start"), { onCommit: (t) => setEdge("start", t) });
+      showEnd = bindTimeField(document.getElementById("demo-time-end"), { onCommit: (t) => setEdge("end", t) });
+      syncFields({ ranges: demo.getRanges(), active: 0 });
+      const still = createTimeline({ label: "Static demo", playhead: false });
+      document.getElementById("demo-timeline-static").append(still.element);
+      still.setDuration(12);
+      still.setRanges([{ start: 2, end: 9.5 }], 0);
+      still.setBackground(waveformPaint(peaks.slice(100, 300)));
 
       const iconGrid = document.getElementById("demo-icons");
       iconGrid.innerHTML = Object.keys(UI_ICONS)

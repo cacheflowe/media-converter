@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Audio batch regression tests</title></head>
+  <body>
+    <h1>Audio batch regression tests</h1>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const until = async (predicate, message, ms = 15000) => {
+        const deadline = performance.now() + ms;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await new Promise(resolve => setTimeout(resolve, 20));
+        }
+      };
+
+      /** 16-bit PCM WAV with a sine tone. */
+      function makeWav(name, seconds, sampleRate = 44100, channels = 2) {
+        const frames = Math.round(seconds * sampleRate);
+        const dataBytes = frames * channels * 2;
+        const buf = new ArrayBuffer(44 + dataBytes);
+        const v = new DataView(buf);
+        const str = (o, s) => [...s].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
+        str(0, "RIFF"); v.setUint32(4, 36 + dataBytes, true); str(8, "WAVE");
+        str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, channels, true);
+        v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * channels * 2, true);
+        v.setUint16(32, channels * 2, true); v.setUint16(34, 16, true);
+        str(36, "data"); v.setUint32(40, dataBytes, true);
+        for (let i = 0; i < frames; i++) {
+          const s = Math.round(Math.sin((2 * Math.PI * 440 * i) / sampleRate) * 12000);
+          for (let c = 0; c < channels; c++) v.setInt16(44 + (i * channels + c) * 2, s, true);
+        }
+        return new File([buf], name, { type: "audio/wav" });
+      }
+
+      const host = document.createElement("div");
+      const root = host.attachShadow({ mode: "open" });
+      root.innerHTML = `<div id="theme">${TOOLKIT_MARKUP}</div>`;
+      document.body.append(host);
+      const get = id => root.getElementById(id);
+      mountToolkit(root, { themeElement: get("theme") });
+
+      try {
+        const files = [makeWav("one.wav", 1), makeWav("two.wav", 2), makeWav("one.wav", 0.5)];
+        // Drop 3 audio files + 1 image through the real file input: routes to the audio batch
+        const dt = new DataTransfer();
+        const png = await new Promise(resolve => document.createElement("canvas").toBlob(resolve, "image/png"));
+        [...files, new File([png], "cover.png", { type: "image/png" })].forEach(f => dt.items.add(f));
+        get("video-file-input").files = dt.files;
+        get("video-file-input").dispatchEvent(new Event("change", { bubbles: true }));
+        await until(() => get("audio-batch-workspace").style.display === "block", "Audio files did not open the audio batch");
+        assert(get("video-batch-workspace").style.display === "none" && get("batch-workspace").style.display === "none",
+          "Another batch workspace is showing");
+        passed.push("Dropping several audio files opens the audio batch workspace (other files ignored)");
+        assert(get("abatch-input-count").textContent === "3", "Input count is wrong");
+        assert(get("abatch-thumbs").children.length === 3, "Input list did not render one row per file");
+        assert(get("abatch-process-btn").textContent.includes("(3)"), "Process button label is wrong");
+        await until(() => ![...get("abatch-thumbs").querySelectorAll(".batch-audio-item-duration")].some(e => e.textContent === "…"),
+          `Durations were not probed: ${get("abatch-total-duration").textContent}`);
+        const durations = [...get("abatch-thumbs").querySelectorAll(".batch-audio-item-duration")].map(e => e.textContent);
+        assert(durations.every(d => d !== "…" && d !== "?"), `Row durations missing: ${durations}`);
+        passed.push("Input list shows each file and its length, plus the total length");
+
+        get("abatch-out-format").value = "mp3";
+        get("abatch-out-format").dispatchEvent(new Event("change"));
+        get("abatch-out-bitrate").value = "128000";
+        get("abatch-out-bitrate").dispatchEvent(new Event("change"));
+        // 128 kbps × 3.5 s = 56,000 bytes ≈ 54.7 KB
+        const kb = parseFloat(get("abatch-size-estimate").textContent.replace(/[^\d.]/g, ""));
+        assert(get("abatch-size-estimate").textContent.includes("KB") && kb > 50 && kb < 60,
+          `MP3 estimate is off: ${get("abatch-size-estimate").textContent}`);
+        get("abatch-out-format").value = "wav";
+        get("abatch-out-format").dispatchEvent(new Event("change"));
+        assert(get("abatch-bitrate-wrap").hidden, "Bitrate was not hidden for a lossless format");
+        passed.push("Size estimate follows the format; bitrate hides for lossless output");
+
+        get("abatch-out-samplerate").value = "22050";
+        get("abatch-out-channels").value = "1";
+        get("abatch-out-channels").dispatchEvent(new Event("change"));
+        get("abatch-process-btn").click();
+        await until(() => [...get("abatch-queue").children].every(row => row.dataset.status === "done" || row.dataset.status === "error")
+          && get("abatch-queue").children.length === 3, "Batch did not finish", 30000);
+        const rows = [...get("abatch-queue").children];
+        assert(rows.every(row => row.dataset.status === "done"),
+          `Some files failed: ${rows.map(r => r.textContent).join(" | ")}`);
+        const links = rows.map(row => row.querySelector("a"));
+        assert(links[0].download === "one.wav" && links[1].download === "two.wav", "Output names are wrong");
+        for (const [i, seconds] of [[0, 1], [1, 2]]) {
+          const buf = await (await fetch(links[i].href)).arrayBuffer();
+          const v = new DataView(buf);
+          assert(v.getUint16(22, true) === 1 && v.getUint32(24, true) === 22050, "Output channels/sample rate not applied");
+          const dataFrames = (buf.byteLength - 44) / 2;
+          assert(Math.abs(dataFrames / 22050 - seconds) < 0.05, `Output length is wrong: ${dataFrames / 22050}s`);
+        }
+        assert(get("abatch-download-all").style.display !== "none", "Download all did not appear");
+        passed.push("Every file converts with the shared settings (format, sample rate, channels)");
+
+        document.body.dataset.result = "passed";
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+        console.error(error);
+      }
+    </script>
+  </body>

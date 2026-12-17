@@ -10,6 +10,7 @@
 // progress and a chance to cancel between segments. Near-silent segments are
 // skipped: Whisper tends to invent text ("Thank you.") for silence.
 
+import { logger } from "./logger";
 import { AudioSampleSink } from "mediabunny";
 import type { InputAudioTrack } from "mediabunny";
 import type { ModelProgress } from "./onnxRuntime";
@@ -83,7 +84,7 @@ async function createPipeline(model: WhisperModelId, device: "webgpu" | "wasm", 
       }
     },
   });
-  console.log(`💬 ${spec.label} ready on ${device} in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
+  logger.log(`💬 ${spec.label} ready on ${device} in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
   return asr as unknown as Transcriber;
 }
 
@@ -97,7 +98,7 @@ async function loadTranscriber(model: WhisperModelId, onProgress: ModelProgress)
       } catch (err) {
         if (device !== "webgpu") throw err;
         // Some GPUs can't run the model; the CPU always can (slower)
-        console.warn("💬 Whisper failed on WebGPU, retrying on the CPU:", err);
+        logger.warn("💬 Whisper failed on WebGPU, retrying on the CPU:", err);
         return createPipeline(model, "wasm", onProgress);
       }
     })();

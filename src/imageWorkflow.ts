@@ -1,5 +1,9 @@
+import { logger } from "./logger";
 import UPNG from "upng-js";
 import { drawResizedHighQuality, decodeImageFile } from "./shared";
+import { aspectCropRect, createLetterboxCanvases, drawLetterboxed, lockRectAspect } from "./socialFormat";
+import { createSocialPanel } from "./socialPanel";
+import { describeFindings, findingsFromImageFile } from "./privacy";
 import { createCropEditor } from "./cropEditor";
 import {
   applyBackgroundFill, getBgRemovalBackendForModel, removeBackgroundCanvas,
@@ -50,6 +54,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
   const imgMetaResolution = getElement<HTMLSpanElement>("img-meta-resolution", "span#img-meta-resolution");
   const imgMetaAspect = getElement<HTMLSpanElement>("img-meta-aspect", "span#img-meta-aspect");
   const imgMetaType = getElement<HTMLSpanElement>("img-meta-type", "span#img-meta-type");
+  const imgPrivacyFound = getElement<HTMLElement>("img-privacy-found", "p#img-privacy-found");
 
   // Crop and canvas tool controls
   const imgRotation = getElement<HTMLSelectElement>("img-rotation", "select#img-rotation");
@@ -151,6 +156,8 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     startCrop: { x: number; y: number; width: number; height: number };
   } | null = null;
 
+  // Target aspect while Social format "crop to fill" is on (set by the social panel)
+  let socialFillAspect: number | null = null;
   // Corner handles, move grip and 100% loupe (shared with the video workspace)
   const cropEditor = createCropEditor({
     container: imageCanvasStage,
@@ -229,6 +236,8 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
   }
 
   function clampCropAndSync(crop: { x: number; y: number; width: number; height: number }) {
+    // Social "crop to fill" keeps the box at the target aspect
+    if (socialFillAspect) crop = lockRectAspect(crop, socialFillAspect, { width: sourceImageWidth, height: sourceImageHeight });
     const x = clampInt(crop.x, 0, Math.max(0, sourceImageWidth - 1));
     const y = clampInt(crop.y, 0, Math.max(0, sourceImageHeight - 1));
     const width = clampInt(crop.width, 1, Math.max(1, sourceImageWidth - x));
@@ -563,7 +572,30 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       finalCanvas = applyBackgroundFill(cutout, imgBgRemoveFill.value as BgFillOption, imgBgRemoveColor.value);
     }
 
-    if (imgEnableResize.checked) {
+    const social = imgSocial.get();
+    if (social) {
+      const { width: tw, height: th } = social.target;
+      const src = finalCanvas;
+      if (social.mode === "fill") {
+        // Center-cover the (aspect-locked) crop: absorbs rounding without stretching
+        const scale = Math.max(tw / src.width, th / src.height);
+        const sw = Math.min(src.width, Math.round(tw / scale));
+        const sh = Math.min(src.height, Math.round(th / scale));
+        const cover = document.createElement("canvas");
+        cover.width = sw;
+        cover.height = sh;
+        cover.getContext("2d")!.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, sw, sh);
+        finalCanvas = drawResizedHighQuality(cover, sw, sh, tw, th);
+      } else {
+        // Pre-shrink with the high-quality resampler, then place it over the background
+        const scale = Math.min(1, tw / src.width, th / src.height);
+        const fitted =
+          scale < 1
+            ? drawResizedHighQuality(src, src.width, src.height, Math.round(src.width * scale), Math.round(src.height * scale))
+            : src;
+        finalCanvas = drawLetterboxed(createLetterboxCanvases(), fitted, fitted.width, fitted.height, social.target);
+      }
+    } else if (imgEnableResize.checked) {
       const outW = Math.max(1, parseInt(imgOutWidth.value) || finalCanvas.width);
       const outH = Math.max(1, parseInt(imgOutHeight.value) || finalCanvas.height);
       finalCanvas = drawResizedHighQuality(finalCanvas, finalCanvas.width, finalCanvas.height, outW, outH);
@@ -676,6 +708,12 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     imgMetaResolution.textContent = `${sourceImageWidth}x${sourceImageHeight}`;
     imgMetaAspect.textContent = `${(sourceImageWidth / sourceImageHeight).toFixed(2)}:1`;
     imgMetaType.textContent = file.type || "image/*";
+    imgPrivacyFound.textContent = describeFindings(null, false);
+    findingsFromImageFile(file)
+      .catch(() => [])
+      .then((found) => {
+        if (currentFile === file) imgPrivacyFound.textContent = describeFindings(found ?? "unscanned", false);
+      });
 
     imageOutputPreview.src = "";
 
@@ -690,7 +728,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     requestAnimationFrame(() => {
       renderImageWorkspace();
     });
-    console.log(`Loaded image file: "${file.name}" (${sourceImageWidth}x${sourceImageHeight})`);
+    logger.log(`Loaded image file: "${file.name}" (${sourceImageWidth}x${sourceImageHeight})`);
   }
 
   function setActive(active: boolean) {
@@ -747,7 +785,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       nextMaskCtx = context;
     } catch (error) {
       imgRotation.value = String(rotation);
-      console.error("Image rotation failed:", error);
+      logger.error("Image rotation failed:", error);
       alert(`Image rotation failed: ${error instanceof Error ? error.message : String(error)}`);
       return;
     }
@@ -769,7 +807,8 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
 
   [imgCropX, imgCropY, imgCropWidth, imgCropHeight].forEach((el) => {
     el.addEventListener("input", () => {
-      getNormalizedCrop();
+      const crop = getNormalizedCrop();
+      if (socialFillAspect) clampCropAndSync(crop);
       syncImageOutputFromCrop();
       renderImageWorkspace();
     });
@@ -797,8 +836,27 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     imgCropY.value = String(y);
     imgCropWidth.value = String(size);
     imgCropHeight.value = String(size);
+    if (socialFillAspect) clampCropAndSync(getNormalizedCrop());
     syncImageOutputFromCrop();
     renderImageWorkspace();
+  });
+
+  // --- Social format (fixed output size: crop to fill, or fit over a background) ---
+  const imgSocial = createSocialPanel(root, "img", (social) => {
+    const fillAspect = social?.mode === "fill" ? social.aspect : null;
+    const aspectChanged = fillAspect !== socialFillAspect;
+    socialFillAspect = fillAspect;
+    // Social sets the output size itself, so the Resize panel steps aside
+    imgEnableResize.disabled = !!social;
+    if (fillAspect && aspectChanged && sourceImageWidth && sourceImageHeight) {
+      if (!imgEnableCrop.checked) {
+        imgEnableCrop.checked = true;
+        imgEnableCrop.dispatchEvent(new Event("change"));
+      }
+      clampCropAndSync(aspectCropRect(sourceImageWidth, sourceImageHeight, fillAspect));
+      syncImageOutputFromCrop();
+      renderImageWorkspace();
+    }
   });
 
   imgEnableResize.addEventListener("change", () => {
@@ -967,7 +1025,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       try {
         blob = await canvasToBlob(finalCanvas, mime, quality);
       } catch {
-        console.warn(`Primary output format ${mime} was unsupported. Falling back to JPEG.`);
+        logger.warn(`Primary output format ${mime} was unsupported. Falling back to JPEG.`);
         blob = await canvasToBlob(finalCanvas, "image/jpeg", 0.9);
       }
 
@@ -985,9 +1043,9 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       imageOutputPlaceholder.style.display = "none";
       imageResultSection.style.display = "block";
       imageResultSection.scrollIntoView({ behavior: "smooth" });
-      console.log(`Image processing complete. Output: ${formatBytes(blob.size)} (${ext.toUpperCase()})`);
+      logger.log(`Image processing complete. Output: ${formatBytes(blob.size)} (${ext.toUpperCase()})`);
     } catch (error: any) {
-      console.error("Image processing failed:", error);
+      logger.error("Image processing failed:", error);
       alert(`Image processing failed: ${error.message || error}`);
     }
   });
@@ -1023,9 +1081,9 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       imageCopyBase64Status.textContent =
         `Copied base64 PNG string to clipboard — ${colors} colors, ${formatBytes(blob.size)} PNG ` +
         `(${finalCanvas.width}×${finalCanvas.height}).`;
-      console.log(`Copied lightweight base64 PNG to clipboard: ${formatBytes(blob.size)}, ${colors} colors.`);
+      logger.log(`Copied lightweight base64 PNG to clipboard: ${formatBytes(blob.size)}, ${colors} colors.`);
     } catch (error: any) {
-      console.error("Base64 PNG conversion failed:", error);
+      logger.error("Base64 PNG conversion failed:", error);
       imageCopyBase64Status.textContent = `Failed: ${error.message || error}`;
     }
   });

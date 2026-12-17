@@ -1,57 +1,25 @@
-# Media - [x] **Video → GIF export** ("🎞️ Export as GIF" panel, `src/gifPanel.ts`, `src/gifExport.ts`,
-      `src/gifEncode.ts`; gifenc is a lazy chunk). Mediabunny `CanvasSink` frames honoring trim
-      sections, crop and speed → area-average (box) downsampling → resampled to the GIF rate →
-      one global palette + frame differencing (transparent unchanged pixels, disposal 1) → gifenc.
-    - [x] Presets Tiny / Balanced / Sharp; manual width, height, fps, palette size, dither (off by
-          default; ordered Bayer), loop, change tolerance, contrast/saturation boost.
-    - [x] Size estimate (encodes the first ~1.5 s and extrapolates), size budget with warning,
-          kept/merged frame counts, real-size + enlarged (pixelated) preview.
-    - [x] **LED panel presets** (32×32, 64×32) for the street-sign project: center-crop to the
-          output shape, exact pixel size, no dither, ≤256 colors, merged unchanged frames with
-          exact 10 ms delay accounting (≥20 ms), 1.2 MB budget, GIF89a + NETSCAPE2.0 loop forever.
-    - [x] URL-hash deep links (`#gif-preset=led32`, …), documented in the README.
-Converter — TODO / Roadmap
+# Media Converter — TODO / Roadmap
 
 Working list of planned work. Loosely ordered; not all required for a first release.
 
 ## Planned
 
-- [ ] **Add social cropping.**
-    - [ ] Could crop fill/letterbox for various social media aspect ratios and specific resolutions (e.g., 1:1, 16:9, 4:5)
-    - [ ] If letterboxing, apply blurred copy in the background as an alternative to black bg color
-    - [ ] Think about other ways to enhance crops for social posts
+- [ ] **Edit video by transcript.**
+      Whisper already provides word timestamps and the caption editor exists. Delete words or
+      sentences in the transcript to produce trim sections; one-click "remove silences" and
+      "remove filler words" (um, uh, …) with an adjustable padding/threshold.
 
-- [ ] **GIF export follow-ups.** The core panel is done (see Done). Still open: honoring RIFE /
-      AI upscale in the GIF (they live in the Mediabunny process chain; GIF export reads frames
-      itself), and a "GIF-like" silent looping MP4/WebM preset as a 10–20x smaller alternative.
+- [ ] **Background removal for video.**
+      Run the MODNet matting model (already used for images) per frame to blur or replace the
+      background — for imported video and live in camera recording.
 
-- [ ] **Add an audio track to a video.**
-      Let the user pick an audio file (MP3/WAV/M4A/…) to merge into the output video — replace the
-      original audio or mix it in. Mediabunny's `Conversion` takes a single input, so this likely means
-      building the `Output` manually (video from the source, audio from the second file) — check the
-      API first. Consider trim/offset to align it, looping or cutting to the video length, a
-      volume/mix level, and a fade-out at the end.
+- [ ] **Auto-reframe.**
+      Builds on Social format's crop to fill: track a face/subject so a 9:16 (or 1:1, 4:5) crop window follows
+      it through a 16:9 source, with smoothing to avoid jitter.
 
-- [ ] **Audio batching.**
-      Batch now covers images + video. Add audio batch (sequential conversions, shared
-      format/bitrate settings) on the same `batchShared` engine.
-
-- [ ] **Further refactor (optional).**
-      Not yet extracted: a size-estimate helper, a collapsible-panel/card markup helper, and
-      splitting the large `toolkitTemplate.ts` into per-workspace template fragments.
-
-- [ ] **UI sweep + prep for release.**
-      - Verify light theme (not just dark) across every panel.
-      - Accessibility: labels/roles on custom controls (crop overlay, tool radios), keyboard
-        operability, focus states.
-      - Responsive/container-query check at narrow embed widths (the component can be dropped
-        into a small column).
-      - Empty/error states (unsupported file, decode failure) reviewed and friendly.
-      - Reconsider the global `console` tee — make it opt-in or clearly scoped for a drop-in
-        component on a third-party page.
-      - Version bump in `package.json` (hosting is settled: GitHub Pages via Actions).
-      - Progress UX: set `aria-busy="true"` on the output region while encoding, and show an
-        indeterminate `<progress>` during init (before the first progress callback).
+- [ ] **AI batch mode.**
+      Apply background removal, AI upscale and Enhance Voice across a whole image / video / audio
+      batch, reusing the single-file pipelines.
 
 ## To explore later
 
@@ -66,6 +34,61 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Done
 
+- [x] **Trim timeline** (`src/uiTimeline.ts`, UI kit): replaced the stacked range sliders with a
+      custom timeline — filmstrip (video) / waveform (audio) track, grips plus a draggable range body,
+      dimmed gaps, playhead scrubbing, ruler, drag bubble, Shift fine control, keyboard sliders — and
+      `m:ss.cc` time fields. Used by video and audio trim, Join clip trims and Add Audio.
+- [x] **Scene detection** (`src/sceneDetect.ts`, `src/scenePanel.ts`): thumbnail-size decode,
+      histogram + RGB difference against a moving average (fast motion isn't a cut), sensitivity
+      and shortest-scene settings; scene list with thumbnails and Play; keep selected scenes as
+      Time Crop sections (main export re-stitches) or download them as clips / ZIP.
+- [x] **Privacy pass** (`src/privacy.ts`), on by default: lists GPS, device, dates, author,
+      software, XMP/IPTC found in the source (JPEG/PNG/WebP scanner; container tags); video and
+      audio exports (single, batch, extract audio, scene clips) write no tags unless the shared
+      "Remove metadata" switch is turned off; image exports are always canvas re-encodes.
+- [x] **Social format** for video and images (`src/socialFormat.ts`, `src/socialPanel.ts`): presets
+      1:1, 4:5, 9:16, 16:9 and 1.91:1; crop to fill (aspect-locked crop box) or fit over a blurred /
+      solid background. Video letterboxing runs as the last process hook (after AI upscale); on
+      phones the fill size is applied in the same hook because the crop runs after Mediabunny's resize.
+- [x] **Audio batching** (`src/audioBatchWorkflow.ts`): shared format/bitrate/sample rate/channels,
+      per-file lengths, total size estimate, ZIP download; batch engine accepts custom input rows.
+- [x] **Refactor**: `toolkitTemplate.ts` split into per-workspace fragments under `src/templates/`
+      (verified byte-identical); `configCard()` / `consoleCard()` panel helpers; shared
+      `src/sizeEstimate.ts`.
+- [x] **Release sweep**: light/dark + 420px-wide screenshots of the new panels; keyboard-operable crop
+      box with focus ring; inline "can't open this file" message instead of alerts; scoped
+      `src/logger.ts` (global console capture is opt-in via `capture-console`, on for the standalone
+      site; panel capped at 500 lines); `uiProgressStart/End` for `aria-busy` and an indeterminate
+      bar before the first progress update; version 1.1.0.
+- - [x] **Video → GIF export** ("🎞️ Export as GIF" panel, `src/gifPanel.ts`, `src/gifExport.ts`,
+      `src/gifEncode.ts`; gifenc is a lazy chunk). Mediabunny `CanvasSink` frames honoring trim
+      sections, crop and speed → area-average (box) downsampling → resampled to the GIF rate →
+      one global palette + frame differencing (transparent unchanged pixels, disposal 1) → gifenc.
+    - [x] Presets Tiny / Balanced / Sharp; manual width, height, fps, palette size, dither (off by
+          default; ordered Bayer), loop, change tolerance, contrast/saturation boost.
+    - [x] Size estimate (encodes the first ~1.5 s and extrapolates), size budget with warning,
+          kept/merged frame counts, real-size + enlarged (pixelated) preview.
+    - [x] **LED panel presets** (32×32, 64×32) for the street-sign project: center-crop to the
+          output shape, exact pixel size, no dither, ≤256 colors, merged unchanged frames with
+          exact 10 ms delay accounting (≥20 ms), 1.2 MB budget, GIF89a + NETSCAPE2.0 loop forever.
+    - [x] URL-hash deep links (`#gif-preset=led32`, …), documented in the README.
+- [x] **Add audio to video** — import an audio file to replace or mix with the original soundtrack
+      (volumes, trim, offset, fades, synchronized mix preview) and **record narration** over a muted
+      playback (`src/videoAudioPanel.ts`, `src/audioMix.ts`, `src/videoNarration.ts`).
+- [x] **Captions** — Whisper speech-to-text in the browser, .srt/.vtt download, burned-in captions
+      with word highlighting, caption editor (fix words, split/merge, retime), and caption sources
+      (original soundtrack or added audio/narration).
+- [x] **Transcript export** (.txt / .vtt) for audio and video.
+- [x] **Join videos** — ordered clip list with per-clip trim, letterboxed mixed aspect ratios, clip
+      audio, and "Edit joined video" handoff to the main editor.
+- [x] **File organizer** — source/destination folders with project subfolders, previews, move/copy
+      with verification, undo, keyboard shortcuts, and an audio-samples mode with auto-preview.
+- [x] **Camera recording** — webcam/phone camera with portrait/square framing and dual-camera
+      picture-in-picture / split-screen layouts.
+- [x] **AI background removal** for images (ORMBG / MODNet, transparent or solid fill).
+- [x] **Enhance Voice** — AI denoise, EQ, compressor, gate and loudness normalization.
+- [x] **Image rotation** in 90° steps (preserves crop and redaction).
+- [x] **Shared UI kit** (`src/ui-kit.css`, `src/uiKit.ts`) with a gallery in `tests/uiKit.html`.
 - [x] **AI upscale 2x** (Real-ESRGAN via onnxruntime-web on WebGPU) for images and video:
       Quality (x2plus, 67 MB) and Fast (general-x4v3, 5 MB) models from Hugging Face, lazy-loaded and
       cached; 256px tiles with discarded overlap (no seams); alpha preserved for images; video runs as

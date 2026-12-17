@@ -5,6 +5,7 @@
 // export hook) and captionEdit.ts (edits); this module only reads the page's
 // controls and the workspace state it needs through `deps`.
 
+import { logger } from "./logger";
 import type { Input } from "mediabunny";
 import {
   drawCaption,
@@ -511,7 +512,7 @@ export function createCaptionPanel(
       }
       download(ext === "srt" ? toSrt(output) : toVtt(output), ext, ext === "srt" ? "application/x-subrip" : "text/vtt");
     } catch (error) {
-      console.error("Subtitle export failed:", error);
+      logger.error("Subtitle export failed:", error);
       status.textContent = `Subtitle export failed: ${errorMessage(error)}`;
     }
   }
@@ -572,9 +573,9 @@ export function createCaptionPanel(
       showResults();
       const seconds = ((performance.now() - started) / 1000).toFixed(1);
       status.textContent = words.length ? `Transcribed in ${seconds}s.` : "No speech found.";
-      console.log(`💬 Transcribed ${words.length} words into ${cues.length} captions in ${seconds}s.`);
+      logger.log(`💬 Transcribed ${words.length} words into ${cues.length} captions in ${seconds}s.`);
     } catch (err: unknown) {
-      console.error("Transcription failed:", err);
+      logger.error("Transcription failed:", err);
       if (myGeneration === generation) status.textContent = `Transcription failed: ${errorMessage(err)}`;
     } finally {
       if (myGeneration === generation) setRunning(false);

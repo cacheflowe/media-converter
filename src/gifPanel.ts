@@ -4,6 +4,7 @@
 // is in gifExport.ts / gifEncode.ts; this module only reads the page's controls
 // and the video workspace's trim / crop / speed state through `deps`.
 
+import { logger } from "./logger";
 import type { Input } from "mediabunny";
 import { exportGif, MAX_GIF_FPS, type GifExportOptions, type GifExportResult } from "./gifExport";
 import type { TimeRange } from "./sectionJoin";
@@ -167,7 +168,7 @@ export function createGifPanel(root: ToolkitRoot, deps: GifPanelDeps) {
     if (Object.keys(parsed.overrides).length) markCustom();
     panel.open = true;
     panel.scrollIntoView({ behavior: "smooth", block: "start" });
-    console.log(`🎞️ GIF panel opened from the URL${parsed.preset ? ` (preset: ${parsed.preset})` : ""}.`);
+    logger.log(`🎞️ GIF panel opened from the URL${parsed.preset ? ` (preset: ${parsed.preset})` : ""}.`);
   }
 
   window.addEventListener("hashchange", () => {
@@ -266,7 +267,7 @@ export function createGifPanel(root: ToolkitRoot, deps: GifPanelDeps) {
       if (String(error?.message).includes("canceled")) {
         status.textContent = "Canceled.";
       } else {
-        console.error("GIF export failed: ", error);
+        logger.error("GIF export failed: ", error);
         status.style.color = "var(--pico-del-color, #c0392b)";
         status.textContent = `GIF export failed: ${error?.message || error}`;
       }
@@ -321,7 +322,7 @@ export function createGifPanel(root: ToolkitRoot, deps: GifPanelDeps) {
     status.style.color = "";
     status.textContent = `Done: ${formatDuration(r.duration)} at ~${(r.slots / r.duration).toFixed(1)} fps.`;
     resultBox.style.display = "";
-    console.log(
+    logger.log(
       `🎞️ GIF ${r.width}x${r.height}: ${formatBytes(size)}, ${r.kept}/${r.slots} frames kept, ${r.duration.toFixed(2)} s.`,
     );
   }

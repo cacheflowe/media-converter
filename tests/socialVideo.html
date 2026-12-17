@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Social format video export tests</title></head>
+  <body>
+    <h1>Social format video export tests</h1>
+    <p>Mounts the full toolkit, loads a generated 160×90 VP8 clip and exports it in each social mode.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, CanvasSink, Input, Output, WebMOutputFormat } from "mediabunny";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const until = async (predicate, message, ms = 60000) => {
+        const deadline = performance.now() + ms;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await new Promise(resolve => setTimeout(resolve, 25));
+        }
+      };
+      const near = (a, b, tol = 40) => b.every((v, i) => Math.abs(a[i] - v) <= tol);
+
+      // 160×90 clip: left quarter red, middle half green, right quarter blue
+      async function makeClip() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 160; canvas.height = 90;
+        const ctx = canvas.getContext("2d");
+        const target = new BufferTarget();
+        const output = new Output({ target, format: new WebMOutputFormat() });
+        const source = new CanvasSource(canvas, { codec: "vp8", bitrate: 500_000 });
+        output.addVideoTrack(source, { frameRate: 10 });
+        await output.start();
+        for (let f = 0; f < 10; f++) {
+          ctx.fillStyle = "#ff0000"; ctx.fillRect(0, 0, 40, 90);
+          ctx.fillStyle = "#00ff00"; ctx.fillRect(40, 0, 80, 90);
+          ctx.fillStyle = "#0000ff"; ctx.fillRect(120, 0, 40, 90);
+          await source.add(f / 10, 0.1);
+        }
+        source.close();
+        await output.finalize();
+        return new File([target.buffer], "clip.webm", { type: "video/webm" });
+      }
+
+      const host = document.createElement("div");
+      const root = host.attachShadow({ mode: "open" });
+      root.innerHTML = `<div id="theme">${TOOLKIT_MARKUP}</div>`;
+      document.body.append(host);
+      const get = id => root.getElementById(id);
+      mountToolkit(root, { themeElement: get("theme") });
+
+      const change = (el, value) => {
+        if (value !== undefined) el.value = value;
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      const check = (el, on) => { el.checked = on; change(el); };
+
+      async function exportFrame() {
+        get("result-section").style.display = "none";
+        get("conversion-form").requestSubmit();
+        await until(() => get("result-section").style.display === "block", "Video export did not finish");
+        const blob = await (await fetch(get("download-anchor").href)).blob();
+        const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(blob) });
+        const track = await input.getPrimaryVideoTrack();
+        const width = await track.getDisplayWidth();
+        const height = await track.getDisplayHeight();
+        const sink = new CanvasSink(track, { poolSize: 1 });
+        const frame = await sink.getCanvas(0.25);
+        const c = frame.canvas;
+        const pixel = (x, y) => [...c.getContext("2d").getImageData(x, y, 1, 1).data];
+        input.dispose();
+        return { width, height, pixel };
+      }
+
+      try {
+        const file = await makeClip();
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        get("video-file-input").files = dt.files;
+        change(get("video-file-input"));
+        await until(() => get("video-workspace").style.display === "grid" && get("crop-w").value === "160",
+          "Video did not load into the workspace");
+        change(get("out-format"), "webm");
+        change(get("out-vcodec"), "vp8");
+
+        // Crop to fill, square: centered 90×90 crop → 1080×1080
+        change(get("video-social-preset"), "square");
+        check(get("video-social-enable"), true);
+        assert(get("enable-crop-video").checked, "Crop to fill did not enable crop");
+        assert(get("crop-w").value === "90" && get("crop-h").value === "90" && get("crop-x").value === "35",
+          `Crop to fill did not center a square: ${["crop-x", "crop-w", "crop-h"].map(id => get(id).value)}`);
+        assert(get("enable-resize").disabled, "Resize was not disabled while social format is on");
+        assert(/≈/.test(get("size-estimate").textContent), "Size estimate missing");
+        let out = await exportFrame();
+        assert(out.width === 1080 && out.height === 1080, `Fill export size is wrong: ${out.width}x${out.height}`);
+        assert(near(out.pixel(540, 540), [0, 255, 0]), `Fill export center is wrong: ${out.pixel(540, 540)}`);
+        passed.push("Video crop-to-fill exports a centered square at 1080×1080");
+
+        // Fit over a solid color, vertical 9:16: whole frame kept, bars filled
+        root.querySelector('input[name="video-social-mode"][value="fit"]').checked = true;
+        change(root.querySelector('input[name="video-social-mode"][value="fit"]'));
+        check(get("enable-crop-video"), false);
+        change(get("video-social-preset"), "vertical");
+        change(get("video-social-bg"), "#ffffff");
+        out = await exportFrame();
+        assert(out.width === 1080 && out.height === 1920, `Fit export size is wrong: ${out.width}x${out.height}`);
+        assert(near(out.pixel(540, 100), [255, 255, 255]), `Fit bar is not white: ${out.pixel(540, 100)}`);
+        assert(near(out.pixel(100, 960), [255, 0, 0]) && near(out.pixel(980, 960), [0, 0, 255]),
+          `Fit export did not keep the whole frame: ${out.pixel(100, 960)} ${out.pixel(980, 960)}`);
+        passed.push("Video fit mode keeps the whole frame at 1080×1920 over the chosen color");
+
+        // Blurred background: bars are tinted from the picture, not a flat fill
+        change(get("video-social-bg"), "blur");
+        out = await exportFrame();
+        const bar = out.pixel(540, 100);
+        assert(bar[1] > 60 && !near(bar, [255, 255, 255], 30) && !near(bar, [0, 0, 0], 30),
+          `Blurred bar should be a darkened green: ${bar}`);
+        passed.push("Video fit mode with a blurred background fills the bars from the picture");
+
+        check(get("video-social-enable"), false);
+        assert(!get("enable-resize").disabled, "Turning social off did not restore Resize");
+        passed.push("Turning social format off restores the Resize panel");
+
+        document.body.dataset.result = "passed";
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+        console.error(error);
+      }
+    </script>
+  </body>

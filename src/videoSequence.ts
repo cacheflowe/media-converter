@@ -1,3 +1,4 @@
+import { logger } from "./logger";
 import {
   ALL_FORMATS, AudioBufferSource, BlobSource, BufferTarget, CanvasSource, Input, Output, VideoSampleSink,
   canEncodeAudio, canEncodeVideo, type VideoCodec,
@@ -141,7 +142,7 @@ export async function exportVideoSequence(
   let cancellation: Promise<void> | null = null;
   const cancelOutput = () => {
     if (output.state === "finalized" || output.state === "canceled") return;
-    cancellation ??= output.cancel().catch((error: unknown) => console.error("Joined-video cleanup failed:", error));
+    cancellation ??= output.cancel().catch((error: unknown) => logger.error("Joined-video cleanup failed:", error));
   };
   signal.addEventListener("abort", abort, { once: true });
   controller.signal.addEventListener("abort", cancelOutput, { once: true });

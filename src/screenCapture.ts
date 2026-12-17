@@ -9,6 +9,7 @@
 // Frames are sampled at a fixed rate, so the file is constant-frame-rate even
 // when the screen is static.
 
+import { logger } from "./logger";
 import {
   Output,
   BufferTarget,
@@ -401,7 +402,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       if (!blob) throw new Error("Could not encode the screenshot.");
       const file = new File([blob], `screenshot_${timestamp()}.png`, { type: "image/png" });
       offerDownload(file, `Screenshot ${canvas.width}×${canvas.height} (${formatBytes(file.size)}) — loaded below for editing. `);
-      console.log(`Screenshot captured: ${file.name}, ${canvas.width}x${canvas.height}, ${formatBytes(file.size)}.`);
+      logger.log(`Screenshot captured: ${file.name}, ${canvas.width}x${canvas.height}, ${formatBytes(file.size)}.`);
       stream.getTracks().forEach((t) => t.stop());
       stream = null;
       await onCaptured(file);
@@ -409,7 +410,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       if (err?.name === "NotAllowedError") {
         status.textContent = "Screenshot was cancelled.";
       } else {
-        console.error("Screenshot failed:", err);
+        logger.error("Screenshot failed:", err);
         status.textContent = `Screenshot failed: ${err?.message || err}`;
       }
     } finally {
@@ -461,7 +462,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
         try {
           streams.push(await navigator.mediaDevices.getUserMedia({ audio: { ...VOICE_AUDIO, deviceId: deviceConstraint(micPicker.deviceId()) } }));
         } catch (err) {
-          console.warn("Microphone unavailable; recording without it:", err);
+          logger.warn("Microphone unavailable; recording without it:", err);
         }
       }
 
@@ -503,7 +504,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
           corner: camCorner.value as WebcamCorner,
           size: WEBCAM_SIZES[camSize.value] ?? WEBCAM_SIZES.medium,
           onError: (err) => {
-            console.error("Screen capture error:", err);
+            logger.error("Screen capture error:", err);
             status.textContent = `Recording error: ${(err as any)?.message || err}`;
             void stop();
           },
@@ -544,7 +545,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
 
       // Surface encoder/capture errors mid-recording and save what we have
       Promise.race(errorSources).catch((err) => {
-        console.error("Screen capture error:", err);
+        logger.error("Screen capture error:", err);
         status.textContent = `Recording error: ${err?.message || err}`;
         void stop();
       });
@@ -573,7 +574,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       status.textContent = "● Recording 0:00";
       setRecordingUI(true);
       indicator.start(startedAt);
-      console.log(
+      logger.log(
         `Screen capture started: ${w}x${h} @ ${fps} fps, ${videoCodec} (${qualitySelect.selectedOptions[0]?.text})${webcamTrack ? " + webcam" : ""}${audioTrack ? ` + ${audioTracks.length > 1 ? "mixed " : ""}audio` : ", no audio"}.`,
       );
 
@@ -586,7 +587,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       if (err?.name === "NotAllowedError") {
         status.textContent = "Screen capture was cancelled.";
       } else {
-        console.error("Screen capture failed:", err);
+        logger.error("Screen capture failed:", err);
         status.textContent = `Screen capture failed: ${err?.message || err}`;
       }
     }
@@ -611,7 +612,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
         try {
           streams.push(await navigator.mediaDevices.getUserMedia({ audio: { ...VOICE_AUDIO, deviceId: deviceConstraint(micPicker.deviceId()) } }));
         } catch (err) {
-          console.warn("Microphone unavailable; recording without it:", err);
+          logger.warn("Microphone unavailable; recording without it:", err);
         }
       }
 
@@ -633,7 +634,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       });
       output.addAudioTrack(audioSource);
       audioSource.errorPromise.catch((err) => {
-        console.error("Audio capture error:", err);
+        logger.error("Audio capture error:", err);
         status.textContent = `Recording error: ${err?.message || err}`;
         void stop();
       });
@@ -657,7 +658,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       status.textContent = "● Recording audio 0:00";
       setRecordingUI(true);
       indicator.start(startedAt);
-      console.log(`Audio capture started: ${audioCodec}${audioTracks.length > 1 ? ", mixed sources" : ""}.`);
+      logger.log(`Audio capture started: ${audioCodec}${audioTracks.length > 1 ? ", mixed sources" : ""}.`);
 
       // The browser's own "Stop sharing" button ends the shared tracks
       display.getTracks().forEach((t) => t.addEventListener("ended", () => void stop()));
@@ -667,7 +668,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       if (err?.name === "NotAllowedError") {
         status.textContent = "Audio capture was cancelled.";
       } else {
-        console.error("Audio capture failed:", err);
+        logger.error("Audio capture failed:", err);
         status.textContent = `Audio capture failed: ${err?.message || err}`;
       }
     }
@@ -701,7 +702,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
     const file = new File([buffer], `${s.prefix}_${timestamp()}.${s.ext}`, { type: s.mime });
     // Offer the raw recording directly; it's also loaded below for editing
     offerDownload(file, `Recorded ${formatBytes(file.size)} — loaded below for editing. `);
-    console.log(`Screen capture finished: ${file.name}, ${formatBytes(file.size)}.`);
+    logger.log(`Screen capture finished: ${file.name}, ${formatBytes(file.size)}.`);
     await onCaptured(file);
   }
 

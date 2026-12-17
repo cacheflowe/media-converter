@@ -8,6 +8,7 @@
 //  - Model files come from Hugging Face (pinned to a commit) and are kept in
 //    the Cache API so they download only once per browser.
 
+import { logger } from "./logger";
 import type * as Ort from "onnxruntime-web/webgpu";
 
 export type OnnxModel = {
@@ -81,7 +82,7 @@ async function fetchModel(model: OnnxModel, onProgress: ModelProgress): Promise<
   try {
     await cache?.put(model.url, new Response(bytes, { headers: { "Content-Type": "application/octet-stream" } }));
   } catch (err) {
-    console.warn(`Could not cache ${model.label} model:`, err);
+    logger.warn(`Could not cache ${model.label} model:`, err);
   }
   return bytes;
 }

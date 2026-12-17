@@ -44,7 +44,8 @@ export class MediaConverter extends HTMLElement {
     wrapper.innerHTML = TOOLKIT_MARKUP;
     shadow.appendChild(wrapper);
 
-    mountToolkit(shadow, { themeElement: wrapper });
+    // Opt-in: `<media-converter capture-console>` also mirrors the host page's console
+    mountToolkit(shadow, { themeElement: wrapper, captureConsole: this.hasAttribute("capture-console") });
   }
 }
 

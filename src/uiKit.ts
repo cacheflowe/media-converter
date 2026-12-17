@@ -16,6 +16,13 @@ export const UI_ICONS = {
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>',
   "bg-remove":
     '<path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="3"/>',
+  "mark-in": '<path d="M5 4v16"/><path d="M9 12h11"/><path d="m13 8-4 4 4 4"/>',
+  "mark-out": '<path d="M19 4v16"/><path d="M15 12H4"/><path d="m11 8 4 4-4 4"/>',
+  "frame-prev": '<path d="M6 5v14"/><path d="m18 6-8 6 8 6z"/>',
+  "frame-next": '<path d="M18 5v14"/><path d="m6 6 8 6-8 6z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  scenes:
+    '<rect x="2" y="6" width="6" height="12" rx="1"/><rect x="9" y="6" width="6" height="12" rx="1"/><rect x="16" y="6" width="6" height="12" rx="1"/>',
 } as const;
 
 export type UiIconName = keyof typeof UI_ICONS;
@@ -38,4 +45,21 @@ export function uiHint(text: string, tag: "p" | "small" = "p"): HTMLElement {
   element.className = "ui-hint";
   element.textContent = text;
   return element;
+}
+
+/**
+ * Starts a long task's progress display: marks `region` busy for assistive tech
+ * and shows `bar` as indeterminate until the first `bar.value = …` update
+ * (model downloads and pipeline setup happen before any progress callback).
+ * Pair the region with `.ui-progress-region` so Pico's busy spinner stays hidden.
+ */
+export function uiProgressStart(region: HTMLElement, bar: HTMLProgressElement) {
+  region.classList.add("ui-progress-region");
+  region.setAttribute("aria-busy", "true");
+  bar.removeAttribute("value");
+}
+
+/** Ends a progress display started with `uiProgressStart`. */
+export function uiProgressEnd(region: HTMLElement) {
+  region.removeAttribute("aria-busy");
 }

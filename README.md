@@ -11,7 +11,8 @@ upscaling and frame interpolation run locally in the browser, via
 Features:
 
 - **Video**: transcode (MP4/WebM, H.264/HEVC/VP9/VP8/AV1), quality/bitrate control,
-  trim (multiple sections joined into one clip), crop, resize, rotate, speed change /
+  trim on a filmstrip timeline (drag the grips or the whole range, scrub, Shift for
+  frame precision, type exact `m:ss.cc` times; multiple sections joined into one clip), crop, resize, rotate, speed change /
   time-lapse (skip or motion-blur frames, pitch-preserving audio), frame-rate
   resampling (repeat or blend), audio transcode/copy/strip, **Enhance Voice**
   (same pass as in the Audio workspace), **Extract Audio** (export just the audio
@@ -66,8 +67,29 @@ Features:
   Optionally generate a timed WebVTT subtitle file alongside the UTF-8 text file.
   Neither download applies trims, enhancements, added audio, or caption edits.
   The model downloads on first use and is cached.
-- **Batch**: drop several images or several videos to convert them with shared
-  settings and download everything as one ZIP.
+- **Batch**: drop several images, videos, or audio files to convert them with
+  shared settings and download everything as one ZIP. Audio batches list each
+  file's length and estimate the total output size.
+- **Social format** (video and image): export at a fixed size for feeds and stories —
+  Square 1:1 (1080×1080), Portrait 4:5 (1080×1350), Vertical 9:16 (1080×1920),
+  Landscape 16:9 (1920×1080) or a 1.91:1 link card (1200×628). **Crop to fill** locks
+  the crop box to the target aspect (drag it to choose what stays in frame);
+  **Fit whole frame** keeps everything and fills the bars with a blurred, darkened
+  copy of the picture or a solid color. While on, it replaces the Resize panel.
+- **Scene detection** (video): finds the cuts between shots (Low / Medium / High
+  sensitivity, shortest scene 0.5–5 s) and lists each scene with a thumbnail and a
+  Play button. **Keep selected in trim** turns on Time Crop with one section per run
+  of selected scenes, so the main export re-stitches them with every other setting;
+  **Download clips** saves the selected scenes as separate files (a ZIP for several)
+  using the Output Format, codec and quality.
+- **Privacy pass** (on by default): every workspace's attributes card lists the
+  identifying metadata found in the source — GPS location, device make/model,
+  capture date, author, software, XMP/IPTC, title/comments — and exports drop it.
+  Video and audio exports write no container tags; turn off **Remove metadata on
+  export** to keep them (one setting, shared by every workspace and remembered in
+  `localStorage`). Image exports are always re-encoded through a canvas, which
+  writes no EXIF/XMP. JPEG, PNG and WebP sources are scanned; other image formats
+  are only re-encoded.
 - **Join videos**: drop multiple videos, then select **Join** in the
   **Batch / Join** toggle in the input card. The active mode is highlighted in
   both workspaces. Add/remove clips, move them up/down, and preview or trim each
@@ -95,7 +117,11 @@ Features:
   recording, using the main camera's framing and one microphone. Availability
   depends on the device and browser; iPhone Safari may not support simultaneous
   cameras. If opening both fails, the app returns to one camera.
-- **Input**: drag & drop, file picker, or paste an image from the clipboard.
+- **Input**: drag & drop, file picker, or paste an image from the clipboard. A file
+  that can't be opened returns to the start screen with an explanation and the
+  supported formats.
+- **Keyboard crop**: Tab to the crop box's center grip, then use the arrow keys to
+  move it, Shift+arrows to resize it, and Alt for 10-pixel steps (video and image).
 - **Organize files**: open a source folder and a destination with project
   subfolders, preview images/video/audio, then click a project to move the
   selected file and advance to the next. Browse nested folders, filter projects,
@@ -236,13 +262,16 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/screenCapture.ts` | Screen recording (Mediabunny MediaStream sources → MP4) and screenshots. |
 | `src/cameraCapture.ts` | Camera-only recording: one camera + mic stream for the preview and the recording, CSS-cropped preview, Mediabunny crop transform for portrait / square. |
 | `src/gifPanel.ts`, `src/gifExport.ts`, `src/gifEncode.ts` | Video → GIF: panel UI + presets + URL params; frame pulling (trim / crop / speed) and box downsampling; palette, frame differencing and GIF writing ([gifenc](https://github.com/mattdesl/gifenc), lazy-loaded). |
-| `src/trimController.ts`, `src/cropEditor.ts` | Trim and crop editors shared by the video, audio, and image workspaces. |
+| `src/trimController.ts`, `src/cropEditor.ts` | Trim (sections, time fields, frame stepping on the shared timeline) and crop editors shared by the video, audio, and image workspaces. |
+| `src/uiTimeline.ts`, `src/timelineBackgrounds.ts` | Shared timeline range editor and time fields (UI kit), and its filmstrip / waveform backgrounds. |
 | `src/timelapse.ts`, `src/audioStretch.ts` | Speed change / time-lapse video process hook and pitch-preserving audio stretch. |
 | `src/onnxRuntime.ts` | Shared ML runtime: lazy onnxruntime-web, WebGPU detection, model download + Cache API, session reuse. |
 | `src/upscaler.ts`, `src/videoUpscale.ts` | Real-ESRGAN tiling upscaler, and its video process hook. |
 | `src/backgroundRemoval.ts` | AI background removal (ORMBG / MODNet via `@huggingface/transformers`, WebGPU with quantized CPU fallback) and background fill compositing. |
 | `src/frameInterpolation.ts` | RIFE interpolator and its video process hook. |
 | `src/captionPanel.ts`, `src/transcribe.ts`, `src/captions.ts`, `src/captionEdit.ts` | Captions: panel UI + player preview + caption editor; Whisper word-timestamp transcription ([transformers.js](https://github.com/huggingface/transformers.js), lazy-loaded); caption grouping, highlight-style drawing, .srt / .vtt, and the burn-in video process hook; pure edit operations (text with word-timing alignment, split, merge, retime, add, delete). |
+| `src/sceneDetect.ts`, `src/scenePanel.ts` | Scene (shot) detection from thumbnail-size frames (color histogram + RGB difference against a moving average), and its panel: scene list, keep-in-trim, clip downloads. |
+| `src/privacy.ts` | Privacy pass: the shared "Remove metadata" setting, Mediabunny `tags` options, and metadata scanning (JPEG/PNG/WebP EXIF, GPS, XMP, IPTC; container tags). |
 | `src/shared.ts` | Formatters, quality maps, codec/format helpers, image decoding (incl. HEIC). |
 | `src/style.css`, `src/ui-kit.css` | Styles (imports Pico CSS and the shared `.ui-*` component kit). |
 | `src/uiKit.ts` | Small DOM and SVG icon helpers (`uiButton`, `uiHint`, `uiIcon`) paired with `src/ui-kit.css`. |
@@ -277,6 +306,25 @@ and helpers rather than adding one-off styles:
 - `.ui-callout` (`--warn`, `--danger`, `--success`) — left-accented notice banners.
 - `.ui-path`, `.ui-chip-list` / `.ui-chip`, `.ui-switch`, `details.ui-disclosure`, `.ui-stack`.
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
+  Icons include `shield` (privacy notice) and `scenes` (scene detection); the gallery lists them all.
+- `createTimeline()` (`src/uiTimeline.ts`) with `.ui-timeline` — the shared trim / range editor used by
+  video and audio trim, Join clip trims and Add Audio: a track with a filmstrip or waveform background
+  (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a
+  draggable body, dimmed gaps, a playhead with scrubbing (`playhead: false` to turn off), a ruler, and
+  a drag bubble. Shift (or dragging down on touch) gives one step per pixel; grips and the playhead are
+  keyboard sliders (arrows, Shift+arrows = 1 s, PageUp/PageDown = 10 s, Home/End).
+  `.ui-timeline-controls` lays out Start / transport / End under it.
+- `bindTimeField(input, { onCommit })` with `.ui-time-field` / `.ui-time-label` — a compact `m:ss.cc`
+  text field that also accepts seconds; `formatTimecode()` / `parseTimecode()`; `setSecondsField()`
+  feeds timeline edits into existing `<input type="number">` second fields.
+- `uiProgressStart(region, bar)` / `uiProgressEnd(region)` with `.ui-progress-region` — marks a
+  long task's output region `aria-busy` (without Pico's inline spinner) and keeps the
+  `<progress>` indeterminate until the first progress update.
+
+Settings panels are built with `configCard()` (a collapsible `details.config-card`)
+and `consoleCard()` from `src/templates/sharedCards.ts`; each workspace's markup
+lives in its own fragment under `src/templates/`, composed by `src/toolkitTemplate.ts`.
+Output-size estimates share `src/sizeEstimate.ts`.
 
 ## Develop
 
@@ -316,6 +364,20 @@ bookmarks, permission denial, and storage error recovery. These tests use
 uniquely named private browser-storage folders/databases, remove them afterward, and never
 open or modify user-selected folders. Keep the organizer test page visible;
 browsers pause background video playback, so these tests wait for a visible tab.
+Open `/tests/socialFormat.html` for social-format geometry, letterbox drawing
+(solid and blurred), the video frame hook, and image crop-to-fill / fit exports.
+Open `/tests/socialVideo.html` to mount the full toolkit and export a generated
+VP8 clip in each social mode (fill, fit over a color, fit over a blur).
+Open `/tests/audioBatch.html` to drop generated WAV files through the real file
+input and check routing, length probing, the size estimate, and shared settings.
+Open `/tests/uiTimeline.html` for the timeline component: timecode parsing, pointer
+editing (grips, moving a range, clamping, Shift fine drag), scrubbing and range
+selection, keyboard sliders, time fields, and the video trim panel in the full toolkit.
+Open `/tests/sceneDetect.html` for the cut detector (spikes vs. steady and fast-moving
+footage, shortest scene) and a full-toolkit run on a generated three-scene clip:
+detection, keeping scenes in trim and re-stitching, and a single-scene clip download.
+Open `/tests/privacy.html` for image metadata scanning (JPEG EXIF + GPS, PNG text,
+clean canvas output) and a tagged video exported with metadata removed and kept.
 Open `/tests/uiKit.html` for a live gallery of all shared `.ui-*` components in
 dark and light themes.
 
@@ -484,15 +546,19 @@ That's it. The component:
   correctly even inside a narrow host column.
 - Accepts an optional initial theme: `<media-converter theme="light">`
   (the saved/OS preference then takes over).
+- Shows only its own messages in its diagnostics panel. Add the
+  `capture-console` attribute (`<media-converter capture-console>`) to also mirror
+  every `console.log/warn/error` on the page, including library warnings.
 - Also registers a deprecated `<mediabunny-toolkit>` alias for backwards
   compatibility.
 
 See `component-demo.html` for a working example that embeds the component in a
 deliberately clashing host page to demonstrate the isolation.
 
-> **Note:** the toolkit taps into `console.log/warn/error` to feed its in-UI
-> diagnostics panel (installed once, fans out to every mounted instance). It
-> always forwards to the real console too.
+> **Note:** the app logs through `src/logger.ts`, which writes to the real console
+> and to every mounted instance's diagnostics panel (capped at 500 lines). It does
+> not patch the global `console` unless `capture-console` is set (the standalone
+> site turns this on, since it owns the page).
 
 ## Layout
 

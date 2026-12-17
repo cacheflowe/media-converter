@@ -12,6 +12,7 @@
 // pre-pass: decode -> mono -> 44.1 kHz -> denoise. The conversion then replaces
 // each audio chunk it sees with the matching denoised frames, in order.
 
+import { logger } from "./logger";
 import { AudioSample, AudioSampleSink } from "mediabunny";
 import type { InputAudioTrack } from "mediabunny";
 import { getModelSession, type ModelProgress, type OnnxModel } from "./onnxRuntime";
@@ -369,7 +370,7 @@ export function createDenoiseSubstitute(denoised: DenoisedAudio, mix: number) {
     const frames = sample.numberOfFrames;
     const channels = sample.numberOfChannels;
     if (sample.sampleRate !== DENOISER_SAMPLE_RATE) {
-      if (!warned) console.warn(`AI denoise skipped: audio is ${sample.sampleRate} Hz, expected ${DENOISER_SAMPLE_RATE} Hz.`);
+      if (!warned) logger.warn(`AI denoise skipped: audio is ${sample.sampleRate} Hz, expected ${DENOISER_SAMPLE_RATE} Hz.`);
       warned = true;
       return sample.clone();
     }

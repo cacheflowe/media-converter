@@ -2,6 +2,7 @@
 // a per-file status list, runs a caller-supplied async `process` over each item
 // sequentially, and bundles the outputs into a single ZIP download. Shared by
 // the image and video batch workflows.
+import { logger } from "./logger";
 import { formatBytes } from "./shared";
 import { zipStore, type ZipEntry } from "./zip";
 
@@ -30,13 +31,15 @@ export interface BatchEngineOptions {
   zipName: string;
   processButtonLabel: (n: number) => string;
   /** Return a thumbnail src for the input file (blob: URLs are revoked on reset). */
-  makeThumb: (file: File) => Promise<string | null>;
+  makeThumb?: (file: File) => Promise<string | null>;
+  /** Alternative to `makeThumb`: render the whole input entry (e.g. audio name + length). */
+  renderInputItem?: (file: File) => HTMLElement;
   /** Process one file; call onProgress(0..1) to update its row. */
   process: (file: File, onProgress: (p: number) => void) => Promise<{ blob: Blob; outName: string }>;
 }
 
 export function createBatchEngine(opts: BatchEngineOptions) {
-  const { elements: el, zipName, processButtonLabel, makeThumb, process } = opts;
+  const { elements: el, zipName, processButtonLabel, makeThumb, renderInputItem, process } = opts;
   let items: BatchItem[] = [];
   let thumbUrls: string[] = [];
 
@@ -92,6 +95,11 @@ export function createBatchEngine(opts: BatchEngineOptions) {
     el.totalSize.textContent = formatBytes(total);
 
     for (const f of files) {
+      if (renderInputItem) {
+        el.thumbs.appendChild(renderInputItem(f));
+        continue;
+      }
+      if (!makeThumb) continue;
       const img = document.createElement("img");
       img.className = "batch-thumb";
       img.alt = f.name;
@@ -128,14 +136,14 @@ export function createBatchEngine(opts: BatchEngineOptions) {
       } catch (err: any) {
         it.status = "error";
         it.error = err?.message || String(err);
-        console.error(`Batch item "${it.file.name}" failed:`, err);
+        logger.error(`Batch item "${it.file.name}" failed:`, err);
       }
       renderQueue();
     }
     el.processBtn.removeAttribute("aria-busy");
     el.processBtn.disabled = false;
     const ok = items.filter((it) => it.status === "done").length;
-    console.log(`✅ Batch complete: ${ok}/${items.length} succeeded.`);
+    logger.log(`✅ Batch complete: ${ok}/${items.length} succeeded.`);
   }
 
   async function downloadAll() {
@@ -166,9 +174,9 @@ export function createBatchEngine(opts: BatchEngineOptions) {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      console.log(`📦 Zipped ${entries.length} file(s) → ${formatBytes(zip.size)}.`);
+      logger.log(`📦 Zipped ${entries.length} file(s) → ${formatBytes(zip.size)}.`);
     } catch (err: any) {
-      console.error("Failed to build zip:", err);
+      logger.error("Failed to build zip:", err);
       alert(`Could not build the zip: ${err?.message || err}`);
     } finally {
       el.downloadAll.removeAttribute("aria-busy");
@@ -189,7 +197,7 @@ export function createBatchEngine(opts: BatchEngineOptions) {
       el.processBtn.textContent = processButtonLabel(items.length);
       void renderInput(files);
       renderQueue();
-      console.log(`Batch queued: ${items.length} file(s).`);
+      logger.log(`Batch queued: ${items.length} file(s).`);
     },
     dispose() {
       revokeAll();

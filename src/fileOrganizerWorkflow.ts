@@ -1,3 +1,4 @@
+import { logger } from "./logger";
 import {
   copyOrganizerFile, createOrganizerFolder, moveOrganizerFile, organizerMediaKind, readOrganizerDirectory,
   undoCopiedOrganizerFile, type OrganizerDirectory,
@@ -267,7 +268,7 @@ export function createFileOrganizerWorkflow(
     const current = () => !controller.signal.aborted && active && version === listVersion && hoverOwner === choose;
     function fail(error: unknown) {
       if (!current()) return;
-      console.warn(`Organizer hover preview unavailable for "${handle.name}":`, error);
+      logger.warn(`Organizer hover preview unavailable for "${handle.name}":`, error);
       stopHoverPreview();
       const notice = document.createElement("span");
       notice.className = "organizer-hover-status";
@@ -331,7 +332,7 @@ export function createFileOrganizerWorkflow(
       if (kind === "audio" && isAudioMode() && autoplay.checked && !document.hidden) {
         void audio.play().catch(error => {
           if (version !== previewVersion || !active || document.hidden || !autoplay.checked || !isAudioMode()) return;
-          console.warn("Audio sample auto-play failed:", error);
+          logger.warn("Audio sample auto-play failed:", error);
           playbackStatus.textContent = "Auto-play was blocked or failed. Use the audio player to preview this file.";
         });
       } else if (kind === "audio" && isAudioMode() && autoplay.checked && document.hidden) {
@@ -339,7 +340,7 @@ export function createFileOrganizerWorkflow(
       }
     } catch (error) {
       if (version === previewVersion && active) {
-        console.error("Organizer preview failed:", error);
+        logger.error("Organizer preview failed:", error);
         previewFallback.textContent = `Cannot read this file: ${error instanceof Error ? error.message : String(error)}`;
       }
     }
@@ -450,7 +451,7 @@ export function createFileOrganizerWorkflow(
               }
             } catch (error) {
               if (version === listVersion && active) {
-                console.warn(`Organizer thumbnail unavailable for "${handle.name}":`, error);
+                logger.warn(`Organizer thumbnail unavailable for "${handle.name}":`, error);
                 badge.textContent = `${kind.toUpperCase()} - No preview`;
                 badge.title = error instanceof Error ? error.message : String(error);
               }
@@ -573,7 +574,7 @@ export function createFileOrganizerWorkflow(
       if (version === savedLoadVersion) savedDestinations = entries;
     } catch (error) {
       if (version === savedLoadVersion) {
-        console.error("Loading saved destinations failed:", error);
+        logger.error("Loading saved destinations failed:", error);
         savedError = error instanceof Error ? error.message : String(error);
       }
     } finally {
@@ -615,7 +616,7 @@ export function createFileOrganizerWorkflow(
       await action(controller.signal);
     } catch (error) {
       const aborted = error instanceof Error && error.name === "AbortError";
-      if (!aborted) console.error("File organizer failed:", error);
+      if (!aborted) logger.error("File organizer failed:", error);
       message(aborted && !isMove ? "Folder selection or reading canceled. Previous selections are unchanged."
         : error instanceof Error ? error.message : String(error), !aborted);
     } finally {
@@ -917,11 +918,11 @@ export function createFileOrganizerWorkflow(
       media.currentTime = 0;
       void media.play().catch(error => {
         if (version !== previewVersion || !active) return;
-        console.warn("Organizer preview restart failed:", error);
+        logger.warn("Organizer preview restart failed:", error);
         playbackStatus.textContent = "Could not restart playback. Use the player controls to try again.";
       });
     } catch (error) {
-      console.warn("Organizer preview restart failed:", error);
+      logger.warn("Organizer preview restart failed:", error);
       playbackStatus.textContent = "Could not restart playback. Use the player controls to try again.";
     }
   });

@@ -1,3 +1,4 @@
+import { logger } from "./logger";
 import { ALL_FORMATS, BlobSource, Input } from "mediabunny";
 import {
   decodeMixAudio,
@@ -8,6 +9,8 @@ import {
 } from "./audioMix";
 import type { ToolkitRoot } from "./toolkitCore";
 import { createVideoNarration } from "./videoNarration";
+import { createTimeline, setSecondsField } from "./uiTimeline";
+import { peaksFromBuffer, waveformPaint } from "./timelineBackgrounds";
 
 interface VideoAudioPanelOptions {
   video: HTMLVideoElement;
@@ -41,6 +44,23 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
   const previewContainer = element<HTMLDivElement>("video-audio-preview");
   const fileLabel = element<HTMLParagraphElement>("video-audio-name");
   let added: AudioBuffer | null = null;
+
+  // Visual trim of the added audio (waveform), kept in sync with the exact fields
+  const timeline = createTimeline({
+    label: "Added audio trim",
+    playhead: false,
+    onInput: ({ ranges }) => {
+      setSecondsField(trimStart, ranges[0].start);
+      setSecondsField(trimEnd, ranges[0].end);
+    },
+  });
+  element<HTMLDivElement>("video-audio-timeline").append(timeline.element);
+  const syncTimeline = () => {
+    const s = trimStart.valueAsNumber;
+    const e = trimEnd.valueAsNumber;
+    if (added && Number.isFinite(s) && Number.isFinite(e) && e > s) timeline.setRanges([{ start: s, end: e }], 0);
+  };
+  [trimStart, trimEnd].forEach((input) => input.addEventListener("input", syncTimeline));
   let loadAbort: AbortController | null = null;
   let previewAbort: AbortController | null = null;
   let exporting = false;
@@ -68,7 +88,7 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
 
   function report(error: unknown) {
     if (error instanceof DOMException && error.name === "AbortError") return;
-    console.error("Video audio editing failed:", error);
+    logger.error("Video audio editing failed:", error);
     message(error instanceof Error ? error.message : String(error), true);
   }
 
@@ -108,6 +128,8 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
     originalVolume.value = addedVolume.value = "100";
     trimStart.value = offset.value = fadeIn.value = fadeOut.value = "0";
     trimEnd.value = "";
+    timeline.setDuration(0);
+    timeline.setBackground(null);
     fileLabel.textContent = "";
     message("");
     sync();
@@ -135,6 +157,9 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
     trimStart.max = trimEnd.max = String(buffer.duration);
     enabled.checked = true;
     fileLabel.textContent = `${name} - ${buffer.duration.toFixed(2)}s`;
+    timeline.setDuration(buffer.duration);
+    syncTimeline();
+    timeline.setBackground(waveformPaint(peaksFromBuffer(buffer)));
   }
 
   fileInput.addEventListener("change", async () => {
@@ -352,7 +377,7 @@ function createMixPreview(
     cancelAnimationFrame(animation);
     video.pause();
     stopAudio();
-    if (context) void context.close().catch((error: unknown) => console.error("Audio preview cleanup failed:", error));
+    if (context) void context.close().catch((error: unknown) => logger.error("Audio preview cleanup failed:", error));
     video.removeAttribute("src");
     video.load();
     video.remove();

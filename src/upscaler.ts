@@ -4,6 +4,7 @@
 // Images are processed in overlapping tiles to stay within GPU memory/buffer
 // limits; each tile's padded border is discarded so seams don't show.
 
+import { logger } from "./logger";
 import { getModelSession, getOrtBackend, type ModelProgress, type OnnxModel } from "./onnxRuntime";
 
 export type UpscaleModelId = "quality" | "fast";
@@ -221,7 +222,7 @@ export async function upscaleCanvas(
     outCtx.putImageData(outImg, 0, 0);
   }
 
-  console.log(
+  logger.log(
     `AI upscale (${upscaler.label}): ${srcW}×${srcH} → ${outW}×${outH} in ${((performance.now() - started) / 1000).toFixed(1)}s`,
   );
   onProgress("Upscale complete", 1);

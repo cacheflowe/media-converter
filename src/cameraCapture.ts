@@ -16,6 +16,7 @@
 // which fails there with "The object cannot be cloned". Dual-camera layouts
 // always composite the two previews onto a canvas.
 
+import { logger } from "./logger";
 import {
   Output,
   BufferTarget,
@@ -379,7 +380,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
     } catch (err: any) {
       if (mine !== seq) return;
       if (layoutSelect.value !== "single") {
-        console.warn("Dual-camera capture unavailable:", err);
+        logger.warn("Dual-camera capture unavailable:", err);
         layoutSelect.value = "single";
         await open(`Two cameras unavailable: ${err?.message || err}. Switched back to one camera.`);
         return;
@@ -445,7 +446,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
       let audioSource: MediaStreamAudioTrackSource | undefined;
       let pump: ReturnType<typeof createFramePump> | undefined;
       const onError = (err: any) => {
-        console.error("Camera recording error:", err);
+        logger.error("Camera recording error:", err);
         status.textContent = `Recording error: ${err?.message || err}`;
         void stop();
       };
@@ -513,13 +514,13 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
       showTime();
       setRecordingUI(true);
       indicator.start(startedAt);
-      console.log(
+      logger.log(
         `Camera recording started: ${outW}x${outH}${crop ? ` (${framing()} crop of ${width}x${height})` : ""} @ ${FPS} fps, ${videoCodec}${pump ? " via canvas" : ""}${audioTrack ? " + mic" : ", no audio"}.`,
       );
       // The camera can be taken away (unplugged, another app, permission revoked)
       videoTrack.addEventListener("ended", () => void stop(), { once: true });
     } catch (err: any) {
-      console.error("Camera recording failed:", err);
+      logger.error("Camera recording failed:", err);
       status.textContent = `Recording failed: ${err?.message || err}`;
     }
   }
@@ -535,7 +536,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
       await s.pump?.stop();
       await s.output.finalize();
     } catch (err: any) {
-      console.error("Camera recording failed to finish:", err);
+      logger.error("Camera recording failed to finish:", err);
       status.textContent = `Recording failed: ${err?.message || err}`;
       return;
     } finally {
@@ -561,7 +562,7 @@ export function createCameraCapture({ root, onCaptured }: CameraCaptureOptions) 
     link.download = file.name;
     link.textContent = "Download recording";
     status.replaceChildren(`${reason ? `${reason} ` : ""}Recorded ${formatBytes(file.size)} — loaded below for editing. `, link);
-    console.log(`Camera recording finished: ${file.name}, ${formatBytes(file.size)}.`);
+    logger.log(`Camera recording finished: ${file.name}, ${formatBytes(file.size)}.`);
     await onCaptured(file);
   }
 

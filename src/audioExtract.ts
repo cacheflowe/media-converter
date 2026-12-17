@@ -3,6 +3,8 @@
 // trim / sections and (optionally) the Enhance Voice settings. Used both for
 // exporting a download and for handing the audio to the audio editor.
 
+import { logger } from "./logger";
+import { privacyTags } from "./privacy";
 import { BufferTarget, Conversion, Output, type ConversionAudioOptions, type Input } from "mediabunny";
 import type { AudioFormatSpec } from "./audioFormats";
 import { createSectionAudioProcess, type TimeRange } from "./sectionJoin";
@@ -52,9 +54,9 @@ export async function extractAudio(opts: ExtractOptions): Promise<File> {
     audio.process = setup.wrap(audio.process);
   }
 
-  const conversion = await Conversion.init({ input, output, video: { discard: true }, audio, trim: span ?? undefined });
+  const conversion = await Conversion.init({ input, output, video: { discard: true }, audio, trim: span ?? undefined, tags: privacyTags() });
   if (!conversion.isValid) {
-    conversion.discardedTracks.forEach((t) => console.warn(`Track discarded: ${t.reason}`));
+    conversion.discardedTracks.forEach((t) => logger.warn(`Track discarded: ${t.reason}`));
     throw new Error("This audio format isn't supported by your browser.");
   }
   conversion.onProgress = opts.onProgress;

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Scene detection tests</title></head>
+  <body>
+    <h1>Scene detection tests</h1>
+    <p>Cut-detector unit checks, then the full toolkit on a generated three-scene clip: detect, keep scenes in trim, export, and download a scene clip.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, Input, Output, WebMOutputFormat } from "mediabunny";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { createCutDetector, frameDifference, frameSignature, SCENE_THRESHOLDS } from "../src/sceneDetect.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const until = async (predicate, message, ms = 60000) => {
+        const deadline = performance.now() + ms;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await new Promise(resolve => setTimeout(resolve, 25));
+        }
+      };
+      const close = (a, b, tol = 0.15) => Math.abs(a - b) <= tol;
+
+      // Three 1.5 s scenes at 10 fps, each with a square moving across it (motion inside a shot)
+      const SCENES = [
+        { bg: "#c02020", fg: "#ffffff" },
+        { bg: "#2040c0", fg: "#ffff00" },
+        { bg: "#208020", fg: "#000000" },
+      ];
+      async function makeClip() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 160; canvas.height = 90;
+        const ctx = canvas.getContext("2d");
+        const target = new BufferTarget();
+        const output = new Output({ target, format: new WebMOutputFormat() });
+        const source = new CanvasSource(canvas, { codec: "vp8", bitrate: 800_000 });
+        output.addVideoTrack(source, { frameRate: 10 });
+        await output.start();
+        let f = 0;
+        for (const scene of SCENES) {
+          for (let i = 0; i < 15; i++, f++) {
+            ctx.fillStyle = scene.bg; ctx.fillRect(0, 0, 160, 90);
+            ctx.fillStyle = scene.fg; ctx.fillRect(10 + i * 8, 30, 24, 24);
+            await source.add(f / 10, 0.1);
+          }
+        }
+        source.close();
+        await output.finalize();
+        return new File([target.buffer], "scenes.webm", { type: "video/webm" });
+      }
+
+      async function durationOf(blob) {
+        const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(blob) });
+        try { return await input.computeDuration(); } finally { input.dispose(); }
+      }
+
+      try {
+        // --- Unit: signatures and the cut detector ---
+        const solid = (r, g, b) => {
+          const data = new Uint8ClampedArray(16 * 4);
+          for (let i = 0; i < data.length; i += 4) { data[i] = r; data[i + 1] = g; data[i + 2] = b; data[i + 3] = 255; }
+          return frameSignature(data);
+        };
+        let d = frameDifference(solid(200, 0, 0), solid(200, 0, 0));
+        assert(d.hist === 0 && d.pixel === 0, "Identical frames should not differ");
+        d = frameDifference(solid(255, 0, 0), solid(0, 0, 255));
+        assert(close(d.hist, 2 / 3, 0.01) && d.pixel > 0.15, `Red→blue difference is off: ${JSON.stringify(d)}`);
+
+        const t = SCENE_THRESHOLDS.medium;
+        let isCut = createCutDetector(t, 1);
+        const steady = { hist: 0.03, pixel: 0.02 };
+        const spike = { hist: 0.7, pixel: 0.4 };
+        for (let i = 0; i < 10; i++) assert(!isCut(i * 0.1, steady), "Steady frames read as a cut");
+        assert(isCut(1.0, spike), "A sharp change was not a cut");
+        assert(!isCut(1.5, spike), "A cut inside the shortest-scene window was not ignored");
+        assert(isCut(2.1, spike), "A cut after the shortest-scene window was missed");
+        isCut = createCutDetector(t, 0);
+        // Fast motion: big differences all the time are the norm, not cuts
+        const motion = { hist: 0.45, pixel: 0.3 };
+        let cuts = 0;
+        for (let i = 0; i < 40; i++) if (isCut(i * 0.1, motion)) cuts++;
+        assert(cuts <= 1, `Constant fast motion produced ${cuts} cuts`);
+        passed.push("Cut detector: spikes are cuts, steady and constant-motion footage are not, shortest scene respected");
+
+        // --- Full toolkit ---
+        const host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = `<div id="theme">${TOOLKIT_MARKUP}</div>`;
+        document.body.append(host);
+        const get = id => root.getElementById(id);
+        mountToolkit(root, { themeElement: get("theme") });
+        const change = (el, value) => {
+          if (value !== undefined) el.value = value;
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        };
+
+        const file = await makeClip();
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        get("video-file-input").files = dt.files;
+        change(get("video-file-input"));
+        await until(() => get("video-workspace").style.display === "grid" && get("crop-w").value === "160",
+          "Video did not load into the workspace");
+        change(get("out-format"), "webm");
+        change(get("out-vcodec"), "vp8");
+
+        change(get("scene-min-length"), "0.5");
+        get("scene-detect-btn").click();
+        await until(() => !get("scene-detect-btn").disabled && /Found|No scene/.test(get("scene-status").textContent),
+          "Scene detection did not finish");
+        const rows = [...get("scene-list").children];
+        assert(rows.length === 3, `Expected 3 scenes, found ${rows.length}: ${get("scene-status").textContent}`);
+        const times = rows.map(r => r.querySelector("small").textContent);
+        assert(rows.every(r => r.querySelector("canvas.scene-thumb")), "Scene rows are missing thumbnails");
+        passed.push(`Detected 3 scenes in the generated clip (${times.join(" | ")})`);
+
+        // Keep scenes 1 and 3 → two trim sections, export ≈ 3 s
+        rows[1].querySelector("input[type=checkbox]").click();
+        assert(/Keep 2 selected/.test(get("scene-keep-btn").textContent), `Keep button label: ${get("scene-keep-btn").textContent}`);
+        get("scene-keep-btn").click();
+        assert(get("enable-trim").checked, "Keeping scenes did not enable Time Crop");
+        const sectionRows = get("trim-section-list").children.length;
+        assert(sectionRows === 2, `Expected 2 trim sections, got ${sectionRows}`);
+        get("result-section").style.display = "none";
+        get("conversion-form").requestSubmit();
+        await until(() => get("result-section").style.display === "block", "Re-stitched export did not finish");
+        const stitched = await (await fetch(get("download-anchor").href)).blob();
+        const stitchedDuration = await durationOf(stitched);
+        assert(close(stitchedDuration, 3.0, 0.25), `Re-stitched video should be ~3 s, got ${stitchedDuration}`);
+        passed.push(`Keeping scenes 1 and 3 re-stitches them into one ${stitchedDuration.toFixed(2)} s video`);
+
+        // Download a single scene clip (capture the download instead of saving it)
+        const downloads = [];
+        const originalClick = HTMLAnchorElement.prototype.click;
+        HTMLAnchorElement.prototype.click = function () { if (this.download) downloads.push({ href: this.href, name: this.download }); else originalClick.call(this); };
+        get("scene-select-none").click();
+        get("scene-list").children[1].querySelector("input[type=checkbox]").click();
+        get("scene-export-btn").click();
+        await until(() => downloads.length === 1, "Scene clip download did not happen");
+        HTMLAnchorElement.prototype.click = originalClick;
+        assert(downloads[0].name === "scenes_scene02.webm", `Clip name is wrong: ${downloads[0].name}`);
+        const clip = await (await fetch(downloads[0].href)).blob();
+        const clipDuration = await durationOf(clip);
+        assert(close(clipDuration, 1.5, 0.25), `Scene 2 clip should be ~1.5 s, got ${clipDuration}`);
+        passed.push(`Scene 2 downloads as its own ${clipDuration.toFixed(2)} s clip (${downloads[0].name})`);
+
+        document.body.dataset.result = "passed";
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>

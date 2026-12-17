@@ -7,6 +7,7 @@
 // aliases badly. The sink only down-scales moderately first, so the box filter has
 // real pixels to average without chewing through 4K frames in JS.
 
+import { logger } from "./logger";
 import { CanvasSink, type Input } from "mediabunny";
 import { createDownsampler, encodeGif, type Downsampler, type GifBuild } from "./gifEncode";
 import type { TimeRange } from "./sectionJoin";
@@ -96,7 +97,7 @@ export async function exportGif(o: GifExportOptions): Promise<GifExportResult> {
   // Frames are held in memory as RGB until the palette is known, so cap the count by size too
   const maxSlots = Math.max(50, Math.min(MAX_SLOTS, Math.floor(3e8 / (outW * outH * 3))));
   const wanted = Math.max(1, Math.round(total * fps));
-  if (wanted > maxSlots) console.warn(`GIF: ${wanted} frames requested, limiting to ${maxSlots} (lowering the frame rate).`);
+  if (wanted > maxSlots) logger.warn(`GIF: ${wanted} frames requested, limiting to ${maxSlots} (lowering the frame rate).`);
   const count = Math.min(maxSlots, wanted);
   const interval = total / count; // slots divide the timeline exactly, so delays sum to the clip length
 
