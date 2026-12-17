@@ -593,6 +593,13 @@ None detected</pre
                       <button type="button" id="video-narration-stop" hidden>Stop &amp; use narration</button>
                       <button type="button" id="video-narration-discard" class="outline secondary" hidden>Discard take</button>
                     </div>
+                    <div id="video-narration-progress" class="narration-progress" hidden>
+                      <div class="narration-clock">
+                        <span><small id="video-narration-elapsed-label">Starts at</small><output id="video-narration-elapsed" class="time-val">0:00.00</output></span>
+                        <span><small>Time left</small><output id="video-narration-left" class="time-val time-val-primary">0:00.00</output></span>
+                      </div>
+                      <div id="video-narration-timeline"></div>
+                    </div>
                     <p id="video-narration-status" class="ui-hint" role="status" aria-live="polite"></p>
                     <div id="video-narration-preview" class="audio-mix-preview"></div>
                   </div>

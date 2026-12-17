@@ -453,7 +453,8 @@ details.ui-disclosure[open] > summary {
   display: none;
 }
 
-.ui-timeline.no-playhead .ui-timeline-track {
+.ui-timeline.no-playhead .ui-timeline-track,
+.ui-timeline.no-scrub .ui-timeline-track {
   cursor: default;
 }
 

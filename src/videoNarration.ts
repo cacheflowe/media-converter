@@ -3,6 +3,7 @@ import { ALL_FORMATS, AudioSample, BlobSource, BufferTarget, Input, MediaStreamA
 import { decodeMixAudio, sourceTimeToMixTime, type VideoAudioTimeline } from "./audioMix";
 import { closeAudioSource, createDevicePicker, deviceConstraint, startLevelMeter, VOICE_AUDIO } from "./capturePreview";
 import { formatDuration } from "./shared";
+import { createTimeline } from "./uiTimeline";
 import type { ToolkitRoot } from "./toolkitCore";
 
 interface NarrationOptions {
@@ -58,7 +59,61 @@ export function createVideoNarration(root: ToolkitRoot, options: NarrationOption
   const level = element<HTMLSpanElement>("level");
   const preview = element<HTMLDivElement>("preview");
   const status = element<HTMLParagraphElement>("status");
+  const progress = element<HTMLDivElement>("progress");
+  const elapsedLabel = element<HTMLElement>("elapsed-label");
+  const elapsed = element<HTMLOutputElement>("elapsed");
+  const left = element<HTMLOutputElement>("left");
   let active: Take | null = null;
+
+  // Read-only timeline of the edited video: the part a take covers, and the
+  // playhead (where it starts, then where the recording is)
+  const ENDING_SECONDS = 5;
+  const progressTimeline = createTimeline({ label: "Narration", editable: false, scrubbable: false, zoomable: false });
+  element<HTMLDivElement>("timeline").append(progressTimeline.element);
+  function showProgress(position: number, from: number, duration: number, recording: boolean) {
+    progress.hidden = false;
+    if (progressTimeline.getDuration() !== duration) progressTimeline.setDuration(duration);
+    progressTimeline.setRanges([{ start: from, end: duration }], 0);
+    progressTimeline.setPlayhead(position);
+    elapsedLabel.textContent = recording ? "Recorded" : "Starts at";
+    elapsed.textContent = formatDuration(recording ? Math.max(0, position - from) : from);
+    const remaining = Math.max(0, duration - position);
+    left.textContent = formatDuration(remaining);
+    progress.classList.toggle("is-ending", recording && remaining <= ENDING_SECONDS);
+  }
+
+  /** Where a take would start (source time), where it ends, and its offset in the edited video. */
+  function plan() {
+    const timeline = options.getTimeline();
+    if (!options.video.src || !Number.isFinite(timeline.duration) || timeline.duration <= 0) {
+      throw new Error("Load a video with a playable duration before recording narration.");
+    }
+    let start = options.video.currentTime;
+    const ranges = timeline.ranges;
+    const end = ranges ? ranges[ranges.length - 1].end : timeline.duration * timeline.speed;
+    if (ranges && !ranges.some((range) => start >= range.start && start < range.end)) {
+      start = (ranges.find((range) => range.start > start) ?? ranges[0]).start;
+    } else if (start >= end) {
+      start = 0;
+    }
+    const offset = sourceTimeToMixTime(start, timeline);
+    if (offset === null || offset < 0 || offset >= timeline.duration) {
+      throw new Error("Place the playhead inside a kept video section before recording.");
+    }
+    return { timeline, ranges, start, end, offset };
+  }
+
+  /** While idle: where a take would start from the player's position, and how long it can run. */
+  function showIdle() {
+    if (active) return;
+    try {
+      const { offset, timeline } = plan();
+      showProgress(offset, offset, timeline.duration, false);
+    } catch {
+      progress.hidden = true;
+    }
+  }
+  for (const event of ["timeupdate", "seeked", "loadedmetadata", "emptied"]) options.video.addEventListener(event, showIdle);
   let disabled = false;
   let stopPreviewMeter: (() => void) | null = null;
   const supported = !!navigator.mediaDevices?.getUserMedia;
@@ -134,6 +189,7 @@ export function createVideoNarration(root: ToolkitRoot, options: NarrationOption
         active = null;
         sync();
       }
+      showIdle();
     }
   }
 
@@ -175,28 +231,14 @@ export function createVideoNarration(root: ToolkitRoot, options: NarrationOption
     } else release(take);
     message(text);
     sync();
+    showIdle();
   }
 
   async function start() {
     if (disabled || active) return;
     let take: Take | null = null;
     try {
-      const timeline = options.getTimeline();
-      if (!options.video.src || !Number.isFinite(timeline.duration) || timeline.duration <= 0) {
-        throw new Error("Load a video with a playable duration before recording narration.");
-      }
-      let start = options.video.currentTime;
-      const ranges = timeline.ranges;
-      const end = ranges ? ranges[ranges.length - 1].end : timeline.duration * timeline.speed;
-      if (ranges && !ranges.some((range) => start >= range.start && start < range.end)) {
-        start = (ranges.find((range) => range.start > start) ?? ranges[0]).start;
-      } else if (start >= end) {
-        start = 0;
-      }
-      const offset = sourceTimeToMixTime(start, timeline);
-      if (offset === null || offset < 0 || offset >= timeline.duration) {
-        throw new Error("Place the playhead inside a kept video section before recording.");
-      }
+      const { timeline, ranges, start, end, offset } = plan();
       const deviceId = device.value || picker?.deviceId();
       releasePreview();
       options.video.pause();
@@ -303,6 +345,8 @@ export function createVideoNarration(root: ToolkitRoot, options: NarrationOption
       take.stopMeter = startLevelMeter(take.stream, level);
       const tick = () => {
         advance();
+        const position = sourceTimeToMixTime(video.currentTime, timeline);
+        if (position !== null) showProgress(position, offset, timeline.duration, true);
         if (active === session && session.phase === "recording") session.animation = requestAnimationFrame(tick);
       };
       take.animation = requestAnimationFrame(tick);
@@ -311,7 +355,8 @@ export function createVideoNarration(root: ToolkitRoot, options: NarrationOption
       if (active !== take || take.phase !== "recording") return;
       const showTime = () => {
         const position = sourceTimeToMixTime(video.currentTime, timeline) ?? offset;
-        message(`Recording narration ${formatDuration(Math.max(0, position - offset))}. Stop to keep, or discard this take.`);
+        const remaining = formatDuration(Math.max(0, timeline.duration - position));
+        message(`Recording narration ${formatDuration(Math.max(0, position - offset))}, ${remaining} left. Stop to keep, or discard this take.`);
       };
       showTime();
       take.timer = window.setInterval(showTime, 250);
@@ -338,7 +383,9 @@ export function createVideoNarration(root: ToolkitRoot, options: NarrationOption
   return {
     isBusy: () => !!active,
     cancel,
-    reset() { cancel(); message(""); },
+    reset() { cancel(); message(""); showIdle(); },
+    /** Call when trims, speed or the video change, so the idle readout stays right. */
+    refresh: showIdle,
     setDisabled(value: boolean) {
       disabled = value;
       if (value) cancel();

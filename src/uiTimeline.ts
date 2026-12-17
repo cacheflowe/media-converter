@@ -34,6 +34,8 @@ export type TimelineOptions = {
   editable?: boolean;
   /** Show the playhead and let the track scrub. Default true (false when nothing plays along). */
   playhead?: boolean;
+  /** With a playhead: let the user move it (false: it only shows progress, e.g. while recording). Default true. */
+  scrubbable?: boolean;
   /** Ctrl/⌘ + wheel (or pinch) zooms around the pointer; horizontal wheel pans. Default true. */
   zoomable?: boolean;
   /** The visible window changed (zoom, pan or setView). */
@@ -125,11 +127,13 @@ export function createTimeline(opts: TimelineOptions): Timeline {
     return node;
   };
 
-  const element = el("div", "ui-timeline" + (opts.playhead === false ? " no-playhead" : ""));
+  const element = el("div", "ui-timeline" + (opts.playhead === false ? " no-playhead" : opts.scrubbable === false ? " no-scrub" : ""));
   const track = el("div", "ui-timeline-track");
+  const scrubbable = opts.playhead !== false && opts.scrubbable !== false;
   track.setAttribute("role", "slider");
   track.setAttribute("aria-label", `${opts.label}: playhead`);
   track.tabIndex = 0;
+  if (!scrubbable) track.setAttribute("aria-readonly", "true");
   const canvas = el("canvas", "ui-timeline-bg") as HTMLCanvasElement;
   const layer = el("div", "ui-timeline-layer");
   const playheadEl = el("div", "ui-timeline-playhead");
@@ -384,7 +388,7 @@ export function createTimeline(opts: TimelineOptions): Timeline {
       showBubble(r.start);
       opts.onSeek?.(r.start, false);
     } else {
-      if (opts.playhead === false) return;
+      if (!scrubbable) return;
       drag = { kind: "scrub", ...base, value: timeAt(e.clientX) };
       track.focus();
       playhead = drag.value;
@@ -475,7 +479,7 @@ export function createTimeline(opts: TimelineOptions): Timeline {
       opts.onChange?.(snapshot());
       return;
     }
-    if (e.target !== track || opts.playhead === false) return;
+    if (e.target !== track || !scrubbable) return;
     const next = keyDelta(e, playhead);
     if (next === null) return;
     e.preventDefault();

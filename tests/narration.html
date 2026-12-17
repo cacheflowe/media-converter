@@ -102,9 +102,22 @@
           passed.push("Microphone access is opt-in; device preview releases capture");
 
           await seek(2);
+          // Idle: source 2 s is 0.5 s into the edited video (sections 1–3 and 4–7 at 2×), 2 s left
+          await until(() => !get("video-narration-progress").hidden, "Narration progress not shown for the playhead");
+          assert(get("video-narration-elapsed-label").textContent === "Starts at" && get("video-narration-elapsed").textContent === "0:00.50",
+            `Start readout: ${get("video-narration-elapsed").textContent}`);
+          assert(get("video-narration-left").textContent === "0:02.00", `Time left: ${get("video-narration-left").textContent}`);
+          const progressTrack = get("video-narration-timeline").querySelector(".ui-timeline-track");
+          assert(progressTrack.getAttribute("aria-readonly") === "true", "Narration playhead should not be scrubbable");
+          passed.push("Before recording, the panel shows where a take starts and how much video is left");
           record();
           await until(() => !get("video-narration-stop").hidden, "Narration did not start");
           const preview = get("video-narration-preview").querySelector("video");
+          await until(() => get("video-narration-elapsed-label").textContent === "Recorded" && get("video-narration-elapsed").textContent !== "0:00.00",
+            "Recording progress did not advance");
+          const leftWhileRecording = get("video-narration-left").textContent;
+          assert(leftWhileRecording < "0:02.00", `Time left did not count down: ${leftWhileRecording}`);
+          passed.push("While recording, the playhead follows the take and the time left counts down");
           assert(preview.muted && preview.playbackRate === 2, "Recording preview does not use muted edited speed");
           assert(get("video-audio-fields").disabled, "Audio controls are editable during recording");
           await until(() => preview.currentTime >= 4.2, "Narration did not skip the removed video section");

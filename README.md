@@ -33,7 +33,9 @@ Features:
 - **Record narration**: in Add Audio, record a microphone take while a muted video
   preview plays from the current playhead, following kept trim sections and the
   edited speed. Test/select a microphone with a live level meter. Stop and keep a
-  take, or discard it without replacing existing added audio. Narration uses the
+  take, or discard it without replacing existing added audio. A read-only timeline
+  shows where recording starts, a moving playhead while recording, and the time left
+  (highlighted in the last 5 seconds). Narration uses the
   same trim, offset, volume, fades, mixing, and preview controls as imported audio.
   Recording stops at the clip end or when the tab is hidden; discarding, changing
   video settings, navigating home, or loading another file releases the microphone.
@@ -331,7 +333,8 @@ and helpers rather than adding one-off styles:
 - `createTimeline()` (`src/uiTimeline.ts`) with `.ui-timeline` — the shared trim / range editor used by
   video and audio trim, Join clip trims and Add Audio: a track with a filmstrip or waveform background
   (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a
-  draggable body, dimmed gaps, a playhead with scrubbing (`playhead: false` to turn off), a ruler, and
+  draggable body, dimmed gaps, a playhead with scrubbing (`playhead: false` to turn off; `scrubbable: false` keeps a read-only
+  playhead, as in narration recording progress), a ruler, and
   a drag bubble. Shift (or dragging down on touch) gives one step per pixel; grips and the playhead are
   keyboard sliders (arrows, Shift+arrows = 1 s, PageUp/PageDown = 10 s, Home/End).
   Ctrl/⌘ + wheel (or pinch) zooms around the pointer and horizontal / Shift wheel pans;

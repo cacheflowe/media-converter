@@ -81,7 +81,8 @@ Working list of planned work. Loosely ordered; not all required for a first rele
     - [x] URL-hash deep links (`#gif-preset=led32`, …), documented in the README.
 - [x] **Add audio to video** — import an audio file to replace or mix with the original soundtrack
       (volumes, trim, offset, fades, synchronized mix preview) and **record narration** over a muted
-      playback (`src/videoAudioPanel.ts`, `src/audioMix.ts`, `src/videoNarration.ts`).
+      playback with a read-only progress timeline and time-left readout
+      (`src/videoAudioPanel.ts`, `src/audioMix.ts`, `src/videoNarration.ts`).
 - [x] **Captions** — Whisper speech-to-text in the browser, .srt/.vtt download, burned-in captions
       with word highlighting, caption editor (fix words, split/merge, retime), and caption sources
       (original soundtrack or added audio/narration).

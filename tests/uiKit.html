@@ -140,6 +140,8 @@
           <p class="ui-hint">Two ranges over a waveform background. Ctrl/⌘ + wheel (or pinch) zooms, horizontal wheel pans. Drag the grips or the active range, click the faint range to select it, press the track to scrub (Shift = fine). Handles and track are keyboard sliders. Start / End are <code>bindTimeField()</code> inputs (<code>1:02.5</code> or <code>62.5</code>).</p>
           <div id="demo-timeline-static"></div>
           <p class="ui-hint"><code>playhead: false</code> variant (no scrubbing), as used for added audio.</p>
+          <div id="demo-timeline-readonly"></div>
+          <p class="ui-hint"><code>editable: false, scrubbable: false</code> variant: a read-only progress playhead, as used by narration recording.</p>
         </article>
 
         <article class="info-card">
@@ -207,6 +209,11 @@
       still.setDuration(12);
       still.setRanges([{ start: 2, end: 9.5 }], 0);
       still.setBackground(waveformPaint(peaks.slice(100, 300), undefined, 12));
+      const readonly = createTimeline({ label: "Progress demo", editable: false, scrubbable: false, zoomable: false });
+      document.getElementById("demo-timeline-readonly").append(readonly.element);
+      readonly.setDuration(15);
+      readonly.setRanges([{ start: 4, end: 15 }], 0);
+      readonly.setPlayhead(9.5);
 
       const iconGrid = document.getElementById("demo-icons");
       iconGrid.innerHTML = Object.keys(UI_ICONS)

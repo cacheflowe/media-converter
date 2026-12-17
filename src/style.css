@@ -2128,3 +2128,33 @@ details.config-card#panel-captions {
   text-decoration: line-through var(--pico-del-color, #c62828);
   opacity: 0.6;
 }
+
+/* Narration: where the take starts and how much of the edited video is left */
+.narration-progress {
+  margin: 0.5rem 0;
+}
+.narration-clock {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 0.35rem;
+}
+.narration-clock > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.narration-clock > span:last-child {
+  align-items: flex-end;
+}
+.narration-clock small {
+  color: var(--pico-muted-color);
+  font-size: 0.75rem;
+}
+.narration-clock output {
+  font-size: 1.05rem;
+}
+.narration-progress.is-ending .narration-clock output.time-val-primary {
+  background: var(--pico-del-color, #c62828);
+  color: #fff;
+}

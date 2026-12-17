@@ -245,6 +245,7 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
     invalidatePreview,
     invalidateTimeline() {
       narration.cancel("Narration discarded because the video settings changed. Existing added audio is unchanged.");
+      narration.refresh();
       invalidatePreview();
     },
     setExporting(value: boolean) {
