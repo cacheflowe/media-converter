@@ -10,40 +10,42 @@ export type FolderTreeDirectory = {
   values(): AsyncIterable<{ readonly kind: string; readonly name: string }>;
 };
 
-export type FolderTreeOptions = {
-  root: FolderTreeDirectory;
+export type FolderTreeOptions<D extends FolderTreeDirectory = FolderTreeDirectory> = {
+  root: D;
   /** Accessible name for the tree. */
   label: string;
   /** Path of folder names below the root to select (and reveal) at first; [] is the root. */
   selected?: string[];
-  onSelect?: (path: string[]) => void;
+  /** `directories` runs from the root to the picked folder (the real handles). */
+  onSelect?: (path: string[], directories: D[]) => void;
   /** Called when a folder can't be read (e.g. access was revoked). */
   onError?: (error: unknown) => void;
 };
 
-type TreeNode = {
-  directory: FolderTreeDirectory;
+type TreeNode<D extends FolderTreeDirectory = FolderTreeDirectory> = {
+  directory: D;
   path: string[];
   item: HTMLLIElement;
   row: HTMLElement;
   group: HTMLUListElement;
-  children: TreeNode[] | null;
+  children: TreeNode<D>[] | null;
   loading: Promise<void> | null;
-  parent: TreeNode | null;
+  parent: TreeNode<D> | null;
 };
 
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, undefined, { numeric: true });
 
-export function createFolderTree(opts: FolderTreeOptions) {
+export function createFolderTree<D extends FolderTreeDirectory>(opts: FolderTreeOptions<D>) {
+  type Node = TreeNode<D>;
   const tree = document.createElement("ul");
   tree.className = "ui-tree";
   tree.setAttribute("role", "tree");
   tree.setAttribute("aria-label", opts.label);
 
-  let selected: TreeNode;
-  let focused: TreeNode;
+  let selected: Node;
+  let focused: Node;
 
-  function makeNode(directory: FolderTreeDirectory, parent: TreeNode | null): TreeNode {
+  function makeNode(directory: D, parent: Node | null): Node {
     const path = parent ? [...parent.path, directory.name] : [];
     const item = document.createElement("li");
     item.setAttribute("role", "treeitem");
@@ -63,28 +65,28 @@ export function createFolderTree(opts: FolderTreeOptions) {
     group.setAttribute("role", "group");
     group.hidden = true;
     item.append(row, group);
-    const node: TreeNode = { directory, path, item, row, group, children: null, loading: null, parent };
+    const node: Node = { directory, path, item, row, group, children: null, loading: null, parent };
     nodes.set(item, node);
     return node;
   }
 
-  const nodes = new WeakMap<HTMLElement, TreeNode>();
+  const nodes = new WeakMap<HTMLElement, Node>();
   const rootNode = makeNode(opts.root, null);
   tree.append(rootNode.item);
   selected = rootNode;
   focused = rootNode;
   rootNode.item.tabIndex = 0;
 
-  async function readFolders(directory: FolderTreeDirectory) {
-    const folders: FolderTreeDirectory[] = [];
+  async function readFolders(directory: D) {
+    const folders: D[] = [];
     for await (const entry of directory.values()) {
       // Hidden folders (".git", ".cache", …) stay out of the way
-      if (entry.kind === "directory" && !entry.name.startsWith(".")) folders.push(entry as unknown as FolderTreeDirectory);
+      if (entry.kind === "directory" && !entry.name.startsWith(".")) folders.push(entry as unknown as D);
     }
     return folders.sort(byName);
   }
 
-  function load(node: TreeNode) {
+  function load(node: Node) {
     node.loading ??= (async () => {
       try {
         const folders = await readFolders(node.directory);
@@ -101,9 +103,9 @@ export function createFolderTree(opts: FolderTreeOptions) {
     return node.loading;
   }
 
-  const isExpanded = (node: TreeNode) => node.item.getAttribute("aria-expanded") === "true";
+  const isExpanded = (node: Node) => node.item.getAttribute("aria-expanded") === "true";
 
-  async function setExpanded(node: TreeNode, expanded: boolean) {
+  async function setExpanded(node: Node, expanded: boolean) {
     if (expanded) await load(node);
     if (!node.children?.length) return;
     node.item.setAttribute("aria-expanded", String(expanded));
@@ -111,24 +113,31 @@ export function createFolderTree(opts: FolderTreeOptions) {
     node.group.hidden = !expanded;
   }
 
-  function setFocus(node: TreeNode, move = true) {
+  function setFocus(node: Node, move = true) {
     focused.item.tabIndex = -1;
     focused = node;
     node.item.tabIndex = 0;
     if (move) node.item.focus();
   }
 
-  function select(node: TreeNode, notify = true) {
+  function select(node: Node, notify = true) {
     selected.item.setAttribute("aria-selected", "false");
     selected = node;
     node.item.setAttribute("aria-selected", "true");
-    if (notify) opts.onSelect?.([...node.path]);
+    if (notify) opts.onSelect?.([...node.path], chain(node));
+  }
+
+  /** The directories from the root down to `node`. */
+  function chain(node: Node) {
+    const list: D[] = [];
+    for (let at: Node | null = node; at; at = at.parent) list.unshift(at.directory);
+    return list;
   }
 
   /** Items currently shown, top to bottom. */
   function visible() {
-    const list: TreeNode[] = [];
-    const walk = (node: TreeNode) => {
+    const list: Node[] = [];
+    const walk = (node: Node) => {
       list.push(node);
       if (isExpanded(node)) node.children?.forEach(walk);
     };
@@ -212,9 +221,11 @@ export function createFolderTree(opts: FolderTreeOptions) {
     ready,
     reveal,
     getSelected: () => [...selected.path],
+    /** The directories from the root down to the selected folder. */
+    getSelectedDirectories: () => chain(selected),
     /** Reloads one folder's subfolders (e.g. after creating one), keeping it open. */
     async refresh(path: string[]) {
-      let node: TreeNode | undefined = rootNode;
+      let node: Node | undefined = rootNode;
       for (const name of path) node = node?.children?.find((child) => child.directory.name === name);
       if (!node) return;
       node.loading = null;

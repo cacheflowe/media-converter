@@ -327,6 +327,16 @@ button.ui-chip:is(:hover, :focus):not(:disabled) {
   }
 }
 
+/* Bordered, scrolling box that holds a folder tree */
+.ui-tree-frame {
+  max-height: 16rem;
+  padding: 0.3rem;
+  overflow: auto;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-background-color);
+}
+
 /* Folder tree (createFolderTree() in src/uiFolderTree.ts): explorer-style rows, indented by level */
 /* Explicit display: Pico lays out nav lists inline, and the tree can sit inside a nav popover */
 .ui-tree,

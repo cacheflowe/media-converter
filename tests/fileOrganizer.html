@@ -271,20 +271,33 @@
         assert(await exists(beta, "b.png") && !await exists(uiSource, "b.png"), "Shortcut used an unfiltered destination");
         get("filter").value = "all"; get("filter").dispatchEvent(new Event("change"));
         assert(get("filename").value === "notes.txt", "All-files filter did not reveal the remaining file");
-        get("source-folders").querySelector("button").click();
-        await until(idle, "Source subfolder navigation did not finish");
-        assert(get("filename").value === "nested.png", "Source subfolder did not load");
-        get("source-up").click(); await until(idle, "Source up navigation did not finish");
+        const sourceRows = () => get("source-tree").querySelectorAll(".ui-tree-row");
+        await until(() => sourceRows().length > 1, "Source folder tree did not list the subfolder");
+        assert(!get("source-tree").hidden && get("source-tree").querySelector("[role=tree]"), "Source tree is not shown");
+        sourceRows()[1].click();
+        await until(() => idle() && get("filename").value === "nested.png", "Source subfolder from the tree did not load");
+        assert(get("source-path").textContent.endsWith(" / " + sourceRows()[1].querySelector(".ui-tree-name").textContent), "Source path did not follow the tree");
+        assert(get("source-tree").querySelector("[aria-selected=true]") === sourceRows()[1].parentElement, "Tree selection did not move");
+        sourceRows()[0].click();
+        await until(() => idle() && get("filename").value === "notes.txt", "Picking the source root in the tree did not go back up");
         get("search").value = ""; get("search").dispatchEvent(new Event("input"));
-        get("destinations").querySelector('[aria-label="Open destination Alpha"]').click();
-        await until(idle, "Destination navigation did not finish");
-        assert(get("destination-path").textContent === "projects / Alpha"
-          && get("destinations").querySelector('[aria-label="Move to Social"]'), "Nested destination unavailable");
-        get("destination-up").click(); await until(idle, "Destination up did not finish");
+        assert(!get("destinations").querySelector("[aria-label^='Open destination']"), "Project rows still carry Open buttons");
+        const destinationRow = name => [...get("destination-tree").querySelectorAll(".ui-tree-row")]
+          .find(row => row.querySelector(".ui-tree-name").textContent === name);
+        await until(() => destinationRow("Alpha"), "Destination tree did not list the projects");
+        assert(get("destination").textContent.includes("Change destination folder"), "Destination button did not switch to Change");
+        destinationRow("Alpha").click();
+        await until(() => idle() && get("destination-path").textContent === "projects / Alpha", "Destination tree navigation did not finish");
+        assert(get("destinations").querySelector('[aria-label="Move to Social"]'), "Nested destination unavailable");
+        destinationRow("projects").click();
+        await until(() => idle() && get("destination-path").textContent === "projects", "Destination tree did not go back up");
+        assert(destinationRow("Portfolio"), "Created project folder did not appear in the destination tree");
         passed.push("Project creation, filtered keyboard destinations, all-file mode, and nested source/destination navigation");
 
+        get("saved").open = true;
         get("saved-current").click(); await until(idle, "Saving the current destination did not finish");
         assert(get("saved-list").children.length === 1, "Current destination missing from saved list");
+        assert(get("saved-title").textContent === "Saved folders (1)", "Saved folders count is missing");
         get("saved-current").click(); await until(idle, "Saving a duplicate did not finish");
         assert((await destinationStore.list()).length === 1, "Duplicate destination created another bookmark");
         services.pickDirectory = async side => side === "source" ? uiSource : beta;
@@ -851,6 +864,7 @@
           catch (error) { failure ??= error; console.error("Test fixture cleanup failed:", error); }
         }
         window.__fileOrganizerResults = { passed, error: failure?.stack ?? null };
+        document.body.dataset.result = failure ? "failed" : "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n")
           + (failure ? `\nFAIL ${failure.stack}` : `\nAll ${passed.length} file organizer groups passed.`);
       }

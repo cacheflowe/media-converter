@@ -11,6 +11,7 @@ import {
 } from "./organizerDestinations";
 import type { ToolkitRoot } from "./toolkitCore";
 import { uiButton, uiHint } from "./uiKit";
+import { createFolderTree, type FolderTree } from "./uiFolderTree";
 
 type DirectorySide = "source" | "destination";
 interface OrganizerServices {
@@ -45,7 +46,7 @@ export function createFileOrganizerWorkflow(
   const previewFields = get<HTMLFieldSetElement>("preview-fields");
   const sourcePath = get<HTMLElement>("source-path");
   const destinationPath = get<HTMLElement>("destination-path");
-  const sourceFolders = get<HTMLElement>("source-folders");
+  const sourceTreeHost = get<HTMLElement>("source-tree");
   const destinations = get<HTMLElement>("destinations");
   const fileList = get<HTMLElement>("files");
   const summary = get<HTMLElement>("summary");
@@ -68,8 +69,10 @@ export function createFileOrganizerWorkflow(
   const filename = get<HTMLInputElement>("filename");
   const projectName = get<HTMLInputElement>("project-name");
   const consent = get<HTMLInputElement>("consent");
-  const sourceUp = get<HTMLButtonElement>("source-up");
-  const destinationUp = get<HTMLButtonElement>("destination-up");
+  const destinationTreeHost = get<HTMLElement>("destination-tree");
+  const destinationButton = get<HTMLButtonElement>("destination");
+  const sourceButton = get<HTMLButtonElement>("source");
+  const savedTitle = get<HTMLElement>("saved-title");
   const refresh = get<HTMLButtonElement>("refresh");
   const moveHere = get<HTMLButtonElement>("move-here");
   const createProject = get<HTMLButtonElement>("create-project");
@@ -99,6 +102,8 @@ export function createFileOrganizerWorkflow(
   let savedError: string | null = null;
   let savedLoadVersion = 0;
   let sourceStack: OrganizerDirectory[] = [];
+  /** Explorer trees of the source and destination folders; picking a folder in one browses there. */
+  const trees: Record<DirectorySide, { root: OrganizerDirectory; tree: FolderTree } | null> = { source: null, destination: null };
   let sourceReadOnly = false;
   let destinationStack: OrganizerDirectory[] = [];
   let sourceEntries: Awaited<ReturnType<typeof readOrganizerDirectory>> = { files: [], folders: [] };
@@ -163,8 +168,15 @@ export function createFileOrganizerWorkflow(
     settingsFields.disabled = busy;
     sourceFields.disabled = destinationFields.disabled = busy || !services.pickDirectory;
     previewFields.disabled = busy || !selected;
-    sourceUp.disabled = busy || sourceStack.length < 2;
-    destinationUp.disabled = busy || destinationStack.length < 2;
+    sourceTreeHost.inert = busy;
+    sourceTreeHost.hidden = !trees.source;
+    sourcePath.hidden = !!trees.source;
+    sourceButton.textContent = source() ? "📂 Change source folder" : "📂 Choose source folder";
+    sourceButton.classList.toggle("outline", !!source());
+    destinationTreeHost.inert = busy;
+    destinationTreeHost.hidden = !trees.destination;
+    destinationButton.textContent = destination() ? "📂 Change destination folder" : "📂 Choose destination folder";
+    destinationButton.classList.toggle("outline", !!destination());
     refresh.disabled = busy || !source();
     filter.disabled = busy || !source() || audioMode;
     thumbnailSize.disabled = busy || audioMode;
@@ -483,11 +495,6 @@ export function createFileOrganizerWorkflow(
   function renderSource(preferred?: FileSystemFileHandle | null) {
     thumbnailObservers.forEach(observer => observer.disconnect());
     thumbnailObservers.length = 0;
-    sourceFolders.replaceChildren(...sourceEntries.folders.map(folder => {
-      const chip = uiButton(`📁 ${folder.name}`, () => void browse("source", [...sourceStack, folder]), "ui-chip");
-      chip.setAttribute("aria-label", `Open ${folder.name}`);
-      return chip;
-    }));
     renderFiles(preferred);
   }
 
@@ -510,9 +517,7 @@ export function createFileOrganizerWorkflow(
       const name = document.createElement("span");
       name.textContent = folder.name;
       move.append(name);
-      const open = uiButton("Open", () => void browse("destination", [...destinationStack, folder]));
-      open.setAttribute("aria-label", `Open destination ${folder.name}`);
-      row.append(move, open);
+      row.append(move);
       return row;
     }));
     if (!visibleDestinations.length) {
@@ -532,6 +537,7 @@ export function createFileOrganizerWorkflow(
       : "No saved destinations yet. Add any folder, or save the current destination.";
     savedStatus.classList.toggle("organizer-error", !!savedError);
     savedRetry.hidden = !savedError;
+    savedTitle.textContent = savedDestinations.length ? `Saved folders (${savedDestinations.length})` : "Saved folders";
     savedList.replaceChildren(...savedDestinations.map(entry => {
       const row = document.createElement("div");
       row.className = "organizer-destination";
@@ -633,14 +639,38 @@ export function createFileOrganizerWorkflow(
       selectionAnchor = null;
       sourceStack = stack;
       sourceEntries = entries;
+      syncTree("source");
       renderSource(null);
     } else {
       destinationStack = stack;
       destinationEntries = entries.folders;
       search.value = "";
+      syncTree("destination");
       renderDestinations();
     }
     message(`Choose a file, then click a project folder to ${isCopyMode() ? "copy" : "move"} it.`);
+  }
+
+  const stackOf = (side: DirectorySide) => side === "source" ? sourceStack : destinationStack;
+  const pathOf = (side: DirectorySide) => stackOf(side).slice(1).map(folder => folder.name);
+
+  /** Builds the tree for a new root, or moves its selection to the folder being shown. */
+  function syncTree(side: DirectorySide) {
+    const root = stackOf(side)[0];
+    const current = trees[side];
+    if (current?.root === root) {
+      void current.tree.reveal(pathOf(side));
+      return;
+    }
+    const tree = createFolderTree({
+      root,
+      label: side === "source" ? "Source folders" : "Destination folders",
+      selected: pathOf(side),
+      onSelect: (_path, directories) => void browse(side, directories),
+      onError: error => logger.warn(`Could not read a ${side} subfolder:`, error),
+    });
+    trees[side] = { root, tree };
+    (side === "source" ? sourceTreeHost : destinationTreeHost).replaceChildren(tree.element);
   }
 
   async function browse(side: DirectorySide, stack: OrganizerDirectory[]) {
@@ -852,9 +882,10 @@ export function createFileOrganizerWorkflow(
     }
   });
   savedRetry.addEventListener("click", () => void loadSavedDestinations());
-  sourceUp.addEventListener("click", () => void browse("source", sourceStack.slice(0, -1)));
-  destinationUp.addEventListener("click", () => void browse("destination", destinationStack.slice(0, -1)));
-  refresh.addEventListener("click", () => void browse("source", sourceStack));
+  refresh.addEventListener("click", () => {
+    void trees.source?.tree.refresh(pathOf("source"));
+    void browse("source", sourceStack);
+  });
   function onModeChange(event: Event) {
     if (!(event.target as HTMLInputElement).checked) return;
     if (isAudioMode()) {
@@ -943,6 +974,7 @@ export function createFileOrganizerWorkflow(
       destinationEntries = entries.folders;
       search.value = "";
       projectName.value = "";
+      await trees.destination?.tree.refresh(pathOf("destination"));
       renderDestinations();
       message(`Project folder "${folder.name}" is ready.`);
     });

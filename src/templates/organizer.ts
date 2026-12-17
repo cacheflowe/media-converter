@@ -75,14 +75,13 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                   </details>
                   <button type="button" id="organizer-source" class="secondary organizer-wide">📂 Choose source folder</button>
                   <p id="organizer-source-path" class="ui-path"></p>
+                  <div id="organizer-source-tree" class="ui-tree-frame organizer-source-tree" hidden></div>
                   <div class="ui-toolbar ui-toolbar--compact">
-                    <button type="button" id="organizer-source-up" class="secondary outline">${uiIcon("arrow-up")}Up a folder</button>
                     <button type="button" id="organizer-refresh" class="secondary outline">${uiIcon("refresh")}Refresh</button>
                   </div>
                   <label id="organizer-autoplay-label" class="ui-switch" hidden>
                     <input type="checkbox" role="switch" id="organizer-autoplay" checked /> Auto-play selected audio
                   </label>
-                  <div id="organizer-source-folders" class="ui-chip-list" aria-label="Source subfolders"></div>
                   <div class="organizer-view-options">
                     <div>
                       <label for="organizer-filter">Show files</label>
@@ -157,13 +156,19 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                 <header class="card-header">Send to a project</header>
                 <fieldset id="organizer-destination-fields">
                   <button type="button" id="organizer-destination" class="secondary organizer-wide">📂 Choose destination folder</button>
+                  <div id="organizer-destination-tree" class="ui-tree-frame organizer-destination-tree" hidden></div>
+                  <h4 class="ui-section-title">Send to</h4>
                   <p id="organizer-destination-path" class="ui-path"></p>
-                  <div class="ui-toolbar ui-toolbar--compact">
-                    <button type="button" id="organizer-destination-up" class="secondary outline">${uiIcon("arrow-up")}Up a folder</button>
+                  <input type="search" id="organizer-search" placeholder="Filter project folders..." aria-label="Filter project folders" />
+                  <div id="organizer-destinations" class="organizer-destinations" role="group" aria-label="Project destinations"></div>
+                  <button type="button" id="organizer-move-here" class="secondary outline organizer-wide">Move into this folder</button>
+                  <div class="organizer-create">
+                    <input type="text" id="organizer-project-name" placeholder="New project folder" aria-label="New project folder name" autocomplete="off" />
+                    <button type="button" id="organizer-create-project" class="secondary outline">Create</button>
                   </div>
-                  <button type="button" id="organizer-move-here" class="secondary organizer-wide">Move into this folder</button>
-                  <section class="organizer-saved" aria-labelledby="organizer-saved-title">
-                    <h4 id="organizer-saved-title" class="ui-section-title">Saved destinations</h4>
+                  <small class="ui-hint">Pick a folder in the tree, then click a project (or press its number) to send the selected files there.</small>
+                  <details id="organizer-saved" class="ui-disclosure organizer-saved">
+                    <summary id="organizer-saved-title">Saved folders</summary>
                     <div class="ui-toolbar ui-toolbar--compact">
                       <button type="button" id="organizer-saved-add" class="secondary outline">Add folder...</button>
                       <button type="button" id="organizer-saved-current" class="secondary outline">Save this folder</button>
@@ -171,18 +176,8 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                     <p id="organizer-saved-status" class="ui-hint" role="status"></p>
                     <button type="button" id="organizer-saved-retry" class="secondary outline" hidden>Retry saved folders</button>
                     <div id="organizer-saved-list" class="organizer-destinations" role="group" aria-label="Saved destinations"></div>
-                    <small class="ui-hint">Saved folders survive reloads on this browser. Open reconnects or browses; Remove only removes the bookmark. Numbered shortcuts apply to the current subfolders below, not this list.</small>
-                  </section>
-                  <h4 class="ui-section-title">Projects</h4>
-                  <label for="organizer-search">Find a project in this folder</label>
-                  <input type="search" id="organizer-search" placeholder="Filter project folders..." />
-                  <div id="organizer-destinations" class="organizer-destinations" role="group" aria-label="Project destinations"></div>
-                  <label for="organizer-project-name">New project folder</label>
-                  <div class="organizer-create">
-                    <input type="text" id="organizer-project-name" placeholder="Project name" autocomplete="off" />
-                    <button type="button" id="organizer-create-project" class="secondary outline">Create</button>
-                  </div>
-                  <small class="ui-hint">Click a project name to transfer all selected files. Transfers run one at a time and stop on the first failure or cancellation; remaining files stay selected. Use Open to browse or Save this folder for future visits.</small>
+                    <small class="ui-hint">Bookmarks for folders you use often; they survive reloads on this browser. Open browses there; Remove only removes the bookmark.</small>
+                  </details>
                 </fieldset>
               </article>
             </div>

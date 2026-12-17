@@ -297,7 +297,7 @@ export const outputFolderCard = (prefix: string) => /*html*/ `
       <span>The browser needs your OK to keep saving into this folder.</span>
       <button type="button" class="ui-btn-sm output-folder-reconnect-btn">Reconnect</button>
     </div>
-    <div class="output-folder-tree" hidden></div>
+    <div class="output-folder-tree ui-tree-frame" hidden></div>
     <div class="output-folder-new" hidden>
       <input type="text" class="output-folder-new-name" aria-label="New folder name" placeholder="New folder name" autocomplete="off" />
       <button type="button" class="ui-btn-sm output-folder-new-create">Create</button>
