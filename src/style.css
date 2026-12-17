@@ -140,6 +140,40 @@ body {
   margin-bottom: 2rem;
 }
 
+.entry-convert {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.entry-convert #dropzone {
+  flex: 1;
+}
+
+.entry-folder {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.entry-folder[hidden] {
+  display: none;
+}
+
+.entry-folder button {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.entry-folder #browse-other {
+  flex: 0 0 auto;
+}
+
 .entry-grid #dropzone {
   display: flex;
   flex-direction: column;
@@ -150,7 +184,7 @@ body {
   color: var(--entry-text-color);
 }
 
-.entry-grid #dropzone,
+.entry-grid .entry-convert,
 .entry-grid .capture-card {
   width: 100%;
   max-width: 760px;
@@ -169,7 +203,7 @@ body {
     gap: 1.5rem;
   }
 
-  .entry-grid #dropzone,
+  .entry-grid .entry-convert,
   .entry-grid .capture-card {
     max-width: none;
   }
@@ -2288,4 +2322,91 @@ details.config-card#panel-captions {
 .narration-progress.is-ending .narration-clock output.time-val-primary {
   background: var(--pico-del-color, #c62828);
   color: #fff;
+}
+
+/* Folder browser (src/folderBrowserWorkflow.ts): folder tree beside a media grid */
+.browse-layout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@container (max-width: 760px) {
+  .browse-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.browse-folders {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.browse-folders .ui-tree-frame {
+  align-self: stretch;
+  max-height: min(70vh, 40rem);
+}
+
+.browse-folders button {
+  margin: 0;
+}
+
+.browse-toolbar,
+.browse-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.browse-toolbar .ui-path,
+.browse-selection p {
+  margin: 0;
+}
+
+.browse-toolbar .ui-segmented {
+  margin: 0;
+}
+
+.browse-selection .ui-toolbar {
+  margin: 0;
+}
+
+.browse-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-card-background-color);
+}
+
+.browse-bar[hidden] {
+  display: none;
+}
+
+.browse-bar button {
+  margin: 0;
+}
+
+.browse-bar #browse-position {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.browse-step {
+  margin: 0;
 }

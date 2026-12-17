@@ -24,6 +24,7 @@ import { createVideoBatchWorkflow } from "./videoBatchWorkflow";
 import { createAudioBatchWorkflow } from "./audioBatchWorkflow";
 import { createVideoSequenceWorkflow } from "./videoSequenceWorkflow";
 import { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
+import { createFolderBrowserWorkflow } from "./folderBrowserWorkflow";
 import { createTrimController } from "./trimController";
 import { loadFilmstrip } from "./timelineBackgrounds";
 import { createCropEditor } from "./cropEditor";
@@ -246,6 +247,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   const audioBatchWorkspace = root.getElementById("audio-batch-workspace") as HTMLElement;
   const videoSequenceWorkspace = root.getElementById("video-sequence-workspace") as HTMLElement;
   const organizerWorkspace = root.getElementById("organizer-workspace") as HTMLElement;
+  const browseWorkspace = root.getElementById("browse-workspace") as HTMLElement;
   const previewVideo = root.getElementById("preview-video") as HTMLVideoElement;
   const trimMobileCanvas = root.getElementById("trim-mobile-canvas") as HTMLCanvasElement;
 
@@ -398,7 +400,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   let addedAudioPanel: ReturnType<typeof createVideoAudioPanel> | null = null;
   let audioMixAbort: AbortController | null = null;
 
-  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "abatch" | "sequence" | "organizer";
+  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "abatch" | "sequence" | "organizer" | "browse";
   let imageWorkflow: ReturnType<typeof createImageWorkflow> | null = null;
   let audioWorkflow: ReturnType<typeof createAudioWorkflow> | null = null;
   let imageBatchWorkflow: ReturnType<typeof createImageBatchWorkflow> | null = null;
@@ -490,6 +492,23 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   videoBatchWorkflow = createVideoBatchWorkflow({ root });
   audioBatchWorkflow = createAudioBatchWorkflow({ root });
   const fileOrganizerWorkflow = createFileOrganizerWorkflow({ root });
+  const folderBrowser = createFolderBrowserWorkflow({
+    root,
+    show: () => {
+      cameraCapture.close();
+      setWorkspaceMode("browse");
+      revealLoadedSection();
+    },
+    openFiles: (files) => handleFiles(files),
+    canOpen: () => {
+      if (isLoading || fileOrganizerWorkflow.isMoving()) return false;
+      if (currentActiveConversion || videoBatchWorkflow?.isProcessing() || audioBatchWorkflow?.isProcessing()) {
+        alert("Finish or cancel the current conversion before opening another file.");
+        return false;
+      }
+      return true;
+    },
+  });
   videoSequenceWorkflow = createVideoSequenceWorkflow({
     root,
     onBatch: (files) => {
@@ -546,6 +565,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     }
     // Opening a file leaves the start screen, so turn off the camera if it's on
     cameraCapture.close();
+    // A file from anywhere but the folder browser drops its Back / Next bar
+    folderBrowser.clearContext();
     loadError.hidden = true;
     isLoading = true;
     dropzoneStatus.textContent =
@@ -723,6 +744,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     audioBatchWorkspace.style.display = kind === "abatch" ? "block" : "none";
     videoSequenceWorkspace.style.display = kind === "sequence" ? "block" : "none";
     organizerWorkspace.style.display = kind === "organizer" ? "block" : "none";
+    browseWorkspace.style.display = kind === "browse" ? "block" : "none";
+    folderBrowser.setActive(kind === "browse" || kind === "organizer");
     fileOrganizerWorkflow.setActive(kind === "organizer");
     progressSection.style.display = "none";
     resultSection.style.display = "none";
@@ -2326,6 +2349,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       return;
     }
     fileOrganizerWorkflow.setActive(false);
+    folderBrowser.clearContext();
     audioMixAbort?.abort();
     addedAudioPanel?.reset();
     gifPanel.dispose();

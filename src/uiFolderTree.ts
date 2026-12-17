@@ -236,4 +236,4 @@ export function createFolderTree<D extends FolderTreeDirectory>(opts: FolderTree
   };
 }
 
-export type FolderTree = ReturnType<typeof createFolderTree>;
+export type FolderTree<D extends FolderTreeDirectory = FolderTreeDirectory> = ReturnType<typeof createFolderTree<D>>;

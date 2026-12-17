@@ -3,6 +3,7 @@
 /** Start screen: drop zone, screen/camera capture cards, organizer entry and feature overview. */
 export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout ui-callout--danger" role="alert" hidden></p>
       <div class="entry-grid">
+      <div class="entry-convert">
       <div id="dropzone" role="button" tabindex="0">
         <div class="entry-intro">
         <svg
@@ -35,6 +36,12 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
           <span><strong>Audio:</strong> MP3, WAV, M4A, FLAC, OGG (multiple files: batch convert)</span>
         </small>
         <input type="file" id="video-file-input" accept="video/*,image/*,audio/*,.heic,.heif" multiple />
+      </div>
+      <!-- Folder browser entry (desktop Chrome/Edge): browse a folder's media and pick files to open -->
+      <div id="browse-entry" class="entry-folder" hidden>
+        <button type="button" id="browse-open" class="secondary outline">📂 Open a folder</button>
+        <button type="button" id="browse-other" class="secondary outline" hidden>Other folder…</button>
+      </div>
       </div>
 
       <!-- Screen capture: record a screen/window/tab straight into the video workspace -->

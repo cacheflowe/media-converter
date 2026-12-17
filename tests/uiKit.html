@@ -101,6 +101,12 @@
         </article>
 
         <article class="info-card">
+          <header class="card-header">Media grid (.ui-media-grid, createMediaGrid())</header>
+          <div id="demo-media-grid" style="margin-bottom: 0.75rem"></div>
+          <p class="ui-hint" id="demo-media-status">Click a tile to open it; tick its corner box to select it.</p>
+        </article>
+
+        <article class="info-card">
           <header class="card-header">Callouts, hints &amp; disclosures</header>
 
           <p class="ui-callout">Default callout: informational guidance.</p>
@@ -171,6 +177,7 @@
       import "../src/style.css";
       import { UI_ICONS, uiBindRanges, uiIcon, uiNumberField, uiProgressEnd, uiProgressStart, uiRangeField, uiSwitchGroup, uiToast } from "../src/uiKit.ts";
       import { createFolderTree } from "../src/uiFolderTree.ts";
+      import { createMediaGrid } from "../src/uiMediaGrid.ts";
       import { bindTimeField, createTimeline, formatTimecode } from "../src/uiTimeline.ts";
       import { waveformPaint } from "../src/timelineBackgrounds.ts";
 
@@ -257,6 +264,36 @@
         document.getElementById(`demo-toast-${tone}`).addEventListener("click", () =>
           uiToast(document, tone === "warn" ? "Couldn't save to the output folder, so the browser downloaded it instead." : tone === "success" ? "Saved launch-teaser.mp4 to Client Launch / 02 Renders." : "Exports will download to your browser's Downloads folder again.", { tone }));
       }
+
+      // Media grid over generated files (the app reads them from a folder)
+      const demoImage = (name, hue) => ({
+        name,
+        kind: "image",
+        async getFile() {
+          const canvas = new OffscreenCanvas(320, 200);
+          const ctx = canvas.getContext("2d");
+          const grad = ctx.createLinearGradient(0, 0, 320, 200);
+          grad.addColorStop(0, `hsl(${hue}, 70%, 55%)`);
+          grad.addColorStop(1, `hsl(${hue + 60}, 70%, 30%)`);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 320, 200);
+          return new File([await canvas.convertToBlob({ type: "image/png" })], name, { type: "image/png" });
+        },
+      });
+      const status = document.getElementById("demo-media-status");
+      const mediaGrid = createMediaGrid({
+        label: "Demo media",
+        onOpen: (item) => (status.textContent = `Opened ${item.name}.`),
+        onSelectionChange: (items) => (status.textContent = items.length ? `Selected: ${items.map((item) => item.name).join(", ")}` : "Nothing selected."),
+      });
+      document.getElementById("demo-media-grid").append(mediaGrid.element);
+      mediaGrid.setItems([
+        demoImage("hero-wide.png", 10),
+        demoImage("hero-square.png", 140),
+        demoImage("thumbnail.png", 260),
+        { name: "voiceover.wav", kind: "audio", getFile: async () => new File([], "voiceover.wav") },
+        { name: "teaser.mp4", kind: "video", getFile: async () => { throw new Error("demo has no video"); } },
+      ]);
 
       const iconGrid = document.getElementById("demo-icons");
       iconGrid.innerHTML = Object.keys(UI_ICONS)

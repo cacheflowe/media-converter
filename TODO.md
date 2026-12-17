@@ -31,6 +31,11 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Done
 
+- [x] **Open a folder** (`src/folderBrowserWorkflow.ts`, `src/uiMediaGrid.ts`): browse a remembered folder's
+      media in a tree + thumbnail grid; open a file (Back / Previous / Next above the editor) or a batch.
+- [x] **Organizer folder trees**: source and destination browse with the shared folder tree; the destination
+      column is a tree, a Send to list and a collapsed Saved folders disclosure.
+
 - [x] **Save to folder** (`src/outputFolder.ts`, `src/outputFolderPanel.ts`, `src/uiFolderTree.ts`):
       a persisted output folder with a file-explorer subfolder tree in each output column; every
       export and download saves there (no overwrites, download fallback) until it is turned off.
