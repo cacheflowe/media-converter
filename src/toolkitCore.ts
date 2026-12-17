@@ -607,8 +607,12 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   }
 
   // --- Drag & Drop Operations ---
-  dropzone.addEventListener("click", () => {
+  // Choose files; a click on the card's empty space does the same (its buttons handle their own clicks)
+  root.getElementById("choose-files")!.addEventListener("click", () => {
     if (!isLoading) videoFileInput.click();
+  });
+  dropzone.addEventListener("click", (e) => {
+    if (!isLoading && !(e.target as Element).closest("button, input, a")) videoFileInput.click();
   });
 
   ["dragenter", "dragover"].forEach((eventName) => {
@@ -634,6 +638,28 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   });
 
   dropzone.addEventListener("drop", (e) => {
+    if (isLoading) return;
+    // A dropped folder opens in the folder browser. Read the items now: they're only available during the event.
+    const items = Array.from(e.dataTransfer?.items ?? []).filter((item) => item.kind === "file");
+    const folder = items.find((item) => item.webkitGetAsEntry?.()?.isDirectory);
+    if (folder) {
+      const getHandle = (folder as DataTransferItem & { getAsFileSystemHandle?: () => Promise<FileSystemHandle | null> })
+        .getAsFileSystemHandle;
+      if (typeof getHandle !== "function") {
+        showLoadError("This browser can't open a dropped folder. Drop the files themselves, or use desktop Chrome or Edge.");
+        return;
+      }
+      void getHandle
+        .call(folder)
+        .then((handle) => {
+          if (handle?.kind === "directory") folderBrowser.openFolder(handle as FileSystemDirectoryHandle);
+        })
+        .catch((error) => {
+          logger.error("Could not open the dropped folder:", error);
+          showLoadError("Couldn't open the dropped folder. Try Choose folder instead.");
+        });
+      return;
+    }
     const files = e.dataTransfer?.files;
     if (files && files.length > 0) handleFiles(Array.from(files));
   });

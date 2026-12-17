@@ -3,8 +3,7 @@
 /** Start screen: drop zone, screen/camera capture cards, organizer entry and feature overview. */
 export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout ui-callout--danger" role="alert" hidden></p>
       <div class="entry-grid">
-      <div class="entry-convert">
-      <div id="dropzone" role="button" tabindex="0">
+      <div id="dropzone" role="region" aria-labelledby="dropzone-title">
         <div class="entry-intro">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -23,25 +22,22 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
           />
         </svg>
           <div>
-            <h3>Convert your media</h3>
+            <h3 id="dropzone-title">Convert your media</h3>
             <p class="dropzone-hint">
-              Drag &amp; drop media here, or click to select files from your device
+              Drag &amp; drop files or a folder here, or choose them from your device
             </p>
           </div>
         </div>
+        <div class="entry-actions">
+          <button type="button" id="choose-files" class="secondary">Choose files</button>
+          <!-- Folder browser (desktop Chrome/Edge): browse a folder's media and pick files to open -->
+          <span id="browse-entry" class="entry-actions" hidden>
+            <button type="button" id="browse-open" class="secondary">📂 Choose folder</button>
+          </span>
+        </div>
+        <button type="button" id="browse-continue" class="entry-continue" hidden></button>
         <p id="dropzone-status" aria-busy="true"></p>
-        <small class="supported-formats">
-          <span><strong>Video:</strong> MP4, WebM, MOV (multiple files: batch convert or join)</span>
-          <span><strong>Image:</strong> PNG, JPG, WebP, AVIF, HEIC/HEIF (multiple files: batch convert)</span>
-          <span><strong>Audio:</strong> MP3, WAV, M4A, FLAC, OGG (multiple files: batch convert)</span>
-        </small>
         <input type="file" id="video-file-input" accept="video/*,image/*,audio/*,.heic,.heif" multiple />
-      </div>
-      <!-- Folder browser entry (desktop Chrome/Edge): browse a folder's media and pick files to open -->
-      <div id="browse-entry" class="entry-folder" hidden>
-        <button type="button" id="browse-open" class="secondary outline">📂 Open a folder</button>
-        <button type="button" id="browse-other" class="secondary outline" hidden>Other folder…</button>
-      </div>
       </div>
 
       <!-- Screen capture: record a screen/window/tab straight into the video workspace -->
@@ -281,7 +277,8 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
           <li><strong>Audio for video</strong> Add or mix audio, record narration, and adjust timing, volume, and fades.</li>
           <li><strong>Transcripts &amp; captions</strong> Transcribe speech to text or VTT; edit, download, or burn captions into video.</li>
           <li><strong>AI tools</strong> Upscale images and video, interpolate video frames, and reduce voice noise.</li>
-          <li><strong>Batch &amp; join</strong> Convert multiple images, videos or audio files, download a ZIP, or join video clips.</li>
+          <li><strong>Batch &amp; join</strong> Convert multiple images, videos or audio files, download a ZIP, or join video clips. Open a folder to browse its media and pick files.</li>
           <li><strong>Capture &amp; organize</strong> Record your screen or camera, take screenshots, or sort files into project folders.</li>
+          <li class="feature-formats"><strong>Supported formats</strong> Video: MP4, WebM, MOV · Images: PNG, JPG, WebP, AVIF, HEIC/HEIF · Audio: MP3, WAV, M4A, FLAC, OGG.</li>
         </ul>
       </section>`;

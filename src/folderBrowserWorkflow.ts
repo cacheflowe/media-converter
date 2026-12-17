@@ -35,7 +35,7 @@ export function createFolderBrowserWorkflow(opts: {
   const get = <T extends HTMLElement>(id: string) => opts.root.getElementById(`browse-${id}`) as T;
   const entry = get<HTMLElement>("entry");
   const openButton = get<HTMLButtonElement>("open");
-  const otherButton = get<HTMLButtonElement>("other");
+  const continueButton = get<HTMLButtonElement>("continue");
   const changeButton = get<HTMLButtonElement>("change");
   const treeHost = get<HTMLElement>("tree");
   const pathLabel = get<HTMLElement>("path");
@@ -136,6 +136,7 @@ export function createFolderBrowserWorkflow(opts: {
       onSelect: (next, directories) => {
         path = next;
         localStorage.setItem(PATH_KEY, JSON.stringify(path));
+        syncEntry();
         void listFolder(directories[directories.length - 1]);
       },
       onError: (error) => logger.warn("Could not read a subfolder:", error),
@@ -169,9 +170,10 @@ export function createFolderBrowserWorkflow(opts: {
 
   function syncEntry() {
     entry.hidden = !supported;
-    openButton.textContent = rootDir ? `📂 Continue in ${rootDir.name}` : "📂 Open a folder";
-    openButton.title = rootDir ? `Browse ${describe()} again` : "Browse a folder's images, video and audio";
-    otherButton.hidden = !rootDir;
+    openButton.title = "Browse a folder's images, video and audio";
+    continueButton.hidden = !supported || !rootDir;
+    continueButton.textContent = rootDir ? `or continue in 📂 ${describe()}` : "";
+    continueButton.title = rootDir ? `Browse ${describe()} again` : "";
   }
 
   async function pickFolder() {
@@ -235,8 +237,8 @@ export function createFolderBrowserWorkflow(opts: {
     if (item) void open([item], context.list);
   }
 
-  openButton.addEventListener("click", () => void (rootDir ? reopen() : pickFolder()));
-  otherButton.addEventListener("click", () => void pickFolder());
+  openButton.addEventListener("click", () => void pickFolder());
+  continueButton.addEventListener("click", () => void reopen());
   changeButton.addEventListener("click", () => void pickFolder());
   filterInputs.forEach((input) =>
     input.addEventListener("change", () => {
@@ -277,6 +279,11 @@ export function createFolderBrowserWorkflow(opts: {
   }
 
   return {
+    /** Browses a folder handed over another way (e.g. dropped on the start screen). */
+    openFolder(directory: FileSystemDirectoryHandle) {
+      if (!opts.canOpen()) return;
+      void useFolder(directory, false);
+    },
     /** True while a file opened from here is on screen (the core should keep the bar). */
     isOpening: () => opening,
     /** Forget the opened-file context (another file was opened, or the user went home). */

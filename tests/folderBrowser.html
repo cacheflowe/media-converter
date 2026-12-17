@@ -82,8 +82,12 @@
           .find(row => row.querySelector(".ui-tree-name").textContent === name);
 
         // Entry: one button under the drop zone (not inside it: the drop zone is itself a button)
-        assert(!get("browse-entry").hidden && !get("dropzone").contains(get("browse-open")), "Open a folder should sit beside the drop zone");
-        assert(get("browse-open").textContent.includes("Open a folder") && get("browse-other").hidden, "Fresh visit should offer Open a folder");
+        // Entry: Choose files and Choose folder stacked inside the Convert card (which is no longer one big button)
+        assert(get("dropzone").getAttribute("role") === "region" && get("dropzone").contains(get("choose-files")), "Choose files belongs in the card");
+        assert(!get("browse-entry").hidden && get("dropzone").contains(get("browse-open")), "Choose folder belongs in the card");
+        const [filesBox, folderBox] = [get("choose-files"), get("browse-open")].map(button => button.getBoundingClientRect());
+        assert(folderBox.top >= filesBox.bottom && Math.abs(folderBox.width - filesBox.width) < 1, "The two buttons should stack at one width");
+        assert(get("browse-open").textContent.includes("Choose folder") && get("browse-continue").hidden, "Fresh visit has nothing to continue");
         get("browse-open").click();
         await until(() => shown("browse-workspace") && tiles().length === 4, "The folder's media did not show");
         assert(picks === 1, "Opening should ask for a folder once");
@@ -144,8 +148,8 @@
 
         // Subfolders and memory between visits
         get("home-link").click();
-        assert(get("browse-open").textContent.includes("Continue in shoot") && !get("browse-other").hidden, "Start screen should offer to continue");
-        get("browse-open").click();
+        assert(!get("browse-continue").hidden && get("browse-continue").textContent === "or continue in 📂 shoot", "Start screen should offer to continue");
+        get("browse-continue").click();
         await until(() => shown("browse-workspace"), "Continue did not reopen the folder");
         treeRow("day2").click();
         await until(() => names().join() === "z.png", "Picking a subfolder did not list its files");
@@ -156,8 +160,8 @@
 
         const again = mount();
         const get2 = id => again.getElementById(id);
-        await until(() => get2("browse-open").textContent.includes("Continue in shoot"), "A new visit should offer to continue in the folder");
-        get2("browse-open").click();
+        await until(() => get2("browse-continue").textContent === "or continue in 📂 shoot / day2", "A new visit should offer to continue in the subfolder");
+        get2("browse-continue").click();
         await until(() => [...get2("browse-grid").querySelectorAll(".ui-media-tile-name")].map(n => n.textContent).join() === "z.png",
           "A new visit should reopen the remembered subfolder");
         assert(get2("browse-tree").querySelector("[aria-selected=true] .ui-tree-name").textContent === "day2", "Tree should select the remembered subfolder");
@@ -165,6 +169,22 @@
         get2("browse-change").click();
         await until(() => picks === 2 && get2("browse-path").textContent === "shoot", "Change folder should pick again and start at its top");
         passed.push("Subfolders browse from the tree; the folder and subfolder are remembered and reopened without picking again");
+
+        // Dropping a folder on the Convert card browses it (Chrome hands over a directory handle)
+        get2("home-link").click();
+        const other = await opfs.getDirectoryHandle("dropped", { create: true });
+        await writeFile(other, "drop.png", await png(40, 40, "#3dd"));
+        const drop = new Event("drop", { bubbles: true, cancelable: true });
+        Object.defineProperty(drop, "dataTransfer", { value: {
+          items: [{ kind: "file", webkitGetAsEntry: () => ({ isDirectory: true }), getAsFileSystemHandle: async () => other }],
+          files: [],
+        } });
+        get2("dropzone").dispatchEvent(drop);
+        await until(() => get2("browse-path").textContent === "dropped"
+          && [...get2("browse-grid").querySelectorAll(".ui-media-tile-name")].map(n => n.textContent).join() === "drop.png",
+          "A dropped folder should open in the folder browser");
+        assert(picks === 2, "Dropping a folder should not open the picker");
+        passed.push("Dropping a folder on the Convert card opens it in the folder browser");
 
         document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");

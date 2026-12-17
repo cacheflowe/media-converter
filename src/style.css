@@ -91,13 +91,6 @@ body {
   color: var(--pico-primary-background);
 }
 
-.supported-formats {
-  display: grid;
-  gap: 0.25rem;
-  font-size: 0.8rem;
-  opacity: 0.7;
-}
-
 /* Loading: swap the prompt text for a spinner + filename while the file is parsed */
 #dropzone-status {
   display: none;
@@ -120,7 +113,8 @@ body {
 
 #dropzone.loading h3,
 #dropzone.loading .dropzone-hint,
-#dropzone.loading small {
+#dropzone.loading .entry-actions,
+#dropzone.loading .entry-continue {
   display: none;
 }
 
@@ -140,38 +134,46 @@ body {
   margin-bottom: 2rem;
 }
 
-.entry-convert {
+/* Choose files / Choose folder, stacked at one width */
+.entry-actions {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 0.5rem;
+  width: min(100%, 15rem);
 }
 
-.entry-convert #dropzone {
-  flex: 1;
+.entry-actions .entry-actions {
+  width: 100%;
 }
 
-.entry-folder {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.entry-folder[hidden] {
+.entry-actions[hidden] {
   display: none;
 }
 
-.entry-folder button {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.entry-actions button {
   margin: 0;
-  padding: 0.45rem 0.75rem;
-  font-size: 0.9rem;
 }
 
-.entry-folder #browse-other {
-  flex: 0 0 auto;
+/* "or continue in 📂 Folder": a quiet link-style button under the actions */
+button.entry-continue {
+  max-width: 100%;
+  margin: -0.25rem 0 0;
+  padding: 0.1rem 0.25rem;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--pico-primary);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+button.entry-continue[hidden] {
+  display: none;
 }
 
 .entry-grid #dropzone {
@@ -184,7 +186,7 @@ body {
   color: var(--entry-text-color);
 }
 
-.entry-grid .entry-convert,
+.entry-grid #dropzone,
 .entry-grid .capture-card {
   width: 100%;
   max-width: 760px;
@@ -203,7 +205,7 @@ body {
     gap: 1.5rem;
   }
 
-  .entry-grid .entry-convert,
+  .entry-grid #dropzone,
   .entry-grid .capture-card {
     max-width: none;
   }
@@ -242,6 +244,11 @@ body {
 .feature-list strong {
   display: block;
   color: var(--pico-color);
+}
+
+/* Formats read as one footnote line across the whole list */
+.feature-list .feature-formats {
+  grid-column: 1 / -1;
 }
 
 /* Capture cards use a quieter treatment than the conversion drop zone. */

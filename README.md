@@ -144,7 +144,8 @@ Features:
   recording, using the main camera's framing and one microphone. Availability
   depends on the device and browser; iPhone Safari may not support simultaneous
   cameras. If opening both fails, the app returns to one camera.
-- **Input**: drag & drop, file picker, or paste an image from the clipboard. A file
+- **Input**: the **Convert your media** card's **Choose files** button (or a click on the
+  card), drag & drop, or paste an image from the clipboard. A file
   that can't be opened returns to the start screen with an explanation and the
   supported formats.
 - **Keyboard crop**: Tab to the crop box's center grip, then use the arrow keys to
@@ -181,14 +182,14 @@ Features:
   thumbnail with a **No hover preview** notice. The center preview stays manual.
   **Thumbnail size** changes the grid to three columns (Small), two (Medium,
   the default), or one (Large), without changing the selected file.
-- **Open a folder**: next to the drop zone, **Open a folder** browses a local
-  folder's images, video and audio as thumbnails, with its subfolders in an
+- **Open a folder**: **Choose folder** in the Convert card (or drop a folder on the card)
+  browses a local folder's images, video and audio as thumbnails, with its subfolders in an
   explorer-style tree and a type filter. Click a file to open it in its editor;
   a bar above the editor then offers **Back to** the folder and **Previous** /
   **Next** to step through the folder (switching editors as the file type changes).
   Tick several files and **Open selected** to batch convert them (or join videos).
-  The folder and subfolder are remembered: the start screen offers **Continue in
-  …** on later visits (the browser asks for read access again once per visit).
+  The folder and subfolder are remembered: the card offers **or continue in 📂 …**
+  on later visits (the browser asks for read access again once per visit).
   Read-only: nothing in the folder is changed. Requires desktop Chrome/Edge.
 - **Save to folder**: the **Save to** card at the top of each output column (above
   the export button) picks a local folder, then every export and download from the
@@ -481,7 +482,8 @@ selection, synced subfolder, intercepted download links, no-overwrite names, new
 folder, missing-subfolder fallback, and Stop using folder.
 Open `/tests/folderBrowser.html` for Open a folder (private origin storage, never your
 disk): media-only sorted listing, type filter, opening a file and stepping Previous / Next
-across editors, Back, opening ticked files as a batch, and reopening the remembered subfolder.
+across editors, Back, opening ticked files as a batch, reopening the remembered subfolder, and
+dropping a folder on the Convert card.
 Open `/tests/uiKit.html` for a live gallery of all shared `.ui-*` components in
 dark and light themes.
 
