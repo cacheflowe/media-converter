@@ -18,6 +18,8 @@ export const AUDIO_BATCH_MARKUP = /*html*/ `        <div id="audio-batch-workspa
                 </small>
                 ${privacyNotice("abatch")}
               </article>
+              <!-- The folder panel docks here while a file from the folder workspace is open (src/folderPanelDock.ts) -->
+              <div class="folder-panel-slot" data-folder-panel-slot></div>
             </div>
             <!-- Column 2: shared settings applied to every file -->
             <div class="workshop-main settings-stack">

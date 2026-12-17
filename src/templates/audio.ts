@@ -38,6 +38,8 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
               </div>
               ${privacyNotice("audio")}
             </article>
+            <!-- The folder panel docks here while a file from the folder workspace is open (src/folderPanelDock.ts) -->
+            <div class="folder-panel-slot" data-folder-panel-slot></div>
           </div>
 
           <!-- Column 2: audio settings -->

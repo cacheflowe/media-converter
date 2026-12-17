@@ -1257,24 +1257,108 @@ nav.brand-nav > ul:last-child {
   display: none !important;
 }
 
-.organizer-settings {
+/* The folder panel (column 1) also docks into other workspaces, so its rules don't depend on #organizer-workspace */
+.folder-panel [hidden] {
+  display: none !important;
+}
+
+.folder-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.folder-panel-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+button.folder-panel-toggle {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.25rem 0.4rem;
+  line-height: 1;
+}
+
+.folder-panel-toggle .ui-icon {
+  transform: rotate(90deg);
+  transition: transform 0.15s ease;
+}
+
+.folder-panel[data-collapsed] .folder-panel-toggle .ui-icon {
+  transform: rotate(-90deg);
+}
+
+.folder-panel[data-collapsed] > fieldset {
+  display: none;
+}
+
+.folder-panel-slot > .folder-panel {
   margin-top: var(--pico-spacing);
 }
 
-#organizer-settings-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem 1.5rem;
+/* Docked under an editor, the panel is for finding the next file: the send mode can wait */
+.folder-panel.is-docked .organizer-mode {
+  display: none;
 }
 
-@container (min-width: 720px) {
-  #organizer-settings-fields {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
+.organizer-mode {
+  margin: 0 0 0.75rem;
 }
 
-.organizer-setting > :last-child {
+.organizer-setting > :last-child,
+.organizer-transfer > :last-child {
   margin-bottom: 0;
+}
+
+.organizer-transfer {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+/* A file that's open in an editor or batch ("Editing", "In batch") */
+button.organizer-file[data-mark] {
+  border-color: var(--pico-primary-background);
+  box-shadow: 0 0 0 1px var(--pico-primary-background);
+}
+
+button.organizer-file[data-mark]::after {
+  content: attr(data-mark);
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--pico-primary-background);
+  color: var(--pico-primary-inverse);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Work on it: Edit / Batch convert / Join videos */
+.folder-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.folder-actions button {
+  width: 100%;
+  margin: 0;
+}
+
+.folder-actions .ui-toolbar {
+  margin: 0;
+}
+
+.folder-actions p {
+  margin: 0;
 }
 
 .organizer-wide {
@@ -2329,91 +2413,4 @@ details.config-card#panel-captions {
 .narration-progress.is-ending .narration-clock output.time-val-primary {
   background: var(--pico-del-color, #c62828);
   color: #fff;
-}
-
-/* Folder browser (src/folderBrowserWorkflow.ts): folder tree beside a media grid */
-.browse-layout {
-  display: grid;
-  grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: start;
-}
-
-@container (max-width: 760px) {
-  .browse-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.browse-folders {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-  position: sticky;
-  top: 1rem;
-}
-
-.browse-folders .ui-tree-frame {
-  align-self: stretch;
-  max-height: min(70vh, 40rem);
-}
-
-.browse-folders button {
-  margin: 0;
-}
-
-.browse-toolbar,
-.browse-selection {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-bottom: 0.75rem;
-}
-
-.browse-toolbar .ui-path,
-.browse-selection p {
-  margin: 0;
-}
-
-.browse-toolbar .ui-segmented {
-  margin: 0;
-}
-
-.browse-selection .ui-toolbar {
-  margin: 0;
-}
-
-.browse-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  margin-bottom: 1rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--pico-border-radius);
-  background: var(--pico-card-background-color);
-}
-
-.browse-bar[hidden] {
-  display: none;
-}
-
-.browse-bar button {
-  margin: 0;
-}
-
-.browse-bar #browse-position {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.browse-step {
-  margin: 0;
 }

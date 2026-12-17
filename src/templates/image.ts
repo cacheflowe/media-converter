@@ -91,6 +91,8 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
               </div>
               ${privacyNotice("img", false)}
             </article>
+            <!-- The folder panel docks here while a file from the folder workspace is open (src/folderPanelDock.ts) -->
+            <div class="folder-panel-slot" data-folder-panel-slot></div>
           </div>
           <!-- Column 2: image settings -->
           <div class="workshop-main">

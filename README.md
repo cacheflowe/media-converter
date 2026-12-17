@@ -182,15 +182,19 @@ Features:
   thumbnail with a **No hover preview** notice. The center preview stays manual.
   **Thumbnail size** changes the grid to three columns (Small), two (Medium,
   the default), or one (Large), without changing the selected file.
-- **Open a folder**: **Choose folder** in the Convert card (or drop a folder on the card)
-  browses a local folder's images, video and audio as thumbnails, with its subfolders in an
-  explorer-style tree and a type filter. Click a file to open it in its editor;
-  a bar above the editor then offers **Back to** the folder and **Previous** /
-  **Next** to step through the folder (switching editors as the file type changes).
-  Tick several files and **Open selected** to batch convert them (or join videos).
-  The folder and subfolder are remembered: the card offers **or continue in 📂 …**
-  on later visits (the browser asks for read access again once per visit).
-  Read-only: nothing in the folder is changed. Requires desktop Chrome/Edge.
+- **Folder workspace**: **Choose folder** in the Convert card (or drop a folder on the card,
+  or open **Organize files**) shows a local folder's files in the first column: an
+  explorer-style subfolder tree, type filter and thumbnails. The middle column previews the
+  selected file and, under **Work on it**, offers **Edit** (also double-click a tile),
+  **Batch convert** for several selected files of one type, and **Join** for several videos.
+  The editor or batch workspace then opens with the folder panel docked at the bottom of its
+  first column, the files being worked on marked **Editing** / **In batch** / **In join**;
+  scroll down and click another file to return to the folder view with it selected. The
+  panel's chevron collapses it. The third column, **Send to a project**, moves or copies
+  files into project folders (see below). The folder and subfolder are remembered: the
+  Convert and Organize cards offer **or continue in 📂 …** on later visits (the browser asks
+  for access again once per visit). Opening from Choose folder asks for read access only.
+  Requires desktop Chrome/Edge.
 - **Save to folder**: the **Save to** card at the top of each output column (above
   the export button) picks a local folder, then every export and download from the
   toolkit — conversions, batch files, scene clips, captions, OCR text — is written
@@ -221,7 +225,7 @@ accessible while hiding settings that require video re-encoding.
 Open **Organize files** from its starting card alongside conversion, screen capture,
 and camera recording. The four cards share a row on desktop, use two columns on
 medium screens, and stack on mobile; the organizer card notes its desktop browser requirement. Choose both folders,
-pick **Move** or **Copy** at the top of the workspace (Move defaults on and requires
+pick **Move** or **Copy** under **Send to a project** in the third column (Move defaults on and requires
 acknowledging permanent source deletion to enable project buttons and shortcuts).
 Both folders show as explorer-style trees: click a folder in the source tree to list
 its files, and in the destination tree to make its subfolders the **Send to** list.
@@ -309,8 +313,10 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/videoSequence.ts`, `src/videoSequenceWorkflow.ts` | Clip inspection, trimmed/letterboxed video joining, synchronized clip audio, and the lightweight sequence workspace. |
 | `src/fileOrganizer.ts`, `src/fileOrganizerWorkflow.ts` | Local folder browsing, media previews, project destinations, and collision-checked, byte-verified copy-before-delete moves. |
 | `src/outputFolder.ts`, `src/outputFolderPanel.ts` | The optional **Save to** output folder: persisted handle + subfolder, `saveFile`/`saveFiles` with no-overwrite names and download fallback, interception of blob download links, and the per-column cards. |
-| `src/folderBrowserWorkflow.ts`, `src/templates/browse.ts` | **Open a folder**: remembered read-only folder, tree + media grid, opening one file (with Back / Previous / Next) or a batch. |
-| `src/uiMediaGrid.ts` | `createMediaGrid()`: lazy thumbnail grid of media files with open-on-click and checkbox selection (`.ui-media-grid`). |
+| `src/folderWorkspace.ts` | The folder workspace's routing: entry points, continue links, opening files/batches/joins from the organizer, and docking the folder panel in the active workspace. |
+| `src/folderPanelDock.ts` | Moves the folder panel between `[data-folder-panel-slot]` placeholders, so any workspace can host it by adding a slot. |
+| `src/folderActions.ts` | The **Work on it** card: Edit / Batch convert / Join labels and states from the selection (`batchPlan()`). |
+| `src/folderMemory.ts` | Remembers the last folder handle and subfolder path (IndexedDB + localStorage) and re-requests read access. |
 | `src/uiFolderTree.ts` | `createFolderTree()`: lazy, keyboard-accessible file-explorer folder tree (`.ui-tree`). |
 | `src/organizerDestinations.ts` | IndexedDB saved-folder bookmarks and user-initiated permission reconnection. |
 | `src/videoThumbnail.ts` | Cancellable first-frame thumbnails shared by the organizer and video batch input, with native-player fallback for codecs unavailable to WebCodecs. |
@@ -365,11 +371,8 @@ and helpers rather than adding one-off styles:
 - `createFolderTree()` (`src/uiFolderTree.ts`) with `.ui-tree` — an explorer-style folder tree (chevrons,
   📁 / 📂, indented rows) that loads folders as they open and picks one at any depth; ARIA tree with arrow
   keys, Home / End, Enter. Hidden (dot) folders are skipped. `onSelect` also hands back the directory
-  handles from the root down. Used by Save to, Organize files and Open a folder. Put it in a
+  handles from the root down. Used by Save to and the folder workspace. Put it in a
   `.ui-tree-frame` for the bordered, scrolling box.
-- `createMediaGrid()` (`src/uiMediaGrid.ts`) with `.ui-media-grid` / `.ui-media-tile` — thumbnail tiles for
-  image, video and audio files: a type badge, lazy thumbnails (two at a time, as tiles scroll into view;
-  video frames via `createVideoThumbnail()`), click to open, a corner checkbox to select several.
 - `uiToast(root, message, { tone })` with `.ui-toast` (`--success`, `--warn`) — short corner notices, e.g.
   save confirmations; announced politely and dismissed after a few seconds.
 - `uiSwitchGroup()` / `uiSwitch()` (`src/uiKit.ts`) with `.ui-switch-group` — the one pattern for every
@@ -480,10 +483,11 @@ Open `/tests/outputFolder.html` for the Save to folder (uses the browser's priva
 origin storage, never your disk): a card in every output column, lazy tree, keyboard
 selection, synced subfolder, intercepted download links, no-overwrite names, new
 folder, missing-subfolder fallback, and Stop using folder.
-Open `/tests/folderBrowser.html` for Open a folder (private origin storage, never your
-disk): media-only sorted listing, type filter, opening a file and stepping Previous / Next
-across editors, Back, opening ticked files as a batch, reopening the remembered subfolder, and
-dropping a folder on the Convert card.
+Open `/tests/folderWorkspace.html` for the folder workspace (private origin storage, never
+your disk): Choose folder (read-only), Edit and double-click with the docked panel and marks,
+returning to the folder from the docked panel, batch convert, join, releasing the panel when
+other files are opened, the collapse toggle, reopening the remembered subfolder, and dropping
+a folder on the Convert card.
 Open `/tests/uiKit.html` for a live gallery of all shared `.ui-*` components in
 dark and light themes.
 

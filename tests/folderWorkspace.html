@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Folder workspace tests</title></head>
+  <body>
+    <h1>Folder workspace tests</h1>
+    <p>Uses the browser's private file system (OPFS) as the opened folder; nothing on your disk is read or changed.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { BufferTarget, CanvasSource, Output, WebMOutputFormat } from "mediabunny";
+      import appCss from "../src/style.css?inline";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+      import { createOrganizerDestinationStore } from "../src/organizerDestinations.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const until = async (predicate, message, ms = 10000) => {
+        const deadline = performance.now() + ms;
+        while (!(await predicate())) {
+          if (performance.now() > deadline) throw new Error(message);
+          await new Promise(resolve => setTimeout(resolve, 20));
+        }
+      };
+      const writeFile = async (dir, name, blob) => {
+        const writable = await (await dir.getFileHandle(name, { create: true })).createWritable();
+        await writable.write(blob);
+        await writable.close();
+      };
+      const png = (w, h, color) => {
+        const canvas = new OffscreenCanvas(w, h);
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, w, h);
+        return canvas.convertToBlob({ type: "image/png" });
+      };
+      const wav = (seconds = 0.5, rate = 8000) => {
+        const samples = Math.round(seconds * rate);
+        const view = new DataView(new ArrayBuffer(44 + samples * 2));
+        const text = (at, s) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+        text(0, "RIFF"); view.setUint32(4, 36 + samples * 2, true); text(8, "WAVE"); text(12, "fmt ");
+        view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+        view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true); text(36, "data"); view.setUint32(40, samples * 2, true);
+        for (let i = 0; i < samples; i++) view.setInt16(44 + i * 2, Math.sin(i / 4) * 8000, true);
+        return new Blob([view.buffer], { type: "audio/wav" });
+      };
+      const webm = async (color) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 64; canvas.height = 48;
+        const ctx = canvas.getContext("2d");
+        const target = new BufferTarget();
+        const output = new Output({ target, format: new WebMOutputFormat() });
+        const source = new CanvasSource(canvas, { codec: "vp8", bitrate: 200000 });
+        output.addVideoTrack(source, { frameRate: 10 });
+        await output.start();
+        for (let frame = 0; frame < 6; frame++) {
+          ctx.fillStyle = color; ctx.fillRect(0, 0, 64, 48);
+          await source.add(frame / 10, 0.1);
+        }
+        source.close();
+        await output.finalize();
+        return new Blob([target.buffer], { type: "video/webm" });
+      };
+
+      try {
+        // A shoot folder: three images, a sound, two clips, a text file, and a subfolder
+        const opfs = await navigator.storage.getDirectory();
+        await opfs.removeEntry("shoot", { recursive: true }).catch(() => {});
+        const shoot = await opfs.getDirectoryHandle("shoot", { create: true });
+        await writeFile(shoot, "a-red.png", await png(300, 150, "#d33"));
+        await writeFile(shoot, "b-green.png", await png(150, 300, "#3d3"));
+        await writeFile(shoot, "c-blue.png", await png(200, 200, "#33d"));
+        await writeFile(shoot, "d-tone.wav", wav());
+        await writeFile(shoot, "e-clip.webm", await webm("#d3d"));
+        await writeFile(shoot, "f-clip.webm", await webm("#3dd"));
+        await writeFile(shoot, "notes.txt", new Blob(["not media"]));
+        const day2 = await shoot.getDirectoryHandle("day2", { create: true });
+        await writeFile(day2, "z.png", await png(120, 80, "#dd3"));
+
+        await new Promise(resolve => { const r = indexedDB.deleteDatabase("media-converter-folder"); r.onsuccess = r.onerror = r.onblocked = resolve; });
+        localStorage.removeItem("media-converter-folder-path");
+        const modes = [];
+        window.showDirectoryPicker = async (options) => { modes.push(options.mode); return shoot; };
+
+        const mount = () => {
+          const host = document.createElement("div");
+          const root = host.attachShadow({ mode: "open" });
+          root.innerHTML = `<style>${appCss}</style><div id="theme">${TOOLKIT_MARKUP}</div>`;
+          document.body.append(host);
+          mountToolkit(root, { themeElement: root.getElementById("theme") });
+          return root;
+        };
+        const root = mount();
+        const get = id => root.getElementById(id);
+        const shown = id => get(id).style.display !== "none" && get(id).offsetParent !== null;
+        const panel = get("organizer-source-panel");
+        const tiles = () => [...get("organizer-files").querySelectorAll(".organizer-file")];
+        const tile = name => tiles().find(t => t.textContent.endsWith(name));
+        const names = () => tiles().map(t => t.lastElementChild.textContent);
+        const marked = () => tiles().filter(t => t.dataset.mark).map(t => `${t.lastElementChild.textContent}:${t.dataset.mark}`).join();
+        const treeRow = name => [...get("organizer-source-tree").querySelectorAll(".ui-tree-row")]
+          .find(row => row.querySelector(".ui-tree-name").textContent === name);
+        const slotOf = id => get(id).querySelector("[data-folder-panel-slot]");
+
+        // Entry: Choose files and Choose folder stacked in the Convert card
+        assert(get("dropzone").contains(get("choose-files")) && get("dropzone").contains(get("folder-open")), "Both buttons belong in the Convert card");
+        assert(!get("folder-entry").hidden, "Choose folder should show where folders can be opened");
+        const [filesBox, folderBox] = [get("choose-files"), get("folder-open")].map(button => button.getBoundingClientRect());
+        assert(folderBox.top >= filesBox.bottom && Math.abs(folderBox.width - filesBox.width) < 1, "The two buttons should stack at one width");
+        assert([...root.querySelectorAll(".folder-continue")].every(button => button.hidden), "Fresh visit has nothing to continue");
+
+        get("folder-open").click();
+        await until(() => shown("organizer-workspace") && tiles().length === 6, `Choose folder did not list the folder's media: ${names()}`);
+        const filter = get("organizer-filter");
+        filter.value = "all"; filter.dispatchEvent(new Event("change"));
+        await until(() => tiles().length === 7, "All files should include the text file");
+        assert(modes.join() === "read", `Choose folder should ask for read access only: ${modes}`);
+        assert(get("organizer-panel-title").textContent.includes("shoot"), `Panel title: ${get("organizer-panel-title").textContent}`);
+        assert(slotOf("organizer-workspace").contains(panel), "The panel starts at home");
+        await until(() => treeRow("day2"), "The tree should list the subfolder");
+        passed.push("Choose folder opens the folder workspace read-only, with the folder's files and subfolder tree");
+
+        // Work on it: the previewed file and the selection decide what's possible
+        tile("b-green.png").click();
+        await until(() => get("folder-edit").textContent === "Edit b-green.png" && !get("folder-edit").disabled, "Edit should name the previewed file");
+        assert(get("folder-batch").disabled && get("folder-join").disabled, "One file: nothing to batch or join");
+        tile("notes.txt").click();
+        await until(() => get("folder-edit").disabled, "A non-media file can't be edited");
+        get("organizer-multiple").checked = true; get("organizer-multiple").dispatchEvent(new Event("change"));
+        tile("notes.txt").click();
+        ["a-red.png", "b-green.png", "d-tone.wav"].forEach(name => tile(name).click());
+        await until(() => get("folder-batch").textContent === "Batch convert 2 images" && !get("folder-batch").disabled, `Batch label: ${get("folder-batch").textContent}`);
+        assert(get("folder-actions-hint").textContent.includes("1 selected file isn't the same type"), get("folder-actions-hint").textContent);
+        assert(get("folder-join").disabled, "No videos: no join");
+        passed.push("Work on it: Edit names the previewed file; Batch convert picks the selected images and says what it skips");
+
+        // Batch convert: the batch opens with the panel docked under it and the files marked
+        get("folder-batch").click();
+        await until(() => shown("batch-workspace") && get("batch-input-count").textContent === "2", "Batch convert did not open the batch");
+        await until(() => slotOf("batch-workspace").contains(panel) && panel.classList.contains("is-docked"), "The panel should dock under the batch");
+        assert(marked() === "a-red.png:In batch,b-green.png:In batch", `Marks: ${marked()}`);
+        assert(panel.offsetParent !== null, "The docked panel should be visible");
+        passed.push("Batch convert opens the batch with the folder panel docked under it and its files marked In batch");
+
+        // Clicking a file in the docked panel brings the folder view back with that file
+        get("organizer-multiple").checked = false; get("organizer-multiple").dispatchEvent(new Event("change"));
+        tile("c-blue.png").click();
+        await until(() => shown("organizer-workspace") && slotOf("organizer-workspace").contains(panel), "Clicking a docked file should return to the folder");
+        await until(() => get("organizer-filename").value === "c-blue.png" && get("folder-edit").textContent === "Edit c-blue.png", "The clicked file should be previewed");
+        assert(!panel.classList.contains("is-docked") && !marked(), "Back home: not docked, no marks");
+        passed.push("Clicking a file in the docked panel returns to the folder view with that file previewed");
+
+        // Edit: opens the editor, docked and marked; the next file switches editors
+        get("folder-edit").click();
+        const canvas = get("image-preview-canvas");
+        await until(() => shown("image-workspace") && canvas.width && Math.abs(canvas.width / canvas.height - 1) < 0.02, "Edit did not open c-blue.png");
+        await until(() => slotOf("image-workspace").contains(panel), "The panel should dock under the image editor");
+        assert(marked() === "c-blue.png:Editing", `Marks: ${marked()}`);
+        tile("d-tone.wav").click();
+        await until(() => shown("organizer-workspace") && get("organizer-filename").value === "d-tone.wav", "Docked click did not return");
+        tile("d-tone.wav").dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+        await until(() => shown("audio-workspace") && slotOf("audio-workspace").contains(panel), "Double-click should open the audio editor with the panel docked");
+        assert(marked() === "d-tone.wav:Editing", `Marks: ${marked()}`);
+        passed.push("Edit and double-click open the file's editor with the panel docked under it and the file marked Editing");
+
+        // Collapse
+        get("organizer-panel-toggle").click();
+        assert(panel.hasAttribute("data-collapsed") && get("organizer-source-fields").offsetParent === null, "Collapse should hide the files");
+        assert(get("organizer-panel-toggle").getAttribute("aria-expanded") === "false", "Toggle state");
+        get("organizer-panel-toggle").click();
+        assert(!panel.hasAttribute("data-collapsed") && get("organizer-source-fields").offsetParent !== null, "Expand should show them again");
+        passed.push("The panel's toggle collapses and expands it");
+
+        // A file from elsewhere sends the panel home
+        const input = get("video-file-input");
+        const transfer = new DataTransfer();
+        transfer.items.add(new File([await png(64, 64, "#888")], "dropped.png", { type: "image/png" }));
+        input.files = transfer.files;
+        input.dispatchEvent(new Event("change"));
+        await until(() => shown("image-workspace") && slotOf("organizer-workspace").contains(panel), "Opening another file should send the panel home");
+        assert(!panel.classList.contains("is-docked") && !marked(), "Released: not docked, no marks");
+        await until(() => !get("dropzone").classList.contains("loading"), "The dropped image did not finish loading");
+        passed.push("Files opened another way release the folder panel");
+
+        // Join two videos
+        get("home-link").click();
+        const continues = [...root.querySelectorAll(".folder-continue")];
+        assert(continues.length === 2 && continues.every(button => !button.hidden && button.textContent === "or continue in 📂 shoot"),
+          `Both cards should offer to continue: ${continues.map(b => b.hidden + b.textContent)}`);
+        continues[0].click();
+        await until(() => shown("organizer-workspace") && tiles().length >= 6, "Continue did not reopen the folder");
+        get("organizer-multiple").checked = true; get("organizer-multiple").dispatchEvent(new Event("change"));
+        ["e-clip.webm", "f-clip.webm"].forEach(name => tile(name).click());
+        await until(() => get("folder-join").textContent === "Join 2 videos" && !get("folder-join").disabled, `Join: ${get("folder-join").textContent}`);
+        assert(get("folder-batch").textContent === "Batch convert 2 videos", get("folder-batch").textContent);
+        get("folder-join").click();
+        await until(() => shown("video-sequence-workspace") && get("sequence-list").children.length === 2, "Join did not open the clips in Join clips");
+        await until(() => slotOf("video-sequence-workspace").contains(panel), "The panel should dock under Join clips");
+        assert(marked() === "e-clip.webm:In join,f-clip.webm:In join", `Marks: ${marked()}`);
+        passed.push("Join opens the selected videos in Join clips with the panel docked and the clips marked");
+
+        // Subfolders are remembered between visits
+        get("home-link").click();
+        assert(slotOf("organizer-workspace").contains(panel), "Going home sends the panel home");
+        continues[1].click();
+        await until(() => shown("organizer-workspace") && treeRow("day2"), "The Organize card's continue did not reopen");
+        treeRow("day2").click();
+        await until(() => names().join() === "z.png", "Picking a subfolder did not list its files");
+        assert(localStorage.getItem("media-converter-folder-path") === '["day2"]', "Subfolder should be remembered");
+        const record = (await createOrganizerDestinationStore("media-converter-folder").list()).find(item => item.id === "folder");
+        assert(await record?.directory.isSameEntry(shoot), "The folder should be remembered");
+
+        const again = mount();
+        const get2 = id => again.getElementById(id);
+        await until(() => get2("folder-continue").textContent === "or continue in 📂 shoot / day2", "A new visit should offer the subfolder");
+        get2("folder-continue").click();
+        await until(() => [...get2("organizer-files").querySelectorAll(".organizer-file")].map(t => t.lastElementChild.textContent).join() === "z.png",
+          "A new visit should reopen the remembered subfolder");
+        assert(modes.length === 1, "Continuing should not ask for the folder again");
+        passed.push("The folder and subfolder are remembered and reopened from either card without picking again");
+
+        // Dropping a folder on the Convert card opens it
+        get2("home-link").click();
+        await opfs.removeEntry("dropped", { recursive: true }).catch(() => {});
+        const other = await opfs.getDirectoryHandle("dropped", { create: true });
+        await writeFile(other, "drop.png", await png(40, 40, "#3dd"));
+        const drop = new Event("drop", { bubbles: true, cancelable: true });
+        Object.defineProperty(drop, "dataTransfer", { value: {
+          items: [{ kind: "file", webkitGetAsEntry: () => ({ isDirectory: true }), getAsFileSystemHandle: async () => other }],
+          files: [],
+        } });
+        get2("dropzone").dispatchEvent(drop);
+        await until(() => get2("organizer-panel-title").textContent.includes("dropped")
+          && [...get2("organizer-files").querySelectorAll(".organizer-file")].map(t => t.lastElementChild.textContent).join() === "drop.png",
+          "A dropped folder should open in the folder workspace");
+        assert(modes.length === 1, "Dropping a folder should not open the picker");
+        passed.push("Dropping a folder on the Convert card opens it in the folder workspace");
+
+        document.body.dataset.result = "passed";
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+      }
+    </script>
+  </body>
+</html>

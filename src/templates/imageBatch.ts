@@ -18,6 +18,8 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
                 </small>
                 ${privacyNotice("batch", false)}
               </article>
+              <!-- The folder panel docks here while a file from the folder workspace is open (src/folderPanelDock.ts) -->
+              <div class="folder-panel-slot" data-folder-panel-slot></div>
             </div>
             <!-- Column 2: shared settings applied to every image -->
             <div class="workshop-main">

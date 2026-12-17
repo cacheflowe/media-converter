@@ -23,6 +23,8 @@ export const VIDEO_SEQUENCE_MARKUP = /*html*/ `        <div id="video-sequence-w
                 </fieldset>
                 <small class="ui-hint">Use Move up / Move down to set the order. Simple cuts only; no transitions or overlapping tracks. Switching to Batch uses full files and clears clip trims.</small>
               </article>
+              <!-- The folder panel docks here while a file from the folder workspace is open (src/folderPanelDock.ts) -->
+              <div class="folder-panel-slot" data-folder-panel-slot></div>
             </div>
             <div class="workshop-main settings-stack">
               <h3 class="column-heading"><span class="column-step">2</span>Trim &amp; output</h3>

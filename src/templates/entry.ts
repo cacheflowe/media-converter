@@ -30,12 +30,12 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
         </div>
         <div class="entry-actions">
           <button type="button" id="choose-files" class="secondary">Choose files</button>
-          <!-- Folder browser (desktop Chrome/Edge): browse a folder's media and pick files to open -->
-          <span id="browse-entry" class="entry-actions" hidden>
-            <button type="button" id="browse-open" class="secondary">📂 Choose folder</button>
+          <!-- Folder workspace (desktop Chrome/Edge): browse a folder's media, open files to edit or batch -->
+          <span id="folder-entry" class="entry-actions" hidden>
+            <button type="button" id="folder-open" class="secondary">📂 Choose folder</button>
           </span>
         </div>
-        <button type="button" id="browse-continue" class="entry-continue" hidden></button>
+        <button type="button" id="folder-continue" class="entry-continue folder-continue" hidden></button>
         <p id="dropzone-status" aria-busy="true"></p>
         <input type="file" id="video-file-input" accept="video/*,image/*,audio/*,.heic,.heif" multiple />
       </div>
@@ -264,6 +264,7 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
           </div>
         </div>
         <button type="button" id="organizer-open" class="secondary">Organize files</button>
+        <button type="button" class="entry-continue folder-continue" hidden></button>
       </div>
       </div>
 

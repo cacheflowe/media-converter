@@ -15,21 +15,32 @@ import { createFolderTree, type FolderTree } from "./uiFolderTree";
 
 type DirectorySide = "source" | "destination";
 interface OrganizerServices {
-  pickDirectory: ((side: DirectorySide) => Promise<OrganizerDirectory>) | null;
+  /** `readOnly` asks for read access only (browsing, copying); otherwise it follows the Move / Copy setting. */
+  pickDirectory: ((side: DirectorySide, readOnly?: boolean) => Promise<OrganizerDirectory>) | null;
   destinationStore?: OrganizerDestinationStore;
 }
 
-const picker = (window as Window & {
-  showDirectoryPicker?: (options: { id: string; mode: "read" | "readwrite" }) => Promise<OrganizerDirectory>;
-}).showDirectoryPicker;
+type DirectoryPicker = (options: { id: string; mode: "read" | "readwrite" }) => Promise<OrganizerDirectory>;
+/** The browser's folder picker, looked up when used. */
+const picker = () => (window as Window & { showDirectoryPicker?: DirectoryPicker }).showDirectoryPicker;
+
+/** What the rest of the app hears from the folder workspace. */
+export interface OrganizerEvents {
+  /** The previewed file or the selection changed. */
+  onSelectionChange?: (current: FileSystemFileHandle | null, selection: FileSystemFileHandle[]) => void;
+  /** A file was double-clicked (open it). */
+  onOpenFile?: (file: FileSystemFileHandle) => void;
+  /** The source folder being shown changed (root first). */
+  onSourceChange?: (stack: OrganizerDirectory[]) => void;
+}
 
 export function createFileOrganizerWorkflow(
-  { root }: { root: ToolkitRoot },
+  { root, ...events }: { root: ToolkitRoot } & OrganizerEvents,
   services: OrganizerServices = {
-    pickDirectory: window.isSecureContext && picker
-      ? side => picker.call(window, {
+    pickDirectory: window.isSecureContext && picker()
+      ? (side, readOnly) => picker()!.call(window, {
         id: `media-organizer-${side}`,
-        mode: side === "source" && (root.getElementById("organizer-transfer-copy") as HTMLInputElement).checked ? "read" : "readwrite",
+        mode: side === "source" && (readOnly || (root.getElementById("organizer-transfer-copy") as HTMLInputElement).checked) ? "read" : "readwrite",
       })
       : null,
   },
@@ -41,6 +52,10 @@ export function createFileOrganizerWorkflow(
   };
   const workspace = get<HTMLElement>("workspace");
   const settingsFields = get<HTMLFieldSetElement>("settings-fields");
+  const transferFields = get<HTMLFieldSetElement>("transfer-fields");
+  const panel = get<HTMLElement>("source-panel");
+  const panelTitle = get<HTMLElement>("panel-title");
+  const panelToggle = get<HTMLButtonElement>("panel-toggle");
   const sourceFields = get<HTMLFieldSetElement>("source-fields");
   const destinationFields = get<HTMLFieldSetElement>("destination-fields");
   const previewFields = get<HTMLFieldSetElement>("preview-fields");
@@ -130,6 +145,12 @@ export function createFileOrganizerWorkflow(
   let operation: AbortController | null = null;
   let moving = false;
   let active = false;
+  /** The folder panel is showing in another workspace: keep its thumbnails, but no previews or shortcuts. */
+  let docked = false;
+  const panelShown = () => active || docked;
+  /** Badges on files ("Editing", "In batch") while they're open elsewhere. */
+  let marks = new Map<FileSystemFileHandle, string>();
+  const tileHandles = new Map<HTMLButtonElement, FileSystemFileHandle>();
   let previewVersion = 0;
   let previewUrl: string | null = null;
   const thumbnailUrls: string[] = [];
@@ -165,7 +186,7 @@ export function createFileOrganizerWorkflow(
     const busy = !!operation;
     const audioMode = isAudioMode();
     const copyMode = isCopyMode();
-    settingsFields.disabled = busy;
+    settingsFields.disabled = transferFields.disabled = busy;
     sourceFields.disabled = destinationFields.disabled = busy || !services.pickDirectory;
     previewFields.disabled = busy || !selected;
     sourceTreeHost.inert = busy;
@@ -225,6 +246,9 @@ export function createFileOrganizerWorkflow(
     summary.textContent = source()
       ? `${visibleFiles.length} of ${sourceEntries.files.length} files in this folder · ${selection.size} selected`
       : "Choose the folder you want to sort.";
+    panelTitle.textContent = sourceStack.map(folder => folder.name).join(" / ") || "Files";
+    panelTitle.title = panelTitle.textContent;
+    events.onSelectionChange?.(selected, visibleFiles.filter(file => selection.has(file)));
   }
 
   function clearPreview() {
@@ -417,11 +441,18 @@ export function createFileOrganizerWorkflow(
       const kind = organizerMediaKind(file.name);
       return filter.value === "all" || (filter.value === "media" ? kind !== "file" : kind === filter.value);
     });
+    tileHandles.clear();
     fileList.replaceChildren(...visibleFiles.map(handle => {
       const choose = document.createElement("button");
       choose.type = "button";
       choose.className = "organizer-file secondary outline";
+      tileHandles.set(choose, handle);
+      const mark = marks.get(handle);
+      if (mark) choose.dataset.mark = mark;
       choose.addEventListener("click", event => chooseFile(handle, event));
+      choose.addEventListener("dblclick", () => {
+        if (!operation) events.onOpenFile?.(handle);
+      });
       const badge = document.createElement("span");
       const kind = organizerMediaKind(handle.name);
       badge.className = "organizer-file-badge";
@@ -451,10 +482,10 @@ export function createFileOrganizerWorkflow(
           jobs.push(async () => {
             try {
               const file = await handle.getFile();
-              if (version !== listVersion || !active) return;
+              if (version !== listVersion || !panelShown()) return;
               if (kind === "video") {
                 const src = await createVideoThumbnail(file, controller.signal);
-                if (version !== listVersion || !active) return;
+                if (version !== listVersion || !panelShown()) return;
                 thumbnail.src = src;
               } else {
                 const url = URL.createObjectURL(file);
@@ -462,7 +493,7 @@ export function createFileOrganizerWorkflow(
                 thumbnail.src = url;
               }
             } catch (error) {
-              if (version === listVersion && active) {
+              if (version === listVersion && panelShown()) {
                 logger.warn(`Organizer thumbnail unavailable for "${handle.name}":`, error);
                 badge.textContent = `${kind.toUpperCase()} - No preview`;
                 badge.title = error instanceof Error ? error.message : String(error);
@@ -641,6 +672,7 @@ export function createFileOrganizerWorkflow(
       sourceEntries = entries;
       syncTree("source");
       renderSource(null);
+      events.onSourceChange?.(stack);
     } else {
       destinationStack = stack;
       destinationEntries = entries.folders;
@@ -680,12 +712,12 @@ export function createFileOrganizerWorkflow(
     });
   }
 
-  async function pickFolder(side: DirectorySide) {
+  async function pickFolder(side: DirectorySide, forceReadOnly = false) {
     const pickDirectory = services.pickDirectory;
     if (!pickDirectory) return;
     await run(async signal => {
-      const readOnly = side === "source" && isCopyMode();
-      const directory = await pickDirectory(side);
+      const readOnly = side === "source" && (forceReadOnly || isCopyMode());
+      const directory = await pickDirectory(side, forceReadOnly || undefined);
       signal.throwIfAborted();
       await readFolder(side, [directory], signal);
       if (side === "source") sourceReadOnly = readOnly;
@@ -1017,21 +1049,79 @@ export function createFileOrganizerWorkflow(
   renderSavedDestinations();
   sync();
 
+  function releaseThumbnails() {
+    clearThumbnails();
+    thumbnailObservers.forEach(observer => observer.disconnect());
+    thumbnailObservers.length = 0;
+  }
+
+  // Collapse the panel to its title (handy while it's docked under an editor)
+  panelToggle.addEventListener("click", () => {
+    const collapsed = panel.toggleAttribute("data-collapsed");
+    panelToggle.setAttribute("aria-expanded", String(!collapsed));
+    panelToggle.setAttribute("aria-label", collapsed ? "Expand the folder panel" : "Collapse the folder panel");
+  });
+
+  /** Opens a folder as the source, then (optionally) its subfolder `path`, stopping at the deepest that exists. */
+  async function openSource(directory: OrganizerDirectory, readOnly: boolean, path: string[] = []) {
+    await run(async signal => {
+      const stack = [directory];
+      for (const name of path) {
+        try {
+          stack.push(await stack[stack.length - 1].getDirectoryHandle(name));
+        } catch {
+          break;
+        }
+      }
+      signal.throwIfAborted();
+      await readFolder("source", stack, signal);
+      sourceReadOnly = readOnly;
+    });
+  }
+
   return {
     isMoving: () => moving,
+    /** True while a folder read, move or copy is running. */
+    isBusy: () => !!operation,
     setActive(value: boolean) {
+      const wasShown = panelShown();
       active = value;
       if (!value) {
         if (!moving) operation?.abort();
         clearPreview();
-        clearThumbnails();
-        thumbnailObservers.forEach(observer => observer.disconnect());
-        thumbnailObservers.length = 0;
+        stopHoverPreview();
+        if (!docked) releaseThumbnails();
       } else {
-        renderSource();
+        // Coming back from a docked panel keeps its tiles; re-show the preview
+        if (wasShown) selectFile(selected, true);
+        else renderSource();
         if (!operation) void loadSavedDestinations();
         sync();
       }
+    },
+    /** The panel is (or stops being) shown in another workspace. */
+    setDocked(value: boolean) {
+      docked = value;
+      panel.classList.toggle("is-docked", value);
+      if (!value && !active) releaseThumbnails();
+    },
+    /** Badges files open elsewhere ("Editing", "In batch"); an empty map clears them. */
+    markFiles(next: Map<FileSystemFileHandle, string>) {
+      marks = next;
+      tileHandles.forEach((handle, tile) => {
+        const mark = marks.get(handle);
+        if (mark) tile.dataset.mark = mark;
+        else delete tile.dataset.mark;
+      });
+    },
+    hasSource: () => sourceStack.length > 0,
+    /** Asks for a source folder (read access only: browsing never needs more). */
+    chooseSource: () => pickFolder("source", true),
+    openSource,
+    /** Picks this file in the panel (as a click would), e.g. after returning from an editor. */
+    reveal(handle: FileSystemFileHandle) {
+      if (visibleFiles.includes(handle)) selectFile(handle);
+      sync();
     },
   };
 }

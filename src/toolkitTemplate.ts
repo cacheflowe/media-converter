@@ -3,7 +3,6 @@
 // each workspace's markup lives in its own fragment under src/templates/.
 import { ENTRY_MARKUP } from "./templates/entry";
 import { ORGANIZER_MARKUP } from "./templates/organizer";
-import { BROWSE_BAR_MARKUP, BROWSE_MARKUP } from "./templates/browse";
 import { VIDEO_MARKUP } from "./templates/video";
 import { IMAGE_MARKUP } from "./templates/image";
 import { AUDIO_MARKUP } from "./templates/audio";
@@ -66,10 +65,6 @@ ${ENTRY_MARKUP}
 
       <!-- Loaded media: 3-column workflow (info | settings | output) -->
       <section id="loaded-file-section" style="display: none">
-${BROWSE_BAR_MARKUP}
-
-${BROWSE_MARKUP}
-
 ${ORGANIZER_MARKUP}
 
 ${VIDEO_MARKUP}

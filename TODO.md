@@ -31,8 +31,9 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Done
 
-- [x] **Open a folder** (`src/folderBrowserWorkflow.ts`, `src/uiMediaGrid.ts`): browse a remembered folder's
-      media in a tree + thumbnail grid; open a file (Back / Previous / Next above the editor) or a batch.
+- [x] **Folder workspace** (`src/folderWorkspace.ts`, `src/folderPanelDock.ts`, `src/folderActions.ts`,
+      `src/folderMemory.ts`): one folder view for Choose folder and Organize files; Edit / Batch / Join in
+      the middle column, Send to a project in the third, and the folder panel docked under the editor.
 - [x] **Organizer folder trees**: source and destination browse with the shared folder tree; the destination
       column is a tree, a Send to list and a collapsed Saved folders disclosure.
 

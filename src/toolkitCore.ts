@@ -24,7 +24,7 @@ import { createVideoBatchWorkflow } from "./videoBatchWorkflow";
 import { createAudioBatchWorkflow } from "./audioBatchWorkflow";
 import { createVideoSequenceWorkflow } from "./videoSequenceWorkflow";
 import { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
-import { createFolderBrowserWorkflow } from "./folderBrowserWorkflow";
+import { createFolderWorkspace, type FolderWorkspace } from "./folderWorkspace";
 import { createTrimController } from "./trimController";
 import { loadFilmstrip } from "./timelineBackgrounds";
 import { createCropEditor } from "./cropEditor";
@@ -247,7 +247,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   const audioBatchWorkspace = root.getElementById("audio-batch-workspace") as HTMLElement;
   const videoSequenceWorkspace = root.getElementById("video-sequence-workspace") as HTMLElement;
   const organizerWorkspace = root.getElementById("organizer-workspace") as HTMLElement;
-  const browseWorkspace = root.getElementById("browse-workspace") as HTMLElement;
   const previewVideo = root.getElementById("preview-video") as HTMLVideoElement;
   const trimMobileCanvas = root.getElementById("trim-mobile-canvas") as HTMLCanvasElement;
 
@@ -400,7 +399,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   let addedAudioPanel: ReturnType<typeof createVideoAudioPanel> | null = null;
   let audioMixAbort: AbortController | null = null;
 
-  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "abatch" | "sequence" | "organizer" | "browse";
+  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "abatch" | "sequence" | "organizer";
   let imageWorkflow: ReturnType<typeof createImageWorkflow> | null = null;
   let audioWorkflow: ReturnType<typeof createAudioWorkflow> | null = null;
   let imageBatchWorkflow: ReturnType<typeof createImageBatchWorkflow> | null = null;
@@ -491,16 +490,48 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   imageBatchWorkflow = createImageBatchWorkflow({ root });
   videoBatchWorkflow = createVideoBatchWorkflow({ root });
   audioBatchWorkflow = createAudioBatchWorkflow({ root });
-  const fileOrganizerWorkflow = createFileOrganizerWorkflow({ root });
-  const folderBrowser = createFolderBrowserWorkflow({
+  // The folder workspace: the organizer's folder panel + preview + Send to, and trips into editors and back
+  let folderWorkspace: FolderWorkspace | null = null;
+  /** True while files from the folder workspace are being opened (so they keep the docked panel). */
+  let openingFromFolder = false;
+  const fileOrganizerWorkflow = createFileOrganizerWorkflow({
     root,
+    onSelectionChange: (current, selection) => folderWorkspace?.selectionChanged(current, selection),
+    onOpenFile: (file) => folderWorkspace?.edit(file),
+    onSourceChange: (stack) => folderWorkspace?.sourceChanged(stack),
+  });
+  const workspaceElements: Record<string, HTMLElement> = {
+    video: videoWorkspace,
+    image: imageWorkspace,
+    audio: audioWorkspace,
+    batch: batchWorkspace,
+    vbatch: videoBatchWorkspace,
+    abatch: audioBatchWorkspace,
+    sequence: videoSequenceWorkspace,
+  };
+  folderWorkspace = createFolderWorkspace({
+    root,
+    organizer: fileOrganizerWorkflow,
     show: () => {
       cameraCapture.close();
-      setWorkspaceMode("browse");
+      setWorkspaceMode("organizer");
       revealLoadedSection();
     },
-    openFiles: (files) => handleFiles(files),
-    canOpen: () => {
+    openFiles: async (files) => {
+      openingFromFolder = true;
+      try {
+        await handleFiles(files);
+      } finally {
+        openingFromFolder = false;
+      }
+    },
+    openJoin: async (files) => {
+      setWorkspaceMode("sequence");
+      revealLoadedSection();
+      await videoSequenceWorkflow?.start(files);
+    },
+    workspaceElement: (kind) => workspaceElements[kind] ?? null,
+    canLeave: () => {
       if (isLoading || fileOrganizerWorkflow.isMoving()) return false;
       if (currentActiveConversion || videoBatchWorkflow?.isProcessing() || audioBatchWorkflow?.isProcessing()) {
         alert("Finish or cancel the current conversion before opening another file.");
@@ -565,8 +596,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     }
     // Opening a file leaves the start screen, so turn off the camera if it's on
     cameraCapture.close();
-    // A file from anywhere but the folder browser drops its Back / Next bar
-    folderBrowser.clearContext();
+    // A file from anywhere but the folder workspace sends the folder panel home
+    if (!openingFromFolder) folderWorkspace?.release();
     loadError.hidden = true;
     isLoading = true;
     dropzoneStatus.textContent =
@@ -652,7 +683,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       void getHandle
         .call(folder)
         .then((handle) => {
-          if (handle?.kind === "directory") folderBrowser.openFolder(handle as FileSystemDirectoryHandle);
+          if (handle?.kind === "directory") folderWorkspace?.openFolder(handle as FileSystemDirectoryHandle);
         })
         .catch((error) => {
           logger.error("Could not open the dropped folder:", error);
@@ -770,9 +801,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     audioBatchWorkspace.style.display = kind === "abatch" ? "block" : "none";
     videoSequenceWorkspace.style.display = kind === "sequence" ? "block" : "none";
     organizerWorkspace.style.display = kind === "organizer" ? "block" : "none";
-    browseWorkspace.style.display = kind === "browse" ? "block" : "none";
-    folderBrowser.setActive(kind === "browse" || kind === "organizer");
-    fileOrganizerWorkflow.setActive(kind === "organizer");
+    // Shows the organizer, or docks its folder panel into this workspace while a file from it is open
+    folderWorkspace?.onWorkspaceChange(kind);
     progressSection.style.display = "none";
     resultSection.style.display = "none";
     outputPlaceholder.style.display = "";
@@ -2374,8 +2404,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       alert("Finish or cancel the file transfer before leaving Organize files.");
       return;
     }
+    folderWorkspace?.release();
     fileOrganizerWorkflow.setActive(false);
-    folderBrowser.clearContext();
     audioMixAbort?.abort();
     addedAudioPanel?.reset();
     gifPanel.dispose();
