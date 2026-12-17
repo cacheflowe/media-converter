@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>AI batch mode tests</title></head>
+  <body>
+    <h1>AI batch mode tests</h1>
+    <p>Enhance Voice across audio and video batches (filters and loudness, no model downloads), and the AI cards' wiring.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { ALL_FORMATS, AudioBufferSource, BlobSource, BufferTarget, CanvasSource, Input, Output, WebMOutputFormat } from "mediabunny";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const until = async (predicate, message, ms = 30000) => {
+        const deadline = performance.now() + ms;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await new Promise((resolve) => setTimeout(resolve, 20));
+        }
+      };
+
+      /** 16-bit mono WAV with a quiet 440 Hz tone (about -27 dBFS RMS). */
+      function quietWav(name, seconds, sampleRate = 44100) {
+        const frames = Math.round(seconds * sampleRate);
+        const buf = new ArrayBuffer(44 + frames * 2);
+        const v = new DataView(buf);
+        const str = (o, s) => [...s].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
+        str(0, "RIFF"); v.setUint32(4, 36 + frames * 2, true); str(8, "WAVE");
+        str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+        v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+        str(36, "data"); v.setUint32(40, frames * 2, true);
+        for (let i = 0; i < frames; i++) v.setInt16(44 + i * 2, Math.round(Math.sin((2 * Math.PI * 440 * i) / sampleRate) * 1500), true);
+        return new File([buf], name, { type: "audio/wav" });
+      }
+      /** RMS of a 16-bit PCM WAV's samples. */
+      function wavRms(buf) {
+        const v = new DataView(buf);
+        const channels = v.getUint16(22, true);
+        let sum = 0, n = 0;
+        for (let o = 44; o + 1 < buf.byteLength; o += 2 * channels, n++) sum += (v.getInt16(o, true) / 32768) ** 2;
+        return Math.sqrt(sum / n);
+      }
+      async function clip(name, seconds) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 160;
+        canvas.height = 90;
+        const target = new BufferTarget();
+        const output = new Output({ target, format: new WebMOutputFormat() });
+        const video = new CanvasSource(canvas, { codec: "vp8", bitrate: 300_000 });
+        const audio = new AudioBufferSource({ codec: "opus", bitrate: 64_000 });
+        output.addVideoTrack(video, { frameRate: 10 });
+        output.addAudioTrack(audio);
+        await output.start();
+        const buffer = new AudioBuffer({ numberOfChannels: 1, length: 48000 * seconds, sampleRate: 48000 });
+        buffer.getChannelData(0).forEach((_, i, data) => (data[i] = 0.05 * Math.sin(i / 20)));
+        await audio.add(buffer);
+        for (let f = 0; f < seconds * 10; f++) {
+          canvas.getContext("2d").fillStyle = `hsl(${f * 20} 70% 50%)`;
+          canvas.getContext("2d").fillRect(0, 0, 160, 90);
+          await video.add(f / 10, 0.1);
+        }
+        video.close();
+        audio.close();
+        await output.finalize();
+        return new File([target.buffer], name, { type: "video/webm" });
+      }
+
+      const host = document.createElement("div");
+      const root = host.attachShadow({ mode: "open" });
+      root.innerHTML = `<div id="theme">${TOOLKIT_MARKUP}</div>`;
+      document.body.append(host);
+      const get = (id) => root.getElementById(id);
+      mountToolkit(root, { themeElement: get("theme") });
+      const drop = (files) => {
+        const dt = new DataTransfer();
+        files.forEach((f) => dt.items.add(f));
+        get("video-file-input").files = dt.files;
+        get("video-file-input").dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      const finished = (queueId, count) => () =>
+        get(queueId).children.length === count && [...get(queueId).children].every((r) => r.dataset.status === "done" || r.dataset.status === "error");
+
+      try {
+        // AI cards exist in every batch workspace
+        for (const id of ["panel-batch-upscale", "panel-batch-bg-remove", "panel-vbatch-upscale", "panel-vbatch-bg-remove", "panel-vbatch-enhance", "panel-abatch-enhance"]) {
+          assert(get(id), `Missing ${id}`);
+        }
+        passed.push("Image, video and audio batches have their AI cards");
+
+        // Audio batch: Enhance Voice with loudness normalization makes the quiet files louder
+        drop([quietWav("one.wav", 1), quietWav("two.wav", 1.5)]);
+        await until(() => get("audio-batch-workspace").style.display === "block", "Audio batch did not open");
+        get("abatch-out-format").value = "wav";
+        get("abatch-out-format").dispatchEvent(new Event("change"));
+        get("abatch-enhance-enable").click();
+        assert(get("abatch-enhance-controls").style.display === "block", "Enhance controls did not open");
+        get("abatch-enhance-loudness").value = "-16";
+        get("abatch-process-btn").click();
+        await until(finished("abatch-queue", 2), "Audio batch did not finish");
+        const audioRows = [...get("abatch-queue").children];
+        assert(audioRows.every((r) => r.dataset.status === "done"), `Audio batch failed: ${audioRows.map((r) => r.textContent).join(" | ")}`);
+        const louder = await Promise.all(audioRows.map(async (r) => wavRms(await (await fetch(r.querySelector("a").href)).arrayBuffer())));
+        const before = 1500 / 32768 / Math.SQRT2;
+        assert(louder.every((rms) => rms > before * 2), `Loudness not raised: ${louder.map((x) => x.toFixed(3))} vs ${before.toFixed(3)}`);
+        passed.push("Audio batch: Enhance Voice normalizes every file's loudness");
+        get("home-link").click();
+
+        // Video batch: Enhance Voice re-encodes each file's audio and marks the name
+        drop([await clip("a.webm", 1), await clip("b.webm", 1)]);
+        await until(() => get("video-batch-workspace").style.display === "block", "Video batch did not open");
+        get("vbatch-enhance-enable").click();
+        get("vbatch-process-btn").click();
+        await until(finished("vbatch-queue", 2), "Video batch did not finish", 60000);
+        const videoRows = [...get("vbatch-queue").children];
+        assert(videoRows.every((r) => r.dataset.status === "done"), `Video batch failed: ${videoRows.map((r) => r.textContent).join(" | ")}`);
+        const names = videoRows.map((r) => r.querySelector("a").download);
+        assert(names[0] === "a_voice.mp4" && names[1] === "b_voice.mp4", `Names: ${names}`);
+        const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(await (await fetch(videoRows[0].querySelector("a").href)).blob()) });
+        assert(await input.getPrimaryAudioTrack(), "Enhanced video lost its audio");
+        passed.push("Video batch: Enhance Voice processes every file's audio");
+
+        // Video batch: transparency warnings follow format, codec and upscale
+        get("vbatch-enable-bg-remove").click();
+        get("vbatch-bg-remove-fill").value = "transparent";
+        get("vbatch-bg-remove-fill").dispatchEvent(new Event("change"));
+        assert(!get("vbatch-bg-remove-warn").hidden, "MP4 + transparent should warn");
+        get("vbatch-out-format").value = "webm";
+        get("vbatch-out-format").dispatchEvent(new Event("change"));
+        assert(get("vbatch-out-codec").value === "vp9" && get("vbatch-bg-remove-warn").hidden, "WebM + VP9 should be fine");
+        get("vbatch-enable-upscale").click();
+        assert(get("vbatch-bg-remove-warn").textContent.includes("upscale"), "Upscale + transparent should warn");
+        passed.push("Video batch: transparency warnings follow format, codec and upscale");
+        get("home-link").click();
+
+        // Image batch: turning on a transparent cutout switches JPEG output to PNG
+        const png = await new Promise((resolve) => document.createElement("canvas").toBlob(resolve, "image/png"));
+        drop([new File([png], "a.png", { type: "image/png" }), new File([png], "b.png", { type: "image/png" })]);
+        await until(() => get("batch-workspace").style.display === "block", "Image batch did not open");
+        assert(get("batch-out-format").value === "image/jpeg", "Image batch should start on JPEG");
+        get("batch-enable-bg-remove").click();
+        assert(get("batch-out-format").value === "image/png" && get("batch-bg-remove-warn").hidden, "Transparent cutouts should switch to PNG");
+        get("batch-out-format").value = "image/jpeg";
+        get("batch-out-format").dispatchEvent(new Event("change"));
+        assert(!get("batch-bg-remove-warn").hidden, "JPEG + transparent should warn");
+        passed.push("Image batch: transparent cutouts switch JPEG to PNG and warn when switched back");
+
+        results.textContent = passed.map((p) => `PASS ${p}`).join("\n");
+        document.body.dataset.result = "passed";
+      } catch (error) {
+        results.textContent = [...passed.map((p) => `PASS ${p}`), `FAIL ${error.stack || error}`].join("\n");
+        document.body.dataset.result = "failed";
+        document.body.dataset.errors = String(error);
+      }
+    </script>
+  </body>
+</html>

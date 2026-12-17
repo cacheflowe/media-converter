@@ -17,6 +17,12 @@ import { createBatchEngine } from "./batchShared";
 import { createVideoThumbnail } from "./videoThumbnail";
 import { bindBatchPrivacy, privacyTags } from "./privacy";
 import { QUALITY_MAP, QUALITY_LABELS, QUALITY_RATE, populateVideoCodecs, videoOutputSpec } from "./shared";
+import { bindBgRemoveControls } from "./bgRemoveControls";
+import { createBackgroundMatter } from "./backgroundRemoval";
+import { createBackgroundProcess, createFrameCompositor, transparencyProblem } from "./videoBackground";
+import { createFrameUpscaler, OUTPUT_SCALE, type UpscaleModelId } from "./upscaler";
+import { createUpscaleProcess, type UpscaleResizeTarget } from "./videoUpscale";
+import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
 
 type CreateVideoBatchOptions = {
   root: Document | ShadowRoot;
@@ -36,6 +42,14 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
   const maxdimPreset = g<HTMLSelectElement>("vbatch-maxdim-preset");
   const maxdim = g<HTMLInputElement>("vbatch-maxdim");
   bindBatchPrivacy(g<HTMLInputElement>("vbatch-privacy-strip"), g<HTMLElement>("vbatch-privacy-found"));
+
+  // AI steps, applied to every video
+  const enableUpscale = g<HTMLInputElement>("vbatch-enable-upscale");
+  const upscaleModel = g<HTMLSelectElement>("vbatch-upscale-model");
+  const bgRemove = bindBgRemoveControls(root, "vbatch", {
+    warning: (fill) => transparencyProblem(fill, outFormat.value, outCodec.value, enableUpscale.checked),
+  });
+  const enhance = bindEnhanceControls(root, "vbatch");
 
   function updateQualityUI() {
     const q = parseInt(quality.value);
@@ -62,7 +76,12 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
   }
 
   // Settings wiring
-  outFormat.addEventListener("change", () => populateVideoCodecs(outCodec, outFormat.value));
+  outFormat.addEventListener("change", () => {
+    populateVideoCodecs(outCodec, outFormat.value);
+    bgRemove.sync();
+  });
+  outCodec.addEventListener("change", () => bgRemove.sync());
+  enableUpscale.addEventListener("change", () => bgRemove.sync());
   quality.addEventListener("input", updateQualityUI);
   enableResize.addEventListener("change", () => {
     resizeControls.style.display = enableResize.checked ? "block" : "none";
@@ -106,21 +125,58 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
           codec: outCodec.value as VideoCodec,
           bitrate: QUALITY_MAP[parseInt(quality.value)] || QUALITY_MAP[3],
         };
-        const dims = targetDims(sw, sh);
-        if (dims) {
+        const upscale = enableUpscale.checked && !!track;
+        // With AI upscale, the size cap applies to the upscaled frames (in the hook), not in Mediabunny
+        const dims = targetDims(upscale ? sw * OUTPUT_SCALE : sw, upscale ? sh * OUTPUT_SCALE : sh);
+        if (dims && !upscale) {
           video.width = dims.w;
           video.height = dims.h;
           video.fit = "contain";
         }
 
+        // Background removal first (on the source frames), then the upscale around it
+        const bg = track ? bgRemove.getVideoOptions() : null;
+        if (bg) {
+          const problem = transparencyProblem(bg.fill, outFormat.value, outCodec.value, upscale);
+          if (problem) throw new Error(problem);
+          if (bg.fill === "transparent") video.alpha = "keep";
+          const matter = await createBackgroundMatter(bg.model, (message) => onProgress(0, message));
+          video.process = createBackgroundProcess(createFrameCompositor(matter, bg), video.process);
+        }
+        if (upscale) {
+          const upscaler = await createFrameUpscaler(upscaleModel.value as UpscaleModelId, (message) => onProgress(0, message));
+          const target: UpscaleResizeTarget | null = dims ? { width: dims.w, height: dims.h, fit: "contain" } : null;
+          video.process = createUpscaleProcess(upscaler, video.process, target);
+          video.processedWidth = target?.width ?? sw * OUTPUT_SCALE;
+          video.processedHeight = target?.height ?? sh * OUTPUT_SCALE;
+        }
+
         const audio: ConversionAudioOptions = mute.checked ? { discard: true } : { forceTranscode: false };
+        const enhanceOptions = mute.checked ? null : enhance.getOptions();
+        const audioTrack = enhanceOptions ? await input.getPrimaryAudioTrack() : null;
+        if (enhanceOptions && audioTrack) {
+          const setup = await setupVoiceEnhance({
+            track: audioTrack,
+            options: enhanceOptions,
+            span: null,
+            ranges: [],
+            onStatus: (message) => onProgress(0, message),
+            isCancelled: () => false,
+          });
+          audio.forceTranscode = true;
+          if (setup.sampleRate) audio.sampleRate = setup.sampleRate;
+          audio.process = setup.wrap(audio.process);
+        }
+        const step = [bg && "Removing background…", upscale && "Upscaling…", enhanceOptions && audioTrack && "Enhancing voice…"]
+          .filter(Boolean)
+          .join(" ");
 
         const conversion = await Conversion.init({ input, output, video, audio, tags: privacyTags() });
         if (!conversion.isValid) {
           conversion.discardedTracks.forEach((t) => logger.warn(`Track discarded: ${t.reason}`));
           throw new Error("Unsupported codec/format combination for this file.");
         }
-        conversion.onProgress = (p) => onProgress(p);
+        conversion.onProgress = (p) => onProgress(p, step || "Processing…");
         await conversion.execute();
 
         const buffer = (output.target as BufferTarget).buffer;
@@ -130,7 +186,8 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
         const dot = file.name.lastIndexOf(".");
         const base = dot > 0 ? file.name.slice(0, dot) : file.name;
         const longestOut = dims ? Math.max(dims.w, dims.h) : Math.max(sw, sh);
-        const suffix = activeMaxDim() && longestOut ? `_${longestOut}px` : "_web_export";
+        const ai = (upscale ? "_2x" : "") + (bg ? "_nobg" : "") + (enhanceOptions && audioTrack ? "_voice" : "");
+        const suffix = ai + (activeMaxDim() && longestOut ? `_${longestOut}px` : ai ? "" : "_web_export");
         return { blob, outName: `${base}${suffix}.${spec.ext}` };
       } finally {
         input.dispose();

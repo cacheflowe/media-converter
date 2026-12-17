@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Video background removal tests</title></head>
+  <body>
+    <h1>Video background removal tests</h1>
+    <p>A stand-in matting model (left half is the "person"); no model downloads.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import {
+        ALL_FORMATS, BufferSource, BufferTarget, CanvasSink, CanvasSource, Conversion, Input, Output, VideoSample, WebMOutputFormat,
+      } from "mediabunny";
+      import { createBackgroundProcess, createFrameCompositor, transparencyProblem } from "../src/videoBackground.ts";
+      import { bindBgRemoveControls } from "../src/bgRemoveControls.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const px = (canvas, x, y) => [...canvas.getContext("2d").getImageData(x, y, 1, 1).data];
+      const close = (a, b, tolerance, message) => assert(a.every((v, i) => Math.abs(v - b[i]) <= tolerance), `${message}: ${a} vs ${b}`);
+
+      // Fake matter: keeps the left half (alpha = `level`), removes the right
+      const seen = [];
+      let level = 255;
+      const matter = {
+        label: "Fake",
+        async cutout(source) {
+          seen.push([source.width, source.height]);
+          const { width, height } = source;
+          const data = new Uint8ClampedArray(width * height * 4);
+          for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) data[(y * width + x) * 4 + 3] = x < width / 2 ? level : 0;
+          return { data, width, height };
+        },
+      };
+      // Left half red, right half blue
+      function frame(width = 64, height = 32) {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ff0000";
+        ctx.fillRect(0, 0, width / 2, height);
+        ctx.fillStyle = "#0000ff";
+        ctx.fillRect(width / 2, 0, width / 2, height);
+        return canvas;
+      }
+      const options = (fill, extra = {}) => ({ model: "fast", fill, color: "#00ff00", image: null, blur: 5, ...extra });
+
+      try {
+        const color = await createFrameCompositor(matter, options("color")).composite(frame(), 64, 32);
+        close(px(color, 4, 16), [255, 0, 0, 255], 2, "Person kept");
+        close(px(color, 60, 16), [0, 255, 0, 255], 2, "Solid color background");
+        const clear = await createFrameCompositor(matter, options("transparent")).composite(frame(), 64, 32);
+        assert(px(clear, 60, 16)[3] === 0 && px(clear, 4, 16)[3] === 255, "Transparent background");
+        const blurred = await createFrameCompositor(matter, options("blur")).composite(frame(), 64, 32);
+        const b = px(blurred, 62, 16);
+        assert(b[2] > 150 && b[1] < 40 && b[3] === 255, `Blurred background should come from the frame: ${b}`);
+        const blueCanvas = document.createElement("canvas");
+        blueCanvas.width = blueCanvas.height = 8;
+        blueCanvas.getContext("2d").fillStyle = "#ffff00";
+        blueCanvas.getContext("2d").fillRect(0, 0, 8, 8);
+        const image = await createImageBitmap(blueCanvas);
+        const pictured = await createFrameCompositor(matter, options("image", { image })).composite(frame(), 64, 32);
+        close(px(pictured, 60, 16), [255, 255, 0, 255], 2, "Image background");
+        passed.push("Blur, color, image and transparent backgrounds behind the matted person");
+
+        seen.length = 0;
+        await createFrameCompositor(matter, options("color")).composite(frame(1280, 720), 1280, 720);
+        assert(seen[0][0] === 512 && seen[0][1] === 288, `The model should see a 512 px copy: ${seen[0]}`);
+        const smooth = createFrameCompositor(matter, options("transparent"));
+        level = 255;
+        await smooth.composite(frame(), 64, 32, 0);
+        level = 0;
+        const next = await smooth.composite(frame(), 64, 32, 0.04);
+        const alpha = px(next, 4, 16)[3];
+        assert(alpha > 60 && alpha < 120, `Consecutive frames should blend their mattes: ${alpha}`);
+        level = 255;
+        await smooth.composite(frame(), 64, 32, 1);
+        level = 0;
+        assert(px(await smooth.composite(frame(), 64, 32, 5), 4, 16)[3] === 0, "Frames far apart should not blend");
+        level = 255;
+        passed.push("The model sees a small copy; consecutive mattes are smoothed, distant ones aren't");
+
+        // Process hook: skipped frames pass through, others are replaced and keep their timing
+        let calls = 0;
+        const counting = { label: "Fake", composite: async (...args) => { calls++; return createFrameCompositor(matter, options("color")).composite(...args); } };
+        const hook = createBackgroundProcess(counting, undefined, (t) => t < 1);
+        const kept = new VideoSample(frame(), { timestamp: 0.5, duration: 0.1 });
+        const out = await hook(kept);
+        assert(out !== kept && out.timestamp === 0.5 && out.duration === 0.1 && calls === 1, "Kept frame not replaced");
+        const gap = new VideoSample(frame(), { timestamp: 2, duration: 0.1 });
+        assert((await hook(gap)) === gap && calls === 1, "Gap frame should pass through untouched");
+        out.close(); kept.close(); gap.close();
+        passed.push("Process hook replaces kept frames and passes gap frames through");
+
+        // Transparent WebM: encode with the hook and read the alpha back
+        const source = new Output({ format: new WebMOutputFormat(), target: new BufferTarget() });
+        const canvas = frame(128, 64);
+        const video = new CanvasSource(canvas, { codec: "vp9", bitrate: 1_000_000 });
+        source.addVideoTrack(video, { frameRate: 10 });
+        await source.start();
+        for (let i = 0; i < 10; i++) await video.add(i / 10, 0.1);
+        video.close();
+        await source.finalize();
+        const input = new Input({ formats: ALL_FORMATS, source: new BufferSource(source.target.buffer) });
+        const output = new Output({ format: new WebMOutputFormat(), target: new BufferTarget() });
+        const conversion = await Conversion.init({
+          input, output,
+          video: { codec: "vp9", forceTranscode: true, alpha: "keep", process: createBackgroundProcess(createFrameCompositor(matter, options("transparent")), undefined) },
+        });
+        assert(conversion.isValid, "Transparent conversion invalid");
+        await conversion.execute();
+        const result = new Input({ formats: ALL_FORMATS, source: new BufferSource(output.target.buffer) });
+        const sink = new CanvasSink(await result.getPrimaryVideoTrack(), { alpha: true });
+        const decoded = (await sink.getCanvas(0.5)).canvas;
+        const left = px(decoded, 10, 32);
+        const right = px(decoded, 118, 32);
+        assert(left[3] > 230 && left[0] > 200, `Person lost in the transparent export: ${left}`);
+        assert(right[3] < 25, `Background not transparent in the export: ${right}`);
+        passed.push("WebM + VP9 export keeps the transparency");
+
+        // Card wiring: fill-specific fields and the transparency warning
+        const host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        const template = document.createElement("template");
+        template.innerHTML = TOOLKIT_MARKUP;
+        root.append(template.content.querySelector("#panel-vbatch-bg-remove"));
+        document.body.append(host);
+        const get = (id) => root.getElementById(id);
+        let container = "mp4";
+        const controls = bindBgRemoveControls(root, "vbatch", { warning: (fill) => transparencyProblem(fill, container, "vp9", false) });
+        assert(controls.getVideoOptions() === null, "Off by default");
+        assert(!get("vbatch-bg-remove-blur-wrap").hidden && get("vbatch-bg-remove-color-wrap").hidden, "Blur is the default background");
+        get("vbatch-enable-bg-remove").click();
+        const fill = get("vbatch-bg-remove-fill");
+        fill.value = "image";
+        fill.dispatchEvent(new Event("change"));
+        assert(!get("vbatch-bg-remove-image-wrap").hidden && get("vbatch-bg-remove-blur-wrap").hidden, "Image field not shown");
+        fill.value = "transparent";
+        fill.dispatchEvent(new Event("change"));
+        assert(!get("vbatch-bg-remove-warn").hidden && get("vbatch-bg-remove-warn").textContent.includes("WebM"), "MP4 + transparent should warn");
+        container = "webm";
+        controls.sync();
+        assert(get("vbatch-bg-remove-warn").hidden, "WebM + VP9 should not warn");
+        assert(transparencyProblem("transparent", "webm", "vp9", true).includes("upscale"), "Upscale drops alpha");
+        const read = controls.getVideoOptions();
+        assert(read.fill === "transparent" && read.model === "fast" && read.blur === 5, `Options: ${JSON.stringify(read)}`);
+        host.remove();
+        passed.push("Card shows the fields for each background and warns when transparency can't be kept");
+
+        results.textContent = passed.map((p) => `PASS ${p}`).join("\n");
+        document.body.dataset.result = "passed";
+      } catch (error) {
+        results.textContent = [...passed.map((p) => `PASS ${p}`), `FAIL ${error.stack || error}`].join("\n");
+        document.body.dataset.result = "failed";
+        document.body.dataset.errors = String(error);
+      }
+    </script>
+  </body>
+</html>

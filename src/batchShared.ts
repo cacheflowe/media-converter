@@ -12,6 +12,8 @@ export interface BatchItem {
   file: File;
   status: BatchStatus;
   progress: number; // 0..1 while processing
+  /** What's running while processing (e.g. "Upscaling…"); default "Processing…". */
+  step?: string;
   blob?: Blob;
   url?: string;
   outName?: string;
@@ -34,8 +36,8 @@ export interface BatchEngineOptions {
   makeThumb?: (file: File) => Promise<string | null>;
   /** Alternative to `makeThumb`: render the whole input entry (e.g. audio name + length). */
   renderInputItem?: (file: File) => HTMLElement;
-  /** Process one file; call onProgress(0..1) to update its row. */
-  process: (file: File, onProgress: (p: number) => void) => Promise<{ blob: Blob; outName: string }>;
+  /** Process one file; call onProgress(0..1, step?) to update its row (step: e.g. "Upscaling…"). */
+  process: (file: File, onProgress: (p: number, step?: string) => void) => Promise<{ blob: Blob; outName: string }>;
 }
 
 export function createBatchEngine(opts: BatchEngineOptions) {
@@ -51,7 +53,7 @@ export function createBatchEngine(opts: BatchEngineOptions) {
 
   function statusLabel(it: BatchItem): string {
     if (it.status === "pending") return "Pending";
-    if (it.status === "processing") return `Processing… ${Math.round(it.progress * 100)}%`;
+    if (it.status === "processing") return `${it.step ?? "Processing…"} ${Math.round(it.progress * 100)}%`;
     if (it.status === "error") return `Error: ${it.error || "failed"}`;
     return it.blob ? formatBytes(it.blob.size) : "Done";
   }
@@ -122,10 +124,12 @@ export function createBatchEngine(opts: BatchEngineOptions) {
     for (const it of items) {
       it.status = "processing";
       it.progress = 0;
+      it.step = undefined;
       renderQueue();
       try {
-        const { blob, outName } = await process(it.file, (p) => {
+        const { blob, outName } = await process(it.file, (p, step) => {
           it.progress = p;
+          if (step !== undefined) it.step = step;
           renderQueue();
         });
         if (it.url) URL.revokeObjectURL(it.url);

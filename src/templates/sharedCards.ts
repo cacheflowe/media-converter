@@ -1,18 +1,16 @@
 // Cards shared by more than one workspace template.
 import { SOCIAL_PRESETS } from "../socialFormat";
-import { uiIcon } from "../uiKit";
+import { uiIcon, uiRangeField } from "../uiKit";
 
 /** "Enhance Voice" card, used by both the video and audio workspaces (IDs are `${prefix}-enhance-*`). */
 export const enhanceVoiceCard = (prefix: string) => /*html*/ `
 <details class="config-card" id="panel-${prefix}-enhance">
                 <summary class="card-header">🎙️ Enhance Voice</summary>
                 <div class="config-card-body">
-                  <fieldset>
-                    <label for="${prefix}-enhance-enable">
-                      <input type="checkbox" id="${prefix}-enhance-enable" />
-                      Clean up and master a voiceover (re-encodes the audio)
-                    </label>
-                  </fieldset>
+                  <label class="ui-switch" for="${prefix}-enhance-enable">
+                    <input type="checkbox" role="switch" id="${prefix}-enhance-enable" />
+                    Clean up and master a voiceover (re-encodes the audio)
+                  </label>
                   <div id="${prefix}-enhance-controls" style="display: none; padding-top: 0.5rem">
                     <fieldset>
                       <label for="${prefix}-enhance-neural" title="Resemble Enhance's denoiser, run in your browser (ONNX). Removes background noise and room tone without generating new audio.">
@@ -23,7 +21,7 @@ export const enhanceVoiceCard = (prefix: string) => /*html*/ `
                         <option value="0.8" selected>Natural (80% wet)</option>
                         <option value="0.6">Light (60% wet)</option>
                       </select>
-                      <small style="color: var(--pico-muted-color)">
+                      <small class="ui-hint">
                         Downloads a ~43 MB model on first use (then cached). Processes at 44.1 kHz and mixes to a
                         centered mono voice. Takes seconds with a GPU (WebGPU), about 2× the clip length without.
                       </small>
@@ -49,7 +47,7 @@ export const enhanceVoiceCard = (prefix: string) => /*html*/ `
                       <option value="-20">Quiet (about −20 dB)</option>
                       <option value="off" selected>Don't change the level</option>
                     </select>
-                    <small style="color: var(--pico-muted-color)">
+                    <small class="ui-hint">
                       Applied on conversion. Loudness is measured first, so this adds an extra pass.
                     </small>
                   </div>
@@ -201,3 +199,81 @@ export const privacyNotice = (prefix: string, canKeep = true) => /*html*/ `
                 }
                 <p class="ui-hint" id="${prefix}-privacy-found" aria-live="polite">No file loaded.</p>
               </div>`;
+
+/**
+ * "Remove Background (AI)" card (IDs are `${prefix}-bg-remove-*`, wired by
+ * src/bgRemoveControls.ts). Images fill with transparency or a color; video
+ * adds a blurred or image background and a preview of the player's frame.
+ */
+export const bgRemoveCard = (prefix: string, kind: "image" | "video", { preview = false } = {}) => {
+  const video = kind === "video";
+  return configCard({ id: `panel-${prefix}-bg-remove`, title: `${uiIcon("bg-remove")} Remove Background (AI)` }, /*html*/ `
+    <label class="ui-switch" for="${prefix}-enable-bg-remove">
+      <input type="checkbox" role="switch" id="${prefix}-enable-bg-remove" /> Remove background
+    </label>
+    <label for="${prefix}-bg-remove-model">Model</label>
+    <select id="${prefix}-bg-remove-model">${
+      video
+        ? `<option value="fast" selected>Fast — MODNet (people; best for video)</option>
+      <option value="quality">Quality — ORMBG (any subject, much slower)</option>`
+        : `<option value="quality" selected>Quality — ORMBG (objects, portraits &amp; fine edges)</option>
+      <option value="fast">Fast — MODNet (lightweight, best for portraits)</option>`
+    }</select>
+    <label for="${prefix}-bg-remove-fill">Background</label>
+    <select id="${prefix}-bg-remove-fill">${
+      video
+        ? `<option value="blur" selected>Blur the original background</option>
+      <option value="color">Solid color…</option>
+      <option value="image">Image…</option>
+      <option value="transparent">Transparent (WebM + VP9)</option>`
+        : `<option value="transparent" selected>Transparent</option>
+      <option value="white">Solid white</option>
+      <option value="black">Solid black</option>
+      <option value="custom">Custom color…</option>`
+    }</select>
+    <div id="${prefix}-bg-remove-color-wrap" hidden>
+      <label for="${prefix}-bg-remove-color">Fill color</label>
+      <input type="color" id="${prefix}-bg-remove-color" value="${video ? "#1f2937" : "#ffffff"}" />
+    </div>${
+      video
+        ? /*html*/ `
+    <div id="${prefix}-bg-remove-image-wrap" hidden>
+      <label for="${prefix}-bg-remove-image">Background image</label>
+      <input type="file" id="${prefix}-bg-remove-image" accept="image/*" />
+    </div>
+    ${uiRangeField({ id: `${prefix}-bg-remove-blur`, label: "Blur", min: 1, max: 10, step: 1, value: 5, format: "{v}", scale: ["Light", "Heavy"], wrapperId: `${prefix}-bg-remove-blur-wrap` })}`
+        : ""
+    }
+    <p id="${prefix}-bg-remove-warn" class="ui-callout ui-callout--warn" hidden></p>${
+      preview
+        ? /*html*/ `
+    <div class="ui-toolbar ui-toolbar--compact">
+      <button type="button" id="${prefix}-bg-remove-preview-btn" class="secondary outline ui-btn-sm">${uiIcon("bg-remove")}Preview current frame</button>
+    </div>
+    <canvas id="${prefix}-bg-remove-preview" class="bg-remove-preview ui-checkerboard" hidden aria-label="Background removal preview"></canvas>`
+        : ""
+    }
+    <small id="${prefix}-bg-remove-status" class="ui-hint">${
+      video
+        ? "Runs on every frame, on your GPU when available, so expect it to run slower than real time. The model downloads once and is cached."
+        : "Runs locally in your browser. The model downloads once on first use and is cached."
+    }</small>`);
+};
+
+/**
+ * "AI Upscale (2x)" card. IDs are `${prefix}-enable-upscale`, `${prefix}-upscale-model`
+ * and `${prefix}-upscale-status` (no prefix: `enable-upscale`, … for the video workspace).
+ */
+export const upscaleCard = (prefix: string, { defaultModel = "quality", hint }: { defaultModel?: "quality" | "fast"; hint: string }) => {
+  const p = prefix ? `${prefix}-` : "";
+  return configCard({ id: `panel-${p}upscale`, title: "✨ AI Upscale (2x)" }, /*html*/ `
+    <label class="ui-switch" for="${p}enable-upscale">
+      <input type="checkbox" role="switch" id="${p}enable-upscale" name="${p}enable-upscale" /> Enable AI upscale
+    </label>
+    <label for="${p}upscale-model">Model</label>
+    <select id="${p}upscale-model" name="${p}upscale-model">
+      <option value="fast"${defaultModel === "fast" ? " selected" : ""}>Fast — Real-ESRGAN general v3 (5 MB download)</option>
+      <option value="quality"${defaultModel === "quality" ? " selected" : ""}>Quality — Real-ESRGAN x2plus (67 MB download, much slower)</option>
+    </select>
+    <small id="${p}upscale-status" class="ui-hint">${hint}</small>`);
+};

@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiRangeField, uiNumberField } from "../uiKit";
-import { configCard, consoleCard, privacyNotice } from "./sharedCards";
+import { configCard, consoleCard, privacyNotice, upscaleCard, bgRemoveCard } from "./sharedCards";
 
 /** Image batch workspace (`src/imageBatchWorkflow.ts`). */
 export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" style="display: none">
@@ -70,6 +70,10 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
                   </small>
                 </div>
               `)}
+
+              ${upscaleCard("batch", { hint: "Every image is upscaled 2× locally (on your GPU when available), before the resize above. The model downloads once and is cached." })}
+
+              ${bgRemoveCard("batch", "image")}
 
             </div>
 

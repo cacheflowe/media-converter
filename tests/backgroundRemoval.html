@@ -55,29 +55,29 @@
         createImageWorkflow({ root, formatBytes: String, revealLoadedSection() {} });
 
         assert(get("img-out-format").value === "image/jpeg", "Initial format was not JPEG");
-        assert(get("img-bg-remove-jpeg-warn").hidden, "JPEG warning visible while disabled");
+        assert(get("img-bg-remove-warn").hidden, "JPEG warning visible while disabled");
         assert(get("img-bg-remove-color-wrap").hidden, "Custom color picker visible by default");
 
         get("img-enable-bg-remove").checked = true;
         get("img-enable-bg-remove").dispatchEvent(new Event("change"));
         assert(get("img-out-format").value === "image/png", "Enabling background removal did not auto-switch JPEG to PNG");
-        assert(get("img-bg-remove-jpeg-warn").hidden, "JPEG warning visible after switching to PNG");
+        assert(get("img-bg-remove-warn").hidden, "JPEG warning visible after switching to PNG");
 
         get("img-out-format").value = "image/jpeg";
         get("img-out-format").dispatchEvent(new Event("change"));
-        assert(!get("img-bg-remove-jpeg-warn").hidden, "JPEG warning did not appear when JPEG selected with transparent fill");
+        assert(!get("img-bg-remove-warn").hidden, "JPEG warning did not appear when JPEG selected with transparent fill");
 
         get("img-bg-remove-fill").value = "custom";
         get("img-bg-remove-fill").dispatchEvent(new Event("change"));
         assert(!get("img-bg-remove-color-wrap").hidden, "Custom color picker did not appear");
-        assert(get("img-bg-remove-jpeg-warn").hidden, "JPEG warning stayed visible with solid custom fill");
+        assert(get("img-bg-remove-warn").hidden, "JPEG warning stayed visible with solid custom fill");
 
         host.remove();
         passed.push("Image workspace auto-switches JPEG to PNG, warns on transparent JPEG, and toggles custom fill color");
-        results.dataset.result = "passed";
+        results.dataset.result = document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");
       } catch (error) {
-        results.dataset.result = "failed";
+        results.dataset.result = document.body.dataset.result = "failed";
         results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error?.stack ?? error}`;
         console.error(error);
       }

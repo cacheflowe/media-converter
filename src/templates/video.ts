@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiRangeField, uiNumberField } from "../uiKit";
-import { configCard, consoleCard, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings } from "./sharedCards";
+import { configCard, consoleCard, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, upscaleCard, bgRemoveCard } from "./sharedCards";
 
 /** Single-video workspace: info | settings | output. */
 export const VIDEO_MARKUP = /*html*/ `        <div id="video-workspace" class="workshop-layout">
@@ -246,23 +246,12 @@ None detected</pre
                 ${socialFormatCard("video")}
 
                 <!-- Box 2: Aspect and Dimension Resizing -->
-                ${configCard({ id: "panel-upscale", title: "✨ AI Upscale (2x)" }, /*html*/ `
-                <fieldset>
-                  <label for="enable-upscale">
-                    <input type="checkbox" id="enable-upscale" name="enable-upscale" />
-                    Enable AI Upscale
-                  </label>
-                </fieldset>
-                <label for="upscale-model">Model</label>
-                <select id="upscale-model" name="upscale-model">
-                  <option value="fast" selected>Fast — Real-ESRGAN general v3 (5 MB download)</option>
-                  <option value="quality">Quality — Real-ESRGAN x2plus (67 MB download, much slower)</option>
-                </select>
-                <small id="upscale-status" style="display: block; color: var(--pico-muted-color)"
-                  >Every frame is upscaled locally on your GPU, so expect this to run well below real time.
-                  Applied after crop and before resize.</small
-                >
-                `)}
+                ${upscaleCard("", {
+                  defaultModel: "fast",
+                  hint: "Every frame is upscaled locally on your GPU, so expect this to run well below real time. Applied after crop and before resize.",
+                })}
+
+                ${bgRemoveCard("video", "video", { preview: true })}
 
                 ${configCard({ id: "panel-resize", title: "📐 Resolution & Aspect Ratio Resize" }, /*html*/ `
                 <fieldset>

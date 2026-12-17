@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiRangeField } from "../uiKit";
-import { configCard, consoleCard, socialFormatCard, privacyNotice } from "./sharedCards";
+import { configCard, consoleCard, socialFormatCard, privacyNotice, upscaleCard, bgRemoveCard } from "./sharedCards";
 
 /** Single-image workspace (`src/imageWorkflow.ts`). */
 export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="workshop-layout" style="display: none">
@@ -112,48 +112,9 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
 
               ${socialFormatCard("img")}
 
-              ${configCard({ id: "panel-img-upscale", title: "✨ AI Upscale (2x)" }, /*html*/ `
-                  <fieldset>
-                  <label for="img-enable-upscale">
-                    <input type="checkbox" id="img-enable-upscale" />
-                    Enable AI Upscale
-                  </label>
-                </fieldset>
-                <label for="img-upscale-model">Model</label>
-                <select id="img-upscale-model">
-                  <option value="quality" selected>Quality — Real-ESRGAN x2plus (67 MB download)</option>
-                  <option value="fast">Fast — Real-ESRGAN general v3 (5 MB download)</option>
-                </select>
-                <small id="img-upscale-status" style="display: block; color: var(--pico-muted-color)"
-                  >Runs locally in your browser. The model downloads once on first use and is cached.</small
-                >
-              `)}
+              ${upscaleCard("img", { hint: "Runs locally in your browser. The model downloads once on first use and is cached." })}
 
-              ${configCard({ id: "panel-img-bg-remove", title: `${uiIcon("bg-remove")} Remove Background (AI)` }, /*html*/ `
-                  <label class="ui-switch" for="img-enable-bg-remove">
-                    <input type="checkbox" role="switch" id="img-enable-bg-remove" /> Remove background
-                  </label>
-                  <label for="img-bg-remove-model">Model</label>
-                  <select id="img-bg-remove-model">
-                    <option value="quality" selected>Quality — ORMBG (objects, portraits &amp; fine edges)</option>
-                    <option value="fast">Fast — MODNet (lightweight, best for portraits)</option>
-                  </select>
-                  <label for="img-bg-remove-fill">Background fill</label>
-                  <select id="img-bg-remove-fill">
-                    <option value="transparent" selected>Transparent</option>
-                    <option value="white">Solid white</option>
-                    <option value="black">Solid black</option>
-                    <option value="custom">Custom color…</option>
-                  </select>
-                  <div id="img-bg-remove-color-wrap" hidden>
-                    <label for="img-bg-remove-color">Fill color</label>
-                    <input type="color" id="img-bg-remove-color" value="#ffffff" />
-                  </div>
-                  <p id="img-bg-remove-jpeg-warn" class="ui-callout ui-callout--warn" hidden>
-                    JPEG does not support transparency. Switch Output Format to PNG, WebP, or AVIF — or choose a solid background fill above.
-                  </p>
-                  <small id="img-bg-remove-status" class="ui-hint">Runs locally in your browser. The model downloads once on first use and is cached.</small>
-              `)}
+              ${bgRemoveCard("img", "image")}
 
               ${configCard({ id: "panel-img-resize", title: "📐 Output Resize" }, /*html*/ `
                   <fieldset>
@@ -349,7 +310,7 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
         <!-- Processed image shown first; the original already lives in the input column -->
         <article class="result-card">
           <header class="card-header success">Processed Image</header>
-          <img id="image-output-preview" alt="Processed image" style="width: 100%; height: auto; display: block" />
+          <img id="image-output-preview" class="ui-checkerboard" alt="Processed image" style="width: 100%; height: auto; display: block" />
         </article>
 
         <ins class="success-note">

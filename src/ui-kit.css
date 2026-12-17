@@ -691,3 +691,8 @@ input.ui-time-field {
   -moz-appearance: textfield;
   appearance: textfield;
 }
+
+/* Checkerboard behind media that may be transparent (cutouts, alpha video previews) */
+.ui-checkerboard {
+  background: repeating-conic-gradient(#8883 0% 25%, transparent 0% 50%) 50% / 20px 20px;
+}

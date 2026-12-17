@@ -4,17 +4,14 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Planned
 
-- [ ] **Background removal for video.**
-      Run the MODNet matting model (already used for images) per frame to blur or replace the
-      background — for imported video and live in camera recording.
+- [ ] **Live background blur / replace in camera recording.**
+      Reuse `createFrameCompositor()` (src/videoBackground.ts) on the camera preview loop. MODNet on
+      WebGPU should manage roughly real time at the 512 px matte size; fall back to recording plain
+      video (and removing the background afterwards) when it can't keep up.
 
 - [ ] **Auto-reframe.**
       Builds on Social format's crop to fill: track a face/subject so a 9:16 (or 1:1, 4:5) crop window follows
       it through a 16:9 source, with smoothing to avoid jitter.
-
-- [ ] **AI batch mode.**
-      Apply background removal, AI upscale and Enhance Voice across a whole image / video / audio
-      batch, reusing the single-file pipelines.
 
 ## To explore later
 
@@ -29,6 +26,13 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Done
 
+- [x] **Background removal for video** (`src/videoBackground.ts`): per-frame MODNet / ORMBG matte
+      on a small copy, scaled up and smoothed between frames; blur / color / image / transparent
+      (WebM + VP9 with alpha) backgrounds; runs after crop, before captions, skipping trim gaps;
+      one-frame preview. Not yet live in camera recording.
+- [x] **AI batch mode**: upscale + background removal for image batches; upscale, background
+      removal and Enhance Voice for video batches; Enhance Voice for audio batches. Shared
+      `upscaleCard()` / `bgRemoveCard()` / `enhanceVoiceCard()` and `bindBgRemoveControls()`.
 - [x] **Edit video by transcript** (`src/transcriptEdit.ts`, `src/transcriptEditPanel.ts`): the
       transcript as a document — select words / sentences and cut them; pauses from the audio's
       loudness (adaptive threshold) as cuttable chips; one-click cut pauses / fillers with shortest

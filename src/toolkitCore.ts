@@ -40,6 +40,9 @@ import { extractAudio } from "./audioExtract";
 import { createGifPanel } from "./gifPanel";
 import { createScenePanel } from "./scenePanel";
 import { createCaptionPanel } from "./captionPanel";
+import { bindBgRemoveControls } from "./bgRemoveControls";
+import { createBackgroundMatter } from "./backgroundRemoval";
+import { createBackgroundProcess, createFrameCompositor, transparencyProblem } from "./videoBackground";
 import { createTranscriptEditPanel } from "./transcriptEditPanel";
 import { createTranscriptPanel } from "./transcriptPanel";
 import { createCaptionProcess } from "./captions";
@@ -157,7 +160,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     },
     {
       title: "Enhancements",
-      panelIds: ["panel-upscale", "panel-rife", "panel-video-enhance"],
+      panelIds: ["panel-upscale", "panel-video-bg-remove", "panel-rife", "panel-video-enhance"],
     },
     {
       title: "Additions",
@@ -303,6 +306,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     "panel-crop",
     "panel-video-social",
     "panel-upscale",
+    "panel-video-bg-remove",
     "panel-rife",
     "panel-resize",
     "video-codec-controls",
@@ -1507,6 +1511,51 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   fastCopyTag.addEventListener("change", updateProcessingModeUI);
   updateProcessingModeUI();
 
+  // --- Remove Background (AI): per-frame matting in the export, and a one-frame preview ---
+  const videoBg = bindBgRemoveControls(root, "video", {
+    warning: (fill) => transparencyProblem(fill, outFormat.value, outVcodec.value, enableUpscale.checked),
+  });
+  for (const control of [outFormat, outVcodec, enableUpscale]) control.addEventListener("change", () => videoBg.sync());
+  const bgPreviewBtn = root.getElementById("video-bg-remove-preview-btn") as HTMLButtonElement;
+  const bgPreview = root.getElementById("video-bg-remove-preview") as HTMLCanvasElement;
+  bgPreviewBtn.addEventListener("click", async () => {
+    const options = videoBg.getVideoOptions(true)!;
+    if (!currentSourceInput || !previewVideo.videoWidth) {
+      videoBg.setStatus("Load a video first.");
+      return;
+    }
+    bgPreviewBtn.disabled = true;
+    try {
+      const region =
+        enableCropVideo.checked && videoCrop.width && videoCrop.height
+          ? { ...videoCrop }
+          : { x: 0, y: 0, width: sourceVideoWidth, height: sourceVideoHeight };
+      // The player may decode at another size than the source
+      const sx = previewVideo.videoWidth / sourceVideoWidth;
+      const sy = previewVideo.videoHeight / sourceVideoHeight;
+      const frame = document.createElement("canvas");
+      frame.width = Math.max(1, Math.round(region.width * sx));
+      frame.height = Math.max(1, Math.round(region.height * sy));
+      frame.getContext("2d")!.drawImage(previewVideo, region.x * sx, region.y * sy, region.width * sx, region.height * sy, 0, 0, frame.width, frame.height);
+      const matter = await createBackgroundMatter(options.model, (message) => videoBg.setStatus(message));
+      const started = performance.now();
+      const result = await createFrameCompositor(matter, options).composite(frame, frame.width, frame.height);
+      const ms = Math.round(performance.now() - started);
+      bgPreview.width = result.width;
+      bgPreview.height = result.height;
+      const ctx = bgPreview.getContext("2d")!;
+      ctx.clearRect(0, 0, result.width, result.height);
+      ctx.drawImage(result, 0, 0);
+      bgPreview.hidden = false;
+      videoBg.setStatus(`Preview of the player's current frame (${matter.label}, ${ms} ms for this frame).`);
+    } catch (error) {
+      logger.error("Background preview failed:", error);
+      videoBg.setStatus(`Preview failed: ${error instanceof Error ? error.message : String(error)}`);
+    } finally {
+      bgPreviewBtn.disabled = false;
+    }
+  });
+
   // Audio panel radio toggle triggers
   audioModeCopy.addEventListener("change", () => (audioTranscodeControls.style.display = "none"));
   audioModeMute.addEventListener("change", () => (audioTranscodeControls.style.display = "none"));
@@ -1941,6 +1990,27 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
           captionBurn.cues, captionBurn.style, (t) => captionBurn.toCaptionTime(t + base), videoConfig.process,
         );
         logger.log(`💬 Burning in ${captionBurn.cues.length} captions.`);
+      }
+
+      // Background removal runs right after the crop, before captions (so they stay
+      // on top). Frames in the gaps between trim sections are left alone.
+      const bgOptions = videoBg.getVideoOptions();
+      if (bgOptions && wantsFastCopy) {
+        logger.log("🪄 Background not removed: Fast Copy doesn't re-encode the video.");
+      } else if (bgOptions) {
+        const problem = transparencyProblem(bgOptions.fill, outFormat.value, outVcodec.value, wantsUpscale);
+        if (problem) throw new Error(problem);
+        if (bgOptions.fill === "transparent") videoConfig.alpha = "keep";
+        const matter = await createBackgroundMatter(bgOptions.model, (message) => {
+          progressTitle.textContent = `🪄 ${message}`;
+        });
+        const kept = ranges && ranges.length > 1 ? createSectionMapper(ranges) : null;
+        videoConfig.process = createBackgroundProcess(
+          createFrameCompositor(matter, bgOptions),
+          videoConfig.process,
+          kept ? (t) => kept(t) !== null : undefined,
+        );
+        logger.log(`🪄 Removing the background on every frame (${matter.label}, ${bgOptions.fill === "image" && !bgOptions.image ? "color" : bgOptions.fill} background).`);
       }
 
       // Phone crop runs first in the frame chain (outermost hook). With AI upscale

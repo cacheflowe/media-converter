@@ -224,6 +224,8 @@ export function createCaptionProcess(
       canvas.width = sample.displayWidth;
       canvas.height = sample.displayHeight;
     }
+    // Clear first: a transparent frame (background removed) would show the last one
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     // sample.draw() applies rotation metadata, so coordinates are in display space
     sample.draw(ctx, 0, 0);
     drawCaption(ctx, { x: 0, y: 0, width: canvas.width, height: canvas.height }, cue, t, style);

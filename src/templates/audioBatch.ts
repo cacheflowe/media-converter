@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { configCard, consoleCard, privacyNotice } from "./sharedCards";
+import { configCard, consoleCard, privacyNotice, enhanceVoiceCard } from "./sharedCards";
 
 /** Audio batch workspace (`src/audioBatchWorkflow.ts`). */
 export const AUDIO_BATCH_MARKUP = /*html*/ `        <div id="audio-batch-workspace" style="display: none">
@@ -67,6 +67,8 @@ export const AUDIO_BATCH_MARKUP = /*html*/ `        <div id="audio-batch-workspa
                 </div>
                 <small class="ui-hint">Every file is converted with these settings. Lossless formats ignore the bitrate.</small>
               `)}
+
+              ${enhanceVoiceCard("abatch")}
             </div>
 
             <!-- Column 3: actions, results queue, and logs -->

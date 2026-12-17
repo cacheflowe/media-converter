@@ -69,7 +69,17 @@ Features:
   The model downloads on first use and is cached.
 - **Batch**: drop several images, videos, or audio files to convert them with
   shared settings and download everything as one ZIP. Audio batches list each
-  file's length and estimate the total output size.
+  file's length and estimate the total output size. **AI batch mode**: image
+  batches can AI-upscale and remove backgrounds; video batches can upscale, remove
+  backgrounds and enhance the voice; audio batches can enhance the voice — the same
+  pipelines as the single-file workspaces, applied to every file (queue rows show
+  the running step; output names gain `_2x`, `_nobg`, `_voice`).
+- **Remove background** (video): every frame is matted with MODNet (people, fast)
+  or ORMBG (any subject) and placed over a blurred copy of the frame, a solid
+  color, an image, or transparency (WebM + VP9, which keeps the alpha). It runs
+  after the crop and before burned-in captions, skips frames in trim gaps, and
+  smooths the matte between consecutive frames. **Preview current frame** shows
+  the result on the player's frame before exporting.
 - **Social format** (video and image): export at a fixed size for feeds and stories —
   Square 1:1 (1080×1080), Portrait 4:5 (1080×1350), Vertical 9:16 (1080×1920),
   Landscape 16:9 (1920×1080) or a 1.91:1 link card (1200×628). **Crop to fill** locks
@@ -262,7 +272,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/captionTiming.ts` | Caption source-to-edited-timeline mapping shared by preview, subtitle downloads, and burn-in. |
 | `src/voiceEnhance.ts` | Streaming voice-mastering chain (EQ, compressor, gate, loudness) used by the audio and video workspaces. |
 | `src/neuralDenoise.ts` | AI noise reduction: Resemble denoiser (ONNX) with a JS STFT/ISTFT, run as a pre-pass. |
-| `src/imageBatchWorkflow.ts`, `src/videoBatchWorkflow.ts`, `src/batchShared.ts` | Batch modes on a shared queue / thumbnail / ZIP engine (`src/zip.ts`). |
+| `src/imageBatchWorkflow.ts`, `src/videoBatchWorkflow.ts`, `src/audioBatchWorkflow.ts`, `src/batchShared.ts` | Batch modes on a shared queue / thumbnail / ZIP engine (`src/zip.ts`), including the AI steps (upscale, background removal, Enhance Voice). |
 | `src/videoSequence.ts`, `src/videoSequenceWorkflow.ts` | Clip inspection, trimmed/letterboxed video joining, synchronized clip audio, and the lightweight sequence workspace. |
 | `src/fileOrganizer.ts`, `src/fileOrganizerWorkflow.ts` | Local folder browsing, media previews, project destinations, and collision-checked, byte-verified copy-before-delete moves. |
 | `src/organizerDestinations.ts` | IndexedDB saved-folder bookmarks and user-initiated permission reconnection. |
@@ -275,7 +285,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/timelapse.ts`, `src/audioStretch.ts` | Speed change / time-lapse video process hook and pitch-preserving audio stretch. |
 | `src/onnxRuntime.ts` | Shared ML runtime: lazy onnxruntime-web, WebGPU detection, model download + Cache API, session reuse. |
 | `src/upscaler.ts`, `src/videoUpscale.ts` | Real-ESRGAN tiling upscaler, and its video process hook. |
-| `src/backgroundRemoval.ts` | AI background removal (ORMBG / MODNet via `@huggingface/transformers`, WebGPU with quantized CPU fallback) and background fill compositing. |
+| `src/backgroundRemoval.ts`, `src/videoBackground.ts`, `src/bgRemoveControls.ts` | AI background removal (ORMBG / MODNet via `@huggingface/transformers`, WebGPU with quantized CPU fallback) and background fill compositing; the per-frame video compositor and process hook (blur / color / image / transparent, matte smoothing); and the Remove Background card's wiring shared by four workspaces. |
 | `src/frameInterpolation.ts` | RIFE interpolator and its video process hook. |
 | `src/captionPanel.ts`, `src/transcribe.ts`, `src/captions.ts`, `src/captionEdit.ts` | Captions: panel UI + player preview + caption editor; Whisper word-timestamp transcription ([transformers.js](https://github.com/huggingface/transformers.js), lazy-loaded); caption grouping, highlight-style drawing, .srt / .vtt, and the burn-in video process hook; pure edit operations (text with word-timing alignment, split, merge, retime, add, delete). |
 | `src/sceneDetect.ts`, `src/scenePanel.ts` | Scene (shot) detection from thumbnail-size frames (color histogram + RGB difference against a moving average), and its panel: scene list, keep-in-trim, clip downloads. |
@@ -314,6 +324,7 @@ and helpers rather than adding one-off styles:
 - `.ui-toolbar` (`.ui-toolbar--compact`), `.ui-btn-sm` — evenly spaced button rows and compact buttons.
 - `.ui-callout` (`--warn`, `--danger`, `--success`) — left-accented notice banners.
 - `.ui-path`, `.ui-chip-list` / `.ui-chip`, `.ui-switch`, `details.ui-disclosure`, `.ui-stack`.
+- `.ui-checkerboard` — checkerboard behind media that may be transparent (cutouts, background previews).
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
   Icons include `shield` (privacy notice), `scenes` (scene detection) and `transcript` (edit by
   transcript); the gallery lists them all.
@@ -341,7 +352,9 @@ and helpers rather than adding one-off styles:
 
 Settings panels are built with `configCard()` (a collapsible `details.config-card`)
 and `consoleCard()` from `src/templates/sharedCards.ts` (which also has `whisperSettings()`, the
-Whisper model + language selects used by every transcription panel); each workspace's markup
+Whisper model + language selects used by every transcription panel, and the AI cards shared by
+single-file and batch workspaces: `upscaleCard()`, `bgRemoveCard()` (wired by
+`bindBgRemoveControls()` in `src/bgRemoveControls.ts`) and `enhanceVoiceCard()`); each workspace's markup
 lives in its own fragment under `src/templates/`, composed by `src/toolkitTemplate.ts`.
 Output-size estimates share `src/sizeEstimate.ts`.
 
@@ -387,6 +400,12 @@ Open `/tests/socialFormat.html` for social-format geometry, letterbox drawing
 (solid and blurred), the video frame hook, and image crop-to-fill / fit exports.
 Open `/tests/socialVideo.html` to mount the full toolkit and export a generated
 VP8 clip in each social mode (fill, fit over a color, fit over a blur).
+Open `/tests/videoBackground.html` for video background removal with a stand-in
+matting model: each background (blur, color, image, transparent), the small matte
+copy and its smoothing, the frame hook, a transparent WebM + VP9 export read back
+with alpha, and the card's warnings.
+Open `/tests/aiBatch.html` for AI batch mode: Enhance Voice across audio and video
+batches, and the background-removal cards' format checks in the batch workspaces.
 Open `/tests/audioBatch.html` to drop generated WAV files through the real file
 input and check routing, length probing, the size estimate, and shared settings.
 Open `/tests/uiTimeline.html` for the timeline component: timecode parsing, pointer
@@ -513,6 +532,8 @@ loads on first use, so it costs nothing until someone enables it:
   after its own resize, so with upscale on the resize is done in the hook instead,
   keeping the order crop → AI upscale → resize. Expect well below real time — on
   a desktop GPU a 640×800 frame takes ~0.4 s (Fast) or ~1.3 s (Quality).
+- **Batch**: the image and video batches offer the same upscale; with a size cap,
+  frames are upscaled first and then fitted under it.
 
 See [src/upscaler.ts](src/upscaler.ts).
 

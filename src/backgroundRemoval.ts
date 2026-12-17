@@ -7,6 +7,8 @@ import { getOrtBackend, type ModelProgress } from "./onnxRuntime";
 
 export type BgRemovalModelId = "quality" | "fast";
 export type BgFillOption = "transparent" | "white" | "black" | "custom";
+/** Video backgrounds: blurred original, solid color, an image, or transparent (WebM + VP9). */
+export type VideoBgFill = "blur" | "color" | "image" | "transparent";
 
 export const BG_REMOVAL_MODELS: Record<
   BgRemovalModelId,
@@ -100,37 +102,57 @@ async function loadRemover(
   return promise;
 }
 
+/** A loaded background-removal model, kept for running many images or video frames back to back. */
+export interface BackgroundMatter {
+  label: string;
+  /** The cutout of `source` (RGBA, background transparent) at the source size. */
+  cutout(source: HTMLCanvasElement): Promise<{ data: Uint8ClampedArray<ArrayBuffer>; width: number; height: number }>;
+}
+
+/** Loads the model (downloading on first use); falls back to the CPU if the GPU can't run it. */
+export async function createBackgroundMatter(
+  modelId: BgRemovalModelId,
+  onProgress: ModelProgress = () => {},
+): Promise<BackgroundMatter> {
+  let loaded = await loadRemover(modelId, onProgress);
+  const { RawImage: RawImageRuntime } = await import("@huggingface/transformers");
+  const label = BG_REMOVAL_MODELS[modelId].label;
+  return {
+    label,
+    async cutout(source) {
+      const input = RawImageRuntime.fromCanvas(source);
+      let result: RawImage | RawImage[];
+      try {
+        result = await loaded.run(input);
+      } catch (err) {
+        if (loaded.device !== "webgpu") throw err;
+        logger.warn(`🪄 ${label} inference failed on WebGPU, retrying on CPU:`, err);
+        void loaded.dispose?.().catch(() => {});
+        onProgress(`GPU backend unsupported for ${label}, retrying on CPU…`);
+        loaded = await loadRemover(modelId, onProgress, "wasm");
+        result = await loaded.run(input);
+      }
+      const image = Array.isArray(result) ? result[0] : result;
+      if (!image) throw new Error("Background removal produced no output.");
+      const rgba = image.rgba();
+      return { data: new Uint8ClampedArray(rgba.data), width: rgba.width, height: rgba.height };
+    },
+  };
+}
+
 /** Removes the background from `source` and returns a new RGBA canvas with transparency. */
 export async function removeBackgroundCanvas(
   source: HTMLCanvasElement,
   modelId: BgRemovalModelId,
   onProgress: ModelProgress = () => {},
 ): Promise<HTMLCanvasElement> {
-  let loaded = await loadRemover(modelId, onProgress);
-  const { RawImage: RawImageRuntime } = await import("@huggingface/transformers");
-  const label = BG_REMOVAL_MODELS[modelId].label;
-  onProgress(`Removing background (${label})…`);
-  const input = RawImageRuntime.fromCanvas(source);
-  let result: RawImage | RawImage[];
-  try {
-    result = await loaded.run(input);
-  } catch (err) {
-    if (loaded.device !== "webgpu") throw err;
-    logger.warn(`🪄 ${label} inference failed on WebGPU, retrying on CPU:`, err);
-    void loaded.dispose?.().catch(() => {});
-    onProgress(`GPU backend unsupported for ${label}, retrying on CPU…`);
-    loaded = await loadRemover(modelId, onProgress, "wasm");
-    onProgress(`Removing background (${label}, CPU)…`);
-    result = await loaded.run(input);
-  }
-  const image = Array.isArray(result) ? result[0] : result;
-  if (!image) throw new Error("Background removal produced no output.");
-  const rgba = image.rgba();
+  const matter = await createBackgroundMatter(modelId, onProgress);
+  onProgress(`Removing background (${matter.label})…`);
+  const { data, width, height } = await matter.cutout(source);
   const out = document.createElement("canvas");
-  out.width = rgba.width;
-  out.height = rgba.height;
-  const ctx = out.getContext("2d")!;
-  ctx.putImageData(new ImageData(new Uint8ClampedArray(rgba.data), rgba.width, rgba.height), 0, 0);
+  out.width = width;
+  out.height = height;
+  out.getContext("2d")!.putImageData(new ImageData(data, width, height), 0, 0);
   return out;
 }
 

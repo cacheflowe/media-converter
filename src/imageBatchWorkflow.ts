@@ -4,6 +4,9 @@
 import { logger } from "./logger";
 import { createBatchEngine } from "./batchShared";
 import { drawResizedHighQuality, decodeImageFile, isHeicFile } from "./shared";
+import { bindBgRemoveControls } from "./bgRemoveControls";
+import { applyBackgroundFill, removeBackgroundCanvas } from "./backgroundRemoval";
+import { getUpscaleBackend, upscaleCanvas, type UpscaleModelId } from "./upscaler";
 
 type CreateImageBatchOptions = {
   root: Document | ShadowRoot;
@@ -26,6 +29,27 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
   const resizeControls = g<HTMLDivElement>("batch-resize-controls");
   const maxdimPreset = g<HTMLSelectElement>("batch-maxdim-preset");
   const maxdim = g<HTMLInputElement>("batch-maxdim");
+  const enableUpscale = g<HTMLInputElement>("batch-enable-upscale");
+  const upscaleModel = g<HTMLSelectElement>("batch-upscale-model");
+  const upscaleStatus = g<HTMLElement>("batch-upscale-status");
+  const bgRemove = bindBgRemoveControls(root, "batch", {
+    warning: (fill) =>
+      fill === "transparent" && outFormat.value === "image/jpeg"
+        ? "JPEG does not support transparency. Switch Output Format to PNG, WebP, or AVIF — or choose a solid background fill."
+        : null,
+    onEnable: () => {
+      if (bgRemove.fill.value === "transparent" && outFormat.value === "image/jpeg") {
+        outFormat.value = "image/png";
+        outFormat.dispatchEvent(new Event("change"));
+      }
+    },
+  });
+  enableUpscale.addEventListener("change", async () => {
+    if (!enableUpscale.checked) return;
+    if ((await getUpscaleBackend()) !== "webgpu") {
+      upscaleStatus.textContent = "⚠️ WebGPU isn't available in this browser, so upscaling runs on the CPU and is very slow.";
+    }
+  });
   g<HTMLElement>("batch-privacy-found").textContent = "Every image is re-encoded without EXIF, GPS or XMP metadata.";
 
   function updateQualityLabel() {
@@ -56,7 +80,10 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
   }
 
   // Settings wiring
-  outFormat.addEventListener("change", updateQualityLabel);
+  outFormat.addEventListener("change", () => {
+    updateQualityLabel();
+    bgRemove.sync();
+  });
   quality.addEventListener("input", updateQualityLabel);
   enableResize.addEventListener("change", () => {
     resizeControls.style.display = enableResize.checked ? "block" : "none";
@@ -97,11 +124,34 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
       const blob = await canvasToBlob(canvas, "image/jpeg", 0.85);
       return URL.createObjectURL(blob);
     },
-    process: async (file) => {
+    process: async (file, onProgress) => {
       const bitmap = await decodeImageFile(file);
       try {
-        const { w, h } = computeOutputSize(bitmap.width, bitmap.height);
-        const canvas = drawResizedHighQuality(bitmap, bitmap.width, bitmap.height, w, h);
+        // AI steps first (same order as the image workspace: upscale, then background), then the size cap
+        let source: HTMLCanvasElement | ImageBitmap = bitmap;
+        const upscale = enableUpscale.checked;
+        const removeBg = bgRemove.isEnabled();
+        const steps = Number(upscale) + Number(removeBg);
+        let done = 0;
+        const stepProgress = (step: string) => (message: string, fraction?: number) => {
+          onProgress((done + (fraction ?? 0)) / (steps + 1), message.startsWith("Downloading") ? message.replace(/ \d+%$/, "") : step);
+        };
+        if (upscale) {
+          const canvas = drawResizedHighQuality(bitmap, bitmap.width, bitmap.height, bitmap.width, bitmap.height);
+          source = await upscaleCanvas(canvas, upscaleModel.value as UpscaleModelId, stepProgress("Upscaling…"));
+          done++;
+        }
+        if (removeBg) {
+          const canvas =
+            source instanceof HTMLCanvasElement ? source : drawResizedHighQuality(bitmap, bitmap.width, bitmap.height, bitmap.width, bitmap.height);
+          const cutout = await removeBackgroundCanvas(canvas, bgRemove.getModel(), stepProgress("Removing background…"));
+          const { fill, color } = bgRemove.getImageFill();
+          source = applyBackgroundFill(cutout, fill, color);
+          done++;
+        }
+        onProgress(steps / (steps + 1), "Encoding…");
+        const { w, h } = computeOutputSize(source.width, source.height);
+        const canvas = drawResizedHighQuality(source, source.width, source.height, w, h);
 
         const mime = outFormat.value;
         const q = mime === "image/png" ? undefined : parseFloat(quality.value);
@@ -118,7 +168,8 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
         const dot = file.name.lastIndexOf(".");
         const base = dot > 0 ? file.name.slice(0, dot) : file.name;
         // Name by the actual output longest side (downscale-only keeps it accurate).
-        const suffix = activeMaxDim() !== null ? `_${Math.max(w, h)}px` : "_web_export";
+        const suffix =
+          (upscale ? "_2x" : "") + (removeBg ? "_nobg" : "") + (activeMaxDim() !== null ? `_${Math.max(w, h)}px` : upscale || removeBg ? "" : "_web_export");
         return { blob, outName: `${base}${suffix}.${ext}` };
       } finally {
         bitmap.close();

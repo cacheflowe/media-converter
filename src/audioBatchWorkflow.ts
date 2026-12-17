@@ -17,6 +17,7 @@ import { formatBytes, formatDuration } from "./shared";
 import { estimateAudioBytes } from "./sizeEstimate";
 import { uiIcon } from "./uiKit";
 import { bindBatchPrivacy, privacyTags } from "./privacy";
+import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
 
 type CreateAudioBatchOptions = {
   root: Document | ShadowRoot;
@@ -37,6 +38,7 @@ export function createAudioBatchWorkflow({ root }: CreateAudioBatchOptions) {
   const totalDuration = g<HTMLElement>("abatch-total-duration");
   const sizeEstimate = g<HTMLElement>("abatch-size-estimate");
   bindBatchPrivacy(g<HTMLInputElement>("abatch-privacy-strip"), g<HTMLElement>("abatch-privacy-found"));
+  const enhance = bindEnhanceControls(root, "abatch");
 
   // Durations probed when the batch starts (for the list and the size estimate)
   let durations = new Map<File, number>();
@@ -145,13 +147,33 @@ export function createAudioBatchWorkflow({ root }: CreateAudioBatchOptions) {
         const ch = parseInt(outChannels.value);
         if (ch > 0) audio.numberOfChannels = ch;
 
+        // Enhance Voice: AI denoise pre-pass and loudness measurement per file, then the filter chain
+        const enhanceOptions = enhance.getOptions();
+        if (enhanceOptions) {
+          const track = await input.getPrimaryAudioTrack();
+          if (!track) throw new Error("No audio track found.");
+          const setup = await setupVoiceEnhance({
+            track,
+            options: enhanceOptions,
+            span: null,
+            ranges: [],
+            onStatus: (message) => onProgress(0, message),
+            isCancelled: () => false,
+          });
+          if (setup.sampleRate && audio.sampleRate && audio.sampleRate !== setup.sampleRate) {
+            logger.log(`🧠 AI noise reduction works at ${setup.sampleRate} Hz; overriding ${audio.sampleRate} Hz for "${file.name}".`);
+          }
+          if (setup.sampleRate) audio.sampleRate = setup.sampleRate;
+          audio.process = setup.wrap(audio.process);
+        }
+
         // Audio only: drop any video/cover-art track
         const conversion = await Conversion.init({ input, output, audio, video: { discard: true }, tags: privacyTags() });
         if (!conversion.isValid) {
           conversion.discardedTracks.forEach((t) => logger.warn(`Track discarded: ${t.reason}`));
           throw new Error("No convertible audio track in this file.");
         }
-        conversion.onProgress = (p) => onProgress(p);
+        conversion.onProgress = (p) => onProgress(p, enhanceOptions ? "Enhancing voice…" : "Converting…");
         await conversion.execute();
 
         const buffer = (output.target as BufferTarget).buffer;

@@ -1797,8 +1797,14 @@ button.organizer-project {
   }
 }
 
-#image-output-preview {
-  background: repeating-conic-gradient(#8883 0% 25%, transparent 0% 50%) 50% / 20px 20px;
+/* Remove Background: preview of the player's frame with the new background */
+.bg-remove-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 40vh;
+  object-fit: contain;
+  border-radius: var(--pico-border-radius);
 }
 
 .image-canvas-stage canvas {

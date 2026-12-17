@@ -113,6 +113,14 @@
         </article>
 
         <article class="info-card">
+          <header class="card-header">Transparency (.ui-checkerboard)</header>
+          <div class="ui-checkerboard" style="display: grid; place-items: center; height: 96px; border-radius: var(--pico-border-radius)">
+            <span style="width: 48px; height: 48px; border-radius: 50%; background: color-mix(in srgb, var(--pico-primary) 70%, transparent)"></span>
+          </div>
+          <p class="ui-hint">Checkerboard behind media that may be transparent: background-removal cutouts and previews.</p>
+        </article>
+
+        <article class="info-card">
           <header class="card-header">Fields (uiRangeField() / uiNumberField())</header>
           <div id="demo-fields" class="ui-stack"></div>
           <p class="ui-hint"><code>.ui-range</code>: label and value chip on one line, filled track, optional end labels. <code>uiBindRanges(root)</code> keeps the fill and <code>data-format</code> readouts current, also when code sets <code>.value</code>. <code>.ui-input-unit</code> puts the unit inside a number box.</p>

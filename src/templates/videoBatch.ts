@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiRangeField, uiNumberField } from "../uiKit";
-import { configCard, consoleCard, privacyNotice } from "./sharedCards";
+import { configCard, consoleCard, privacyNotice, upscaleCard, bgRemoveCard, enhanceVoiceCard } from "./sharedCards";
 
 /** Video batch workspace (`src/videoBatchWorkflow.ts`). */
 export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspace" style="display: none">
@@ -85,6 +85,15 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
                   </small>
                 </div>
               `)}
+
+              ${upscaleCard("vbatch", {
+                defaultModel: "fast",
+                hint: "Every frame of every video is upscaled 2× locally on your GPU, before the resize above. Expect this to run well below real time.",
+              })}
+
+              ${bgRemoveCard("vbatch", "video")}
+
+              ${enhanceVoiceCard("vbatch")}
             </div>
 
             <!-- Column 3: actions, results queue, and logs -->
