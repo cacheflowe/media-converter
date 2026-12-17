@@ -9815,7 +9815,7 @@ function ws({ root: e, formatBytes: t, revealLoadedSection: n }) {
 	function Fe(e, t) {
 		if (!G) return;
 		let n = parseInt(I.value) || 40;
-		G.save(), G.lineCap = "round", G.lineJoin = "round", G.lineWidth = Math.max(2, n / Math.max(.1, xe.scale)), G.globalCompositeOperation = te.checked ? "destination-out" : "source-over", G.strokeStyle = "rgba(255, 72, 72, 0.82)", G.beginPath(), G.moveTo(e.x, e.y), G.lineTo(t.x, t.y), G.stroke(), G.restore(), je();
+		G.save(), G.lineCap = "round", G.lineJoin = "round", G.lineWidth = Math.max(2, n / Math.max(.1, xe.scale)), G.globalCompositeOperation = te.checked ? "destination-out" : "source-over", G.strokeStyle = G.fillStyle = "rgba(255, 72, 72, 0.82)", G.beginPath(), e.x === t.x && e.y === t.y ? (G.arc(t.x, t.y, G.lineWidth / 2, 0, Math.PI * 2), G.fill()) : (G.moveTo(e.x, e.y), G.lineTo(t.x, t.y), G.stroke()), G.restore(), je();
 	}
 	function Ie() {
 		_.value = "0", v.value = "0", y.value = String(K || 1), b.value = String(ge || 1), Re();

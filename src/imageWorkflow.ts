@@ -337,11 +337,17 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     sourceImageMaskCtx.lineJoin = "round";
     sourceImageMaskCtx.lineWidth = Math.max(2, brush / Math.max(0.1, previewTransform.scale));
     sourceImageMaskCtx.globalCompositeOperation = imgEraseMode.checked ? "destination-out" : "source-over";
-    sourceImageMaskCtx.strokeStyle = "rgba(255, 72, 72, 0.82)";
+    sourceImageMaskCtx.strokeStyle = sourceImageMaskCtx.fillStyle = "rgba(255, 72, 72, 0.82)";
     sourceImageMaskCtx.beginPath();
-    sourceImageMaskCtx.moveTo(from.x, from.y);
-    sourceImageMaskCtx.lineTo(to.x, to.y);
-    sourceImageMaskCtx.stroke();
+    if (from.x === to.x && from.y === to.y) {
+      // A click paints a dot: browsers skip round caps on zero-length lines
+      sourceImageMaskCtx.arc(to.x, to.y, sourceImageMaskCtx.lineWidth / 2, 0, Math.PI * 2);
+      sourceImageMaskCtx.fill();
+    } else {
+      sourceImageMaskCtx.moveTo(from.x, from.y);
+      sourceImageMaskCtx.lineTo(to.x, to.y);
+      sourceImageMaskCtx.stroke();
+    }
     sourceImageMaskCtx.restore();
     renderMaskPreview();
   }
