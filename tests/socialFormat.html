@@ -7,6 +7,7 @@
     <script type="module">
       import { VideoSample } from "mediabunny";
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import appCss from "../src/style.css?inline";
       import { createImageWorkflow } from "../src/imageWorkflow.ts";
       import {
         aspectCropRect, lockRectAspect, createLetterboxCanvases, drawLetterboxed, createLetterboxProcess,
@@ -27,7 +28,7 @@
 
       const host = document.createElement("div");
       const root = host.attachShadow({ mode: "open" });
-      root.innerHTML = `<style>#image-canvas-stage { position: relative; width: 400px; }
+      root.innerHTML = `<style>${appCss}</style><style>#image-canvas-stage { position: relative; width: 400px; }
         #image-preview-canvas, #image-mask-canvas { position: absolute; }</style>${TOOLKIT_MARKUP}`;
       document.body.append(host);
       const get = id => root.getElementById(id);
@@ -110,7 +111,7 @@
         get("img-social-preset").value = "square";
         get("img-social-enable").checked = true;
         get("img-social-enable").dispatchEvent(new Event("change"));
-        assert(!get("img-social-controls").hidden, "Social controls did not open");
+        assert(getComputedStyle(get("img-social-controls")).display !== "none", "Social controls did not open");
         assert(get("img-enable-crop").checked, "Crop to fill did not enable crop");
         assert(["20", "0", "40", "40"].every((v, i) =>
           get(["img-crop-x", "img-crop-y", "img-crop-width", "img-crop-height"][i]).value === v),
@@ -142,7 +143,7 @@
 
         get("img-social-enable").checked = false;
         get("img-social-enable").dispatchEvent(new Event("change"));
-        assert(!get("img-enable-resize").disabled && get("img-social-controls").hidden, "Turning social off did not restore Resize");
+        assert(!get("img-enable-resize").disabled && getComputedStyle(get("img-social-controls")).display === "none", "Turning social off did not restore Resize");
         passed.push("Turning social format off restores the Resize panel");
 
         document.body.dataset.result = "passed";

@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiRangeField, uiNumberField } from "../uiKit";
+import { uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
 import { configCard, consoleCard, privacyNotice, upscaleCard, bgRemoveCard } from "./sharedCards";
 
 /** Image batch workspace (`src/imageBatchWorkflow.ts`). */
@@ -40,13 +40,9 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
               `)}
 
               ${configCard({ id: "panel-batch-resize", title: "📐 Resize", open: true }, /*html*/ `
-                <fieldset>
-                  <label for="batch-enable-resize">
-                    <input type="checkbox" id="batch-enable-resize" />
-                    Enable Resize (applied to all)
-                  </label>
-                </fieldset>
-                <div id="batch-resize-controls" style="display: none">
+                <div class="ui-switch-group">
+                  ${uiSwitch({ id: "batch-enable-resize", label: "Resize (applied to all)" })}
+                <div id="batch-resize-controls" class="ui-switch-body">
                   <div class="grid" style="margin-bottom: 0">
                     <div>
                       <label for="batch-maxdim-preset">Max Dimension Preset</label>
@@ -68,6 +64,7 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
                     💡 Caps the longest side to this value (downscale only — never enlarged; aspect ratio preserved).
                     Pick a preset or type an exact size.
                   </small>
+                </div>
                 </div>
               `)}
 

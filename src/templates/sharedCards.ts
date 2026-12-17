@@ -1,17 +1,15 @@
 // Cards shared by more than one workspace template.
 import { SOCIAL_PRESETS } from "../socialFormat";
-import { uiIcon, uiRangeField } from "../uiKit";
+import { uiIcon, uiRangeField, uiSwitch } from "../uiKit";
 
 /** "Enhance Voice" card, used by both the video and audio workspaces (IDs are `${prefix}-enhance-*`). */
 export const enhanceVoiceCard = (prefix: string) => /*html*/ `
 <details class="config-card" id="panel-${prefix}-enhance">
                 <summary class="card-header">🎙️ Enhance Voice</summary>
                 <div class="config-card-body">
-                  <label class="ui-switch" for="${prefix}-enhance-enable">
-                    <input type="checkbox" role="switch" id="${prefix}-enhance-enable" />
-                    Clean up and master a voiceover (re-encodes the audio)
-                  </label>
-                  <div id="${prefix}-enhance-controls" style="display: none; padding-top: 0.5rem">
+                  <div class="ui-switch-group">
+                    ${uiSwitch({ id: `${prefix}-enhance-enable`, label: "Clean up and master a voiceover (re-encodes the audio)" })}
+                  <div id="${prefix}-enhance-controls" class="ui-switch-body">
                     <fieldset>
                       <label for="${prefix}-enhance-neural" title="Resemble Enhance's denoiser, run in your browser (ONNX). Removes background noise and room tone without generating new audio.">
                         <input type="checkbox" id="${prefix}-enhance-neural" /> AI noise reduction (Resemble denoiser)
@@ -50,6 +48,7 @@ export const enhanceVoiceCard = (prefix: string) => /*html*/ `
                     <small class="ui-hint">
                       Applied on conversion. Loudness is measured first, so this adds an extra pass.
                     </small>
+                  </div>
                   </div>
                 </div>
               </details>`;
@@ -144,10 +143,9 @@ export const socialFormatCard = (prefix: "video" | "img") =>
   configCard(
     { id: `panel-${prefix}-social`, title: "📱 Social Format" },
     /*html*/ `
-  <label class="ui-switch" for="${prefix}-social-enable">
-    <input type="checkbox" role="switch" id="${prefix}-social-enable" /> Export for social media
-  </label>
-  <div id="${prefix}-social-controls" class="ui-stack" hidden>
+  <div class="ui-switch-group">
+    ${uiSwitch({ id: `${prefix}-social-enable`, label: "Export for social media" })}
+  <div id="${prefix}-social-controls" class="ui-switch-body ui-stack">
     <div>
       <label for="${prefix}-social-preset" class="ui-field-label">Format</label>
       <select id="${prefix}-social-preset">
@@ -178,7 +176,8 @@ export const socialFormatCard = (prefix: "video" | "img") =>
       <input type="color" id="${prefix}-social-color" value="#1e1e1e" aria-label="Background color" hidden />
     </div>
     <small id="${prefix}-social-hint" class="ui-hint"></small>
-  </div>`,
+  </div>
+</div>`,
   );
 
 /**
@@ -208,9 +207,9 @@ export const privacyNotice = (prefix: string, canKeep = true) => /*html*/ `
 export const bgRemoveCard = (prefix: string, kind: "image" | "video", { preview = false } = {}) => {
   const video = kind === "video";
   return configCard({ id: `panel-${prefix}-bg-remove`, title: `${uiIcon("bg-remove")} Remove Background (AI)` }, /*html*/ `
-    <label class="ui-switch" for="${prefix}-enable-bg-remove">
-      <input type="checkbox" role="switch" id="${prefix}-enable-bg-remove" /> Remove background
-    </label>
+    <div class="ui-switch-group">
+    ${uiSwitch({ id: `${prefix}-enable-bg-remove`, label: "Remove background" })}
+    <div class="ui-switch-body">
     <label for="${prefix}-bg-remove-model">Model</label>
     <select id="${prefix}-bg-remove-model">${
       video
@@ -257,7 +256,9 @@ export const bgRemoveCard = (prefix: string, kind: "image" | "video", { preview 
       video
         ? "Runs on every frame, on your GPU when available, so expect it to run slower than real time. The model downloads once and is cached."
         : "Runs locally in your browser. The model downloads once on first use and is cached."
-    }</small>`);
+    }</small>
+    </div>
+    </div>`);
 };
 
 /**
@@ -267,13 +268,15 @@ export const bgRemoveCard = (prefix: string, kind: "image" | "video", { preview 
 export const upscaleCard = (prefix: string, { defaultModel = "quality", hint }: { defaultModel?: "quality" | "fast"; hint: string }) => {
   const p = prefix ? `${prefix}-` : "";
   return configCard({ id: `panel-${p}upscale`, title: "✨ AI Upscale (2x)" }, /*html*/ `
-    <label class="ui-switch" for="${p}enable-upscale">
-      <input type="checkbox" role="switch" id="${p}enable-upscale" name="${p}enable-upscale" /> Enable AI upscale
-    </label>
+    <div class="ui-switch-group">
+    ${uiSwitch({ id: `${p}enable-upscale`, name: `${p}enable-upscale`, label: "Enable AI upscale" })}
+    <div class="ui-switch-body">
     <label for="${p}upscale-model">Model</label>
     <select id="${p}upscale-model" name="${p}upscale-model">
       <option value="fast"${defaultModel === "fast" ? " selected" : ""}>Fast — Real-ESRGAN general v3 (5 MB download)</option>
       <option value="quality"${defaultModel === "quality" ? " selected" : ""}>Quality — Real-ESRGAN x2plus (67 MB download, much slower)</option>
     </select>
-    <small id="${p}upscale-status" class="ui-hint">${hint}</small>`);
+    <small id="${p}upscale-status" class="ui-hint">${hint}</small>
+    </div>
+    </div>`);
 };

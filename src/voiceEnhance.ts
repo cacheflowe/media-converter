@@ -331,7 +331,6 @@ export function bindEnhanceControls(root: Document | ShadowRoot, prefix: string)
     return found as T;
   };
   const enable = el<HTMLInputElement>("enable");
-  const controls = el<HTMLDivElement>("controls");
   const neural = el<HTMLInputElement>("neural");
   const neuralMix = el<HTMLSelectElement>("neural-mix");
   const lowCut = el<HTMLInputElement>("lowcut");
@@ -340,9 +339,6 @@ export function bindEnhanceControls(root: Document | ShadowRoot, prefix: string)
   const gate = el<HTMLInputElement>("gate");
   const loudness = el<HTMLSelectElement>("loudness");
 
-  enable.addEventListener("change", () => {
-    controls.style.display = enable.checked ? "block" : "none";
-  });
   neural.addEventListener("change", () => {
     neuralMix.disabled = !neural.checked;
   });

@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiRangeField, uiNumberField } from "../uiKit";
+import { uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
 import { configCard, consoleCard, privacyNotice, upscaleCard, bgRemoveCard, enhanceVoiceCard } from "./sharedCards";
 
 /** Video batch workspace (`src/videoBatchWorkflow.ts`). */
@@ -57,13 +57,9 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
               `)}
 
               ${configCard({ id: "panel-vbatch-resize", title: "📐 Resize", open: true }, /*html*/ `
-                <fieldset>
-                  <label for="vbatch-enable-resize">
-                    <input type="checkbox" id="vbatch-enable-resize" />
-                    Enable Resize (applied to all)
-                  </label>
-                </fieldset>
-                <div id="vbatch-resize-controls" style="display: none">
+                <div class="ui-switch-group">
+                  ${uiSwitch({ id: "vbatch-enable-resize", label: "Resize (applied to all)" })}
+                <div id="vbatch-resize-controls" class="ui-switch-body">
                   <div class="grid" style="margin-bottom: 0">
                     <div>
                       <label for="vbatch-maxdim-preset">Max Dimension Preset</label>
@@ -83,6 +79,7 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
                   <small style="display: block; color: var(--pico-muted-color); margin-top: 0.5rem; font-size: 0.75rem">
                     💡 Caps the longest side (downscale only — never enlarged; aspect ratio preserved).
                   </small>
+                </div>
                 </div>
               `)}
 

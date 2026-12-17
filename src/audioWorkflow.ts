@@ -48,7 +48,6 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
 
   const form = getElement<HTMLFormElement>("audio-form", "form#audio-form");
   const enableTrim = getElement<HTMLInputElement>("audio-enable-trim", "input");
-  const trimControls = getElement<HTMLDivElement>("audio-trim-controls", "div");
   const trimTimelineHost = getElement<HTMLDivElement>("audio-trim-timeline", "div");
 
   const outFormat = getElement<HTMLSelectElement>("audio-out-format", "select");
@@ -298,7 +297,6 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
   const audioTrim = createTrimController({
     media: audioPreview,
     enable: enableTrim,
-    controlsGroup: trimControls,
     host: trimTimelineHost,
     label: "Audio trim",
     onChange: () => {

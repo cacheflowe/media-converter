@@ -26,7 +26,6 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
   const quality = g<HTMLInputElement>("batch-quality");
   const qualityLabel = g<HTMLElement>("batch-quality-label");
   const enableResize = g<HTMLInputElement>("batch-enable-resize");
-  const resizeControls = g<HTMLDivElement>("batch-resize-controls");
   const maxdimPreset = g<HTMLSelectElement>("batch-maxdim-preset");
   const maxdim = g<HTMLInputElement>("batch-maxdim");
   const enableUpscale = g<HTMLInputElement>("batch-enable-upscale");
@@ -85,9 +84,6 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
     bgRemove.sync();
   });
   quality.addEventListener("input", updateQualityLabel);
-  enableResize.addEventListener("change", () => {
-    resizeControls.style.display = enableResize.checked ? "block" : "none";
-  });
   maxdimPreset.addEventListener("change", () => {
     if (maxdimPreset.value) maxdim.value = maxdimPreset.value;
   });

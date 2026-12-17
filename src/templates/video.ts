@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiIcon, uiRangeField, uiNumberField } from "../uiKit";
+import { uiIcon, uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
 import { configCard, consoleCard, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, upscaleCard, bgRemoveCard } from "./sharedCards";
 
 /** Single-video workspace: info | settings | output. */
@@ -86,12 +86,9 @@ None detected</pre
             <!-- Settings & Form Options Block -->
             <form id="conversion-form" class="settings-stack" style="margin-bottom: 0">
                 ${configCard({ id: "panel-trim", title: "✂️ Time Crop & Trim" }, /*html*/ `
-                <label class="ui-switch" for="enable-trim">
-                  <input type="checkbox" role="switch" id="enable-trim" name="enable-trim" />
-                  Trim / keep sections
-                </label>
-
-                <div id="trim-controls-group" style="display: none; padding-top: 0.5rem">
+                <div class="ui-switch-group">
+                  ${uiSwitch({ id: "enable-trim", name: "enable-trim", label: "Trim / keep sections" })}
+                <div id="trim-controls-group" class="ui-switch-body">
                   <!-- Phone-only copy of the player, so the frame under the handles is visible without scrolling up -->
                   <div class="trim-mobile-preview">
                     <canvas id="trim-mobile-canvas" aria-label="Frame at the trim handles"></canvas>
@@ -115,6 +112,7 @@ None detected</pre
                       new sections start at the player's current position.
                     </small>
                   </div>
+                </div>
                 </div>
               
                 `)}
@@ -207,14 +205,9 @@ None detected</pre
 
                 <!-- Spatial crop / framing -->
                 ${configCard({ id: "panel-crop", title: "🔲 Crop / Frame" }, /*html*/ `
-                  <fieldset>
-                    <label for="enable-crop-video">
-                      <input type="checkbox" id="enable-crop-video" name="enable-crop-video" />
-                      Enable Frame Cropping
-                    </label>
-                  </fieldset>
-
-                  <div id="crop-controls-group" style="display: none; padding-top: 0.5rem">
+                  <div class="ui-switch-group">
+                    ${uiSwitch({ id: "enable-crop-video", name: "enable-crop-video", label: "Crop the frame" })}
+                  <div id="crop-controls-group" class="ui-switch-body">
                     <small style="display: block; color: var(--pico-muted-color); margin-bottom: 0.75rem; font-size: 0.75rem">
                       💡 Drag the box or its corners on the preview to set the crop region.
                     </small>
@@ -243,6 +236,7 @@ None detected</pre
                       <button type="button" id="crop-square" class="secondary">Centered Square</button>
                     </div>
                   </div>
+                  </div>
                 `)}
 
                 ${socialFormatCard("video")}
@@ -256,14 +250,9 @@ None detected</pre
                 ${bgRemoveCard("video", "video", { preview: true })}
 
                 ${configCard({ id: "panel-resize", title: "📐 Resolution & Aspect Ratio Resize" }, /*html*/ `
-                <fieldset>
-                  <label for="enable-resize">
-                    <input type="checkbox" id="enable-resize" name="enable-resize" />
-                    Enable Video Resizing
-                  </label>
-                </fieldset>
-
-                <div id="resize-controls-group" style="display: none; padding-top: 0.5rem">
+                <div class="ui-switch-group">
+                  ${uiSwitch({ id: "enable-resize", name: "enable-resize", label: "Resize the video" })}
+                <div id="resize-controls-group" class="ui-switch-body">
                   <fieldset>
                     <label for="resize-preset">Preset Dimensions</label>
                     <select id="resize-preset" name="resize-preset">
@@ -302,6 +291,7 @@ None detected</pre
                       </select>
                     </div>
                   </div>
+                </div>
                 </div>
               
                 `)}
@@ -347,11 +337,9 @@ None detected</pre
                         padding-top: 0.75rem;
                       "
                     >
-                      <label for="use-custom-bitrate">
-                        <input type="checkbox" id="use-custom-bitrate" name="use-custom-bitrate" />
-                        🔧 Use Explicit Target Bitrate Override
-                      </label>
-                      <div id="custom-bitrate-group" style="display: none; margin-top: 0.6rem">
+                      <div class="ui-switch-group">
+                        ${uiSwitch({ id: "use-custom-bitrate", name: "use-custom-bitrate", label: "Set an explicit target bitrate" })}
+                      <div id="custom-bitrate-group" class="ui-switch-body">
                         <div class="grid" style="align-items: center; margin-bottom: 0">
                           <div>
                             <label for="custom-bitrate" style="font-size: 0.8rem">Target Bitrate (bps):</label>
@@ -373,6 +361,7 @@ None detected</pre
                         <small style="display: block; color: var(--pico-muted-color); margin-top: 0.25rem">
                           💡 Provide standard bits per second (e.g. 5,000,000 is 5.0 Mbps, 800,000 is 800 kbps).
                         </small>
+                      </div>
                       </div>
                     </div>
                   </div>
@@ -401,13 +390,9 @@ None detected</pre
                 `)}
 
                 ${configCard({ id: "panel-rife", title: "✨ AI Frame Interpolation (RIFE)" }, /*html*/ `
-                <fieldset>
-                  <label for="enable-rife">
-                    <input type="checkbox" id="enable-rife" name="enable-rife" />
-                    Enable AI frame interpolation
-                  </label>
-                </fieldset>
-                <div id="rife-controls-group" style="display: none">
+                <div class="ui-switch-group">
+                  ${uiSwitch({ id: "enable-rife", name: "enable-rife", label: "Enable AI frame interpolation" })}
+                <div id="rife-controls-group" class="ui-switch-body">
                   <p class="rife-source">Source frame rate: <strong id="rife-source-fps">-</strong></p>
                   <div class="rife-presets ui-segmented" role="group" aria-label="Frame interpolation presets">
                     <button type="button" class="ui-segmented-item" id="rife-preset-smooth" aria-pressed="false" title="Same speed, higher frame rate">Smoother</button>
@@ -452,14 +437,13 @@ None detected</pre
                     It takes over frame timing, so the Speed &amp; Frame Rate panel is hidden while it's on.
                   </small>
                 </div>
+                </div>
                 `)}
 
                 ${configCard({ id: "panel-resample", title: "⏩ Speed & Frame Rate" }, /*html*/ `
-                  <label for="enable-speed">
-                    <input type="checkbox" id="enable-speed" name="enable-speed" />
-                    ⏩ Change Speed / Time-lapse
-                  </label>
-                  <div id="speed-controls-group" style="display: none; margin: 0.6rem 0 1rem">
+                  <div class="ui-switch-group">
+                    ${uiSwitch({ id: "enable-speed", name: "enable-speed", label: "Change speed / time-lapse" })}
+                  <div id="speed-controls-group" class="ui-switch-body">
                     <div class="grid" style="align-items: end; margin-bottom: 0">
                       <div>
                         <label for="speed-factor" style="font-size: 0.8rem">Speed:</label>
@@ -503,12 +487,11 @@ None detected</pre
                       each output frame.
                     </small>
                   </div>
+                  </div>
 
-                  <label for="enable-fps">
-                    <input type="checkbox" id="enable-fps" name="enable-fps" />
-                    ⏱️ Resample / Normalize Frame Rate (FPS)
-                  </label>
-                  <div id="fps-controls-group" style="display: none; margin-top: 0.6rem">
+                  <div class="ui-switch-group">
+                    ${uiSwitch({ id: "enable-fps", name: "enable-fps", label: "Resample / normalize frame rate (FPS)" })}
+                  <div id="fps-controls-group" class="ui-switch-body">
                     <div class="grid" style="align-items: center; margin-bottom: 0">
                       <div>
                         <label for="target-fps" style="font-size: 0.8rem">Target Frame Rate (FPS):</label>
@@ -535,6 +518,7 @@ None detected</pre
                       on higher frame rates.
                     </small>
                   </div>
+                  </div>
                 `)}
 
                 ${configCard({ id: "panel-video-audio", title: "🎵 Add Audio" }, /*html*/ `
@@ -543,7 +527,9 @@ None detected</pre
                     <input type="file" id="video-audio-file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.opus,.aac,.weba" />
                     <p id="video-audio-name" class="ui-hint"></p>
                     <div id="video-audio-controls" hidden>
-                      <label><input type="checkbox" id="video-audio-enable" /> Use added audio</label>
+                      <div class="ui-switch-group">
+                      ${uiSwitch({ id: "video-audio-enable", label: "Use added audio" })}
+                      <div class="ui-switch-body">
                       <label for="video-audio-mode">Combine with video audio</label>
                       <select id="video-audio-mode">
                         <option value="replace">Replace original audio</option>
@@ -569,6 +555,8 @@ None detected</pre
                         stereo 48 kHz, 128 kbps AAC (MP4) or Opus (WebM).
                         Choose the caption source in Captions below. Extract Audio still uses the original video's audio.
                       </p>
+                      </div>
+                      </div>
                       <div class="ui-toolbar">
                         <button type="button" id="video-audio-preview-button" class="outline">Prepare mix preview</button>
                         <button type="button" id="video-audio-remove" class="outline secondary">Remove audio</button>
@@ -712,12 +700,9 @@ None detected</pre
                   <small id="caption-status" style="color: var(--pico-muted-color)"></small>
 
                   <div id="caption-results" style="display: none; margin-top: 0.75rem">
-                    <fieldset>
-                      <label for="caption-burn">
-                        <input type="checkbox" id="caption-burn" checked />
-                        Burn captions into the video (shown on the player)
-                      </label>
-                    </fieldset>
+                    <div class="ui-switch-group">
+                    ${uiSwitch({ id: "caption-burn", label: "Burn captions into the video (shown on the player)", checked: true })}
+                    <div class="ui-switch-body">
                     <div class="grid caption-style-grid">
                       <div>
                         <label for="caption-position">Position</label>
@@ -751,6 +736,8 @@ None detected</pre
                         <input type="checkbox" id="caption-uppercase" checked /> UPPERCASE
                       </label>
                     </fieldset>
+                    </div>
+                    </div>
                     <div class="caption-results-header">
                       <span id="caption-summary"></span>
                       <span>

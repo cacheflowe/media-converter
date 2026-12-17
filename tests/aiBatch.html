@@ -8,6 +8,7 @@
     <script type="module">
       import { ALL_FORMATS, AudioBufferSource, BlobSource, BufferTarget, CanvasSource, Input, Output, WebMOutputFormat } from "mediabunny";
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import appCss from "../src/style.css?inline";
       import { mountToolkit } from "../src/toolkitCore.ts";
 
       const results = document.querySelector("#results");
@@ -70,7 +71,7 @@
 
       const host = document.createElement("div");
       const root = host.attachShadow({ mode: "open" });
-      root.innerHTML = `<div id="theme">${TOOLKIT_MARKUP}</div>`;
+      root.innerHTML = `<style>${appCss}</style><div id="theme">${TOOLKIT_MARKUP}</div>`;
       document.body.append(host);
       const get = (id) => root.getElementById(id);
       mountToolkit(root, { themeElement: get("theme") });
@@ -96,7 +97,7 @@
         get("abatch-out-format").value = "wav";
         get("abatch-out-format").dispatchEvent(new Event("change"));
         get("abatch-enhance-enable").click();
-        assert(get("abatch-enhance-controls").style.display === "block", "Enhance controls did not open");
+        assert(getComputedStyle(get("abatch-enhance-controls")).display !== "none", "Enhance controls did not open");
         get("abatch-enhance-loudness").value = "-16";
         get("abatch-process-btn").click();
         await until(finished("abatch-queue", 2), "Audio batch did not finish");

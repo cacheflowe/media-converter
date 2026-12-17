@@ -52,7 +52,6 @@ export function createSocialPanel(
 
   function update() {
     const s = get();
-    controls.hidden = !enable.checked;
     bgWrap.hidden = s?.mode !== "fit";
     color.hidden = bg.value !== "custom";
     if (s) {

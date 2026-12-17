@@ -22,8 +22,6 @@ export interface TrimRange {
 export interface TrimControllerOptions {
   media: HTMLMediaElement;
   enable: HTMLInputElement;
-  /** Shown while trimming is enabled. */
-  controlsGroup: HTMLElement;
   /** Element the timeline and its controls are built into (its id prefixes the field ids). */
   host: HTMLElement;
   /** Accessible name for the timeline. Default "Trim". */
@@ -71,7 +69,7 @@ export function mergeRanges(ranges: TrimRange[]): TrimRange[] {
 export function createTrimController(
   opts: TrimControllerOptions,
 ): TrimController {
-  const { media, enable, controlsGroup, host, onChange } = opts;
+  const { media, enable, host, onChange } = opts;
   const { sectionList, addSectionButton, totalLabel } = opts;
   const step = () => opts.fineSecondsPerPixel?.() ?? 0.01;
   let duration = 0;
@@ -335,12 +333,10 @@ export function createTrimController(
 
   enable.addEventListener("change", () => {
     if (enable.checked) {
-      controlsGroup.style.display = "block";
       media.pause();
       render();
       media.currentTime = active.start;
     } else {
-      controlsGroup.style.display = "none";
       onChange?.();
     }
   });
@@ -418,10 +414,7 @@ export function createTrimController(
       if (!clamped.length) return;
       sections = clamped;
       active = sections[0];
-      if (!enable.checked) {
-        enable.checked = true;
-        controlsGroup.style.display = "block";
-      }
+      enable.checked = true;
       media.pause();
       media.currentTime = active.start;
       render();

@@ -180,3 +180,31 @@ export function uiNumberField(o: UiNumberFieldOptions): string {
     <span class="ui-input-unit" data-unit="${o.unit}"><input type="number" id="${o.id}"${attr("name", o.name)}${attr("min", o.min)}${attr("max", o.max)}${attr("step", o.step)}${attr("value", o.value)}${attr("placeholder", o.placeholder)} /></span>
   </label>`;
 }
+
+export type UiSwitchOptions = {
+  id: string;
+  /** Label text (HTML allowed). */
+  label: string;
+  name?: string;
+  checked?: boolean;
+};
+
+/** A styled switch (`.ui-switch`): a role="switch" checkbox with its label. */
+export function uiSwitch(o: UiSwitchOptions): string {
+  return /*html*/ `<label class="ui-switch" for="${o.id}">
+    <input type="checkbox" role="switch" id="${o.id}"${attr("name", o.name)}${o.checked ? " checked" : ""} /> ${o.label}
+  </label>`;
+}
+
+/**
+ * A feature switch and the settings it reveals (`.ui-switch-group`): the body
+ * shows only while the switch is on. CSS does the hiding, so it also follows
+ * code that sets `.checked` directly; don't toggle the body's display in JS.
+ */
+export function uiSwitchGroup(o: UiSwitchOptions & { bodyId?: string; bodyClass?: string }, body: string): string {
+  const bodyClass = o.bodyClass ? ` ${o.bodyClass}` : "";
+  return /*html*/ `<div class="ui-switch-group">
+  ${uiSwitch(o)}
+  <div class="ui-switch-body${bodyClass}"${attr("id", o.bodyId)}>${body}</div>
+</div>`;
+}

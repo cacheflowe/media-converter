@@ -1,4 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
+import { uiSwitch } from "../uiKit";
 import { configCard, consoleCard, enhanceVoiceCard, transcriptExportCard, privacyNotice } from "./sharedCards";
 
 /** Single-audio workspace (`src/audioWorkflow.ts`). */
@@ -44,16 +45,15 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
             <h3 class="column-heading"><span class="column-step">2</span>Edit & Configure</h3>
             <form id="audio-form" class="settings-stack" style="margin-bottom: 0">
               ${configCard({ id: "panel-audio-trim", title: "✂️ Time Crop & Trim" }, /*html*/ `
-                <label class="ui-switch" for="audio-enable-trim">
-                  <input type="checkbox" role="switch" id="audio-enable-trim" />
-                  Trim
-                </label>
-                <div id="audio-trim-controls" style="display: none; padding-top: 0.5rem">
+                <div class="ui-switch-group">
+                  ${uiSwitch({ id: "audio-enable-trim", label: "Trim" })}
+                <div id="audio-trim-controls" class="ui-switch-body">
                   <div id="audio-trim-timeline" class="ui-stack"></div>
                   <small class="ui-hint">
                     Drag the handles or the highlighted range; press the waveform to scrub. Hold <kbd>Shift</kbd> for
                     fine control. Type exact times in Start / End.
                   </small>
+                </div>
                 </div>
               `)}
 

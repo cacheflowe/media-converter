@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiIcon, uiRangeField } from "../uiKit";
+import { uiIcon, uiRangeField, uiSwitch } from "../uiKit";
 import { configCard, consoleCard, socialFormatCard, privacyNotice, upscaleCard, bgRemoveCard } from "./sharedCards";
 
 /** Single-image workspace (`src/imageWorkflow.ts`). */
@@ -107,12 +107,9 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                 <small>Rotation happens before crop and resize. Quarter turns swap the output width and height.</small>
               `)}
               ${configCard({ id: "panel-img-crop", title: "✂️ Crop Region" }, /*html*/ `
-                  <fieldset>
-                  <label for="img-enable-crop">
-                    <input type="checkbox" id="img-enable-crop" checked />
-                    Enable Crop
-                  </label>
-                </fieldset>
+                <div class="ui-switch-group">
+                  ${uiSwitch({ id: "img-enable-crop", label: "Crop the image", checked: true })}
+                  <div class="ui-switch-body">
                 <div class="grid" style="margin-bottom: 0.5rem">
                   <div>
                     <label for="img-crop-x">X</label>
@@ -137,6 +134,8 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                   <button type="button" id="img-crop-full" class="secondary">Use Full Image</button>
                   <button type="button" id="img-crop-square" class="secondary">Centered Square</button>
                 </div>
+                  </div>
+                </div>
               `)}
 
               ${socialFormatCard("img")}
@@ -146,12 +145,9 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
               ${bgRemoveCard("img", "image")}
 
               ${configCard({ id: "panel-img-resize", title: "📐 Output Resize" }, /*html*/ `
-                  <fieldset>
-                  <label for="img-enable-resize">
-                    <input type="checkbox" id="img-enable-resize" />
-                    Enable Resize
-                  </label>
-                </fieldset>
+                <div class="ui-switch-group">
+                  ${uiSwitch({ id: "img-enable-resize", label: "Resize the output" })}
+                  <div class="ui-switch-body">
                 <div class="grid" style="margin-bottom: 0.5rem">
                   <div>
                     <label for="img-out-width">Output Width</label>
@@ -202,16 +198,15 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                     Lock Aspect Ratio
                   </label>
                 </fieldset>
+                  </div>
+                </div>
                 <small id="img-resize-status" style="display: block; color: var(--pico-muted-color)"></small>
               `)}
 
               ${configCard({ id: "panel-img-redact", title: "🙈 Redaction Brush" }, /*html*/ `
-                  <fieldset>
-                  <label for="img-enable-blur">
-                    <input type="checkbox" id="img-enable-blur" checked />
-                    Enable Redaction Mask Painting
-                  </label>
-                </fieldset>
+                <div class="ui-switch-group">
+                  ${uiSwitch({ id: "img-enable-blur", label: "Paint redactions (blur, pixelate or black out)", checked: true })}
+                  <div class="ui-switch-body">
                 <div class="grid" style="margin-bottom: 0.5rem">
                   <div>
                     <label for="img-redaction-mode">Redaction Effect</label>
@@ -234,6 +229,8 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                     Erase Mask Mode
                   </label>
                   <button type="button" id="img-clear-mask" class="secondary">Clear Blur Mask</button>
+                </div>
+                  </div>
                 </div>
               `)}
 

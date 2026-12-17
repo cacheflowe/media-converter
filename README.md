@@ -334,6 +334,10 @@ and helpers rather than adding one-off styles:
 - `.ui-toolbar` (`.ui-toolbar--compact`), `.ui-btn-sm` — evenly spaced button rows and compact buttons.
 - `.ui-callout` (`--warn`, `--danger`, `--success`) — left-accented notice banners.
 - `.ui-path`, `.ui-chip-list` / `.ui-chip`, `.ui-switch`, `details.ui-disclosure`, `.ui-stack`.
+- `uiSwitchGroup()` / `uiSwitch()` (`src/uiKit.ts`) with `.ui-switch-group` — the one pattern for every
+  toggleable tool: a styled `.ui-switch`, then a `.ui-switch-body` with the tool's settings, shown only
+  while the switch is on. The hiding is CSS (`:has()`), so it follows code that sets `.checked`; don't
+  toggle the body's display in JS. `/tests/uiSwitch.html` checks every group in the app.
 - `.ui-checkerboard` — checkerboard behind media that may be transparent (cutouts, background previews).
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
   Icons include `shield` (privacy notice), `scenes` (scene detection), `transcript` (edit by

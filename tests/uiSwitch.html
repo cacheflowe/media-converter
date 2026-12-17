@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Switch group tests</title></head>
+  <body>
+    <h1>Feature switch (.ui-switch-group) tests</h1>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import appCss from "../src/style.css?inline";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { uiSwitchGroup } from "../src/uiKit.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const shown = el => getComputedStyle(el).display !== "none";
+
+      const host = document.createElement("div");
+      const root = host.attachShadow({ mode: "open" });
+      document.body.append(host);
+      try {
+        root.innerHTML = `<style>${appCss}</style>
+          ${uiSwitchGroup({ id: "demo-off", label: "Off by default", bodyId: "demo-off-body" }, "<p>Settings</p>")}
+          ${uiSwitchGroup({ id: "demo-on", label: "On by default", checked: true, bodyId: "demo-on-body" }, "<p>Settings</p>")}`;
+        const get = id => root.getElementById(id);
+        assert(get("demo-off").getAttribute("role") === "switch", "The input should be a role=switch checkbox");
+        assert(!shown(get("demo-off-body")) && shown(get("demo-on-body")), "Bodies should follow the initial state");
+        get("demo-off").click();
+        assert(shown(get("demo-off-body")), "Turning the switch on should reveal its settings");
+        get("demo-off").click();
+        assert(!shown(get("demo-off-body")), "Turning the switch off should hide its settings");
+        get("demo-on").checked = false;
+        assert(!shown(get("demo-on-body")), "Setting .checked in code should hide the settings too");
+        passed.push("Settings show only while the switch is on, including when code sets .checked");
+
+        // Every feature switch group in the app has a switch and a body as direct children
+        root.innerHTML = `<style>${appCss}</style>${TOOLKIT_MARKUP}`;
+        const groups = [...root.querySelectorAll(".ui-switch-group")];
+        assert(groups.length >= 20, `Expected the toolkit's feature switches, found ${groups.length} groups`);
+        const broken = groups.filter(g =>
+          g.querySelectorAll(":scope > .ui-switch input[role=switch]").length !== 1 ||
+          g.querySelectorAll(":scope > .ui-switch-body").length !== 1);
+        assert(!broken.length, `Malformed groups: ${broken.map(g => g.querySelector("input")?.id).join(", ")}`);
+        const visibleWhileOff = groups.filter(g => {
+          const input = g.querySelector(":scope > .ui-switch input");
+          return !input.checked && shown(g.querySelector(":scope > .ui-switch-body"));
+        });
+        assert(!visibleWhileOff.length, `Settings visible while off: ${visibleWhileOff.map(g => g.querySelector("input").id).join(", ")}`);
+        passed.push(`All ${groups.length} feature switches in the app are well formed and hide their settings while off`);
+
+        document.body.dataset.result = "passed";
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>

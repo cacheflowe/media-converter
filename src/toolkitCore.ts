@@ -264,10 +264,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   // Form Toggles & Groups
   const conversionForm = root.getElementById("conversion-form") as HTMLFormElement;
   const enableTrim = root.getElementById("enable-trim") as HTMLInputElement;
-  const trimControlsGroup = root.getElementById("trim-controls-group") as HTMLDivElement;
 
   const enableResize = root.getElementById("enable-resize") as HTMLInputElement;
-  const resizeControlsGroup = root.getElementById("resize-controls-group") as HTMLDivElement;
   const resizePreset = root.getElementById("resize-preset") as HTMLSelectElement;
   const resizeWidth = root.getElementById("resize-width") as HTMLInputElement;
   const resizeHeight = root.getElementById("resize-height") as HTMLInputElement;
@@ -281,7 +279,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   // AI frame interpolation (RIFE)
   const enableRife = root.getElementById("enable-rife") as HTMLInputElement;
-  const rifeControlsGroup = root.getElementById("rife-controls-group") as HTMLElement;
   const rifeSourceFps = root.getElementById("rife-source-fps") as HTMLElement;
   const rifeSpeed = root.getElementById("rife-speed") as HTMLSelectElement;
   const rifeFps = root.getElementById("rife-fps") as HTMLSelectElement;
@@ -317,7 +314,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   // Spatial crop controls + preview overlay
   const enableCropVideo = root.getElementById("enable-crop-video") as HTMLInputElement;
-  const cropControlsGroup = root.getElementById("crop-controls-group") as HTMLDivElement;
   const cropX = root.getElementById("crop-x") as HTMLInputElement;
   const cropY = root.getElementById("crop-y") as HTMLInputElement;
   const cropW = root.getElementById("crop-w") as HTMLInputElement;
@@ -330,14 +326,12 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   // Frame Rate Resampling
   const enableFps = root.getElementById("enable-fps") as HTMLInputElement;
-  const fpsControlsGroup = root.getElementById("fps-controls-group") as HTMLDivElement;
   const targetFps = root.getElementById("target-fps") as HTMLSelectElement;
   const fpsMode = root.getElementById("fps-mode") as HTMLSelectElement;
   const fpsModeWrap = root.getElementById("fps-mode-wrap") as HTMLElement;
 
   // Speed change / time-lapse
   const enableSpeed = root.getElementById("enable-speed") as HTMLInputElement;
-  const speedControlsGroup = root.getElementById("speed-controls-group") as HTMLDivElement;
   const speedFactor = root.getElementById("speed-factor") as HTMLSelectElement;
   const speedCustomWrap = root.getElementById("speed-custom-wrap") as HTMLElement;
   const speedCustom = root.getElementById("speed-custom") as HTMLInputElement;
@@ -347,7 +341,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   // Custom Bitrate Elements
   const useCustomBitrate = root.getElementById("use-custom-bitrate") as HTMLInputElement;
-  const customBitrateGroup = root.getElementById("custom-bitrate-group") as HTMLDivElement;
   const customBitrate = root.getElementById("custom-bitrate") as HTMLInputElement;
   const customBitrateMbpsLabel = root.getElementById("custom-bitrate-mbps-label") as HTMLSpanElement;
 
@@ -975,7 +968,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   const videoTrim = createTrimController({
     media: previewVideo,
     enable: enableTrim,
-    controlsGroup: trimControlsGroup,
     host: root.getElementById("trim-timeline") as HTMLElement,
     label: "Video trim",
     sectionList: root.getElementById("trim-section-list") as HTMLElement,
@@ -1037,7 +1029,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   // --- Custom Compression Bitrate Handlers ---
   function updateCustomBitrateUI() {
     const on = useCustomBitrate.checked;
-    customBitrateGroup.style.display = on ? "block" : "none";
     // An explicit bitrate target overrides the subjective-quality slider
     outQuality.disabled = on;
     outQualityVal.style.opacity = on ? "0.4" : "";
@@ -1057,11 +1048,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     } else {
       customBitrateMbpsLabel.textContent = "- Mbps";
     }
-  });
-
-  // --- Frame Rate Resampling Handlers ---
-  enableFps.addEventListener("change", () => {
-    fpsControlsGroup.style.display = enableFps.checked ? "block" : "none";
   });
 
   // --- Speed / Time-lapse ---
@@ -1087,7 +1073,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   }
 
   function updateSpeedUI() {
-    speedControlsGroup.style.display = enableSpeed.checked ? "block" : "none";
     speedCustomWrap.style.display = speedFactor.value === "custom" ? "" : "none";
     // The time-lapse does its own resampling, so the FPS resampling mode doesn't apply
     fpsModeWrap.style.display = getSpeed() ? "none" : "";
@@ -1127,7 +1112,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   function updateRifeUI() {
     const on = enableRife.checked && !fastCopyTag.checked;
-    rifeControlsGroup.style.display = enableRife.checked ? "block" : "none";
     // RIFE replaces the speed/frame-rate panel while it's on
     panelResample.style.display = on || fastCopyTag.checked ? "none" : "";
     updateSpeedUI();
@@ -1176,10 +1160,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   rifePresetSlowmo.addEventListener("click", () => applyRifePreset("slowmo"));
 
   // --- Sizing Aspect Ratio Computations ---
-  enableResize.addEventListener("change", () => {
-    resizeControlsGroup.style.display = enableResize.checked ? "block" : "none";
-  });
-
   // Resize operates on the cropped frame (Mediabunny crops before resizing), so
   // aspect math and defaults follow the crop region when crop is enabled — and
   // the AI-upscaled size when upscale is on (it runs between crop and resize).
@@ -1337,7 +1317,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   enableCropVideo.addEventListener("change", () => {
     const on = enableCropVideo.checked;
-    cropControlsGroup.style.display = on ? "block" : "none";
     if (on && (!videoCrop.width || !videoCrop.height)) resetVideoCropToFull();
     videoCropEditor.setVisible(on);
     syncResizeToBase();

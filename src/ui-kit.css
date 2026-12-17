@@ -260,6 +260,16 @@ button.ui-chip:is(:hover, :focus):not(:disabled) {
   margin: 0;
 }
 
+/* A feature switch and the settings it reveals (uiSwitchGroup()): the body shows only while the
+   switch is on. Pure CSS, so code that sets .checked directly stays in sync. */
+.ui-switch-group:has(> .ui-switch input:not(:checked)) > .ui-switch-body {
+  display: none;
+}
+
+.ui-switch-group + .ui-switch-group {
+  margin-top: 0.75rem;
+}
+
 /* Section heading with trailing divider line */
 :is(.settings-group-heading, .ui-section-title) {
   display: flex;

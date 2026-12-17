@@ -38,7 +38,6 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
   const qualityRate = g<HTMLElement>("vbatch-quality-rate");
   const mute = g<HTMLInputElement>("vbatch-mute");
   const enableResize = g<HTMLInputElement>("vbatch-enable-resize");
-  const resizeControls = g<HTMLDivElement>("vbatch-resize-controls");
   const maxdimPreset = g<HTMLSelectElement>("vbatch-maxdim-preset");
   const maxdim = g<HTMLInputElement>("vbatch-maxdim");
   bindBatchPrivacy(g<HTMLInputElement>("vbatch-privacy-strip"), g<HTMLElement>("vbatch-privacy-found"));
@@ -83,9 +82,6 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
   outCodec.addEventListener("change", () => bgRemove.sync());
   enableUpscale.addEventListener("change", () => bgRemove.sync());
   quality.addEventListener("input", updateQualityUI);
-  enableResize.addEventListener("change", () => {
-    resizeControls.style.display = enableResize.checked ? "block" : "none";
-  });
   maxdimPreset.addEventListener("change", () => {
     if (maxdimPreset.value) maxdim.value = maxdimPreset.value;
   });

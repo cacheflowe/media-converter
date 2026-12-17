@@ -31,6 +31,10 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Done
 
+- [x] **One feature-switch pattern** (`uiSwitchGroup()`, `.ui-switch-group`): every toggleable tool uses the
+      styled switch and shows its settings only while on (trim, crop, resize, speed, FPS, RIFE, upscale,
+      background removal, social format, Enhance Voice, redaction, added audio, burned-in captions,
+      bitrate override, batch resize).
 - [x] **Scene detection follow-ups**: per-scene Play / Trim to scene / Download buttons, and a Very
       high sensitivity for subtle changes.
 - [x] **Extract text (OCR)** for images (`src/ocr.ts`, `src/ocrPanel.ts`): PaddleOCR PP-OCRv5 mobile
