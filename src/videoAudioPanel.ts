@@ -159,7 +159,7 @@ export function createVideoAudioPanel(root: ToolkitRoot, options: VideoAudioPane
     fileLabel.textContent = `${name} - ${buffer.duration.toFixed(2)}s`;
     timeline.setDuration(buffer.duration);
     syncTimeline();
-    timeline.setBackground(waveformPaint(peaksFromBuffer(buffer)));
+    timeline.setBackground(waveformPaint(peaksFromBuffer(buffer), undefined, buffer.duration));
   }
 
   fileInput.addEventListener("change", async () => {

@@ -20,6 +20,13 @@ export const UI_ICONS = {
   "mark-out": '<path d="M19 4v16"/><path d="M15 12H4"/><path d="m11 8 4 4-4 4"/>',
   "frame-prev": '<path d="M6 5v14"/><path d="m18 6-8 6 8 6z"/>',
   "frame-next": '<path d="M18 5v14"/><path d="m6 6 8 6-8 6z"/>',
+  plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+  "zoom-in": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/>',
+  "zoom-out": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6"/>',
+  scissors:
+    '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/>',
+  merge: '<path d="m8 6 4-4 4 4"/><path d="M12 2v10.3a4 4 0 0 1-1.17 2.87L4 22"/><path d="m20 22-5-5"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   scenes:
     '<rect x="2" y="6" width="6" height="12" rx="1"/><rect x="9" y="6" width="6" height="12" rx="1"/><rect x="16" y="6" width="6" height="12" rx="1"/>',
@@ -62,4 +69,108 @@ export function uiProgressStart(region: HTMLElement, bar: HTMLProgressElement) {
 /** Ends a progress display started with `uiProgressStart`. */
 export function uiProgressEnd(region: HTMLElement) {
   region.removeAttribute("aria-busy");
+}
+
+// --- Form field markup (HTML strings for the workspace templates) ---
+
+const attr = (name: string, value: string | number | undefined) => (value === undefined ? "" : ` ${name}="${value}"`);
+
+export type UiRangeFieldOptions = {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+  step: number | "any";
+  value: number;
+  name?: string;
+  /** Initial readout text. */
+  readout?: string;
+  /** Readout element id. Default `${id}-value`. */
+  readoutId?: string;
+  /** Extra readout classes, e.g. "time-val-primary". */
+  readoutClass?: string;
+  /**
+   * Auto-updated readout: `{v}` is replaced with the value, e.g. "{v} px".
+   * Leave out when the workflow writes its own readout text.
+   */
+  format?: string;
+  /** Markup after the readout chip (e.g. a bitrate tag). */
+  after?: string;
+  /** Labels under the two ends of the track, e.g. ["Smaller", "Better"]. */
+  scale?: [string, string];
+  /** Id for the wrapper (e.g. to hide the whole field). */
+  wrapperId?: string;
+  hidden?: boolean;
+};
+
+/**
+ * Slider field (`.ui-range`): label + value chip on one line, a filled track,
+ * optional end labels. Call `uiBindRanges(root)` once to keep fills and
+ * `format` readouts current.
+ */
+export function uiRangeField(o: UiRangeFieldOptions): string {
+  const readoutId = o.readoutId ?? `${o.id}-value`;
+  const readout = o.readout ?? (o.format ? o.format.replace("{v}", String(o.value)) : String(o.value));
+  return /*html*/ `<div class="ui-range"${attr("id", o.wrapperId)}${o.hidden ? " hidden" : ""}>
+    <div class="ui-range-head">
+      <label for="${o.id}">${o.label}</label>
+      <span class="ui-range-readout"><output id="${readoutId}" for="${o.id}" class="time-val${o.readoutClass ? ` ${o.readoutClass}` : ""}"${attr("data-format", o.format)}>${readout}</output>${o.after ?? ""}</span>
+    </div>
+    <input type="range" id="${o.id}"${attr("name", o.name)} min="${o.min}" max="${o.max}" step="${o.step}" value="${o.value}" />${
+      o.scale ? `\n    <div class="ui-range-scale" aria-hidden="true"><span>${o.scale[0]}</span><span>${o.scale[1]}</span></div>` : ""
+    }
+  </div>`;
+}
+
+const nativeValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!;
+
+/**
+ * Keeps every `.ui-range` slider in `root` current: the track fill follows the
+ * value (also when code sets `.value`), and readouts with `data-format` show it.
+ */
+export function uiBindRanges(root: Document | ShadowRoot | HTMLElement) {
+  for (const input of root.querySelectorAll<HTMLInputElement>('.ui-range input[type="range"]')) {
+    if (input.dataset.uiRange) continue;
+    input.dataset.uiRange = "1";
+    const field = input.closest(".ui-range")!;
+    const output = field.querySelector<HTMLOutputElement>("output[data-format]");
+    const update = () => {
+      const min = Number(input.min || 0);
+      const max = Number(input.max || 100);
+      const v = Number(nativeValue.get!.call(input));
+      input.style.setProperty("--ui-range-pct", `${max > min ? ((v - min) / (max - min)) * 100 : 0}%`);
+      if (output) output.textContent = output.dataset.format!.replace("{v}", String(v));
+    };
+    Object.defineProperty(input, "value", {
+      configurable: true,
+      get: () => nativeValue.get!.call(input),
+      set: (v: string) => {
+        nativeValue.set!.call(input, v);
+        update();
+      },
+    });
+    input.addEventListener("input", update);
+    input.addEventListener("change", update);
+    update();
+  }
+}
+
+export type UiNumberFieldOptions = {
+  id: string;
+  label: string;
+  /** Unit shown inside the field, e.g. "s", "px", "MB". */
+  unit: string;
+  min?: number;
+  max?: number;
+  step?: number | "any";
+  value?: number | string;
+  placeholder?: string;
+  name?: string;
+};
+
+/** Number field with its unit inside the box (`.ui-input-unit`), label above. */
+export function uiNumberField(o: UiNumberFieldOptions): string {
+  return /*html*/ `<label for="${o.id}" class="ui-number-field">${o.label}
+    <span class="ui-input-unit" data-unit="${o.unit}"><input type="number" id="${o.id}"${attr("name", o.name)}${attr("min", o.min)}${attr("max", o.max)}${attr("step", o.step)}${attr("value", o.value)}${attr("placeholder", o.placeholder)} /></span>
+  </label>`;
 }

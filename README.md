@@ -313,10 +313,18 @@ and helpers rather than adding one-off styles:
   draggable body, dimmed gaps, a playhead with scrubbing (`playhead: false` to turn off), a ruler, and
   a drag bubble. Shift (or dragging down on touch) gives one step per pixel; grips and the playhead are
   keyboard sliders (arrows, Shift+arrows = 1 s, PageUp/PageDown = 10 s, Home/End).
-  `.ui-timeline-controls` lays out Start / transport / End under it.
+  Ctrl/⌘ + wheel (or pinch) zooms around the pointer and horizontal / Shift wheel pans;
+  `zoomBy()`, `setView()` / `getView()` and `onViewChange` drive it from code (trim adds zoom
+  buttons and follows the playhead). `.ui-timeline-controls` lays out Start / transport / End
+  under it. The caption editor uses one to retime the selected caption among its neighbours.
 - `bindTimeField(input, { onCommit })` with `.ui-time-field` / `.ui-time-label` — a compact `m:ss.cc`
   text field that also accepts seconds; `formatTimecode()` / `parseTimecode()`; `setSecondsField()`
   feeds timeline edits into existing `<input type="number">` second fields.
+- `uiRangeField()` with `.ui-range` — a slider with its label and value chip on one line, a filled
+  track, and optional end labels (`scale`). `format: "{v} px"` keeps the chip current; call
+  `uiBindRanges(root)` once so fills and chips also follow values set from code.
+- `uiNumberField()` with `.ui-number-field` / `.ui-input-unit` — a number box with its unit
+  (`s`, `px`, `MB`) shown inside the field.
 - `uiProgressStart(region, bar)` / `uiProgressEnd(region)` with `.ui-progress-region` — marks a
   long task's output region `aria-busy` (without Pico's inline spinner) and keeps the
   `<progress>` indeterminate until the first progress update.

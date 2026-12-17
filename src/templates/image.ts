@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiIcon } from "../uiKit";
+import { uiIcon, uiRangeField } from "../uiKit";
 import { configCard, consoleCard, socialFormatCard, privacyNotice } from "./sharedCards";
 
 /** Single-image workspace (`src/imageWorkflow.ts`). */
@@ -232,12 +232,10 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                     </select>
                   </div>
                   <div>
-                    <label for="img-brush-size">Brush Size (px)</label>
-                    <input type="range" id="img-brush-size" min="8" max="180" value="40" step="1" />
+                    ${uiRangeField({ id: "img-brush-size", label: "Brush size", min: 8, max: 180, step: 1, value: 40, format: "{v} px" })}
                   </div>
                   <div>
-                    <label for="img-blur-strength">Effect Strength</label>
-                    <input type="range" id="img-blur-strength" min="2" max="100" value="4" step="0.25" />
+                    ${uiRangeField({ id: "img-blur-strength", label: "Effect strength", min: 2, max: 100, step: 0.25, value: 4, format: "{v}" })}
                   </div>
                 </div>
                 <div class="grid" style="margin-bottom: 0">
@@ -261,9 +259,7 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                     </select>
                   </div>
                   <div>
-                    <label for="img-quality">Compression Quality</label>
-                    <input type="range" id="img-quality" min="0.1" max="1" value="0.86" step="0.01" />
-                    <small id="img-quality-label">0.86</small>
+                    ${uiRangeField({ id: "img-quality", label: "Quality", min: 0.1, max: 1, step: 0.01, value: 0.86, readoutId: "img-quality-label", readout: "0.86", scale: ["Smaller", "Better"] })}
                   </div>
                 </div>
               `)}

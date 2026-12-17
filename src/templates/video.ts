@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiIcon } from "../uiKit";
+import { uiIcon, uiRangeField, uiNumberField } from "../uiKit";
 import { configCard, consoleCard, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice } from "./sharedCards";
 
 /** Single-video workspace: info | settings | output. */
@@ -248,24 +248,10 @@ None detected</pre
 
                   <div class="grid" style="margin-bottom: 0.5rem">
                     <div>
-                      <label for="resize-width">Width (px)</label>
-                      <input
-                        type="number"
-                        id="resize-width"
-                        name="resize-width"
-                        min="16"
-                        placeholder="Original Width"
-                      />
+                      ${uiNumberField({ id: "resize-width", name: "resize-width", label: "Width", unit: "px", min: 16, placeholder: "Original width" })}
                     </div>
                     <div>
-                      <label for="resize-height">Height (px)</label>
-                      <input
-                        type="number"
-                        id="resize-height"
-                        name="resize-height"
-                        min="16"
-                        placeholder="Original Height"
-                      />
+                      ${uiNumberField({ id: "resize-height", name: "resize-height", label: "Height", unit: "px", min: 16, placeholder: "Original height" })}
                     </div>
                   </div>
 
@@ -319,22 +305,8 @@ None detected</pre
 
                 ${configCard({ id: "panel-compression", title: "🗜️ Compression & Quality" }, /*html*/ `
                   <div class="slider-group" style="margin-bottom: 0">
-                    <label for="out-quality" style="display: block; margin-bottom: 0.5rem">
-                      Video Compression (Subjective Quality):
-                    </label>
-                    <div class="quality-readout">
-                      <span>
-                        <span class="time-val time-val-primary" id="out-quality-val">Medium</span>
-                        <span id="out-quality-rate" class="quality-rate">~3.5 Mbps</span>
-                      </span>
-                      <span
-                        id="quality-help"
-                        style="font-size: 0.8rem; display: block; color: var(--pico-muted-color); margin-top: 0.25rem"
-                      >
-                        Balanced bitrate and visual fidelity for typical social/web sharing.
-                      </span>
-                    </div>
-                    <input type="range" id="out-quality" name="out-quality" min="1" max="5" value="3" step="1" />
+                    ${uiRangeField({ id: "out-quality", name: "out-quality", label: "Video quality", min: 1, max: 5, step: 1, value: 3, readoutId: "out-quality-val", readout: "Medium", readoutClass: "time-val-primary", after: '<span id="out-quality-rate" class="quality-rate">~3.5 Mbps</span>', scale: ["Smaller file", "Better quality"] })}
+                    <small id="quality-help" class="ui-hint">Balanced bitrate and visual fidelity for typical social/web sharing.</small>
 
                     <!-- Custom Bitrate Override Option -->
                     <div
@@ -546,31 +518,15 @@ None detected</pre
                         <option value="replace">Replace original audio</option>
                         <option value="mix">Mix with original audio</option>
                       </select>
-                      <label id="video-audio-original-row" for="video-audio-original-volume" hidden>
-                        Original volume <output id="video-audio-original-value" for="video-audio-original-volume">100%</output>
-                        <input type="range" id="video-audio-original-volume" min="0" max="100" value="100" />
-                      </label>
-                      <label for="video-audio-added-volume">
-                        Added audio volume <output id="video-audio-added-value" for="video-audio-added-volume">100%</output>
-                        <input type="range" id="video-audio-added-volume" min="0" max="100" value="100" />
-                      </label>
+                      ${uiRangeField({ id: "video-audio-original-volume", wrapperId: "video-audio-original-row", hidden: true, label: "Original volume", min: 0, max: 100, step: 1, value: 100, readoutId: "video-audio-original-value", readout: "100%" })}
+                      ${uiRangeField({ id: "video-audio-added-volume", label: "Added audio volume", min: 0, max: 100, step: 1, value: 100, readoutId: "video-audio-added-value", readout: "100%" })}
                       <div id="video-audio-timeline"></div>
                       <div class="audio-mix-grid">
-                        <label for="video-audio-trim-start">Audio trim start (s)
-                          <input type="number" id="video-audio-trim-start" min="0" step="any" value="0" />
-                        </label>
-                        <label for="video-audio-trim-end">Audio trim end (s)
-                          <input type="number" id="video-audio-trim-end" min="0" step="any" />
-                        </label>
-                        <label for="video-audio-offset">Start in edited video (s)
-                          <input type="number" id="video-audio-offset" min="0" step="any" value="0" />
-                        </label>
-                        <label for="video-audio-fade-in">Fade in (s)
-                          <input type="number" id="video-audio-fade-in" min="0" step="any" value="0" />
-                        </label>
-                        <label for="video-audio-fade-out">Fade out (s)
-                          <input type="number" id="video-audio-fade-out" min="0" step="any" value="0" />
-                        </label>
+                        ${uiNumberField({ id: "video-audio-trim-start", label: "Audio trim start", unit: "s", min: 0, step: "any", value: 0 })}
+                        ${uiNumberField({ id: "video-audio-trim-end", label: "Audio trim end", unit: "s", min: 0, step: "any" })}
+                        ${uiNumberField({ id: "video-audio-offset", label: "Start in edited video", unit: "s", min: 0, step: "any", value: 0 })}
+                        ${uiNumberField({ id: "video-audio-fade-in", label: "Fade in", unit: "s", min: 0, step: "any", value: 0 })}
+                        ${uiNumberField({ id: "video-audio-fade-out", label: "Fade out", unit: "s", min: 0, step: "any", value: 0 })}
                       </div>
                       <p class="ui-hint">
                         Placement is on the final timeline, after video trims and speed changes. Video length stays
@@ -793,15 +749,15 @@ None detected</pre
                       <canvas id="caption-preview-canvas" aria-label="Preview with captions. Click to play or pause."></canvas>
                       <span id="caption-preview-state" class="caption-preview-state">▶</span>
                     </div>
-                    <div class="caption-edit-toolbar">
-                      <button type="button" id="caption-add" class="secondary outline" title="Add a caption at the playhead">➕ Add at playhead</button>
-                      <button type="button" id="caption-undo" class="secondary outline" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
-                      <button type="button" id="caption-reset" class="secondary outline" title="Discard edits and regroup the transcript" disabled>Reset</button>
+                    <div class="ui-toolbar ui-toolbar--compact caption-toolbar">
+                      <button type="button" id="caption-add" class="secondary outline ui-btn-sm" title="Add a caption at the playhead">${uiIcon("plus")}Add at playhead</button>
+                      <button type="button" id="caption-undo" class="secondary outline ui-btn-sm" title="Undo (Ctrl+Z)" disabled>${uiIcon("undo")}Undo</button>
+                      <button type="button" id="caption-reset" class="secondary outline ui-btn-sm" title="Discard edits and regroup the transcript" disabled>${uiIcon("restart")}Reset</button>
                       <span class="caption-shift" title="Move every caption earlier or later, if they lead or lag the speech">
                         Shift all
-                        <button type="button" id="caption-shift-earlier" class="secondary outline" title="All captions 0.05 s earlier">◀</button>
-                        <span id="caption-shift-value">0.00 s</span>
-                        <button type="button" id="caption-shift-later" class="secondary outline" title="All captions 0.05 s later">▶</button>
+                        <button type="button" id="caption-shift-earlier" class="secondary outline ui-btn-sm" title="All captions 0.05 s earlier" aria-label="All captions 0.05 s earlier">${uiIcon("prev")}</button>
+                        <span id="caption-shift-value" class="time-val">0.00 s</span>
+                        <button type="button" id="caption-shift-later" class="secondary outline ui-btn-sm" title="All captions 0.05 s later" aria-label="All captions 0.05 s later">${uiIcon("next")}</button>
                       </span>
                     </div>
                     <ol id="caption-list" class="caption-list"></ol>
@@ -864,12 +820,10 @@ None detected</pre
                   </select>
                   <div class="grid" style="margin-bottom: 0.25rem">
                     <div>
-                      <label for="gif-width">Width (px)</label>
-                      <input type="number" id="gif-width" min="1" max="1920" step="1" value="480" />
+                      ${uiNumberField({ id: "gif-width", label: "Width", unit: "px", min: 1, max: 1920, step: 1, value: 480 })}
                     </div>
                     <div>
-                      <label for="gif-height">Height (px)</label>
-                      <input type="number" id="gif-height" min="1" max="1920" step="1" placeholder="auto" />
+                      ${uiNumberField({ id: "gif-height", label: "Height", unit: "px", min: 1, max: 1920, step: 1, placeholder: "auto" })}
                     </div>
                     <div>
                       <label for="gif-fps">Frame rate</label>
@@ -900,12 +854,8 @@ None detected</pre
                     <option value="area" selected>Area average (smooth)</option>
                     <option value="nearest">Nearest (pixel-exact, for pixel-block art)</option>
                   </select>
-                  <label for="gif-budget">Size budget (MB, 0 = none)</label>
-                  <input type="number" id="gif-budget" min="0" max="100" step="0.1" value="0" />
-                  <label for="gif-tolerance">
-                    Change tolerance: <span id="gif-tolerance-val">8</span>
-                    <input type="range" id="gif-tolerance" min="0" max="40" step="1" value="8" />
-                  </label>
+                  ${uiNumberField({ id: "gif-budget", label: "Size budget (0 = none)", unit: "MB", min: 0, max: 100, step: 0.1, value: 0 })}
+                  ${uiRangeField({ id: "gif-tolerance", label: "Change tolerance", min: 0, max: 40, step: 1, value: 8, readoutId: "gif-tolerance-val", readout: "8", scale: ["Exact", "Smaller file"] })}
                   <small style="color: var(--pico-muted-color); display: block; margin: -0.5rem 0 0.75rem">
                     Pixels (and whole frames) that change less than this are kept as they were. Higher = smaller file.
                   </small>

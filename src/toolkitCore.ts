@@ -58,7 +58,7 @@ import {
   populateVideoCodecs,
 } from "./shared";
 import { estimateStreamBytes, estimateVideoBitrate } from "./sizeEstimate";
-import { uiProgressEnd, uiProgressStart } from "./uiKit";
+import { uiProgressEnd, uiProgressStart, uiBindRanges } from "./uiKit";
 
 /**
  * A root to query into. Both `Document` and `ShadowRoot` implement
@@ -132,6 +132,8 @@ function moveExportPanels(root: ToolkitRoot, targetId: string, headingText: stri
  */
 export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: captureAll = false }: MountToolkitOptions) {
   if (captureAll) captureConsole();
+  // Slider fills and auto readouts for every .ui-range in the markup
+  uiBindRanges(root);
 
   organizePanels(root, "conversion-form", [
     {

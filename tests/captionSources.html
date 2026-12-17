@@ -12,6 +12,7 @@
       import { createCaptionProcess, findCue, toSrt, toVtt } from "../src/captions.ts";
       import { audioBufferToMono16k, transcribeAudioBuffer } from "../src/transcribe.ts";
       import { createCaptionPanel } from "../src/captionPanel.ts";
+      import { parseTimecode } from "../src/uiTimeline.ts";
       import { createTranscriptPanel } from "../src/transcriptPanel.ts";
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
 
@@ -172,6 +173,23 @@
         text.value = "Edited.";
         text.dispatchEvent(new Event("input"));
         text.dispatchEvent(new Event("change"));
+        // Timing on the shared timeline: typed End, keyboard grip step, undo
+        const cueTimeline = root.querySelector(".caption-editor .ui-timeline");
+        assert(cueTimeline?.querySelector(".ui-timeline-region.is-active [data-edge='end']"), "Caption editor has no timeline grips");
+        const endField = root.querySelector(".caption-edit-end");
+        const before = panel.getBurnIn().cues[0];
+        const editorEnd = parseTimecode(endField.value);
+        endField.value = String(editorEnd + 0.5);
+        endField.dispatchEvent(new Event("change"));
+        near(panel.getBurnIn().cues[0].end - before.end, 0.5, "Typed caption end was not applied");
+        assert(parseTimecode(root.querySelector(".caption-edit-end").value) > editorEnd + 0.45, "End field did not show the new time");
+        const startGrip = root.querySelector(".caption-editor .ui-timeline-region.is-active [data-edge='start']");
+        startGrip.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+        near(panel.getBurnIn().cues[0].start - before.start, -0.05, "Start grip arrow key did not step 0.05 s");
+        get("caption-undo").click();
+        get("caption-undo").click();
+        near(panel.getBurnIn().cues[0].end, before.end, "Undo did not restore caption timing");
+        near(panel.getBurnIn().cues[0].start, before.start, "Undo did not restore caption start");
         currentAdded = { ...added, settings: { ...added.settings, trimStart: 1.25, offset: 0.75 } };
         panel.onAudioChanged();
         const edited = panel.getBurnIn();

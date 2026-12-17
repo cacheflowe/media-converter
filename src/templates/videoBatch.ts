@@ -1,4 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
+import { uiRangeField, uiNumberField } from "../uiKit";
 import { configCard, consoleCard, privacyNotice } from "./sharedCards";
 
 /** Video batch workspace (`src/videoBatchWorkflow.ts`). */
@@ -46,14 +47,7 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
               `)}
 
               ${configCard({ id: "panel-vbatch-compress", title: "🗜️ Compression & Audio", open: true }, /*html*/ `
-                <label for="vbatch-quality" style="display: block; margin-bottom: 0.5rem">
-                  Video Compression (Subjective Quality):
-                </label>
-                <div class="quality-readout">
-                  <span class="time-val time-val-primary" id="vbatch-quality-val">Medium</span>
-                  <span id="vbatch-quality-rate" class="quality-rate">~3.5 Mbps</span>
-                </div>
-                <input type="range" id="vbatch-quality" min="1" max="5" value="3" step="1" />
+                ${uiRangeField({ id: "vbatch-quality", label: "Video quality", min: 1, max: 5, step: 1, value: 3, readoutId: "vbatch-quality-val", readout: "Medium", readoutClass: "time-val-primary", after: '<span id="vbatch-quality-rate" class="quality-rate">~3.5 Mbps</span>', scale: ["Smaller file", "Better quality"] })}
                 <fieldset style="margin-top: 1rem; margin-bottom: 0">
                   <label for="vbatch-mute">
                     <input type="checkbox" id="vbatch-mute" />
@@ -83,8 +77,7 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
                       </select>
                     </div>
                     <div>
-                      <label for="vbatch-maxdim">Max Dimension (px)</label>
-                      <input type="number" id="vbatch-maxdim" min="1" placeholder="e.g. 1080" />
+                      ${uiNumberField({ id: "vbatch-maxdim", label: "Max dimension", unit: "px", min: 1, placeholder: "e.g. 1080" })}
                     </div>
                   </div>
                   <small style="display: block; color: var(--pico-muted-color); margin-top: 0.5rem; font-size: 0.75rem">

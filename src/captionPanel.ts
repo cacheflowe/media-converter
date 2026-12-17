@@ -30,6 +30,8 @@ import {
 } from "./captionEdit";
 import type { ToolkitRoot } from "./toolkitCore";
 import { sourceTimeToMixTime } from "./audioMix";
+import { bindTimeField, createTimeline } from "./uiTimeline";
+import { uiIcon } from "./uiKit";
 import {
   captionsForOutput,
   captionTimeToSourceTime,
@@ -262,23 +264,79 @@ export function createCaptionPanel(
   // split / merge / delete.
   const editor = document.createElement("div");
   editor.className = "caption-editor";
-  const timeControls = (edge: "start" | "end", label: string) => `
-      <span class="caption-edit-time" data-edge="${edge}">
-        <span>${label}</span>
-        <button type="button" data-nudge="-0.1" title="0.1 s earlier">−</button>
-        <span class="caption-edit-value"></span>
-        <button type="button" data-nudge="0.1" title="0.1 s later">+</button>
-        <button type="button" data-playhead title="Set to the playhead">⏱</button>
-      </span>`;
+  const smallButton = (attrs: string, icon: Parameters<typeof uiIcon>[0], text: string, title: string) =>
+    `<button type="button" class="secondary outline ui-btn-sm" ${attrs} title="${title}" aria-label="${title}">${uiIcon(icon)}${text}</button>`;
   editor.innerHTML = `
     <input type="text" class="caption-edit-text" aria-label="Caption text" spellcheck="true" />
-    <div class="caption-edit-times">${timeControls("start", "Start")}${timeControls("end", "End")}</div>
-    <div class="caption-edit-actions">
-      <button type="button" data-action="split" title="Split where the text cursor is">✂️ Split at cursor</button>
-      <button type="button" data-action="merge" title="Join with the next caption">⤵ Merge with next</button>
-      <button type="button" data-action="delete" title="Delete this caption">🗑 Delete</button>
+    <div class="caption-edit-timeline"></div>
+    <div class="ui-timeline-controls"><div class="ui-timeline-controls-row">
+      <div class="ui-timeline-edge">
+        <label class="ui-time-label">Start <input type="text" class="caption-edit-start" aria-label="Caption start" /></label>
+        ${smallButton('data-playhead="start"', "mark-in", "", "Set the start to the playhead")}
+      </div>
+      <div class="ui-timeline-edge ui-timeline-edge--end">
+        ${smallButton('data-playhead="end"', "mark-out", "", "Set the end to the playhead")}
+        <label class="ui-time-label">End <input type="text" class="caption-edit-end" aria-label="Caption end" /></label>
+      </div>
+    </div></div>
+    <div class="ui-toolbar ui-toolbar--compact caption-edit-actions">
+      ${smallButton('data-action="split"', "scissors", "Split at cursor", "Split where the text cursor is")}
+      ${smallButton('data-action="merge"', "merge", "Merge with next", "Join with the next caption")}
+      ${smallButton('data-action="delete"', "trash", "Delete", "Delete this caption")}
     </div>`;
   const textInput = editor.querySelector<HTMLInputElement>(".caption-edit-text")!;
+
+  // Timing on the shared timeline: all captions as ranges (the selected one has
+  // grips), zoomed to the selected caption. Times are caption (source audio) time.
+  const CAPTION_STEP = 0.05;
+  const cueTimeline = createTimeline({
+    label: "Caption timing",
+    minLength: 0.1,
+    fineStep: () => CAPTION_STEP,
+    onSeek: (time) => seekCaption(time),
+    onSelect: (index) => {
+      selected = index;
+      renderList();
+      seekCaption(cues[index].start + 0.01);
+    },
+    onChange: ({ ranges, active }) => retimeSelected(ranges[active].start, ranges[active].end),
+  });
+  editor.querySelector(".caption-edit-timeline")!.append(cueTimeline.element);
+  const showStart = bindTimeField(editor.querySelector<HTMLInputElement>(".caption-edit-start")!, {
+    step: () => CAPTION_STEP,
+    onCommit: (t) => cues[selected] && retimeSelected(t, cues[selected].end),
+  });
+  const showEnd = bindTimeField(editor.querySelector<HTMLInputElement>(".caption-edit-end")!, {
+    step: () => CAPTION_STEP,
+    onCommit: (t) => cues[selected] && retimeSelected(cues[selected].start, t),
+  });
+
+  /** Applies new timing to the selected caption, or explains why there's no room. */
+  function retimeSelected(start: number, end: number) {
+    const cue = cues[selected];
+    if (!cue) return;
+    const next = retimeCue(cues, selected, start, end);
+    if (next === cues) {
+      const { min, max } = cueBounds(cues, selected);
+      const until = Number.isFinite(max) ? formatTime(max) : "the end";
+      status.textContent = `No room: this caption has to stay between ${formatTime(min)} and ${until}.`;
+      updateEditor();
+      return;
+    }
+    status.textContent = "";
+    const movedStart = next[selected].start !== cue.start;
+    commit(next);
+    // Show the edge that moved
+    const moved = cues[selected];
+    seekCaption(movedStart ? moved.start + 0.01 : Math.max(moved.start, moved.end - 0.05));
+  }
+
+  for (const event of ["timeupdate", "seeked"]) {
+    video.addEventListener(event, () => {
+      const t = editorPlayhead();
+      if (t !== null) cueTimeline.setPlayhead(t);
+    });
+  }
   const mergeBtn = editor.querySelector<HTMLButtonElement>('[data-action="merge"]')!;
 
   const cueLabel = (cue: CaptionCue) => cue.words.map((w) => w.text).join(" ");
@@ -307,10 +365,21 @@ export function createCaptionPanel(
     const cue = cues[selected];
     if (!cue) return;
     if (root.activeElement !== textInput) textInput.value = cueLabel(cue);
-    const [startValue, endValue] = editor.querySelectorAll<HTMLElement>(".caption-edit-value");
-    startValue.textContent = formatTime(cue.start);
-    endValue.textContent = formatTime(cue.end);
+    showStart(cue.start);
+    showEnd(cue.end);
     mergeBtn.disabled = selected >= cues.length - 1;
+    const total = Math.max(cues[cues.length - 1].end + 5, cueTimeline.getDuration());
+    if (total !== cueTimeline.getDuration()) cueTimeline.setDuration(total);
+    cueTimeline.setRanges(cues.map((c) => ({ start: c.start, end: c.end })), selected);
+    // Zoom to the caption (with some of its neighbours) unless it's already in view
+    const view = cueTimeline.getView();
+    const wide = view.end - view.start > Math.max(12, (cue.end - cue.start) * 6);
+    if (wide || cue.start < view.start || cue.end > view.end) {
+      const pad = Math.max(1.5, (cue.end - cue.start) * 0.75);
+      cueTimeline.setView(cue.start - pad, cue.end + pad);
+    }
+    const playhead = editorPlayhead();
+    if (playhead !== null) cueTimeline.setPlayhead(playhead);
   }
 
   function renderList() {
@@ -388,31 +457,18 @@ export function createCaptionPanel(
     }
   });
 
-  // Timing: nudge an edge or set it to the playhead
-  editor.querySelectorAll<HTMLElement>(".caption-edit-time").forEach((group) => {
-    const edge = group.dataset.edge as "start" | "end";
-    group.addEventListener("click", (e) => {
-      const button = (e.target as HTMLElement).closest("button");
+  // Set an edge to the playhead
+  editor.querySelectorAll<HTMLButtonElement>("[data-playhead]").forEach((button) => {
+    button.addEventListener("click", () => {
       const cue = cues[selected];
-      if (!button || !cue) return;
-      const value = button.hasAttribute("data-playhead") ? editorPlayhead() : cue[edge] + Number(button.dataset.nudge);
+      if (!cue) return;
+      const value = editorPlayhead();
       if (value === null) {
         status.textContent = "Place the playhead within the added audio before setting caption timing.";
         return;
       }
-      const next =
-        edge === "start" ? retimeCue(cues, selected, value, cue.end) : retimeCue(cues, selected, cue.start, value);
-      if (next === cues) {
-        const { min, max } = cueBounds(cues, selected);
-        const until = Number.isFinite(max) ? formatTime(max) : "the end";
-        status.textContent = `No room: this caption has to stay between ${formatTime(min)} and ${until}.`;
-        return;
-      }
-      status.textContent = "";
-      commit(next);
-      // Show the edge that moved
-      const moved = cues[selected];
-      seekCaption(edge === "start" ? moved.start + 0.01 : Math.max(moved.start, moved.end - 0.05));
+      if (button.dataset.playhead === "start") retimeSelected(value, cue.end);
+      else retimeSelected(cue.start, value);
     });
   });
 

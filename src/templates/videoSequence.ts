@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiIcon } from "../uiKit";
+import { uiIcon, uiNumberField } from "../uiKit";
 import { configCard } from "./sharedCards";
 
 /** Join videos workspace (`src/videoSequenceWorkflow.ts`). */
@@ -34,8 +34,8 @@ export const VIDEO_SEQUENCE_MARKUP = /*html*/ `        <div id="video-sequence-w
                 <fieldset id="sequence-clip-fields">
                   <div id="sequence-timeline"></div>
                   <div class="grid">
-                    <label>Trim start (s)<input type="number" id="sequence-start" min="0" step="any" /></label>
-                    <label>Trim end (s)<input type="number" id="sequence-end" min="0" step="any" /></label>
+                    ${uiNumberField({ id: "sequence-start", label: "Trim start", unit: "s", min: 0, step: "any" })}
+                    ${uiNumberField({ id: "sequence-end", label: "Trim end", unit: "s", min: 0, step: "any" })}
                   </div>
                   <div class="ui-toolbar">
                     <button type="button" id="sequence-set-start" class="outline secondary">${uiIcon("mark-in")}Start at playhead</button>

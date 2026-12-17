@@ -601,3 +601,93 @@ input.ui-time-field {
   font-size: 0.85rem;
   text-align: center;
 }
+
+/* ---------------------------------------------------------------------------
+   Slider field (uiRangeField): label + value chip, filled track, end labels
+   --------------------------------------------------------------------------- */
+.ui-range {
+  margin-bottom: var(--pico-spacing);
+}
+
+.ui-range-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.ui-range-head label {
+  margin: 0;
+}
+
+.ui-range-readout {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.ui-range input[type="range"] {
+  --ui-range-pct: 50%;
+  margin: 0.35rem 0 0;
+}
+
+.ui-range input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--pico-primary-background) var(--ui-range-pct),
+    var(--pico-range-border-color) var(--ui-range-pct)
+  );
+}
+
+.ui-range input[type="range"]::-moz-range-progress {
+  background: var(--pico-primary-background);
+  height: 100%;
+  border-radius: inherit;
+}
+
+.ui-range-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--pico-muted-color);
+}
+
+/* Number field with its unit inside the box (uiNumberField) */
+.ui-input-unit {
+  position: relative;
+  display: block;
+  margin-bottom: var(--pico-spacing);
+}
+
+.ui-input-unit input {
+  margin-bottom: 0;
+}
+
+.ui-input-unit::after {
+  content: attr(data-unit);
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+  pointer-events: none;
+}
+
+.ui-input-unit input {
+  padding-right: 2.4rem;
+}
+
+/* Hide number spinners so they don't collide with the unit */
+.ui-input-unit input::-webkit-inner-spin-button,
+.ui-input-unit input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.ui-input-unit input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

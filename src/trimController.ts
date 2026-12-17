@@ -184,6 +184,8 @@ export function createTrimController(
         iconButton("frame-prev", "Back one step", () => stepBy(-1)),
         playheadLabel,
         iconButton("frame-next", "Forward one step", () => stepBy(1)),
+        iconButton("zoom-out", "Zoom out", () => timeline.zoomBy(2, media.currentTime)),
+        iconButton("zoom-in", "Zoom in around the playhead", () => timeline.zoomBy(0.5, media.currentTime)),
       ),
       group(
         "ui-timeline-edge ui-timeline-edge--end",
@@ -290,11 +292,21 @@ export function createTrimController(
   function renderPlayhead(t = media.currentTime) {
     playheadLabel.textContent = formatTimecode(t);
     timeline.setPlayhead(t);
+    revealTime(t);
+  }
+
+  /** When zoomed in, page the view so `t` stays visible (playback, frame steps, seeks). */
+  function revealTime(t: number) {
+    const { start, end } = timeline.getView();
+    if (!duration || (t >= start && t <= end)) return;
+    const length = end - start;
+    timeline.setView(t - length * 0.1, t + length * 0.9);
   }
 
   function selectSection(s: TrimRange) {
     active = s;
     render();
+    revealTime(s.start);
     media.pause();
     media.currentTime = s.start;
   }

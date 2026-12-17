@@ -118,6 +118,33 @@
           "Handles should be labelled sliders");
         passed.push("Handles and playhead are keyboard sliders (arrows, Shift, Home/End) with readable values");
 
+        // --- View: zoom and pan ---
+        tl.setRanges([{ start: 2, end: 6 }, { start: 8, end: 9.5 }], 0);
+        tl.setView(4, 9);
+        let regions = tl.element.querySelectorAll(".ui-timeline-region");
+        assert(regions.length === 2 && regions[0].style.left === "0%" && near(parseFloat(regions[0].style.width), 40, 0.01),
+          `Clipped range placement: ${regions[0].style.left} ${regions[0].style.width}`);
+        assert(!handle("start") && handle("end") && regions[0].classList.contains("is-clipped-start"),
+          "Off-screen grip should be hidden and the range marked clipped");
+        assert(tl.element.classList.contains("is-zoomed"), "Zoomed view should be flagged");
+        const ticks = [...tl.element.querySelectorAll(".ui-timeline-tick")].map(t => t.textContent);
+        assert(ticks[0] === "0:04" || ticks[0] === "0:04.0", `Ruler should start at the view: ${ticks.join(" ")}`);
+        // 500 px for 5 s now: 50 px = 0.5 s
+        pointer(handle("end"), "pointerdown", rect.left + 200);
+        pointer(track, "pointermove", rect.left + 200 + 50);
+        pointer(track, "pointerup", rect.left + 250);
+        assert(near(tl.getRanges()[0].end, 6.5), `Zoomed drag rate: ${tl.getRanges()[0].end}`);
+        track.dispatchEvent(new WheelEvent("wheel", { deltaY: -400, ctrlKey: true, clientX: rect.left + 250, bubbles: true, cancelable: true }));
+        let view = tl.getView();
+        assert(view.end - view.start < 5 && view.start > 4 && view.end < 9, `Ctrl+wheel should zoom in around the pointer: ${JSON.stringify(view)}`);
+        const before = view.start;
+        track.dispatchEvent(new WheelEvent("wheel", { deltaX: 200, clientX: rect.left + 250, bubbles: true, cancelable: true }));
+        assert(tl.getView().start > before, "Horizontal wheel should pan a zoomed view");
+        tl.zoomBy(100);
+        view = tl.getView();
+        assert(view.start === 0 && view.end === 10 && !tl.element.classList.contains("is-zoomed"), `Zoom out clamps to the whole: ${JSON.stringify(view)}`);
+        passed.push("Zoom and pan: clipped ranges, hidden off-screen grips, ruler from the view, zoomed drag rate, Ctrl+wheel, pan");
+
         // --- Time field ---
         const input = document.createElement("input");
         document.getElementById("stage").append(input);
@@ -177,6 +204,11 @@
         assert(near(parseFloat(region.style.left), 100 / 6, 0.1) && near(parseFloat(region.style.width), 50, 0.1),
           `Region did not follow the fields: ${region.style.left} ${region.style.width}`);
         root.querySelector('[aria-label="Set end to the playhead"]').click();
+        root.querySelector('#trim-timeline [aria-label="Zoom in around the playhead"]').click();
+        const zoomedView = panelTimeline.querySelector(".ui-timeline-ruler").children.length;
+        assert(panelTimeline.classList.contains("is-zoomed") && zoomedView > 0, "Trim zoom-in button did not zoom");
+        root.querySelector('#trim-timeline [aria-label="Zoom out"]').click();
+        assert(!panelTimeline.classList.contains("is-zoomed"), "Trim zoom-out button did not zoom back out");
         passed.push("Video trim panel: filmstrip background, typed Start/End update the range and the section list");
 
         document.body.dataset.result = "passed";

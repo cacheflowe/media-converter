@@ -13,7 +13,7 @@ import { formatDuration } from "./shared";
 import { estimateAudioBytes } from "./sizeEstimate";
 import { uiProgressEnd, uiProgressStart } from "./uiKit";
 import { createTrimController } from "./trimController";
-import { waveformPaint } from "./timelineBackgrounds";
+import { peaksFromBuffer, waveformPaint } from "./timelineBackgrounds";
 import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
 import { createTranscriptPanel } from "./transcriptPanel";
 import { bindPrivacySwitch, describeFindings, findingsFromTags, privacyTags, type PrivacyFinding } from "./privacy";
@@ -209,7 +209,7 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
       }
       peaks = next;
       drawWaveform();
-      audioTrim.timeline.setBackground(waveformPaint(peaks));
+      audioTrim.timeline.setBackground(waveformPaint(peaksFromBuffer(audioBuffer), undefined, audioBuffer.duration));
     } catch (err) {
       logger.warn("Could not render audio waveform (format may be undecodable by WebAudio):", err);
     }

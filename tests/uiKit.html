@@ -113,6 +113,15 @@
         </article>
 
         <article class="info-card">
+          <header class="card-header">Fields (uiRangeField() / uiNumberField())</header>
+          <div id="demo-fields" class="ui-stack"></div>
+          <p class="ui-hint"><code>.ui-range</code>: label and value chip on one line, filled track, optional end labels. <code>uiBindRanges(root)</code> keeps the fill and <code>data-format</code> readouts current, also when code sets <code>.value</code>. <code>.ui-input-unit</code> puts the unit inside a number box.</p>
+          <div class="ui-toolbar ui-toolbar--compact">
+            <button type="button" class="secondary outline ui-btn-sm" id="demo-range-set">Set size to 40 from code</button>
+          </div>
+        </article>
+
+        <article class="info-card">
           <header class="card-header">Timeline (.ui-timeline, createTimeline())</header>
           <div id="demo-timeline"></div>
           <div class="ui-timeline-controls"><div class="ui-timeline-controls-row">
@@ -120,7 +129,7 @@
             <div class="ui-timeline-transport"><span class="time-val" id="demo-time-playhead">0:00.00</span></div>
             <div class="ui-timeline-edge ui-timeline-edge--end"><label class="ui-time-label" for="demo-time-end">End <input type="text" id="demo-time-end" /></label></div>
           </div></div>
-          <p class="ui-hint">Two ranges over a waveform background. Drag the grips or the active range, click the faint range to select it, press the track to scrub (Shift = fine). Handles and track are keyboard sliders. Start / End are <code>bindTimeField()</code> inputs (<code>1:02.5</code> or <code>62.5</code>).</p>
+          <p class="ui-hint">Two ranges over a waveform background. Ctrl/⌘ + wheel (or pinch) zooms, horizontal wheel pans. Drag the grips or the active range, click the faint range to select it, press the track to scrub (Shift = fine). Handles and track are keyboard sliders. Start / End are <code>bindTimeField()</code> inputs (<code>1:02.5</code> or <code>62.5</code>).</p>
           <div id="demo-timeline-static"></div>
           <p class="ui-hint"><code>playhead: false</code> variant (no scrubbing), as used for added audio.</p>
         </article>
@@ -135,7 +144,7 @@
 
     <script type="module">
       import "../src/style.css";
-      import { UI_ICONS, uiIcon, uiProgressEnd, uiProgressStart } from "../src/uiKit.ts";
+      import { UI_ICONS, uiBindRanges, uiIcon, uiNumberField, uiProgressEnd, uiProgressStart, uiRangeField } from "../src/uiKit.ts";
       import { bindTimeField, createTimeline, formatTimecode } from "../src/uiTimeline.ts";
       import { waveformPaint } from "../src/timelineBackgrounds.ts";
 
@@ -148,6 +157,16 @@
       for (const el of document.querySelectorAll("[data-ui-icon]")) {
         el.outerHTML = uiIcon(el.dataset.uiIcon);
       }
+
+      // Field helpers: sliders with readouts, number boxes with units
+      const fields = document.getElementById("demo-fields");
+      fields.innerHTML = [
+        uiRangeField({ id: "demo-quality", label: "Quality", min: 1, max: 100, step: 1, value: 72, readoutClass: "time-val-primary", format: "{v}%", scale: ["Smaller file", "Better quality"] }),
+        uiRangeField({ id: "demo-brush", label: "Brush size", min: 2, max: 120, step: 1, value: 18, format: "{v} px" }),
+        `<div class="grid">${uiNumberField({ id: "demo-width", label: "Width", unit: "px", min: 16, value: 1280 })}${uiNumberField({ id: "demo-offset", label: "Offset", unit: "s", step: 0.1, value: 1.5 })}${uiNumberField({ id: "demo-budget", label: "Size budget", unit: "MB", step: 0.5, placeholder: "none" })}</div>`,
+      ].join("");
+      uiBindRanges(fields);
+      document.getElementById("demo-range-set").addEventListener("click", () => (document.getElementById("demo-brush").value = "40"));
 
       // Timeline demo: synthetic waveform, two ranges, linked time fields
       const peaks = Array.from({ length: 600 }, (_, i) => {
@@ -166,7 +185,7 @@
       demo.setDuration(95);
       demo.setRanges([{ start: 8, end: 31 }, { start: 52, end: 78 }], 0);
       demo.setPlayhead(14);
-      demo.setBackground(waveformPaint(peaks));
+      demo.setBackground(waveformPaint(peaks, undefined, 95));
       const setEdge = (edge, t) => {
         const ranges = demo.getRanges(); const r = ranges[demo.getActive()];
         if (edge === "start") r.start = Math.max(0, Math.min(t, r.end - 0.05)); else r.end = Math.min(95, Math.max(t, r.start + 0.05));
@@ -179,7 +198,7 @@
       document.getElementById("demo-timeline-static").append(still.element);
       still.setDuration(12);
       still.setRanges([{ start: 2, end: 9.5 }], 0);
-      still.setBackground(waveformPaint(peaks.slice(100, 300)));
+      still.setBackground(waveformPaint(peaks.slice(100, 300), undefined, 12));
 
       const iconGrid = document.getElementById("demo-icons");
       iconGrid.innerHTML = Object.keys(UI_ICONS)

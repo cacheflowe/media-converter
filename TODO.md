@@ -34,6 +34,10 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Done
 
+- [x] **UI cleanup pass**: sliders moved to `uiRangeField()` (value chip, filled track, end
+      labels), unit number fields to `uiNumberField()`, the timeline gained zoom / pan, and the
+      caption editor retimes on a timeline with `m:ss.cc` fields and icon buttons instead of
+      nudge buttons.
 - [x] **Trim timeline** (`src/uiTimeline.ts`, UI kit): replaced the stacked range sliders with a
       custom timeline — filmstrip (video) / waveform (audio) track, grips plus a draggable range body,
       dimmed gaps, playhead scrubbing, ruler, drag bubble, Shift fine control, keyboard sliders — and

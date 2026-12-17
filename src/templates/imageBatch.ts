@@ -1,4 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
+import { uiRangeField, uiNumberField } from "../uiKit";
 import { configCard, consoleCard, privacyNotice } from "./sharedCards";
 
 /** Image batch workspace (`src/imageBatchWorkflow.ts`). */
@@ -33,9 +34,7 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
                     </select>
                   </div>
                   <div>
-                    <label for="batch-quality">Compression Quality</label>
-                    <input type="range" id="batch-quality" min="0.1" max="1" value="0.86" step="0.01" />
-                    <small id="batch-quality-label">0.86</small>
+                    ${uiRangeField({ id: "batch-quality", label: "Quality", min: 0.1, max: 1, step: 0.01, value: 0.86, readoutId: "batch-quality-label", readout: "0.86", scale: ["Smaller", "Better"] })}
                   </div>
                 </div>
               `)}
@@ -62,8 +61,7 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
                       </select>
                     </div>
                     <div>
-                      <label for="batch-maxdim">Max Dimension (px)</label>
-                      <input type="number" id="batch-maxdim" min="1" placeholder="e.g. 1920" />
+                      ${uiNumberField({ id: "batch-maxdim", label: "Max dimension", unit: "px", min: 1, placeholder: "e.g. 1920" })}
                     </div>
                   </div>
                   <small style="display: block; color: var(--pico-muted-color); margin-top: 0.5rem; font-size: 0.75rem">

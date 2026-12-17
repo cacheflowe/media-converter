@@ -17,6 +17,12 @@ export type TimeRange = { start: number; end: number };
 
 export type TimelineState = { ranges: TimeRange[]; active: number };
 
+/** The visible window of the timeline, in seconds. */
+export type TimelineView = { start: number; end: number };
+
+/** Paints the track background for the visible `view` (width/height in CSS px). */
+export type TimelinePaint = (ctx: CanvasRenderingContext2D, width: number, height: number, view: TimelineView) => void;
+
 export type TimelineOptions = {
   /** Accessible name, e.g. "Trim". */
   label: string;
@@ -28,6 +34,10 @@ export type TimelineOptions = {
   editable?: boolean;
   /** Show the playhead and let the track scrub. Default true (false when nothing plays along). */
   playhead?: boolean;
+  /** Ctrl/⌘ + wheel (or pinch) zooms around the pointer; horizontal wheel pans. Default true. */
+  zoomable?: boolean;
+  /** The visible window changed (zoom, pan or setView). */
+  onViewChange?: (view: TimelineView) => void;
   /** Ranges change while dragging. */
   onInput?: (state: TimelineState) => void;
   /** A drag or key press finished changing the ranges. */
@@ -49,8 +59,13 @@ export type Timeline = {
   setPlayhead(time: number): void;
   /** Show or hide the ranges and dimming (e.g. while trimming is off). */
   setRangesVisible(visible: boolean): void;
-  /** Paints the track background; called again on resize. Pass null to clear. */
-  setBackground(paint: ((ctx: CanvasRenderingContext2D, width: number, height: number) => void) | null): void;
+  /** Paints the track background; called again on resize and view changes. Pass null to clear. */
+  setBackground(paint: TimelinePaint | null): void;
+  /** Shows only `start`–`end` (zoom). Clamped to the duration. */
+  setView(start: number, end: number): void;
+  getView(): TimelineView;
+  /** Zooms by `factor` (< 1 zooms in) around `around` (default: the view's center). */
+  zoomBy(factor: number, around?: number): void;
   redrawBackground(): void;
   destroy(): void;
 };
@@ -99,7 +114,9 @@ export function createTimeline(opts: TimelineOptions): Timeline {
   let active = 0;
   let playhead = 0;
   let rangesVisible = true;
-  let paint: ((ctx: CanvasRenderingContext2D, w: number, h: number) => void) | null = null;
+  let paint: TimelinePaint | null = null;
+  let viewStart = 0;
+  let viewEnd = 0;
   let drag: Drag | null = null;
 
   const el = (tag: string, className: string) => {
@@ -124,7 +141,20 @@ export function createTimeline(opts: TimelineOptions): Timeline {
   track.append(canvas, layer, playheadEl, bubble);
   element.append(track, ruler);
 
-  const pct = (t: number) => `${duration ? (Math.max(0, Math.min(duration, t)) / duration) * 100 : 0}%`;
+  const span = () => viewEnd - viewStart || duration || 1;
+  /** Position of `t` in the visible window, 0–1 (unclamped). */
+  const frac = (t: number) => (t - viewStart) / span();
+  const pct = (t: number) => `${Math.max(0, Math.min(1, frac(t))) * 100}%`;
+  const inView = (t: number) => t >= viewStart - 1e-9 && t <= viewEnd + 1e-9;
+  /** Left/width styles for a time span clipped to the view, or null when it's off-screen. */
+  const place = (node: HTMLElement, start: number, end: number) => {
+    const a = Math.max(start, viewStart);
+    const b = Math.min(end, viewEnd);
+    if (b <= a) return false;
+    node.style.left = `${frac(a) * 100}%`;
+    node.style.width = `${((b - a) / span()) * 100}%`;
+    return true;
+  };
   const clamp = (t: number) => Math.max(0, Math.min(duration, t));
   const snapshot = (): TimelineState => ({ ranges: ranges.map((r) => ({ ...r })), active });
 
@@ -161,9 +191,7 @@ export function createTimeline(opts: TimelineOptions): Timeline {
     for (const r of [...merged, { start: duration, end: duration }]) {
       if (r.start > cursor) {
         const dim = el("div", "ui-timeline-dim");
-        dim.style.left = pct(cursor);
-        dim.style.width = `${((r.start - cursor) / duration) * 100}%`;
-        layer.append(dim);
+        if (place(dim, cursor, r.start)) layer.append(dim);
       }
       cursor = Math.max(cursor, r.end);
     }
@@ -171,10 +199,13 @@ export function createTimeline(opts: TimelineOptions): Timeline {
     ranges.forEach((range, i) => {
       const region = el("div", "ui-timeline-region" + (i === active ? " is-active" : ""));
       region.dataset.index = String(i);
-      region.style.left = pct(range.start);
-      region.style.width = `${((range.end - range.start) / duration) * 100}%`;
+      if (!place(region, range.start, range.end)) return;
+      // A range cut off by the view shows an open edge there instead of a grip
+      region.classList.toggle("is-clipped-start", range.start < viewStart);
+      region.classList.toggle("is-clipped-end", range.end > viewEnd);
       if (i === active && editable) {
-        region.append(makeHandle("start", range), makeHandle("end", range));
+        if (inView(range.start)) region.append(makeHandle("start", range));
+        if (inView(range.end)) region.append(makeHandle("end", range));
         region.title = "Drag to move this range";
       } else if (editable) {
         region.title = "Select this range";
@@ -187,6 +218,7 @@ export function createTimeline(opts: TimelineOptions): Timeline {
 
   function renderPlayhead() {
     playheadEl.style.left = pct(playhead);
+    playheadEl.hidden = !inView(playhead);
     track.setAttribute("aria-valuemin", "0");
     track.setAttribute("aria-valuemax", String(duration));
     track.setAttribute("aria-valuenow", String(playhead));
@@ -197,12 +229,12 @@ export function createTimeline(opts: TimelineOptions): Timeline {
     ruler.innerHTML = "";
     const width = track.clientWidth;
     if (!duration || !width) return;
-    const step = RULER_STEPS.find((s) => (s / duration) * width >= 64) ?? RULER_STEPS[RULER_STEPS.length - 1];
+    const step = RULER_STEPS.find((s) => (s / span()) * width >= 64) ?? RULER_STEPS[RULER_STEPS.length - 1];
     const LABEL_PX = 48;
     let previous: HTMLElement | null = null;
-    for (let i = 0; i * step <= duration + 1e-6; i++) {
+    for (let i = Math.ceil(viewStart / step - 1e-6); i * step <= viewEnd + 1e-6; i++) {
       const t = i * step;
-      const x = (t / duration) * width;
+      const x = frac(t) * width;
       const tick = el("span", "ui-timeline-tick");
       tick.style.left = pct(t);
       tick.textContent = rulerLabel(t, step);
@@ -228,7 +260,7 @@ export function createTimeline(opts: TimelineOptions): Timeline {
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    paint?.(ctx, w, h);
+    paint?.(ctx, w, h, { start: viewStart, end: viewEnd });
   }
 
   const resize = new ResizeObserver(() => {
@@ -269,7 +301,7 @@ export function createTimeline(opts: TimelineOptions): Timeline {
   /** Seconds per pixel: Shift, or dragging down with touch/pen, slows to `fineStep`. */
   function dragRate(e: PointerEvent, startY: number) {
     const width = track.clientWidth || 1;
-    const normal = duration / width;
+    const normal = span() / width;
     const dragFineness = e.pointerType !== "mouse" ? Math.min(1, Math.max(0, (e.clientY - startY) / FINE_DRAG_PX)) : 0;
     const fineness = e.shiftKey ? 1 : dragFineness;
     return { perPixel: normal + (fineStep() - normal) * fineness, isFine: fineness > 0.5 };
@@ -277,8 +309,53 @@ export function createTimeline(opts: TimelineOptions): Timeline {
 
   const timeAt = (clientX: number) => {
     const rect = track.getBoundingClientRect();
-    return clamp(((clientX - rect.left) / (rect.width || 1)) * duration);
+    return clamp(viewStart + ((clientX - rect.left) / (rect.width || 1)) * span());
   };
+
+  // --- View (zoom / pan) ---
+  const minSpan = () => Math.min(duration, Math.max(minLength * 4, fineStep() * 20, 0.2));
+  function applyView(start: number, end: number) {
+    if (!duration) {
+      viewStart = viewEnd = 0;
+      return;
+    }
+    let length = Math.max(minSpan(), Math.min(duration, end - start));
+    let a = Math.max(0, Math.min(start, duration - length));
+    if (!Number.isFinite(a)) a = 0;
+    if (!Number.isFinite(length)) length = duration;
+    const changed = a !== viewStart || a + length !== viewEnd;
+    viewStart = a;
+    viewEnd = a + length;
+    element.classList.toggle("is-zoomed", viewEnd - viewStart < duration - 1e-6);
+    renderRanges();
+    renderPlayhead();
+    renderRuler();
+    redrawBackground();
+    if (changed) opts.onViewChange?.({ start: viewStart, end: viewEnd });
+  }
+  function zoomBy(factor: number, around = (viewStart + viewEnd) / 2) {
+    const length = span() * factor;
+    const ratio = (around - viewStart) / span();
+    applyView(around - ratio * length, around - ratio * length + length);
+  }
+  if (opts.zoomable !== false) {
+    track.addEventListener(
+      "wheel",
+      (e) => {
+        if (!duration) return;
+        const zoomed = viewEnd - viewStart < duration - 1e-6;
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          zoomBy(Math.exp(e.deltaY * 0.0025), timeAt(e.clientX));
+        } else if (zoomed && (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey)) {
+          e.preventDefault();
+          const delta = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (span() / (track.clientWidth || 1));
+          applyView(viewStart + delta, viewEnd + delta);
+        }
+      },
+      { passive: false },
+    );
+  }
 
   track.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || !duration) return;
@@ -411,10 +488,12 @@ export function createTimeline(opts: TimelineOptions): Timeline {
     element,
     setDuration(d: number) {
       duration = Math.max(0, d);
-      renderRanges();
-      renderPlayhead();
-      renderRuler();
+      viewStart = viewEnd = 0;
+      applyView(0, duration);
     },
+    setView: (start: number, end: number) => applyView(start, end),
+    getView: () => ({ start: viewStart, end: viewEnd }),
+    zoomBy,
     getDuration: () => duration,
     setRanges(next: TimeRange[], nextActive = active) {
       ranges = next.map((r) => ({ ...r }));

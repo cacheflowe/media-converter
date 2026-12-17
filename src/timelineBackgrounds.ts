@@ -3,7 +3,8 @@
 import { ALL_FORMATS, BlobSource, CanvasSink, Input, type InputVideoTrack } from "mediabunny";
 import { logger } from "./logger";
 
-export type TimelinePaint = (ctx: CanvasRenderingContext2D, width: number, height: number) => void;
+import type { TimelinePaint } from "./uiTimeline";
+export type { TimelinePaint };
 
 const FILMSTRIP_FRAMES = 24;
 const FILMSTRIP_HEIGHT = 72;
@@ -34,11 +35,12 @@ export async function loadFilmstrip(track: InputVideoTrack, signal?: AbortSignal
       return null;
     }
     const aspect = frameW / frameH;
-    return (ctx, w, h) => {
+    return (ctx, w, h, view) => {
       const tileW = Math.max(12, h * aspect);
       const count = Math.ceil(w / tileW);
+      const span = view.end - view.start || duration;
       for (let i = 0; i < count; i++) {
-        const t = ((i + 0.5) * tileW * duration) / w;
+        const t = view.start + ((i + 0.5) * tileW * span) / w;
         let best = frames[0];
         for (const f of frames) if (Math.abs(f.time - t) < Math.abs(best.time - t)) best = f;
         ctx.drawImage(best.image, i * tileW, 0, tileW, h);
@@ -66,11 +68,14 @@ export async function loadFilmstripForFile(file: Blob, signal?: AbortSignal): Pr
 
 export type Peak = { min: number; max: number };
 
-/** Min/max peaks per bucket from an AudioBuffer (all channels mixed). */
-export function peaksFromBuffer(buffer: AudioBuffer, buckets = 1200): Peak[] {
+/**
+ * Min/max peaks per bucket of `bucketSize` samples (all channels averaged). The
+ * fine default keeps the waveform detailed when the timeline is zoomed in.
+ */
+export function peaksFromBuffer(buffer: AudioBuffer, bucketSize = 256): Peak[] {
   const length = buffer.length;
   const channels = Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c));
-  const size = Math.max(1, Math.floor(length / buckets));
+  const size = Math.max(1, Math.floor(bucketSize));
   const peaks: Peak[] = [];
   for (let start = 0; start < length; start += size) {
     let min = 0;
@@ -88,17 +93,33 @@ export function peaksFromBuffer(buffer: AudioBuffer, buckets = 1200): Peak[] {
   return peaks;
 }
 
-/** Painter for a centered waveform in `color` (defaults to the canvas's CSS color). */
-export function waveformPaint(peaks: Peak[], color?: string): TimelinePaint {
-  return (ctx, w, h) => {
+/**
+ * Painter for a centered waveform in `color` (defaults to the canvas's CSS color).
+ * `duration` is the length the peaks cover; it defaults to the timeline's whole
+ * length when the view isn't zoomed (pass it to support zooming).
+ */
+export function waveformPaint(peaks: Peak[], color?: string, duration?: number): TimelinePaint {
+  return (ctx, w, h, view) => {
     if (!peaks.length) return;
+    const total = duration ?? view.end;
+    const from = total ? view.start / total : 0;
+    const to = total ? view.end / total : 1;
     ctx.fillStyle = color || getComputedStyle(ctx.canvas).color || "#ff6b81";
     const mid = h / 2;
     const amp = mid - 2;
     for (let x = 0; x < w; x++) {
-      const p = peaks[Math.floor((x / w) * peaks.length)] ?? { min: 0, max: 0 };
-      const y1 = mid - p.max * amp;
-      const y2 = mid - p.min * amp;
+      // Every bucket under this pixel, so peaks never fall between samples
+      const n = peaks.length;
+      const first = Math.floor((from + (x / w) * (to - from)) * n);
+      const last = Math.max(first + 1, Math.floor((from + ((x + 1) / w) * (to - from)) * n));
+      let min = 0;
+      let max = 0;
+      for (let i = Math.max(0, first); i < Math.min(n, last); i++) {
+        if (peaks[i].min < min) min = peaks[i].min;
+        if (peaks[i].max > max) max = peaks[i].max;
+      }
+      const y1 = mid - max * amp;
+      const y2 = mid - min * amp;
       ctx.fillRect(x, y1, 1, Math.max(1, y2 - y1));
     }
   };
