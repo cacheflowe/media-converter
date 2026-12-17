@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiSwitch } from "../uiKit";
-import { configCard, consoleCard, enhanceVoiceCard, transcriptExportCard, privacyNotice } from "./sharedCards";
+import { configCard, consoleCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, outputFolderCard } from "./sharedCards";
 
 /** Single-audio workspace (`src/audioWorkflow.ts`). */
 export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="workshop-layout" style="display: none">
@@ -108,7 +108,8 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
 
           <!-- Column 3: output / download -->
           <div class="workshop-output">
-            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
+            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
+            ${outputFolderCard("audio")}
             <div class="output-actions">
               <button type="submit" form="audio-form" id="audio-process-btn" class="contrast">🎵 Convert & Process Audio</button>
               <button type="button" id="audio-cancel-btn" class="secondary" style="display: none">🛑 Cancel Conversion</button>

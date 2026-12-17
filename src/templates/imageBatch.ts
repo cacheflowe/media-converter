@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
-import { configCard, consoleCard, privacyNotice, upscaleCard, bgRemoveCard } from "./sharedCards";
+import { configCard, consoleCard, privacyNotice, upscaleCard, bgRemoveCard, outputFolderCard } from "./sharedCards";
 
 /** Image batch workspace (`src/imageBatchWorkflow.ts`). */
 export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" style="display: none">
@@ -76,7 +76,8 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
 
             <!-- Column 3: actions, results queue, and logs -->
             <div class="workshop-output">
-              <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+              <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+              ${outputFolderCard("batch")}
               <div class="output-actions">
                 <button type="button" id="batch-process-btn" class="contrast">🖼️ Process All Images</button>
                 <button type="button" id="batch-download-all" class="secondary" style="display: none">

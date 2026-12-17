@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
-import { configCard, consoleCard, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, upscaleCard, bgRemoveCard } from "./sharedCards";
+import { configCard, consoleCard, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, upscaleCard, bgRemoveCard, outputFolderCard } from "./sharedCards";
 
 /** Single-video workspace: info | settings | output. */
 export const VIDEO_MARKUP = /*html*/ `        <div id="video-workspace" class="workshop-layout">
@@ -906,7 +906,8 @@ None detected</pre
           </div>
           <!-- Column 3: output / download -->
           <div class="workshop-output">
-            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
+            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
+            ${outputFolderCard("video")}
             <div class="output-actions">
               <button type="submit" form="conversion-form" id="convert-btn" class="contrast">
                 🚀 Convert & Process Video File

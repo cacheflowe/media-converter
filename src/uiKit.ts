@@ -208,3 +208,37 @@ export function uiSwitchGroup(o: UiSwitchOptions & { bodyId?: string; bodyClass?
   <div class="ui-switch-body${bodyClass}"${attr("id", o.bodyId)}>${body}</div>
 </div>`;
 }
+
+export type UiToastTone = "info" | "success" | "warn";
+
+/**
+ * A short-lived notice in the corner (`.ui-toast`), announced politely to
+ * assistive tech. Toasts stack in one region per root and leave after
+ * `duration` ms (or on their close button).
+ */
+export function uiToast(root: Document | ShadowRoot, message: string, { tone = "info", duration = 5000 }: { tone?: UiToastTone; duration?: number } = {}) {
+  const host = root instanceof Document ? root.body : root;
+  let region = host.querySelector<HTMLElement>(":scope > .ui-toast-region");
+  if (!region) {
+    region = document.createElement("div");
+    region.className = "ui-toast-region";
+    region.setAttribute("role", "status");
+    region.setAttribute("aria-live", "polite");
+    host.append(region);
+  }
+  const toast = document.createElement("div");
+  toast.className = `ui-toast ui-toast--${tone}`;
+  const text = document.createElement("span");
+  text.textContent = message;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "ui-toast-close";
+  close.setAttribute("aria-label", "Dismiss");
+  close.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
+  const remove = () => toast.remove();
+  close.addEventListener("click", remove);
+  toast.append(text, close);
+  region.append(toast);
+  setTimeout(remove, duration);
+  return toast;
+}

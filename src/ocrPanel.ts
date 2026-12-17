@@ -7,6 +7,7 @@
 import { logger } from "./logger";
 import { getOcrBackend, linesToText, readText, type OcrBox, type OcrLine } from "./ocr";
 import { uiProgressEnd, uiProgressStart } from "./uiKit";
+import { saveFile } from "./outputFolder";
 
 export type OcrImage = { source: CanvasImageSource; width: number; height: number };
 
@@ -270,12 +271,10 @@ export function createOcrPanel({ root, stage, getImage, getFileName, onResults }
   });
 
   downloadButton.addEventListener("click", () => {
-    const url = URL.createObjectURL(new Blob([linesToText(lines)], { type: "text/plain;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${getFileName().replace(/\.[^.]+$/, "") || "image"}-text.txt`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    void saveFile(
+      new Blob([linesToText(lines)], { type: "text/plain;charset=utf-8" }),
+      `${getFileName().replace(/\.[^.]+$/, "") || "image"}-text.txt`,
+    );
   });
 
   return {

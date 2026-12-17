@@ -41,6 +41,7 @@ import {
 } from "./captionTiming";
 import { transcribeAudioBuffer, transcribeTrack, type CaptionWord, type TranscriptionOptions, type WhisperModelId } from "./transcribe";
 import { loudnessEnvelope } from "./transcriptEdit";
+import { saveFile } from "./outputFolder";
 
 export interface CaptionPanelDeps {
   getInput(): Input | null;
@@ -555,12 +556,7 @@ export function createCaptionPanel(
 
   function download(text: string, ext: string, mime: string) {
     const base = (deps.getFileName() ?? "captions").replace(/\.[^.]+$/, "");
-    const url = URL.createObjectURL(new Blob([text], { type: mime }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${base}.${ext}`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    void saveFile(new Blob([text], { type: mime }), `${base}.${ext}`);
   }
   function downloadSubtitles(ext: "srt" | "vtt") {
     try {

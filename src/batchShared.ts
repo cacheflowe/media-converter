@@ -5,6 +5,7 @@
 import { logger } from "./logger";
 import { formatBytes } from "./shared";
 import { zipStore, type ZipEntry } from "./zip";
+import { getOutputFolder, hasOutputFolder, onOutputFolderChange, saveFile, saveFiles } from "./outputFolder";
 
 export type BatchStatus = "pending" | "processing" | "done" | "error";
 
@@ -156,6 +157,11 @@ export function createBatchEngine(opts: BatchEngineOptions) {
     el.downloadAll.setAttribute("aria-busy", "true");
     el.downloadAll.disabled = true;
     try {
+      // With an output folder, the files go straight in (no ZIP)
+      if (hasOutputFolder()) {
+        await saveFiles(done.map((it) => ({ blob: it.blob!, name: it.outName! })));
+        return;
+      }
       const seen = new Set<string>();
       const entries: ZipEntry[] = [];
       for (const it of done) {
@@ -169,15 +175,7 @@ export function createBatchEngine(opts: BatchEngineOptions) {
         entries.push({ name, data: new Uint8Array(await it.blob!.arrayBuffer()) });
       }
       const zip = zipStore(entries);
-      const url = URL.createObjectURL(zip);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = zipName;
-      a.style.display = "none";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      await saveFile(zip, zipName);
       logger.log(`📦 Zipped ${entries.length} file(s) → ${formatBytes(zip.size)}.`);
     } catch (err: any) {
       logger.error("Failed to build zip:", err);
@@ -190,6 +188,12 @@ export function createBatchEngine(opts: BatchEngineOptions) {
 
   el.processBtn.addEventListener("click", () => void processAll());
   el.downloadAll.addEventListener("click", () => void downloadAll());
+  // With an output folder the files are saved one by one, not zipped
+  const zipLabel = el.downloadAll.textContent?.trim() ?? "Download All (.zip)";
+  const syncDownloadAllLabel = () =>
+    (el.downloadAll.textContent = getOutputFolder().directory ? "⬇️ Save All to Folder" : zipLabel);
+  onOutputFolderChange(syncDownloadAllLabel);
+  syncDownloadAllLabel();
 
   return {
     getFiles: () => items.map(item => item.file),

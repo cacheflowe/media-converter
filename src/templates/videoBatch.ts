@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
-import { configCard, consoleCard, privacyNotice, upscaleCard, bgRemoveCard, enhanceVoiceCard } from "./sharedCards";
+import { configCard, consoleCard, privacyNotice, upscaleCard, bgRemoveCard, enhanceVoiceCard, outputFolderCard } from "./sharedCards";
 
 /** Video batch workspace (`src/videoBatchWorkflow.ts`). */
 export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspace" style="display: none">
@@ -95,7 +95,8 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
 
             <!-- Column 3: actions, results queue, and logs -->
             <div class="workshop-output">
-              <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+              <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+              ${outputFolderCard("vbatch")}
               <div class="output-actions">
                 <button type="button" id="vbatch-process-btn" class="contrast">🎬 Process All Videos</button>
                 <button type="button" id="vbatch-download-all" class="secondary" style="display: none">

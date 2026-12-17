@@ -1048,6 +1048,94 @@ nav.brand-nav > ul:last-child {
   justify-self: end;
 }
 
+/* "Save to" output folder card above each export button (src/outputFolderPanel.ts) */
+.output-folder {
+  margin: 0 0 0.75rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-card-background-color);
+}
+
+.output-folder > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Pico draws its own chevron after the summary text; keep it at the far right */
+.output-folder > summary::after {
+  margin-left: auto;
+}
+
+.output-folder-heading {
+  flex: none;
+  color: var(--pico-muted-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.output-folder-where {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.output-folder-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.output-folder.is-set .output-folder-where {
+  color: var(--pico-primary);
+}
+
+.output-folder-body {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.output-folder .ui-callout {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.output-folder-tree {
+  max-height: 16rem;
+  margin-bottom: 0.75rem;
+  padding: 0.3rem;
+  overflow: auto;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-background-color);
+}
+
+.output-folder-new {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.output-folder-new input {
+  flex: 1;
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  height: auto;
+  font-size: 0.85rem;
+}
+
+.output-folder-new button {
+  width: auto;
+  margin: 0;
+}
+
 /* Clicking the title returns to the home screen */
 .home-link {
   text-decoration: none;

@@ -31,6 +31,10 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Done
 
+- [x] **Save to folder** (`src/outputFolder.ts`, `src/outputFolderPanel.ts`, `src/uiFolderTree.ts`):
+      a persisted output folder with a file-explorer subfolder tree in each output column; every
+      export and download saves there (no overwrites, download fallback) until it is turned off.
+
 - [x] **One feature-switch pattern** (`uiSwitchGroup()`, `.ui-switch-group`): every toggleable tool uses the
       styled switch and shows its settings only while on (trim, crop, resize, speed, FPS, RIFE, upscale,
       background removal, social format, Enhance Voice, redaction, added audio, burned-in captions,

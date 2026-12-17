@@ -17,6 +17,7 @@ import type { TrimRange } from "./trimController";
 import { privacyTags } from "./privacy";
 import { uiIcon } from "./uiKit";
 import { zipStore } from "./zip";
+import { hasOutputFolder, saveFile, saveFiles } from "./outputFolder";
 
 export type ScenePanelOptions = {
   getInput: () => Input | null;
@@ -239,20 +240,11 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     return { data: new Uint8Array(buffer), mime: spec.mime, ext: spec.ext };
   }
 
-  function download(blob: Blob, name: string) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
-  }
-
   exportBtn.addEventListener("click", () =>
     void exportScenes(scenes.map((scene, index) => ({ scene, index })).filter((x) => selected.has(x.index))),
   );
 
-  /** Encodes scenes as clips: one downloads as is, several as a ZIP. */
+  /** Encodes scenes as clips: one downloads as is, several as a ZIP (or as separate files into the output folder). */
   async function exportScenes(chosen: { scene: Scene; index: number }[]) {
     const input = opts.getInput();
     if (!input || !chosen.length || controller) return;
@@ -268,9 +260,12 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
         controller.signal.throwIfAborted();
         entries.push({ name: `${baseName()}_scene${String(index + 1).padStart(2, "0")}.${clip.ext}`, data: clip.data, mime: clip.mime });
       }
-      if (entries.length === 1) download(new Blob([entries[0].data], { type: entries[0].mime }), entries[0].name);
-      else download(zipStore(entries.map(({ name, data }) => ({ name, data }))), `${baseName()}_scenes.zip`);
-      status.textContent = `Downloaded ${entries.length} clip${entries.length === 1 ? "" : "s"}.`;
+      const clips = entries.map(({ name, data, mime }) => ({ name, blob: new Blob([data], { type: mime }) }));
+      const where =
+        clips.length === 1 || hasOutputFolder()
+          ? await saveFiles(clips)
+          : await saveFile(zipStore(entries.map(({ name, data }) => ({ name, data }))), `${baseName()}_scenes.zip`);
+      status.textContent = `${where === "folder" ? "Saved" : "Downloaded"} ${entries.length} clip${entries.length === 1 ? "" : "s"}.`;
     } catch (error: any) {
       if (controller.signal.aborted) status.textContent = "Clip export canceled.";
       else {

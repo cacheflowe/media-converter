@@ -180,6 +180,17 @@ Features:
   thumbnail with a **No hover preview** notice. The center preview stays manual.
   **Thumbnail size** changes the grid to three columns (Small), two (Medium,
   the default), or one (Large), without changing the selected file.
+- **Save to folder**: the **Save to** card at the top of each output column (above
+  the export button) picks a local folder, then every export and download from the
+  toolkit — conversions, batch files, scene clips, captions, OCR text — is written
+  straight into it instead of the browser's Downloads. A file-explorer tree picks a
+  subfolder (or create one with **New folder**); the choice is shared by every
+  workspace and remembered between visits, and **Stop using folder** goes back to
+  normal downloads. Existing files are never overwritten (`name (2).ext`); if a
+  write fails, or the subfolder was removed, the file downloads normally and a
+  notice says why. Batch **Save All** writes the files individually instead of a ZIP.
+  Requires desktop Chrome/Edge; the folder permission is requested only when you
+  choose or reconnect it.
 - Live output-size estimate, original/output comparison, a diagnostics console,
   and a light/dark theme. Click the `<media-converter>` title to return to the
   start screen.
@@ -284,6 +295,8 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/imageBatchWorkflow.ts`, `src/videoBatchWorkflow.ts`, `src/audioBatchWorkflow.ts`, `src/batchShared.ts` | Batch modes on a shared queue / thumbnail / ZIP engine (`src/zip.ts`), including the AI steps (upscale, background removal, Enhance Voice). |
 | `src/videoSequence.ts`, `src/videoSequenceWorkflow.ts` | Clip inspection, trimmed/letterboxed video joining, synchronized clip audio, and the lightweight sequence workspace. |
 | `src/fileOrganizer.ts`, `src/fileOrganizerWorkflow.ts` | Local folder browsing, media previews, project destinations, and collision-checked, byte-verified copy-before-delete moves. |
+| `src/outputFolder.ts`, `src/outputFolderPanel.ts` | The optional **Save to** output folder: persisted handle + subfolder, `saveFile`/`saveFiles` with no-overwrite names and download fallback, interception of blob download links, and the per-column cards. |
+| `src/uiFolderTree.ts` | `createFolderTree()`: lazy, keyboard-accessible file-explorer folder tree (`.ui-tree`). |
 | `src/organizerDestinations.ts` | IndexedDB saved-folder bookmarks and user-initiated permission reconnection. |
 | `src/videoThumbnail.ts` | Cancellable first-frame thumbnails shared by the organizer and video batch input, with native-player fallback for codecs unavailable to WebCodecs. |
 | `src/screenCapture.ts` | Screen recording (Mediabunny MediaStream sources → MP4) and screenshots. |
@@ -334,6 +347,11 @@ and helpers rather than adding one-off styles:
 - `.ui-toolbar` (`.ui-toolbar--compact`), `.ui-btn-sm` — evenly spaced button rows and compact buttons.
 - `.ui-callout` (`--warn`, `--danger`, `--success`) — left-accented notice banners.
 - `.ui-path`, `.ui-chip-list` / `.ui-chip`, `.ui-switch`, `details.ui-disclosure`, `.ui-stack`.
+- `createFolderTree()` (`src/uiFolderTree.ts`) with `.ui-tree` — an explorer-style folder tree (chevrons,
+  📁 / 📂, indented rows) that loads folders as they open and picks one at any depth; ARIA tree with arrow
+  keys, Home / End, Enter. Hidden (dot) folders are skipped. Used by the output folder menu.
+- `uiToast(root, message, { tone })` with `.ui-toast` (`--success`, `--warn`) — short corner notices, e.g.
+  save confirmations; announced politely and dismissed after a few seconds.
 - `uiSwitchGroup()` / `uiSwitch()` (`src/uiKit.ts`) with `.ui-switch-group` — the one pattern for every
   toggleable tool: a styled `.ui-switch`, then a `.ui-switch-body` with the tool's settings, shown only
   while the switch is on. The hiding is CSS (`:has()`), so it follows code that sets `.checked`; don't
@@ -438,6 +456,10 @@ audio, filler and sentence matching, cut words/pauses to kept sections with padd
 the panel (click/Shift/double-click selection, Delete, undo, settings, sharing with Captions).
 Open `/tests/privacy.html` for image metadata scanning (JPEG EXIF + GPS, PNG text,
 clean canvas output) and a tagged video exported with metadata removed and kept.
+Open `/tests/outputFolder.html` for the Save to folder (uses the browser's private
+origin storage, never your disk): a card in every output column, lazy tree, keyboard
+selection, synced subfolder, intercepted download links, no-overwrite names, new
+folder, missing-subfolder fallback, and Stop using folder.
 Open `/tests/uiKit.html` for a live gallery of all shared `.ui-*` components in
 dark and light themes.
 

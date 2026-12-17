@@ -90,6 +90,17 @@
         </article>
 
         <article class="info-card">
+          <header class="card-header">Folder tree (.ui-tree, createFolderTree()) &amp; toasts (uiToast())</header>
+          <div id="demo-folder-tree" class="output-folder-tree"></div>
+          <p class="ui-hint">Explorer-style folder picker, loaded as folders open. Click a folder (or use the arrow keys, Enter) to pick it: <strong id="demo-folder-picked">Client Launch</strong>.</p>
+          <div class="ui-toolbar ui-toolbar--compact">
+            <button type="button" id="demo-toast-info" class="secondary outline ui-btn-sm">Info toast</button>
+            <button type="button" id="demo-toast-success" class="secondary outline ui-btn-sm">Success toast</button>
+            <button type="button" id="demo-toast-warn" class="secondary outline ui-btn-sm">Warning toast</button>
+          </div>
+        </article>
+
+        <article class="info-card">
           <header class="card-header">Callouts, hints &amp; disclosures</header>
 
           <p class="ui-callout">Default callout: informational guidance.</p>
@@ -158,7 +169,8 @@
 
     <script type="module">
       import "../src/style.css";
-      import { UI_ICONS, uiBindRanges, uiIcon, uiNumberField, uiProgressEnd, uiProgressStart, uiRangeField, uiSwitchGroup } from "../src/uiKit.ts";
+      import { UI_ICONS, uiBindRanges, uiIcon, uiNumberField, uiProgressEnd, uiProgressStart, uiRangeField, uiSwitchGroup, uiToast } from "../src/uiKit.ts";
+      import { createFolderTree } from "../src/uiFolderTree.ts";
       import { bindTimeField, createTimeline, formatTimecode } from "../src/uiTimeline.ts";
       import { waveformPaint } from "../src/timelineBackgrounds.ts";
 
@@ -226,6 +238,25 @@
       readonly.setDuration(15);
       readonly.setRanges([{ start: 4, end: 15 }], 0);
       readonly.setPlayhead(9.5);
+
+      // Folder tree over an in-memory folder structure (the app passes FileSystemDirectoryHandles)
+      const fakeFolder = (name, children = {}) => ({
+        name,
+        kind: "directory",
+        async *values() { for (const [child, sub] of Object.entries(children)) yield fakeFolder(child, sub); },
+      });
+      const demoTree = createFolderTree({
+        root: fakeFolder("Client Launch", { "01 Raw": {}, "02 Renders": { "Social cuts": { "9x16": {}, "1x1": {} }, Website: {} }, "03 Stills": {}, ".cache": {} }),
+        label: "Demo folders",
+        selected: ["02 Renders", "Social cuts"],
+        onSelect: (path) => (document.getElementById("demo-folder-picked").textContent = ["Client Launch", ...path].join(" / ")),
+      });
+      document.getElementById("demo-folder-tree").append(demoTree.element);
+      demoTree.ready.then(() => (document.getElementById("demo-folder-picked").textContent = "Client Launch / 02 Renders / Social cuts"));
+      for (const tone of ["info", "success", "warn"]) {
+        document.getElementById(`demo-toast-${tone}`).addEventListener("click", () =>
+          uiToast(document, tone === "warn" ? "Couldn't save to the output folder, so the browser downloaded it instead." : tone === "success" ? "Saved launch-teaser.mp4 to Client Launch / 02 Renders." : "Exports will download to your browser's Downloads folder again.", { tone }));
+      }
 
       const iconGrid = document.getElementById("demo-icons");
       iconGrid.innerHTML = Object.keys(UI_ICONS)

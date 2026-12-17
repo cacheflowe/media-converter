@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Output folder tests</title></head>
+  <body>
+    <h1>Output folder tests</h1>
+    <p>Uses the browser's private file system (OPFS) as the chosen folder.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import appCss from "../src/style.css?inline";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+      import { getOutputFolder, saveFile, setOutputFolder, setOutputPath } from "../src/outputFolder.ts";
+      import { createOrganizerDestinationStore } from "../src/organizerDestinations.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const until = async (predicate, message, ms = 5000) => {
+        const deadline = performance.now() + ms;
+        while (!(await predicate())) {
+          if (performance.now() > deadline) throw new Error(message);
+          await new Promise(resolve => setTimeout(resolve, 20));
+        }
+      };
+      const readText = async (dir, path) => {
+        let d = dir;
+        const parts = path.split("/");
+        for (const name of parts.slice(0, -1)) d = await d.getDirectoryHandle(name);
+        return (await (await d.getFileHandle(parts.at(-1))).getFile()).text();
+      };
+      const exists = (dir, path) => readText(dir, path).then(() => true, () => false);
+
+      try {
+        // A project folder with nested subfolders (and a hidden one the tree should skip)
+        const opfs = await navigator.storage.getDirectory();
+        await opfs.removeEntry("project", { recursive: true }).catch(() => {});
+        const project = await opfs.getDirectoryHandle("project", { create: true });
+        const renders = await project.getDirectoryHandle("renders", { create: true });
+        await renders.getDirectoryHandle("day1", { create: true });
+        await project.getDirectoryHandle("stills", { create: true });
+        await project.getDirectoryHandle(".cache", { create: true });
+
+        const host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = `<style>${appCss}</style><div id="theme">${TOOLKIT_MARKUP}</div>`;
+        document.body.append(host);
+        const get = id => root.getElementById(id);
+        await setOutputFolder(null);
+        mountToolkit(root, { themeElement: get("theme") });
+        const card = get("video-output-folder");
+        const imageCard = get("img-output-folder");
+        const part = (c, cls) => c.querySelector(`.${cls}`);
+        const label = (c = card) => part(c, "output-folder-label").textContent;
+        assert(card.closest(".workshop-output") && card.nextElementSibling.querySelector("#convert-btn"),
+          "The Save to card should sit in the output column, right above the export button");
+        assert(root.querySelectorAll("details[data-output-folder]").length === 7, "Every workspace should have a Save to card");
+        assert(label() === "Downloads", "Without a folder the card should say Downloads");
+
+        await setOutputFolder(project);
+        assert(label() === "project" && label(imageCard) === "project", `Label: ${label()}`);
+        const saved = (await createOrganizerDestinationStore("media-converter-output-folder").list())
+          .find(record => record.id === "output-folder");
+        assert(saved?.directory.name === "project", "The folder should be saved for later visits");
+        passed.push("A Save to card above every export button; choosing a folder updates them all and is remembered");
+
+        // The folder tree: root open, hidden folders skipped, nested folders on demand
+        assert(!part(card, "output-folder-tree").querySelector("[role=tree]"), "Folders should only be read once the card is opened");
+        card.open = true;
+        const tree = () => part(card, "output-folder-tree").querySelector("[role=tree]");
+        await until(() => tree()?.querySelectorAll("[role=treeitem]").length === 3, "Tree did not list the subfolders");
+        const items = () => [...tree().querySelectorAll("[role=treeitem]")];
+        const names = () => items().map(i => i.querySelector(".ui-tree-name").textContent);
+        assert(names().join() === "project,renders,stills", `Tree shows ${names()}`);
+        assert(items()[0].getAttribute("aria-selected") === "true", "The folder itself should start selected");
+        const rendersItem = items()[1];
+        rendersItem.querySelector(".ui-tree-toggle").click();
+        await until(() => names().includes("day1"), "Expanding renders did not show day1");
+        assert(rendersItem.getAttribute("aria-expanded") === "true", "renders should be expanded");
+        // Keyboard: down to day1, Enter picks it
+        items().find(i => i.querySelector(".ui-tree-name").textContent === "renders").focus();
+        const key = k => tree().dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
+        tree().querySelector("[tabindex='0']").focus();
+        key("Home"); key("ArrowDown"); key("ArrowDown"); key("Enter");
+        await until(() => getOutputFolder().path.join("/") === "renders/day1", `Keyboard picked ${getOutputFolder().path}`);
+        assert(label() === "project / renders / day1" && label(imageCard) === "project / renders / day1", label(imageCard));
+        imageCard.open = true;
+        const imageSelected = () => part(imageCard, "output-folder-tree").querySelector("[aria-selected=true] .ui-tree-name")?.textContent;
+        await until(() => imageSelected() === "day1", `The image card's tree should follow (${imageSelected()})`);
+        imageCard.open = false;
+        assert(localStorage.getItem("media-converter-output-path") === '["renders","day1"]', "Subfolder not remembered");
+        passed.push("Folder tree: explorer rows, hidden folders skipped, expand on demand, keyboard selection");
+
+        // A download link in the app saves into the chosen subfolder, never overwriting
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob(["first"], { type: "text/plain" }));
+        link.download = "clip.txt";
+        get("result-section").append(link);
+        let navigated = false;
+        root.addEventListener("click", e => { if (e.target === link) { navigated = !e.defaultPrevented; e.preventDefault(); } });
+        link.click();
+        await until(() => exists(project, "renders/day1/clip.txt"), "The download did not land in the folder");
+        assert(!navigated, "The browser download should have been replaced by the folder save");
+        assert(await readText(project, "renders/day1/clip.txt") === "first", "Saved contents are wrong");
+        link.href = URL.createObjectURL(new Blob(["second"], { type: "text/plain" }));
+        link.click();
+        await until(() => exists(project, "renders/day1/clip (2).txt"), "A second save should get a new name");
+        assert(await readText(project, "renders/day1/clip.txt") === "first", "The first file was overwritten");
+        const toasts = () => [...root.querySelectorAll(".ui-toast")].map(t => t.textContent);
+        assert(toasts().some(t => t.includes("Saved clip.txt to project / renders / day1")), `Toasts: ${toasts()}`);
+        passed.push("Download links save into the selected subfolder; name clashes get (2); a toast confirms");
+
+        // New folder inside the selected one
+        part(card, "output-folder-new-btn").click();
+        part(card, "output-folder-new-name").value = "final";
+        part(card, "output-folder-new-create").click();
+        await until(() => getOutputFolder().path.join("/") === "renders/day1/final", "New folder was not selected");
+        await until(() => names().includes("final"), "New folder is missing from the tree");
+        await saveFile(new Blob(["made"]), "note.txt");
+        assert(await readText(project, "renders/day1/final/note.txt") === "made", "Save into the new folder failed");
+        passed.push("New folder is created in the selected folder, shown in the tree and used for saves");
+
+        // A subfolder that disappeared: the file still downloads, with a warning
+        setOutputPath(["gone"]);
+        const downloads = [];
+        const originalClick = HTMLAnchorElement.prototype.click;
+        HTMLAnchorElement.prototype.click = function () { if (this.download) downloads.push(this.download); else originalClick.call(this); };
+        const where = await saveFile(new Blob(["x"]), "fallback.txt");
+        HTMLAnchorElement.prototype.click = originalClick;
+        assert(where === "browser" && downloads[0] === "fallback.txt", "A failed folder save should fall back to a download");
+        assert(toasts().some(t => t.includes("no longer exists")), "The fallback should explain why");
+        passed.push("If the folder can't be written, the file downloads instead and a toast says why");
+
+        // Stop using the folder: back to browser downloads
+        part(card, "output-folder-clear").click();
+        await until(() => getOutputFolder().directory === null, "Stop using folder did not clear it");
+        assert(label() === "Downloads", "The card should say Downloads again");
+        link.click();
+        assert(navigated, "Links should download normally again");
+        assert(!(await createOrganizerDestinationStore("media-converter-output-folder").list()).length, "Saved folder was not forgotten");
+        passed.push("Stop using folder returns to browser downloads and forgets the folder");
+
+        await opfs.removeEntry("project", { recursive: true });
+        document.body.dataset.result = "passed";
+        results.textContent = passed.map(name => `PASS ${name}`).join("\n");
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>

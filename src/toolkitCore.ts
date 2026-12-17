@@ -39,6 +39,7 @@ import { createVideoAudioPanel } from "./videoAudioPanel";
 import { extractAudio } from "./audioExtract";
 import { createGifPanel } from "./gifPanel";
 import { createScenePanel } from "./scenePanel";
+import { mountOutputFolderPanel } from "./outputFolderPanel";
 import { createCaptionPanel } from "./captionPanel";
 import { bindBgRemoveControls } from "./bgRemoveControls";
 import { createBackgroundMatter } from "./backgroundRemoval";
@@ -138,6 +139,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   if (captureAll) captureConsole();
   // Slider fills and auto readouts for every .ui-range in the markup
   uiBindRanges(root);
+  // Optional output folder for every export (nav control); download links save into it while set
+  mountOutputFolderPanel(root);
 
   organizePanels(root, "conversion-form", [
     {

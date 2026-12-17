@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { configCard, consoleCard, privacyNotice, enhanceVoiceCard } from "./sharedCards";
+import { configCard, consoleCard, privacyNotice, enhanceVoiceCard, outputFolderCard } from "./sharedCards";
 
 /** Audio batch workspace (`src/audioBatchWorkflow.ts`). */
 export const AUDIO_BATCH_MARKUP = /*html*/ `        <div id="audio-batch-workspace" style="display: none">
@@ -73,7 +73,8 @@ export const AUDIO_BATCH_MARKUP = /*html*/ `        <div id="audio-batch-workspa
 
             <!-- Column 3: actions, results queue, and logs -->
             <div class="workshop-output">
-              <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+              <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+              ${outputFolderCard("abatch")}
               <div class="output-actions">
                 <button type="button" id="abatch-process-btn" class="contrast">🎵 Process All Audio</button>
                 <button type="button" id="abatch-download-all" class="secondary" style="display: none">

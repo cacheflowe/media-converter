@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiRangeField, uiSwitch } from "../uiKit";
-import { configCard, consoleCard, socialFormatCard, privacyNotice, upscaleCard, bgRemoveCard } from "./sharedCards";
+import { configCard, consoleCard, socialFormatCard, privacyNotice, upscaleCard, bgRemoveCard, outputFolderCard } from "./sharedCards";
 
 /** Single-image workspace (`src/imageWorkflow.ts`). */
 export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="workshop-layout" style="display: none">
@@ -304,7 +304,8 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
           </div>
           <!-- Column 3: output / download -->
           <div class="workshop-output">
-            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
+            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
+            ${outputFolderCard("img")}
             <div class="output-actions">
               <button type="submit" form="image-form" id="image-process-btn" class="contrast">
                 🖼️ Process & Export Image

@@ -280,3 +280,36 @@ export const upscaleCard = (prefix: string, { defaultModel = "quality", hint }: 
     </div>
     </div>`);
 };
+
+/**
+ * "Save to" output folder control for a workspace's output column, above its
+ * export button (wired by src/outputFolderPanel.ts; one setting for all workspaces).
+ */
+export const outputFolderCard = (prefix: string) => /*html*/ `
+<details class="output-folder" id="${prefix}-output-folder" data-output-folder>
+  <summary>
+    <span class="output-folder-heading">Save to</span>
+    <span class="output-folder-where"><span aria-hidden="true">📁</span><span class="output-folder-label">Downloads</span></span>
+  </summary>
+  <div class="output-folder-body">
+    <p class="ui-hint output-folder-summary"></p>
+    <div class="ui-callout ui-callout--warn output-folder-reconnect" hidden>
+      <span>The browser needs your OK to keep saving into this folder.</span>
+      <button type="button" class="ui-btn-sm output-folder-reconnect-btn">Reconnect</button>
+    </div>
+    <div class="output-folder-tree" hidden></div>
+    <div class="output-folder-new" hidden>
+      <input type="text" class="output-folder-new-name" aria-label="New folder name" placeholder="New folder name" autocomplete="off" />
+      <button type="button" class="ui-btn-sm output-folder-new-create">Create</button>
+      <button type="button" class="secondary outline ui-btn-sm output-folder-new-cancel">Cancel</button>
+    </div>
+    <div class="ui-toolbar ui-toolbar--compact">
+      <button type="button" class="secondary outline ui-btn-sm output-folder-new-btn" hidden>New folder</button>
+      <button type="button" class="secondary ui-btn-sm output-folder-choose">Choose folder…</button>
+      <button type="button" class="secondary outline ui-btn-sm output-folder-clear" hidden>Stop using folder</button>
+    </div>
+    <p class="ui-hint output-folder-unsupported" hidden>
+      Saving into a folder needs desktop Chrome or Edge. Exports go to your browser's Downloads folder.
+    </p>
+  </div>
+</details>`;
