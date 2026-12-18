@@ -14,7 +14,8 @@ Features:
   trim on a filmstrip timeline (drag the grips or the whole range, scrub, Shift for
   frame precision, type exact `m:ss.cc` times; multiple sections joined into one clip, or
   exported one per file with every other setting: a download button on each section, or
-  **Export sections as separate files** for a ZIP from Convert; playing inside a section
+  **Export sections as separate files** for a ZIP from Convert; **Add Section** fills the free
+  time at or after the playhead, or splits the section under it; playing inside a section
   stops at its end, and under the list **Start** / **Play section** / **Play all** rewind,
   play the selected section, or preview every section joined), crop, resize, rotate, speed change /
   time-lapse (skip or motion-blur frames, pitch-preserving audio), frame-rate
@@ -102,8 +103,8 @@ Features:
   and **Download** (that scene as a clip) buttons. Around 80 (Very high) it also catches subtle
   changes, but may split shots with steady camera motion; past 90 lighting changes and camera
   moves split too, so raise the shortest scene with it. Tick several scenes and
-  **Keep selected in trim** to turn on Time Crop with one section per run
-  of selected scenes, so the main export re-stitches them with every other setting;
+  **Copy scenes to trim** to turn on Time Crop with one section per selected
+  scene, ready to fine-tune there, so the main export re-stitches them with every other setting;
   **Download clips** saves the selected scenes as separate files (a ZIP for several)
   using the Output Format, codec and quality.
 - **Edit by transcript** (video): transcribe the soundtrack with Whisper and edit

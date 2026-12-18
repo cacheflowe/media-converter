@@ -267,6 +267,20 @@
           `Play all should play both sections and follow them: ${JSON.stringify({ ...run, seen: [...run.seen] })}`);
         passed.push("Trim sections: Play section and the player's play stop at the section end; Play all follows every section");
 
+        // --- Add Section never overlaps: fills the gap after the playhead, then splits ---
+        const rows = () => [...get("trim-section-list").querySelectorAll(".trim-section-pick")].map(b => b.textContent.replace(/^\d+\. /, "").replace(/ \(.*/, ""));
+        video.currentTime = 0.5;
+        get("trim-add-section").click();
+        assert(rows().join(" | ") === "0:00.00 – 0:01.00 | 0:01.00 – 0:02.00 | 0:02.00 – 0:03.00", `Add fills the next gap: ${rows().join(" | ")}`);
+        video.currentTime = 2.5;
+        get("trim-add-section").click();
+        assert(rows().join(" | ") === "0:00.00 – 0:01.00 | 0:01.00 – 0:02.00 | 0:02.00 – 0:02.50 | 0:02.50 – 0:03.00", `Add splits at the playhead: ${rows().join(" | ")}`);
+        assert(label() === "Section 4 of 4", `New split section is selected: ${label()}`);
+        video.currentTime = 3;
+        get("trim-add-section").click();
+        assert(rows().at(-1) === "0:02.75 – 0:03.00" && rows().length === 5, `Add at the clip end splits the last section in the middle: ${rows().join(" | ")}`);
+        passed.push("Add Section fills free time at or after the playhead, else splits the section there; sections never overlap");
+
         document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");
       } catch (error) {

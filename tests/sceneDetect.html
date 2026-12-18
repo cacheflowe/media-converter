@@ -3,7 +3,7 @@
   <head><meta charset="utf-8" /><title>Scene detection tests</title></head>
   <body>
     <h1>Scene detection tests</h1>
-    <p>Cut-detector unit checks, then the full toolkit on a generated three-scene clip: detect, keep scenes in trim, export, and download a scene clip.</p>
+    <p>Cut-detector unit checks, then the full toolkit on a generated three-scene clip: detect, copy scenes to trim, export, and download a scene clip.</p>
     <pre id="results" role="status">Running...</pre>
     <script type="module">
       import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, Input, Output, WebMOutputFormat } from "mediabunny";
@@ -146,16 +146,16 @@
         assert(rows.every(r => r.querySelector("canvas.scene-thumb")), "Scene rows are missing thumbnails");
         passed.push(`Detected 3 scenes in the generated clip (${times.join(" | ")})`);
 
-        // Keep all: back-to-back scenes stay separate Time Crop sections, ready to adjust one by one
-        assert(get("scene-keep-btn").textContent === "Keep all in trim", `Keep button label: ${get("scene-keep-btn").textContent}`);
+        // Copy all: back-to-back scenes stay separate Time Crop sections, ready to adjust one by one
+        assert(get("scene-keep-btn").textContent === "Copy all scenes to trim", `Keep button label: ${get("scene-keep-btn").textContent}`);
         get("scene-keep-btn").click();
         assert(get("enable-trim").checked && get("trim-section-list").children.length === 3,
-          `Keeping all 3 scenes should give 3 trim sections, got ${get("trim-section-list").children.length}`);
-        passed.push("Keep all in trim makes one Time Crop section per detected scene, even though the scenes touch");
+          `Copying all 3 scenes should give 3 trim sections, got ${get("trim-section-list").children.length}`);
+        passed.push("Copy all scenes to trim makes one Time Crop section per detected scene, even though the scenes touch");
 
         // Keep scenes 1 and 3 → two trim sections, export ≈ 3 s
         rows[1].querySelector("input[type=checkbox]").click();
-        assert(/Keep 2 selected/.test(get("scene-keep-btn").textContent), `Keep button label: ${get("scene-keep-btn").textContent}`);
+        assert(/Copy 2 scenes to trim/.test(get("scene-keep-btn").textContent), `Keep button label: ${get("scene-keep-btn").textContent}`);
         get("scene-keep-btn").click();
         assert(get("enable-trim").checked, "Keeping scenes did not enable Time Crop");
         const sectionRows = get("trim-section-list").children.length;

@@ -111,7 +111,7 @@ None detected</pre
                     <button type="button" id="trim-add-section" class="secondary outline">+ Add Section</button>
                     <small class="ui-hint">
                       Click a section to edit it with the handles. Multiple sections are joined in time order;
-                      new sections start at the player's current position. ${uiIcon("download")} exports one section
+                      new sections start at the player's current position (with no room left, the section there splits in two). ${uiIcon("download")} exports one section
                       on its own, with all your other settings.
                     </small>
                     <div class="ui-stack trim-separate">
@@ -157,12 +157,12 @@ None detected</pre
                   </div>
                   <ol id="scene-list" class="scene-list"></ol>
                   <div class="ui-toolbar ui-toolbar--compact">
-                    <button type="button" id="scene-keep-btn">Keep selected in trim</button>
+                    <button type="button" id="scene-keep-btn">Copy scenes to trim</button>
                     <button type="button" id="scene-export-btn" class="secondary">${uiIcon("download")}Download clips</button>
                   </div>
                   <small class="ui-hint">
-                    Keeping scenes turns on Time Crop with one section per run of selected scenes; the main export then
-                    joins them with all your other settings. <strong>Trim to scene</strong> keeps just that scene.
+                    Copying scenes to trim turns on Time Crop with one section per selected scene (replacing its sections),
+                    ready to fine-tune; the main export then joins them with all your other settings. <strong>Trim to scene</strong> keeps just that scene.
                     Downloaded clips use the Output Format, codec and quality only.
                   </small>
                 </div>

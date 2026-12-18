@@ -69,7 +69,8 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     const n = selected.size;
     keepBtn.disabled = n === 0 || controller !== null;
     exportBtn.disabled = n === 0 || controller !== null;
-    keepBtn.textContent = n === scenes.length ? "Keep all in trim" : `Keep ${n} selected in trim`;
+    keepBtn.textContent =
+      n === scenes.length ? "Copy all scenes to trim" : `Copy ${n} scene${n === 1 ? "" : "s"} to trim`;
     exportBtn.innerHTML = `${uiIcon("download")}Download ${n} clip${n === 1 ? "" : "s"}${n > 1 ? " (ZIP)" : ""}`;
     // Per-scene Trim / Download wait while detecting or exporting
     for (const button of list.querySelectorAll<HTMLButtonElement>("button[data-idle-only]")) {
@@ -219,7 +220,7 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     const keep = selectedScenes();
     if (!keep.length) return;
     opts.keepRanges(keep.map((s) => ({ start: s.start, end: s.end })));
-    status.textContent = `Time Crop now keeps ${keep.length} scene${keep.length === 1 ? "" : "s"}. Export the video to re-stitch them.`;
+    status.textContent = `Copied ${keep.length} scene${keep.length === 1 ? "" : "s"} to Time Crop, one section each. Adjust them there; exporting the video re-stitches them.`;
   });
 
   /** Encodes one scene with the main output format, codec and quality (no other edits). */

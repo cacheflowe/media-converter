@@ -411,17 +411,43 @@ export function createTrimController(
     render();
   }
 
-  // New section starts at the playhead (or after the section it lands in) and
-  // runs for ~10% of the clip; the handles then fine-tune it.
+  // New section, never overlapping another: it starts at the playhead when
+  // that is in a gap, else at the next gap after it, and runs for ~10% of the
+  // clip (up to the next section). With no room after the playhead, the
+  // section under it splits there (at its middle when the playhead is at an
+  // edge), so one section covering the whole clip becomes two.
+  function newSection(t: number): TrimRange | null {
+    const order = chronological();
+    const gaps: TrimRange[] = [];
+    let cursor = 0;
+    for (const s of order) {
+      if (s.start - cursor >= MIN_LEN) gaps.push({ start: cursor, end: s.start });
+      cursor = Math.max(cursor, s.end);
+    }
+    if (duration - cursor >= MIN_LEN) gaps.push({ start: cursor, end: duration });
+    const length = Math.max(1, duration * 0.1);
+    const fill = (gap: TrimRange, start: number) => ({ start, end: Math.min(gap.end, start + length) });
+
+    const inGap = gaps.find((g) => t >= g.start && t <= g.end - MIN_LEN);
+    if (inGap) return fill(inGap, t);
+    const later = gaps.find((g) => g.start >= t);
+    if (later) return fill(later, later.start);
+
+    const under = sectionAt(t) ?? active;
+    if (under.end - under.start >= 2 * MIN_LEN) {
+      const cut =
+        t - under.start >= MIN_LEN && under.end - t >= MIN_LEN ? t : (under.start + under.end) / 2;
+      const tail = { start: cut, end: under.end };
+      under.end = cut;
+      return tail;
+    }
+    return gaps[0] ? fill(gaps[0], gaps[0].start) : null;
+  }
+
   addSectionButton?.addEventListener("click", () => {
     if (!duration) return;
-    let start = media.currentTime;
-    for (const s of chronological()) {
-      if (start >= s.start && start < s.end) start = s.end;
-    }
-    if (start > duration - MIN_LEN) start = 0;
-    const end = Math.min(duration, start + Math.max(1, duration * 0.1));
-    const section = { start, end };
+    const section = newSection(media.currentTime);
+    if (!section) return;
     sections.push(section);
     selectSection(section);
   });
