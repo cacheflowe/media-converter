@@ -112,7 +112,7 @@ None detected</pre
                     <small class="ui-hint">
                       Click a section to edit it with the handles. Multiple sections are joined in time order;
                       new sections start at the player's current position (with no room left, the section there splits in two). ${uiIcon("download")} exports one section
-                      on its own, with all your other settings.
+                      on its own, with all your other settings. A section's label is added to its file name.
                     </small>
                     <div class="ui-stack trim-separate">
                       ${uiSwitch({ id: "trim-separate", name: "trim-separate", label: "Export sections as separate files" })}

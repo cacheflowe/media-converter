@@ -919,6 +919,15 @@ input.ui-time-field {
   text-align: center;
 }
 
+/* Compact text input for dense rows (e.g. a Time Crop section's label), sized
+   like .ui-btn-sm */
+input.ui-input-sm {
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  height: auto;
+  font-size: 0.8rem;
+}
+
 /* ---------------------------------------------------------------------------
    Slider field (uiRangeField): label + value chip, filled track, end labels
    --------------------------------------------------------------------------- */

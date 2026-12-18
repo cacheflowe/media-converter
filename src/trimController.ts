@@ -17,6 +17,22 @@ import { uiIcon } from "./uiKit";
 export interface TrimRange {
   start: number;
   end: number;
+  /** Optional name for the section, added to its exported file name. */
+  label?: string;
+}
+
+/**
+ * A section label as a file-name suffix: characters file systems reject are
+ * dropped and whitespace becomes "-" ("Intro shot" → "Intro-shot"). Empty when
+ * there is nothing left.
+ */
+export function sectionFileLabel(label: string | undefined): string {
+  return (label ?? "")
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/^\.+/, "")
+    .slice(0, 60);
 }
 
 export interface TrimControllerOptions {
@@ -65,8 +81,10 @@ export function mergeRanges(ranges: TrimRange[]): TrimRange[] {
   const merged: TrimRange[] = [];
   for (const r of sorted) {
     const last = merged[merged.length - 1];
-    if (last && r.start < last.end - 1e-6) last.end = Math.max(last.end, r.end);
-    else merged.push(r);
+    if (last && r.start < last.end - 1e-6) {
+      last.end = Math.max(last.end, r.end);
+      last.label ||= r.label;
+    } else merged.push(r);
   }
   return merged;
 }
@@ -262,6 +280,12 @@ export function createTrimController(
 
   function renderList() {
     if (!sectionList) return;
+    // Rows are rebuilt (drags, playback); keep typing in a label field going
+    const focused = (sectionList.getRootNode() as Document | ShadowRoot).activeElement as HTMLInputElement | null;
+    const typing =
+      focused?.classList.contains("trim-section-label") && sectionList.contains(focused)
+        ? { index: Number(focused.dataset.index), from: focused.selectionStart, to: focused.selectionEnd }
+        : null;
     sectionList.innerHTML = "";
     chronological().forEach((s, i) => {
       const row = document.createElement("li");
@@ -274,6 +298,23 @@ export function createTrimController(
       pick.setAttribute("aria-current", String(s === active));
       pick.addEventListener("click", () => selectSection(s));
 
+      const name = document.createElement("input");
+      name.type = "text";
+      name.className = "ui-input-sm trim-section-label";
+      name.dataset.index = String(i);
+      name.placeholder = "Label";
+      name.maxLength = 60;
+      name.value = s.label ?? "";
+      name.title = "Label for this section: added to its file name when exported on its own";
+      name.setAttribute("aria-label", `Label for section ${i + 1} (added to its file name)`);
+      name.addEventListener("input", () => {
+        s.label = name.value || undefined;
+      });
+      if (typing?.index === i) queueMicrotask(() => {
+        name.focus();
+        name.setSelectionRange(typing.from, typing.to);
+      });
+
       if (opts.onExportSection) {
         const exportOne = document.createElement("button");
         exportOne.type = "button";
@@ -281,7 +322,7 @@ export function createTrimController(
         exportOne.innerHTML = uiIcon("download");
         exportOne.title = "Export this section on its own";
         exportOne.setAttribute("aria-label", `Export section ${i + 1} on its own`);
-        exportOne.addEventListener("click", () => opts.onExportSection!({ start: s.start, end: s.end }, i));
+        exportOne.addEventListener("click", () => opts.onExportSection!({ start: s.start, end: s.end, label: s.label }, i));
         row.append(exportOne);
       }
 
@@ -294,7 +335,7 @@ export function createTrimController(
       remove.disabled = sections.length <= 1;
       remove.addEventListener("click", () => removeSection(s));
 
-      row.prepend(pick);
+      row.prepend(pick, name);
       row.append(remove);
       sectionList.append(row);
     });
@@ -566,7 +607,7 @@ export function createTrimController(
     },
     isEnabled: () => enable.checked,
     getRange: () =>
-      enable.checked ? { start: active.start, end: active.end } : null,
+      enable.checked ? { start: active.start, end: active.end, label: active.label } : null,
     getRanges: () => (enable.checked ? mergeRanges(sections) : null),
     setRanges(ranges: TrimRange[]) {
       if (!duration) return;
@@ -574,6 +615,7 @@ export function createTrimController(
         .map((r) => ({
           start: Math.max(0, r.start),
           end: Math.min(duration, r.end),
+          label: r.label,
         }))
         .filter((r) => r.end - r.start >= MIN_LEN);
       if (!clamped.length) return;

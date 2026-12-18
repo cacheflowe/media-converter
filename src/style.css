@@ -809,6 +809,11 @@ button.entry-continue[hidden] {
   color: var(--trim-row-color);
 }
 
+.trim-section-label {
+  flex: 0 1 8rem;
+  min-width: 4rem;
+}
+
 .trim-section-pick {
   flex: 1;
   text-align: left;

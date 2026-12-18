@@ -13,7 +13,8 @@ Features:
 - **Video**: transcode (MP4/WebM, H.264/HEVC/VP9/VP8/AV1), quality/bitrate control,
   trim on a filmstrip timeline (drag the grips or the whole range, scrub, Shift for
   frame precision, type exact `m:ss.cc` times; multiple sections joined into one clip, or
-  exported one per file with every other setting: a download button on each section, or
+  exported one per file with every other setting (give a section a label to add it to that file's
+  name, e.g. `clip_section02_Intro.mp4`): a download button on each section, or
   **Export sections as separate files** for a ZIP from Convert; **Add Section** fills the free
   time at or after the playhead, or splits the section under it; playing inside a section
   stops at its end, and under the list **Start** / **Play section** / **Play all** rewind,
@@ -382,6 +383,7 @@ and helpers rather than adding one-off styles:
   (`.ui-hint` respects `hidden`, so a hint can be toggled with the attribute).
 - `.ui-segmented` + `.ui-segmented-item` (optional `data-tone="danger"`) — segmented button (`aria-pressed`) or radio groups.
 - `.ui-toolbar` (`.ui-toolbar--compact`), `.ui-btn-sm` — evenly spaced button rows and compact buttons.
+- `input.ui-input-sm` — a compact text input sized to sit beside `.ui-btn-sm` in dense rows (Time Crop section labels).
 - `.ui-callout` (`--warn`, `--danger`, `--success`) — left-accented notice banners.
 - `.ui-path`, `.ui-chip-list` / `.ui-chip`, `.ui-switch`, `details.ui-disclosure`, `.ui-stack`.
 - `createFolderTree()` (`src/uiFolderTree.ts`) with `.ui-tree` — an explorer-style folder tree (chevrons,

@@ -168,6 +168,25 @@
         assert(close(stitchedDuration, 3.0, 0.25), `Re-stitched video should be ~3 s, got ${stitchedDuration}`);
         passed.push(`Keeping scenes 1 and 3 re-stitches them into one ${stitchedDuration.toFixed(2)} s video`);
 
+        // Section labels become file-name suffixes: one section on its own, then separate files
+        const labelInput = get("trim-section-list").children[1].querySelector(".trim-section-label");
+        labelInput.value = "Intro shot?";
+        labelInput.dispatchEvent(new Event("input"));
+        get("result-section").style.display = "none";
+        get("trim-section-list").children[1].querySelector(".trim-section-export").click();
+        await until(() => get("result-section").style.display === "block", "Labelled section export did not finish");
+        assert(get("download-anchor").download === "scenes_section02_Intro-shot.webm", `Labelled file name: ${get("download-anchor").download}`);
+        get("trim-separate").click();
+        get("result-section").style.display = "none";
+        get("conversion-form").requestSubmit();
+        await until(() => get("result-section").style.display === "block", "Separate-files export did not finish");
+        const resultNames = [...get("section-results").querySelectorAll("a[download]")].map(a => a.download);
+        assert(resultNames.join(",") === "scenes_section01.webm,scenes_section02_Intro-shot.webm", `Separate file names: ${resultNames}`);
+        assert(/Intro shot\?/.test(get("section-results").textContent), "Results list should show the label");
+        assert(get("trim-section-list").children[1].querySelector(".trim-section-label").value === "Intro shot?", "Label lost on re-render");
+        get("trim-separate").click();
+        passed.push("Section labels are added to exported file names (one section, and separate files)");
+
         // Download a single scene clip (capture the download instead of saving it)
         const downloads = [];
         const originalClick = HTMLAnchorElement.prototype.click;

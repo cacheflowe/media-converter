@@ -25,7 +25,7 @@ import { createAudioBatchWorkflow } from "./audioBatchWorkflow";
 import { createVideoSequenceWorkflow } from "./videoSequenceWorkflow";
 import { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
 import { createFolderWorkspace, type FolderWorkspace } from "./folderWorkspace";
-import { createTrimController, type TrimRange } from "./trimController";
+import { createTrimController, sectionFileLabel, type TrimRange } from "./trimController";
 import { loadFilmstrip } from "./timelineBackgrounds";
 import { createCropEditor } from "./cropEditor";
 import { createCropProcess, type CropFrameRect } from "./cropProcess";
@@ -1647,8 +1647,12 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     };
     const dot = sourceName.lastIndexOf(".");
     const base = dot > 0 ? sourceName.slice(0, dot) : sourceName;
-    const fileName = (r: VideoJobResult) =>
-      bySection ? `${base}_section${String(r.index + 1).padStart(2, "0")}.${r.ext}` : `${base}_web_export.${r.ext}`;
+    // Per-section files: base_section02.mp4, or base_section02_Intro-shot.mp4 with a label
+    const fileName = (r: VideoJobResult) => {
+      if (!bySection) return `${base}_web_export.${r.ext}`;
+      const label = sectionFileLabel(r.ranges?.[0]?.label);
+      return `${base}_section${String(r.index + 1).padStart(2, "0")}${label ? `_${label}` : ""}.${r.ext}`;
+    };
 
     sectionResults.replaceChildren();
     sectionResults.hidden = results.length < 2;
@@ -1676,7 +1680,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         row.className = "ui-toolbar ui-toolbar--compact";
         const text = document.createElement("span");
         text.className = "section-results-label";
-        text.textContent = `${r.index + 1}. ${formatTimecode(range.start)} – ${formatTimecode(range.end)} · ${formatBytes(r.blob.size)}`;
+        text.textContent = `${r.index + 1}. ${range.label ? `${range.label} · ` : ""}${formatTimecode(range.start)} – ${formatTimecode(range.end)} · ${formatBytes(r.blob.size)}`;
         const play = document.createElement("button");
         play.type = "button";
         play.className = "secondary outline ui-btn-sm";
