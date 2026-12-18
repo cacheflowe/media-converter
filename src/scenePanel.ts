@@ -11,7 +11,7 @@ import {
   type Input,
   type VideoCodec,
 } from "mediabunny";
-import { detectScenes, type Scene, type SceneSensitivity } from "./sceneDetect";
+import { detectScenes, type Scene } from "./sceneDetect";
 import { formatDuration, QUALITY_MAP, videoOutputSpec } from "./shared";
 import type { TrimRange } from "./trimController";
 import { privacyTags } from "./privacy";
@@ -35,7 +35,8 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     if (!el) throw new Error(`Missing scene panel element #${id}.`);
     return el;
   };
-  const sensitivity = g<HTMLSelectElement>("scene-sensitivity");
+  const sensitivity = g<HTMLInputElement>("scene-sensitivity");
+  const sensitivityHint = g<HTMLElement>("scene-sensitivity-hint");
   const minLength = g<HTMLSelectElement>("scene-min-length");
   const detectBtn = g<HTMLButtonElement>("scene-detect-btn");
   const cancelBtn = g<HTMLButtonElement>("scene-cancel-btn");
@@ -140,6 +141,19 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
   });
   opts.media.addEventListener("pause", () => (stopPreviewAt = null));
 
+  /** What a sensitivity level finds, in words (the presets it replaced sit at 25 / 45 / 65 / 80). */
+  function describeSensitivity() {
+    const level = Number(sensitivity.value);
+    sensitivityHint.textContent =
+      level < 35 ? "Low: hard cuts only."
+      : level < 55 ? "Medium: clear cuts between shots."
+      : level < 73 ? "High: similar-looking shots too."
+      : level < 90 ? "Very high: subtle changes; may split moving shots."
+      : "Maximum: lighting changes and camera moves split too; raise Shortest scene.";
+  }
+  sensitivity.addEventListener("input", describeSensitivity);
+  describeSensitivity();
+
   function setBusy(busy: boolean) {
     detectBtn.disabled = busy;
     cancelBtn.hidden = !busy;
@@ -164,7 +178,7 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     const started = performance.now();
     try {
       scenes = await detectScenes(track, {
-        sensitivity: sensitivity.value as SceneSensitivity,
+        sensitivity: Number(sensitivity.value),
         minLength: parseFloat(minLength.value) || 1,
         signal: controller.signal,
         onProgress: (f) => (progress.value = f),

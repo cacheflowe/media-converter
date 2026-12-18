@@ -905,6 +905,15 @@ input.ui-time-field {
   margin-bottom: var(--pico-spacing);
 }
 
+/* A hint that describes the slider's current value sits right under it */
+.ui-range:has(+ .ui-hint) {
+  margin-bottom: 0.35rem;
+}
+
+.ui-range + .ui-hint {
+  margin-bottom: var(--pico-spacing);
+}
+
 .ui-range-head {
   display: flex;
   align-items: baseline;

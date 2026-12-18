@@ -44,9 +44,9 @@ export interface TrimController {
   isEnabled(): boolean;
   /** The active section's range, or null when trimming is disabled. */
   getRange(): TrimRange | null;
-  /** All sections, sorted and with overlaps merged, or null when trimming is disabled. */
+  /** All sections, sorted and with overlaps merged (touching ones stay separate), or null when trimming is disabled. */
   getRanges(): TrimRange[] | null;
-  /** Turns trimming on with these sections (merged where they touch), e.g. scenes to keep. */
+  /** Turns trimming on with these sections (merged where they overlap), e.g. scenes to keep, one section each. */
   setRanges(ranges: TrimRange[]): void;
   /** The timeline, e.g. to set a filmstrip or waveform background. */
   timeline: Timeline;
@@ -54,7 +54,10 @@ export interface TrimController {
 
 const MIN_LEN = 0.05;
 
-/** Sort ranges by start and merge any that overlap or touch. */
+/**
+ * Sort ranges by start and merge any that overlap. Ranges that only touch stay
+ * separate sections (back-to-back scenes keep their own boundaries to adjust).
+ */
 export function mergeRanges(ranges: TrimRange[]): TrimRange[] {
   const sorted = ranges
     .map((r) => ({ ...r }))
@@ -62,7 +65,7 @@ export function mergeRanges(ranges: TrimRange[]): TrimRange[] {
   const merged: TrimRange[] = [];
   for (const r of sorted) {
     const last = merged[merged.length - 1];
-    if (last && r.start <= last.end) last.end = Math.max(last.end, r.end);
+    if (last && r.start < last.end - 1e-6) last.end = Math.max(last.end, r.end);
     else merged.push(r);
   }
   return merged;

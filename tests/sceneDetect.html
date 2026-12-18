@@ -9,7 +9,7 @@
       import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, Input, Output, WebMOutputFormat } from "mediabunny";
       import { mountToolkit } from "../src/toolkitCore.ts";
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
-      import { createCutDetector, frameDifference, frameSignature, SCENE_CONTRAST, SCENE_THRESHOLDS } from "../src/sceneDetect.ts";
+      import { createCutDetector, frameDifference, frameSignature, sceneParams, SCENE_CONTRAST, SCENE_THRESHOLDS } from "../src/sceneDetect.ts";
 
       const results = document.querySelector("#results");
       const passed = [];
@@ -94,6 +94,26 @@
         assert(!detects("high") && detects("very-high"), "Very high should catch a subtle change that High ignores");
         passed.push("Very high sensitivity catches subtle changes that High ignores");
 
+        // The 0-100 scale: presets keep their old settings, and levels past Very high go further
+        const near = (a, b) => Math.abs(a - b) < 1e-9;
+        assert(near(SCENE_THRESHOLDS.low, 0.5) && near(SCENE_THRESHOLDS.medium, 0.33) && near(SCENE_THRESHOLDS.high, 0.2)
+          && near(SCENE_THRESHOLDS["very-high"], 0.12) && near(SCENE_CONTRAST["very-high"], 2) && near(SCENE_CONTRAST.medium, 3),
+          `Presets moved: ${JSON.stringify([SCENE_THRESHOLDS, SCENE_CONTRAST])}`);
+        for (let level = 1; level <= 100; level++) {
+          const [a, b] = [sceneParams(level - 1), sceneParams(level)];
+          assert(b.threshold < a.threshold && b.contrast <= a.contrast, `Sensitivity ${level} is not more sensitive than ${level - 1}`);
+        }
+        assert(near(sceneParams(150).threshold, sceneParams(100).threshold) && near(sceneParams(-5).threshold, sceneParams(0).threshold), "Levels should clamp to 0-100");
+        const faint = { hist: 0.08, pixel: 0.035 };
+        const detectsFaint = (level) => {
+          const { threshold, contrast } = sceneParams(level);
+          const cut = createCutDetector(threshold, 0, contrast);
+          for (let i = 0; i < 10; i++) cut(i * 0.1, { hist: 0.05, pixel: 0.02 });
+          return cut(1.0, faint);
+        };
+        assert(!detectsFaint("very-high") && detectsFaint(100), "The top of the scale should catch a change Very high misses");
+        passed.push("Sensitivity scale: presets unchanged, every step more sensitive, the top catches what Very high misses");
+
         // --- Full toolkit ---
         const host = document.createElement("div");
         const root = host.attachShadow({ mode: "open" });
@@ -125,6 +145,13 @@
         const times = rows.map(r => r.querySelector("small").textContent);
         assert(rows.every(r => r.querySelector("canvas.scene-thumb")), "Scene rows are missing thumbnails");
         passed.push(`Detected 3 scenes in the generated clip (${times.join(" | ")})`);
+
+        // Keep all: back-to-back scenes stay separate Time Crop sections, ready to adjust one by one
+        assert(get("scene-keep-btn").textContent === "Keep all in trim", `Keep button label: ${get("scene-keep-btn").textContent}`);
+        get("scene-keep-btn").click();
+        assert(get("enable-trim").checked && get("trim-section-list").children.length === 3,
+          `Keeping all 3 scenes should give 3 trim sections, got ${get("trim-section-list").children.length}`);
+        passed.push("Keep all in trim makes one Time Crop section per detected scene, even though the scenes touch");
 
         // Keep scenes 1 and 3 → two trim sections, export ≈ 3 s
         rows[1].querySelector("input[type=checkbox]").click();

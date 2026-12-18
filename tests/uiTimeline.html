@@ -86,8 +86,31 @@
         pointer(track, "pointermove", x(4) + 50, { shiftKey: true });
         pointer(track, "pointerup", x(4) + 50);
         r = tl.getRanges()[0];
-        assert(near(r.end, 9), `Shift drag should be 0.1 s/px (end 4 + 5 = 9): ${JSON.stringify(r)}`);
-        passed.push("Shift-drag switches to fine control (one step per pixel)");
+        // 0.02 s/px normally; Shift is 8x slower (a 0.1 s step would be *faster* here, so it isn't used)
+        assert(near(r.end, 4.125), `Shift drag should be 0.0025 s/px (end 4 + 0.125): ${JSON.stringify(r)}`);
+        tl.setRanges([{ start: 2, end: 4 }, { start: 8, end: 9 }], 0);
+        pointer(tl.element.querySelector(".ui-timeline-region.is-active"), "pointerdown", x(3));
+        pointer(track, "pointermove", x(3) + 40, { shiftKey: true });
+        pointer(track, "pointermove", x(3) + 80);
+        pointer(track, "pointerup", x(3) + 80);
+        r = tl.getRanges()[0];
+        assert(near(r.start, 2.9) && near(r.end, 4.9), `Shift then release mid-drag: 40 px fine + 40 px normal = 0.1 + 0.8 s: ${JSON.stringify(r)}`);
+        tl.setRanges([{ start: 2, end: 6 }, { start: 8, end: 9 }], 0);
+        // A long clip: one frame per pixel would crawl, so Shift stops at 1/50 of the view (and never coarser than a step)
+        const long = createTimeline({ label: "Long", fineStep: () => 1 / 30 });
+        document.getElementById("stage").append(long.element);
+        long.setDuration(3600);
+        long.setRanges([{ start: 100, end: 200 }], 0);
+        const longTrack = long.element.querySelector(".ui-timeline-track");
+        const longRect = longTrack.getBoundingClientRect();
+        const lx = (t) => longRect.left + (t / 3600) * longRect.width;
+        pointer(long.element.querySelector('.ui-timeline-region.is-active [data-edge="end"]'), "pointerdown", lx(200));
+        pointer(longTrack, "pointermove", lx(200) + 100, { shiftKey: true });
+        pointer(longTrack, "pointerup", lx(200) + 100);
+        const perPixel = 3600 / longRect.width;
+        assert(near(long.getRanges()[0].end, 200 + 100 * perPixel / 50, 0.5), `Long clip Shift drag should be 1/50 of the view: ${JSON.stringify(long.getRanges())}`);
+        long.element.remove();
+        passed.push("Shift-drag slows grips, range moves and scrubbing to a fraction of the view's speed, frame-fine on short clips");
 
         events.seeks.length = 0;
         pointer(track, "pointerdown", x(9.5));

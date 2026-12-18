@@ -196,6 +196,7 @@
       const fields = document.getElementById("demo-fields");
       fields.innerHTML = [
         uiRangeField({ id: "demo-quality", label: "Quality", min: 1, max: 100, step: 1, value: 72, readoutClass: "time-val-primary", format: "{v}%", scale: ["Smaller file", "Better quality"] }),
+        `<small class="ui-hint">A hint right after a slider sits snug under it, e.g. describing the current value.</small>`,
         uiRangeField({ id: "demo-brush", label: "Brush size", min: 2, max: 120, step: 1, value: 18, format: "{v} px" }),
         `<div class="grid">${uiNumberField({ id: "demo-width", label: "Width", unit: "px", min: 16, value: 1280 })}${uiNumberField({ id: "demo-offset", label: "Offset", unit: "s", step: 0.1, value: 1.5 })}${uiNumberField({ id: "demo-budget", label: "Size budget", unit: "MB", step: 0.5, placeholder: "none" })}</div>`,
       ].join("");

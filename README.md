@@ -94,11 +94,12 @@ Features:
   the crop box to the target aspect (drag it to choose what stays in frame);
   **Fit whole frame** keeps everything and fills the bars with a blurred, darkened
   copy of the picture or a solid color. While on, it replaces the Resize panel.
-- **Scene detection** (video): finds the cuts between shots (Low / Medium / High /
-  Very high sensitivity, shortest scene 0.5–5 s) and lists each scene with a
+- **Scene detection** (video): finds the cuts between shots (a 0–100 sensitivity
+  slider, from hard cuts only to every subtle change, and shortest scene 0.5–5 s) and lists each scene with a
   thumbnail and its own **Play**, **Trim to scene** (Time Crop keeps just that scene)
-  and **Download** (that scene as a clip) buttons. Very high also catches subtle
-  changes, but may split shots with steady camera motion. Tick several scenes and
+  and **Download** (that scene as a clip) buttons. Around 80 (Very high) it also catches subtle
+  changes, but may split shots with steady camera motion; past 90 lighting changes and camera
+  moves split too, so raise the shortest scene with it. Tick several scenes and
   **Keep selected in trim** to turn on Time Crop with one section per run
   of selected scenes, so the main export re-stitches them with every other setting;
   **Download clips** saves the selected scenes as separate files (a ZIP for several)
@@ -407,7 +408,9 @@ and helpers rather than adding one-off styles:
   (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a
   draggable body, dimmed gaps, a playhead with scrubbing (`playhead: false` to turn off; `scrubbable: false` keeps a read-only
   playhead, as in narration recording progress), a ruler, and
-  a drag bubble. Shift (or dragging down on touch) gives one step per pixel; grips and the playhead are
+  a drag bubble. Holding Shift while dragging (or dragging down on touch) slows a grip, range or scrub drag
+  8× (finer than a frame per pixel on short clips; on long ones at most 50× slower); press or release
+  it mid-drag; grips and the playhead are
   keyboard sliders (arrows, Shift+arrows = 1 s, PageUp/PageDown = 10 s, Home/End).
   Ctrl/⌘ + wheel (or pinch) zooms around the pointer and horizontal / Shift wheel pans;
   `zoomBy()`, `setView()` / `getView()` and `onViewChange` drive it from code (trim adds zoom
@@ -418,7 +421,8 @@ and helpers rather than adding one-off styles:
   feeds timeline edits into existing `<input type="number">` second fields.
 - `uiRangeField()` with `.ui-range` — a slider with its label and value chip on one line, a filled
   track, and optional end labels (`scale`). `format: "{v} px"` keeps the chip current; call
-  `uiBindRanges(root)` once so fills and chips also follow values set from code.
+  `uiBindRanges(root)` once so fills and chips also follow values set from code. A `.ui-hint` right after
+  the field sits snug under it, for describing the current value (Scene Detection's sensitivity).
 - `uiNumberField()` with `.ui-number-field` / `.ui-input-unit` — a number box with its unit
   (`s`, `px`, `MB`) shown inside the field.
 - `uiProgressStart(region, bar)` / `uiProgressEnd(region)` with `.ui-progress-region` — marks a
@@ -492,7 +496,7 @@ selection, keyboard sliders, time fields, and the video trim panel in the full t
 Open `/tests/sceneDetect.html` for the cut detector (spikes vs. steady and fast-moving
 footage, shortest scene) and a full-toolkit run on a generated three-scene clip:
 detection, keeping scenes in trim and re-stitching, single-scene clip downloads, the
-per-scene Trim to scene / Download buttons, and Very high sensitivity.
+per-scene Trim to scene / Download buttons, and the sensitivity scale (presets kept, levels past Very high).
 Open `/tests/transcriptEdit.html` for edit by transcript: pause detection on generated
 audio, filler and sentence matching, cut words/pauses to kept sections with padding, and
 the panel (click/Shift/double-click selection, Delete, undo, settings, sharing with Captions).

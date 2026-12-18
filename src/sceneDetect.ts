@@ -15,17 +15,49 @@ export type Scene = {
 
 export type SceneSensitivity = "low" | "medium" | "high" | "very-high";
 
-/** Histogram-difference thresholds (0–1); lower finds more cuts. */
-export const SCENE_THRESHOLDS: Record<SceneSensitivity, number> = { low: 0.5, medium: 0.33, high: 0.2, "very-high": 0.12 };
+/** Where the named presets sit on the 0–100 sensitivity scale. */
+export const SCENE_PRESETS: Record<SceneSensitivity, number> = { low: 25, medium: 45, high: 65, "very-high": 80 };
 
 /**
- * How far a change must stand out from the recent average to count as a cut.
- * Very high relaxes it, so gradual changes during steady motion can register too.
+ * Sensitivity level → [level, histogram threshold, contrast]. The threshold (0–1) is how
+ * different two frames must be; lower finds more cuts. The contrast is how far a change
+ * must stand out from the recent average; lower lets gradual changes during steady motion
+ * register too. Past Very high (80) both keep dropping, down to lighting changes.
  */
-export const SCENE_CONTRAST: Record<SceneSensitivity, number> = { low: 3, medium: 3, high: 3, "very-high": 2 };
+const SCENE_SCALE: [number, number, number][] = [
+  [0, 0.65, 3],
+  [25, 0.5, 3],
+  [45, 0.33, 3],
+  [65, 0.2, 3],
+  [80, 0.12, 2],
+  [100, 0.04, 1.25],
+];
+
+/** Detector settings for a sensitivity level (0–100, or a preset name). */
+export function sceneParams(sensitivity: number | SceneSensitivity) {
+  const level = Math.min(100, Math.max(0, typeof sensitivity === "number" ? sensitivity : SCENE_PRESETS[sensitivity]));
+  let i = 1;
+  while (i < SCENE_SCALE.length - 1 && level > SCENE_SCALE[i][0]) i++;
+  const [l0, t0, c0] = SCENE_SCALE[i - 1];
+  const [l1, t1, c1] = SCENE_SCALE[i];
+  const f = (level - l0) / (l1 - l0);
+  // The threshold eases geometrically, so each step up the scale feels about the same
+  return { threshold: t0 * Math.pow(t1 / t0, f), contrast: c0 + (c1 - c0) * f };
+}
+
+/** Histogram-difference thresholds of the presets. */
+export const SCENE_THRESHOLDS = Object.fromEntries(
+  Object.keys(SCENE_PRESETS).map((name) => [name, sceneParams(name as SceneSensitivity).threshold]),
+) as Record<SceneSensitivity, number>;
+
+/** Contrast of the presets (see SCENE_SCALE). */
+export const SCENE_CONTRAST = Object.fromEntries(
+  Object.keys(SCENE_PRESETS).map((name) => [name, sceneParams(name as SceneSensitivity).contrast]),
+) as Record<SceneSensitivity, number>;
 
 export type DetectScenesOptions = {
-  sensitivity?: SceneSensitivity;
+  /** 0–100 (higher finds more cuts) or a preset name. */
+  sensitivity?: number | SceneSensitivity;
   /** Cuts closer than this to the previous one are ignored (seconds). */
   minLength?: number;
   signal?: AbortSignal;
@@ -118,7 +150,8 @@ export async function detectScenes(track: InputVideoTrack, options: DetectScenes
   sample.width = SAMPLE_W;
   sample.height = SAMPLE_H;
   const sampleCtx = sample.getContext("2d", { willReadFrequently: true })!;
-  const isCut = createCutDetector(SCENE_THRESHOLDS[sensitivity], minLength, SCENE_CONTRAST[sensitivity]);
+  const { threshold, contrast } = sceneParams(sensitivity);
+  const isCut = createCutDetector(threshold, minLength, contrast);
 
   const scenes: Scene[] = [];
   let previous: FrameSignature | null = null;

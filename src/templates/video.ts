@@ -131,13 +131,8 @@ None detected</pre
                 <p class="ui-hint">Finds the cuts between shots. Each scene can be played, downloaded as its own clip, or sent to Time Crop. Tick several to keep them as Time Crop sections and export one re-stitched video.</p>
                 <div class="grid" style="margin-bottom: 0">
                   <div>
-                    <label for="scene-sensitivity">Sensitivity</label>
-                    <select id="scene-sensitivity">
-                      <option value="low">Low (hard cuts only)</option>
-                      <option value="medium" selected>Medium</option>
-                      <option value="high">High (similar-looking shots too)</option>
-                      <option value="very-high">Very high (subtle changes; may split moving shots)</option>
-                    </select>
+                    ${uiRangeField({ id: "scene-sensitivity", label: "Sensitivity", min: 0, max: 100, step: 1, value: 45, format: "{v}", scale: ["Hard cuts only", "Every subtle change"] })}
+                    <small id="scene-sensitivity-hint" class="ui-hint">Medium: clear cuts between shots.</small>
                   </div>
                   <div>
                     <label for="scene-min-length">Shortest scene</label>

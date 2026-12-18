@@ -7,7 +7,7 @@
 // - everything outside the ranges is dimmed
 // - playhead with a draggable cap; pressing empty track scrubs
 // - time ruler, and a time bubble while dragging
-// - Shift (or dragging down with touch/pen) slows any drag to `fineStep` per pixel
+// - Shift (or dragging down with touch/pen) slows any drag to a fraction of its speed
 // - handles and the playhead are keyboard sliders (arrows = one step, Shift = 1 s,
 //   PageUp/PageDown = 10 s, Home/End)
 //
@@ -100,6 +100,8 @@ function rulerLabel(t: number, step: number) {
 
 const RULER_STEPS = [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
 const FINE_DRAG_PX = 120;
+/** How much Shift slows a drag (at most; see dragRate). */
+const FINE_DRAG_SLOWDOWN = 8;
 
 type Drag =
   | { kind: "start" | "end"; pointerId: number; lastX: number; startY: number; value: number }
@@ -302,13 +304,19 @@ export function createTimeline(opts: TimelineOptions): Timeline {
     return r.start;
   }
 
-  /** Seconds per pixel: Shift, or dragging down with touch/pen, slows to `fineStep`. */
+  /**
+   * Seconds per pixel: Shift, or dragging down with touch/pen, slows the drag to
+   * `FINE_DRAG_SLOWDOWN` times slower than the view's own rate. Never coarser than
+   * one `fineStep` per pixel, and on long clips not slower than 1/50 of the view
+   * (so it still gets somewhere); always slower than a plain drag.
+   */
   function dragRate(e: PointerEvent, startY: number) {
     const width = track.clientWidth || 1;
     const normal = span() / width;
+    const fine = Math.min(normal / FINE_DRAG_SLOWDOWN, Math.max(fineStep(), normal / 50));
     const dragFineness = e.pointerType !== "mouse" ? Math.min(1, Math.max(0, (e.clientY - startY) / FINE_DRAG_PX)) : 0;
     const fineness = e.shiftKey ? 1 : dragFineness;
-    return { perPixel: normal + (fineStep() - normal) * fineness, isFine: fineness > 0.5 };
+    return { perPixel: normal + (fine - normal) * fineness, isFine: fineness > 0.5 };
   }
 
   const timeAt = (clientX: number) => {
