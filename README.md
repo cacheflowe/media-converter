@@ -14,7 +14,9 @@ Features:
   trim on a filmstrip timeline (drag the grips or the whole range, scrub, Shift for
   frame precision, type exact `m:ss.cc` times; multiple sections joined into one clip, or
   exported one per file with every other setting: a download button on each section, or
-  **Export sections as separate files** for a ZIP from Convert), crop, resize, rotate, speed change /
+  **Export sections as separate files** for a ZIP from Convert; playing inside a section
+  stops at its end, and under the list **Start** / **Play section** / **Play all** rewind,
+  play the selected section, or preview every section joined), crop, resize, rotate, speed change /
   time-lapse (skip or motion-blur frames, pitch-preserving audio), frame-rate
   resampling (repeat or blend), audio transcode/copy/strip, **Enhance Voice**
   (same pass as in the Audio workspace), **Extract Audio** (export just the audio
@@ -402,7 +404,7 @@ and helpers rather than adding one-off styles:
 - `.ui-checkerboard` — checkerboard behind media that may be transparent (cutouts, background previews).
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
   Icons include `shield` (privacy notice), `scenes` (scene detection), `transcript` (edit by
-  transcript), `text-scan` (OCR and the Text tool), `camera` (Export Frame), `close` (remove / dismiss), `arrow-right` (the organizer's send arrows), `arrow-left` (Back to folder), `check` (confirm, e.g. create a folder), `copy`, `play` and `download`; the gallery lists them all.
+  transcript), `text-scan` (OCR and the Text tool), `camera` (Export Frame), `close` (remove / dismiss), `arrow-right` (the organizer's send arrows), `arrow-left` (Back to folder), `check` (confirm, e.g. create a folder), `copy`, `play` / `pause` (play toggles, e.g. Time Crop's section transport) and `download`; the gallery lists them all.
 - `createTimeline()` (`src/uiTimeline.ts`) with `.ui-timeline` — the shared trim / range editor used by
   video and audio trim, Join clip trims and Add Audio: a track with a filmstrip or waveform background
   (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a

@@ -103,6 +103,16 @@ export function createTrimController(
   let active = sections[0];
   const chronological = () => [...sections].sort((a, b) => a.start - b.start);
 
+  // Playback: "section" plays one section and stops back at its start (the
+  // player's own play button does this from inside a section); "all" previews
+  // the edit, playing every section in order and skipping the gaps.
+  let playMode: "section" | "all" | null = null;
+  let playing: TrimRange | null = null;
+  const sectionAt = (t: number) =>
+    (active.start <= t && t < active.end - 1e-3 ? active : null) ??
+    chronological().find((s) => s.start <= t && t < s.end - 1e-3) ??
+    null;
+
   // --- Timeline ---
   const timeline = createTimeline({
     label: opts.label ?? "Trim",
@@ -240,6 +250,7 @@ export function createTrimController(
     active.end = range.end;
     renderFields();
     renderList();
+    renderTransport();
     onChange?.();
   }
 
@@ -301,6 +312,7 @@ export function createTrimController(
     timeline.setRanges(sections, sections.indexOf(active));
     renderFields();
     renderList();
+    renderTransport();
     onChange?.();
   }
 
@@ -324,6 +336,72 @@ export function createTrimController(
     revealTime(s.start);
     media.pause();
     media.currentTime = s.start;
+  }
+
+  /** Highlights the section playback is in, without seeking. */
+  function followSection(s: TrimRange | null) {
+    if (!s || s === active) return;
+    active = s;
+    render();
+  }
+
+  /** Plays the active section from its start (or from the playhead inside it); stops at its end. */
+  function playSection() {
+    if (!duration || !enable.checked) return;
+    const t = media.currentTime;
+    if (!(t >= active.start && t < active.end - 1e-3)) media.currentTime = active.start;
+    playMode = "section";
+    playing = active;
+    renderTransport();
+    void media.play().catch(() => {});
+  }
+
+  /** Plays every section in order from the playhead (or from the first one). */
+  function playAll() {
+    if (!duration || !enable.checked) return;
+    const ranges = mergeRanges(sections);
+    const t = media.currentTime;
+    const last = ranges[ranges.length - 1];
+    if (!ranges.some((r) => t >= r.start && t < r.end - 1e-3)) {
+      media.currentTime = (t >= last.end - 1e-3 ? ranges[0] : ranges.find((r) => r.start > t) ?? ranges[0]).start;
+    }
+    playMode = "all";
+    playing = null;
+    renderTransport();
+    void media.play().catch(() => {});
+  }
+
+  // --- Section transport (under the section list) ---
+  const transport = sectionList ? document.createElement("div") : null;
+  const transportLabel = document.createElement("span");
+  transportLabel.className = "trim-transport-label";
+  const toStartButton = iconButton("restart", "Go to the start of the section", () => {
+    media.pause();
+    revealTime(active.start);
+    media.currentTime = active.start;
+  }, "Start");
+  const playSectionButton = iconButton("play", "Play this section", () =>
+    !media.paused && playMode === "section" ? media.pause() : playSection(), "Play section");
+  const playAllButton = iconButton("play", "Play all sections in order", () =>
+    !media.paused && playMode === "all" ? media.pause() : playAll(), "Play all");
+  if (transport && sectionList) {
+    transport.className = "ui-toolbar ui-toolbar--compact trim-transport";
+    transport.append(transportLabel, toStartButton, playSectionButton, playAllButton);
+    sectionList.after(transport);
+  }
+  function setPlayButton(b: HTMLButtonElement, on: boolean, text: string, label: string) {
+    b.innerHTML = `${uiIcon(on ? "pause" : "play")}${on ? "Pause" : text}`;
+    b.title = on ? "Pause" : label;
+    b.setAttribute("aria-label", b.title);
+    b.setAttribute("aria-pressed", String(on));
+  }
+  function renderTransport() {
+    if (!transport) return;
+    const order = chronological();
+    transportLabel.textContent = `Section ${order.indexOf(active) + 1} of ${order.length}`;
+    const isPlaying = !media.paused;
+    setPlayButton(playSectionButton, isPlaying && playMode === "section", "Play section", "Play this section");
+    setPlayButton(playAllButton, isPlaying && playMode === "all", "Play all", "Play all sections in order");
   }
 
   function removeSection(s: TrimRange) {
@@ -361,7 +439,10 @@ export function createTrimController(
   // Smooth playhead during playback; events cover seeks and pauses
   let raf = 0;
   const tick = () => {
-    if (!isDragging) renderPlayhead();
+    if (!isDragging) {
+      followPlayback();
+      renderPlayhead();
+    }
     raf = media.paused ? 0 : requestAnimationFrame(tick);
   };
   media.addEventListener("play", () => {
@@ -379,31 +460,72 @@ export function createTrimController(
     });
   }
 
-  // Playback previews the edit: play each section in order, skipping the gaps,
-  // then stop back at the first section.
-  // Only while playing: when paused the playhead may sit anywhere, so the frames
-  // just outside a section can be scrubbed to (with the player's own controls too).
-  media.addEventListener("timeupdate", () => {
-    if (!enable.checked || isDragging || media.paused) return;
-    const ranges = mergeRanges(sections);
+  // Playback follows the play mode (see playMode). Only while playing: when
+  // paused the playhead may sit anywhere, so the frames just outside a section
+  // can be scrubbed to (with the player's own controls too).
+  function followPlayback() {
+    if (!enable.checked || isDragging || media.paused || !playMode) return;
     const t = media.currentTime;
-    if (ranges.some((r) => t >= r.start && t < r.end)) return;
+    if (playMode === "section" && playing) {
+      if (t >= playing.start && t < playing.end) return;
+      // Ran past the end: stop back at the start. Jumped elsewhere (the
+      // player's seek bar): carry on with the section landed in, or stop.
+      const landed = t >= playing.end && t < playing.end + 0.5 ? null : sectionAt(t);
+      if (landed) {
+        playing = landed;
+        followSection(landed);
+        return;
+      }
+      const s = playing;
+      media.pause();
+      media.currentTime = s.start;
+      return;
+    }
+    const ranges = mergeRanges(sections);
+    if (ranges.some((r) => t >= r.start && t < r.end)) {
+      followSection(sectionAt(t));
+      return;
+    }
     const next = ranges.find((r) => r.start > t);
     if (next) {
       media.currentTime = next.start;
+      followSection(sectionAt(next.start));
     } else {
       media.pause();
       media.currentTime = ranges[0].start;
     }
-  });
+  }
+  media.addEventListener("timeupdate", followPlayback);
 
+  // The player's own play button plays the section the playhead is in (or the
+  // next one) and stops at its end; Play all switches to the joined preview.
   media.addEventListener("play", () => {
-    if (!enable.checked) return;
-    const ranges = mergeRanges(sections);
-    const t = media.currentTime;
-    if (!ranges.some((r) => t >= r.start && t < r.end)) {
-      media.currentTime = (ranges.find((r) => r.start > t) ?? ranges[0]).start;
+    if (enable.checked && !playMode) {
+      const t = media.currentTime;
+      const target =
+        sectionAt(t) ?? chronological().find((s) => s.start > t) ?? chronological()[0];
+      if (target !== sectionAt(t)) media.currentTime = target.start;
+      playMode = "section";
+      playing = target;
+      followSection(target);
     }
+    renderTransport();
+  });
+  let stopped: { mode: "section" | "all" | null; section: TrimRange | null } = { mode: null, section: null };
+  media.addEventListener("pause", () => {
+    stopped = { mode: playMode, section: playing };
+    playMode = null;
+    playing = null;
+    renderTransport();
+  });
+  // A section that ends with the media: the player stops on its own, so rewind
+  // here the way followPlayback does.
+  media.addEventListener("ended", () => {
+    if (!enable.checked || !duration) return;
+    media.currentTime =
+      stopped.mode === "section" && stopped.section && sections.includes(stopped.section)
+        ? stopped.section.start
+        : mergeRanges(sections)[0].start;
   });
 
   return {

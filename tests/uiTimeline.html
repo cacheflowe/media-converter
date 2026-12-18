@@ -234,6 +234,39 @@
         assert(!panelTimeline.classList.contains("is-zoomed"), "Trim zoom-out button did not zoom back out");
         passed.push("Video trim panel: filmstrip background, typed Start/End update the range and the section list");
 
+        // --- Section playback: play one section and stop at its end, or play them all ---
+        const video = get("preview-video");
+        video.muted = true;
+        const setField = (id, value) => { get(id).value = value; get(id).dispatchEvent(new Event("change")); };
+        setField("trim-timeline-start", "0");
+        setField("trim-timeline-end", "1");
+        video.currentTime = 2;
+        get("trim-add-section").click();
+        const label = () => root.querySelector(".trim-transport-label").textContent;
+        assert(label() === "Section 2 of 2", `Transport label after adding: ${label()}`);
+        get("trim-section-list").querySelector(".trim-section-pick").click();
+        assert(label() === "Section 1 of 2", `Transport label after picking: ${label()}`);
+        const watch = async (start, what) => {
+          let max = 0;
+          const seen = new Set();
+          const sample = () => { max = Math.max(max, video.currentTime); seen.add(label()); };
+          video.addEventListener("timeupdate", sample);
+          await start();
+          await until(() => !video.paused, `${what} did not start`);
+          await until(() => video.paused, `${what} did not stop`, 8000);
+          await until(() => video.currentTime < 0.01, `${what} did not rewind: ${video.currentTime}`, 2000).catch(() => {});
+          video.removeEventListener("timeupdate", sample);
+          return { max, seen, end: video.currentTime };
+        };
+        let run = await watch(() => root.querySelector('.trim-transport [aria-label="Play this section"]').click(), "Play section");
+        assert(run.max < 1.15 && near(run.end, 0, 0.01), `Play section should stop at 1s and rewind to 0: ${JSON.stringify({ ...run, seen: [...run.seen] })}`);
+        run = await watch(() => { video.currentTime = 0.5; return video.play(); }, "Player play");
+        assert(run.max < 1.15 && near(run.end, 0, 0.01), `Playing inside a section should stop at its end: ${run.max} ${run.end}`);
+        run = await watch(() => root.querySelector('.trim-transport [aria-label="Play all sections in order"]').click(), "Play all");
+        assert(run.max > 2.5 && near(run.end, 0, 0.01) && run.seen.has("Section 2 of 2"),
+          `Play all should play both sections and follow them: ${JSON.stringify({ ...run, seen: [...run.seen] })}`);
+        passed.push("Trim sections: Play section and the player's play stop at the section end; Play all follows every section");
+
         document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");
       } catch (error) {

@@ -858,6 +858,17 @@ button.entry-continue[hidden] {
   opacity: 0.35;
 }
 
+/* Section transport: Start / Play section / Play all, under the section list */
+.trim-transport {
+  align-items: center;
+}
+
+.trim-transport-label {
+  flex: 1 0 100%;
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+}
+
 #trim-add-section {
   width: 100%;
   margin-bottom: 0.5rem;
