@@ -36,7 +36,7 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                     <ol class="ui-hint">
                       <li>Choose a source folder and browse its subfolders. The list shows audio files in the current folder.</li>
                       <li>Select a sound to preview it. Use Previous / Next or the left and right arrow keys to audition others. If auto-play is blocked, press play in the audio player.</li>
-                      <li>Choose a destination folder, then click a project folder to send your selection. After a successful copy, the next sample is selected.</li>
+                      <li>Choose a destination folder, then click the arrow on a folder (or press its number) to send your selection. After a successful copy, the next sample is selected.</li>
                     </ol>
                     <p class="ui-hint">Pick <strong>Copy</strong> under Send to a project to keep originals in the sample pack, or <strong>Move</strong> to take them out.</p>
                   </details>
@@ -126,7 +126,7 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                 </fieldset>
                 <details class="ui-disclosure">
                   <summary>Keyboard shortcuts</summary>
-                  <small class="ui-hint"><kbd>←</kbd>/<kbd>→</kbd> previous/next file · <kbd>R</kbd> replay preview · <kbd>1</kbd>–<kbd>9</kbd> send to numbered project folders · <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> undo last transfer.</small>
+                  <small class="ui-hint"><kbd>←</kbd>/<kbd>→</kbd> previous/next file · <kbd>R</kbd> replay preview · <kbd>1</kbd>–<kbd>9</kbd> send to the numbered folders · <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> undo last transfer.</small>
                 </details>
               </article>
               <article id="folder-actions" class="info-card folder-actions">
@@ -173,20 +173,11 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                 </fieldset>
                 <fieldset id="organizer-destination-fields">
                   <button type="button" id="organizer-destination" class="secondary organizer-wide">📂 Choose destination folder</button>
-                  <div id="organizer-destination-tree" class="ui-tree-frame organizer-destination-tree" hidden></div>
-                  <h4 class="ui-section-title">Send to</h4>
                   <p id="organizer-destination-path" class="ui-path"></p>
-                  <input type="search" id="organizer-search" placeholder="Filter project folders..." aria-label="Filter project folders" />
-                  <div id="organizer-destinations" class="organizer-destinations" role="group" aria-label="Project destinations"></div>
-                  <div class="ui-toolbar">
-                    <button type="button" id="organizer-move-here">${uiIcon("arrow-right")}<span>Move into this folder</span></button>
-                  </div>
+                  <input type="search" id="organizer-search" placeholder="Filter folders..." aria-label="Filter the open folder's subfolders" hidden />
+                  <div id="organizer-destination-tree" class="ui-tree-frame organizer-destination-tree" hidden></div>
                   <p id="organizer-transfer-result" class="ui-callout" role="status" aria-live="polite" hidden></p>
-                  <div class="organizer-create">
-                    <input type="text" id="organizer-project-name" placeholder="New project folder" aria-label="New project folder name" autocomplete="off" />
-                    <button type="button" id="organizer-create-project" class="secondary outline">Create</button>
-                  </div>
-                  <small class="ui-hint">Pick a folder in the tree, then click a project (or press its number) to send the selected files there.</small>
+                  <small id="organizer-destination-hint" class="ui-hint">Click a folder to open it. Click its arrow (or press its number) to send the selected files there.</small>
                   <details id="organizer-saved" class="ui-disclosure organizer-saved">
                     <summary id="organizer-saved-title">Saved folders</summary>
                     <div class="ui-toolbar ui-toolbar--compact">
@@ -195,8 +186,8 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                     </div>
                     <p id="organizer-saved-status" class="ui-hint" role="status"></p>
                     <button type="button" id="organizer-saved-retry" class="secondary outline" hidden>Retry saved folders</button>
-                    <div id="organizer-saved-list" class="organizer-destinations" role="group" aria-label="Saved destinations"></div>
-                    <small class="ui-hint">Bookmarks for folders you use often; they survive reloads on this browser. Open browses there; Remove only removes the bookmark.</small>
+                    <ul id="organizer-saved-list" class="ui-tree organizer-saved-list" aria-label="Saved destinations"></ul>
+                    <small class="ui-hint">Bookmarks for folders you use often; they survive reloads on this browser. Click a name to browse there, or its arrow to send the selected files. Removing a bookmark leaves the folder alone.</small>
                   </details>
                 </fieldset>
               </article>

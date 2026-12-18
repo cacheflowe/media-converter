@@ -250,6 +250,19 @@
         label: "Demo folders",
         selected: ["02 Renders", "Social cuts"],
         onSelect: (path) => (document.getElementById("demo-folder-picked").textContent = ["Client Launch", ...path].join(" / ")),
+        // Row actions (.ui-tree-action) and a trailer row (.ui-tree-trailer), as in the organizer's Send to
+        rowAction: (path, folders) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.innerHTML = uiIcon("arrow-right");
+          button.setAttribute("aria-label", `Send to ${folders.at(-1).name}`);
+          button.title = button.getAttribute("aria-label");
+          button.addEventListener("click", () => uiToast(document, `Sent to ${["Client Launch", ...path].join(" / ")}.`, { tone: "success" }));
+          return button;
+        },
+        trailer: Object.assign(document.createElement("li"), {
+          innerHTML: `<div class="ui-tree-row"><button type="button" class="ui-tree-name">${uiIcon("plus")}<span>New folder</span></button></div>`,
+        }),
       });
       document.getElementById("demo-folder-tree").append(demoTree.element);
       demoTree.ready.then(() => (document.getElementById("demo-folder-picked").textContent = "Client Launch / 02 Renders / Social cuts"));

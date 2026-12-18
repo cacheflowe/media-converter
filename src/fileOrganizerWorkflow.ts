@@ -10,7 +10,7 @@ import {
   type OrganizerDestinationStore, type SavedOrganizerDestination,
 } from "./organizerDestinations";
 import type { ToolkitRoot } from "./toolkitCore";
-import { uiButton, uiHint, uiIcon } from "./uiKit";
+import { uiButton, uiIcon } from "./uiKit";
 import { createFolderTree, type FolderTree } from "./uiFolderTree";
 
 type DirectorySide = "source" | "destination";
@@ -62,7 +62,7 @@ export function createFileOrganizerWorkflow(
   const sourcePath = get<HTMLElement>("source-path");
   const destinationPath = get<HTMLElement>("destination-path");
   const sourceTreeHost = get<HTMLElement>("source-tree");
-  const destinations = get<HTMLElement>("destinations");
+  const destinationHint = get<HTMLElement>("destination-hint");
   const fileList = get<HTMLElement>("files");
   const summary = get<HTMLElement>("summary");
   const filter = get<HTMLSelectElement>("filter");
@@ -82,16 +82,13 @@ export function createFileOrganizerWorkflow(
   const clearSelection = get<HTMLButtonElement>("clear-selection");
   const search = get<HTMLInputElement>("search");
   const filename = get<HTMLInputElement>("filename");
-  const projectName = get<HTMLInputElement>("project-name");
   const consent = get<HTMLInputElement>("consent");
   const destinationTreeHost = get<HTMLElement>("destination-tree");
   const destinationButton = get<HTMLButtonElement>("destination");
   const sourceButton = get<HTMLButtonElement>("source");
   const savedTitle = get<HTMLElement>("saved-title");
   const refresh = get<HTMLButtonElement>("refresh");
-  const moveHere = get<HTMLButtonElement>("move-here");
   const transferResultBox = get<HTMLElement>("transfer-result");
-  const createProject = get<HTMLButtonElement>("create-project");
   const previous = get<HTMLButtonElement>("previous");
   const restart = get<HTMLButtonElement>("restart");
   const next = get<HTMLButtonElement>("next");
@@ -113,6 +110,38 @@ export function createFileOrganizerWorkflow(
   const saveCurrent = get<HTMLButtonElement>("saved-current");
   const savedRetry = get<HTMLButtonElement>("saved-retry");
   const destinationStore = services.destinationStore ?? createOrganizerDestinationStore();
+  const destinationHintText = destinationHint.textContent ?? "";
+  /** "New folder", kept last among the open destination folder's subfolders in the tree. */
+  const newFolderRow = document.createElement("li");
+  const newFolderLine = document.createElement("div");
+  newFolderLine.className = "ui-tree-row";
+  const newFolderButton = document.createElement("button");
+  newFolderButton.type = "button";
+  newFolderButton.id = "organizer-new-folder";
+  newFolderButton.className = "ui-tree-name";
+  newFolderButton.innerHTML = `${uiIcon("plus")}<span>New folder</span>`;
+  const projectName = document.createElement("input");
+  projectName.type = "text";
+  projectName.id = "organizer-project-name";
+  projectName.placeholder = "Folder name";
+  projectName.autocomplete = "off";
+  projectName.setAttribute("aria-label", "New folder name");
+  const createProject = document.createElement("button");
+  createProject.type = "button";
+  createProject.id = "organizer-create-project";
+  createProject.className = "ui-tree-row-button";
+  createProject.innerHTML = uiIcon("check");
+  createProject.setAttribute("aria-label", "Create folder");
+  createProject.title = "Create folder";
+  const cancelNewFolder = document.createElement("button");
+  cancelNewFolder.type = "button";
+  cancelNewFolder.className = "ui-tree-row-button";
+  cancelNewFolder.innerHTML = uiIcon("close");
+  cancelNewFolder.setAttribute("aria-label", "Cancel new folder");
+  cancelNewFolder.title = "Cancel";
+  newFolderLine.append(newFolderButton, projectName, createProject, cancelNewFolder);
+  newFolderRow.append(newFolderLine);
+  let naming = false;
   let savedDestinations: SavedOrganizerDestination[] = [];
   let savedLoading = false;
   let savedError: string | null = null;
@@ -149,8 +178,8 @@ export function createFileOrganizerWorkflow(
   /** The folder panel is showing in another workspace: keep its thumbnails, but no previews or shortcuts. */
   let docked = false;
   const panelShown = () => active || docked;
-  /** Badges on files ("Editing", "In batch") while they're open elsewhere. */
-  let marks = new Map<FileSystemFileHandle, string>();
+  /** Badges on files by name ("Editing", "In batch", "Saved") while they're open elsewhere or new. */
+  let marks = new Map<string, string>();
   const tileHandles = new Map<HTMLButtonElement, FileSystemFileHandle>();
   let previewVersion = 0;
   let previewUrl: string | null = null;
@@ -183,7 +212,7 @@ export function createFileOrganizerWorkflow(
     status.classList.toggle("organizer-error", error);
   }
 
-  /** The last copy/move's outcome, under the Move button where the transfer started. */
+  /** The last copy/move's outcome, under the destination tree where the transfer started. */
   function transferResult(text: string | null, tone: "success" | "warn" | "danger" = "success") {
     transferResultBox.hidden = !text;
     transferResultBox.textContent = text ?? "";
@@ -204,23 +233,24 @@ export function createFileOrganizerWorkflow(
     sourceButton.classList.toggle("outline", !!source());
     destinationTreeHost.inert = busy;
     destinationTreeHost.hidden = !trees.destination;
+    destinationPath.hidden = !!trees.destination;
+    search.hidden = !trees.destination;
     destinationButton.textContent = destination() ? "📂 Change destination folder" : "📂 Choose destination folder";
     destinationButton.classList.toggle("outline", !!destination());
     refresh.disabled = busy || !source();
     filter.disabled = busy || !source() || audioMode;
     thumbnailSize.disabled = busy || audioMode;
     search.disabled = busy || !destination();
-    projectName.disabled = createProject.disabled = busy || !destination();
-    moveHere.disabled = busy || !selection.size || !destination() || !canTransfer();
+    newFolderButton.disabled = projectName.disabled = createProject.disabled = busy || !destination();
+    newFolderButton.hidden = naming;
+    projectName.hidden = createProject.hidden = cancelNewFolder.hidden = !naming;
     multiple.disabled = busy || !source();
     selectAll.disabled = busy || !visibleFiles.length;
     clearSelection.disabled = busy || !selection.size;
     filename.disabled = busy || selection.size !== 1;
     previous.disabled = next.disabled = busy || visibleFiles.length < 2;
     restart.disabled = busy || (!!audio.hidden && !!video.hidden);
-    destinations.querySelectorAll<HTMLButtonElement>("[data-move]").forEach(button => {
-      button.disabled = busy || !selection.size || !canTransfer();
-    });
+    syncSendButtons();
     savedList.querySelectorAll<HTMLButtonElement>("button").forEach(button => {
       button.disabled = busy || savedLoading || (button.hasAttribute("data-move") && (!selection.size || !canTransfer()));
     });
@@ -246,7 +276,6 @@ export function createFileOrganizerWorkflow(
     safety.textContent = copyMode
       ? "Copies are verified byte for byte; the original stays in the source folder. Nothing is overwritten: a file whose name is taken gets a short id added (photo-k3f9x.jpg). Canceled or failed copies may leave a destination file."
       : "Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin. Nothing is overwritten: a file whose name is taken gets a short id added (photo-k3f9x.jpg). Keep this tab open and avoid editing either folder during a move. Canceled or failed moves may leave a destination copy.";
-    moveHere.innerHTML = `${uiIcon(copyMode ? "copy" : "arrow-right")}<span>${copyMode ? "Copy" : "Move"} into this folder</span>`;
     sourcePath.dataset.empty = String(!sourceStack.length);
     destinationPath.dataset.empty = String(!destinationStack.length);
     sourcePath.textContent = sourceStack.map(folder => folder.name).join(" / ") || "No source folder selected";
@@ -465,7 +494,7 @@ export function createFileOrganizerWorkflow(
       choose.type = "button";
       choose.className = "organizer-file secondary outline";
       tileHandles.set(choose, handle);
-      const mark = marks.get(handle);
+      const mark = marks.get(handle.name);
       if (mark) choose.dataset.mark = mark;
       choose.addEventListener("click", event => chooseFile(handle, event));
       choose.addEventListener("dblclick", () => {
@@ -549,39 +578,80 @@ export function createFileOrganizerWorkflow(
     renderFiles(preferred);
   }
 
+  /** A send arrow for the end of a folder row (destination tree and saved folders). */
+  function sendButton(folder: OrganizerDirectory, label: string, saved: boolean, reconnect = false) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ui-tree-action";
+    button.dataset.move = "";
+    button.dataset.name = label;
+    if (saved) button.dataset.saved = "";
+    button.innerHTML = uiIcon("arrow-right");
+    button.disabled = !!operation || !selection.size || !canTransfer();
+    button.addEventListener("click", () => void moveTo(folder, reconnect));
+    labelSendButton(button);
+    return button;
+  }
+
+  function labelSendButton(button: HTMLButtonElement) {
+    const verb = isCopyMode() ? "Copy" : "Move";
+    const name = button.dataset.name ?? "";
+    button.setAttribute("aria-label", `${verb} to ${button.dataset.saved !== undefined ? "saved " : ""}${name}`);
+    button.title = `${verb} the selected files to ${name}${button.dataset.key ? ` (press ${button.dataset.key})` : ""}`;
+  }
+
+  /** Enables the tree's send arrows when there is something to send, and words them for Move / Copy. */
+  function syncSendButtons() {
+    destinationTreeHost.querySelectorAll<HTMLButtonElement>("[data-move]").forEach(button => {
+      button.disabled = !!operation || !selection.size || !canTransfer();
+    });
+    for (const host of [destinationTreeHost, savedList]) {
+      host.querySelectorAll<HTMLButtonElement>("[data-move]").forEach(labelSendButton);
+    }
+  }
+
+  /** Filters the open folder's subfolders in the tree and numbers the first nine for the 1-9 keys. */
+  function decorateDestinations() {
+    const tree = trees.destination?.tree;
+    if (!tree) return;
+    const query = search.value.toLowerCase();
+    tree.element.querySelectorAll<HTMLElement>(".ui-tree-key").forEach(key => key.remove());
+    tree.element.querySelectorAll<HTMLElement>("[data-key]").forEach(button => delete button.dataset.key);
+    tree.element.querySelectorAll<HTMLElement>("[role=treeitem][hidden]").forEach(item => { item.hidden = false; });
+    const children = tree.children(pathOf("destination"));
+    for (const child of children) child.item.hidden = !child.name.toLowerCase().includes(query);
+    visibleDestinations.slice(0, 9).forEach((folder, index) => {
+      const action = children.find(child => child.name === folder.name)?.row.querySelector<HTMLButtonElement>(":scope > [data-move]");
+      if (!action) return;
+      const key = document.createElement("kbd");
+      key.className = "ui-kbd ui-tree-key";
+      key.textContent = String(index + 1);
+      key.setAttribute("aria-hidden", "true");
+      action.dataset.key = key.textContent;
+      action.before(key);
+      labelSendButton(action);
+    });
+  }
+
   function renderDestinations() {
     const query = search.value.toLowerCase();
-    const copyMode = isCopyMode();
     visibleDestinations = destinationEntries.filter(folder => folder.name.toLowerCase().includes(query));
-    destinations.replaceChildren(...visibleDestinations.map((folder, index) => {
-      const row = document.createElement("div");
-      row.className = "organizer-destination";
-      const move = uiButton("", () => void moveTo(folder), "organizer-project");
-      move.dataset.move = "";
-      move.setAttribute("aria-label", `${copyMode ? "Copy" : "Move"} to ${folder.name}`);
-      if (index < 9) {
-        move.title = `Press ${index + 1} to ${copyMode ? "copy" : "move"} to ${folder.name}`;
-        const key = document.createElement("kbd");
-        key.textContent = String(index + 1);
-        move.append(key);
-      }
-      const name = document.createElement("span");
-      name.textContent = folder.name;
-      move.append(name);
-      row.append(move);
-      return row;
-    }));
-    if (!visibleDestinations.length) {
-      destinations.append(uiHint(
-        !destination() ? "Choose your projects folder to see destinations."
-          : query ? "No matching project folders." : "No subfolders yet. Create a project folder below.",
-      ));
-    }
+    decorateDestinations();
+    destinationHint.textContent = !destination() ? "Choose your projects folder to send files into it."
+      : query && !visibleDestinations.length ? "No matching folders here."
+      : destinationHintText;
     sync();
   }
 
+  function setNaming(value: boolean) {
+    naming = value;
+    if (!value) projectName.value = "";
+    sync();
+    if (value) projectName.focus();
+    else if (newFolderRow.isConnected) newFolderButton.focus({ preventScroll: true });
+  }
+
   function renderSavedDestinations() {
-    const copyMode = isCopyMode();
     savedStatus.textContent = savedLoading ? "Loading saved destinations..."
       : savedError ? `Saved folders unavailable: ${savedError} Folder browsing still works.`
       : savedDestinations.length ? "Saved on this browser. Open or transfer to a folder to reconnect if prompted."
@@ -590,20 +660,20 @@ export function createFileOrganizerWorkflow(
     savedRetry.hidden = !savedError;
     savedTitle.textContent = savedDestinations.length ? `Saved folders (${savedDestinations.length})` : "Saved folders";
     savedList.replaceChildren(...savedDestinations.map(entry => {
+      const item = document.createElement("li");
       const row = document.createElement("div");
-      row.className = "organizer-destination";
-      const move = uiButton(entry.label, () => void moveTo(entry.directory, true), "organizer-project");
-      move.dataset.move = "";
-      move.setAttribute("aria-label", `${copyMode ? "Copy" : "Move"} to saved ${entry.label}`);
-      const open = uiButton("Open", () => {
+      row.className = "ui-tree-row";
+      row.innerHTML = `<span class="ui-tree-icon" aria-hidden="true">📁</span>`;
+      const open = uiButton(entry.label, () => {
         void run(async signal => {
           await requestOrganizerDirectoryAccess(entry.directory);
           signal.throwIfAborted();
           await readFolder("destination", [entry.directory], signal);
         });
-      });
+      }, "ui-tree-name");
+      open.title = `Browse ${entry.label}`;
       open.setAttribute("aria-label", `Open saved destination ${entry.label}`);
-      const remove = uiButton("Remove", () => {
+      const remove = uiButton("", () => {
         void run(async signal => {
           signal.throwIfAborted();
           cancel.disabled = true;
@@ -613,10 +683,13 @@ export function createFileOrganizerWorkflow(
           renderSavedDestinations();
           message(`Removed "${entry.label}" from saved destinations. The folder and its files were not deleted.`);
         }).then(() => { if (active) addSaved.focus({ preventScroll: true }); });
-      });
+      }, "ui-tree-row-button");
+      remove.innerHTML = uiIcon("close");
+      remove.title = "Remove this bookmark (the folder stays)";
       remove.setAttribute("aria-label", `Remove saved destination ${entry.label}`);
-      row.append(move, open, remove);
-      return row;
+      row.append(open, remove, sendButton(entry.directory, entry.label, true, true));
+      item.append(row);
+      return item;
     }));
     sync();
   }
@@ -702,7 +775,7 @@ export function createFileOrganizerWorkflow(
       syncTree("destination");
       renderDestinations();
     }
-    message(`Choose a file, then click a project folder to ${isCopyMode() ? "copy" : "move"} it.`);
+    message(`Choose a file, then click a folder's arrow to ${isCopyMode() ? "copy" : "move"} it there.`);
   }
 
   const stackOf = (side: DirectorySide) => side === "source" ? sourceStack : destinationStack;
@@ -722,6 +795,15 @@ export function createFileOrganizerWorkflow(
       selected: pathOf(side),
       onSelect: (_path, directories) => void browse(side, directories),
       onError: error => logger.warn(`Could not read a ${side} subfolder:`, error),
+      ...side === "destination" && {
+        rowAction: (_path: string[], directories: OrganizerDirectory[]) => {
+          const folder = directories[directories.length - 1];
+          return sendButton(folder, folder.name, false);
+        },
+        trailer: newFolderRow,
+        // Subfolders load lazily (also after a browse finished): number and enable their arrows
+        onLoad: () => { decorateDestinations(); syncSendButtons(); },
+      },
     });
     trees[side] = { root, tree };
     (side === "source" ? sourceTreeHost : destinationTreeHost).replaceChildren(tree.element);
@@ -1020,7 +1102,6 @@ export function createFileOrganizerWorkflow(
     }
   });
   next.addEventListener("click", () => step(1));
-  moveHere.addEventListener("click", () => { const folder = destination(); if (folder) void moveTo(folder); });
   undoBtn.addEventListener("click", () => void undoLast());
   cancel.addEventListener("click", () => {
     operation?.abort();
@@ -1035,14 +1116,18 @@ export function createFileOrganizerWorkflow(
       const entries = await readOrganizerDirectory(parent, signal);
       destinationEntries = entries.folders;
       search.value = "";
+      naming = false;
       projectName.value = "";
       await trees.destination?.tree.refresh(pathOf("destination"));
       renderDestinations();
-      message(`Project folder "${folder.name}" is ready.`);
+      message(`Folder "${folder.name}" is ready.`);
     });
   });
+  newFolderButton.addEventListener("click", () => setNaming(true));
+  cancelNewFolder.addEventListener("click", () => setNaming(false));
   projectName.addEventListener("keydown", event => {
     if (event.key === "Enter") { event.preventDefault(); createProject.click(); }
+    else if (event.key === "Escape") { event.preventDefault(); setNaming(false); }
   });
   window.addEventListener("keydown", event => {
     if (!active || operation || event.repeat) return;
@@ -1135,16 +1220,35 @@ export function createFileOrganizerWorkflow(
       panel.classList.toggle("is-docked", value);
       if (!value && !active) releaseThumbnails();
     },
-    /** Badges files open elsewhere ("Editing", "In batch"); an empty map clears them. */
-    markFiles(next: Map<FileSystemFileHandle, string>) {
+    /** Badges files by name ("Editing", "In batch", "Saved"); an empty map clears them. */
+    markFiles(next: Map<string, string>) {
       marks = next;
       tileHandles.forEach((handle, tile) => {
-        const mark = marks.get(handle);
+        const mark = marks.get(handle.name);
         if (mark) tile.dataset.mark = mark;
         else delete tile.dataset.mark;
       });
     },
     hasSource: () => sourceStack.length > 0,
+    /** The folder whose files are shown. */
+    currentSource: () => source() ?? null,
+    /** Reads the shown folder again (e.g. after an export saved into it), keeping the selection by name. */
+    async refreshSource() {
+      const directory = source();
+      if (!directory) return;
+      await run(async signal => {
+        const keep = new Set([...selection].map(handle => handle.name));
+        const current = selected?.name;
+        sourceEntries = await readOrganizerDirectory(directory, signal);
+        selection.clear();
+        sourceEntries.files.forEach(file => { if (keep.has(file.name)) selection.add(file); });
+        renderSource(sourceEntries.files.find(file => file.name === current) ?? null);
+      });
+    },
+    /** Scrolls the previewed file into view (e.g. on returning from an editor). */
+    scrollToSelected() {
+      fileList.querySelector(".organizer-file-preview")?.scrollIntoView({ block: "nearest" });
+    },
     /** Asks for a source folder (read access only: browsing never needs more). */
     chooseSource: () => pickFolder("source", true),
     openSource,

@@ -153,10 +153,10 @@ Features:
 - **Keyboard crop**: Tab to the crop box's center grip, then use the arrow keys to
   move it, Shift+arrows to resize it, and Alt for 10-pixel steps (video and image).
 - **Organize files**: open a source folder and a destination with project
-  subfolders, preview images/video/audio, then click a project to move the
+  subfolders, preview images/video/audio, then click a folder's send arrow to move the
   selected file and advance to the next. Browse nested folders in an explorer-style
-  folder tree on each side, filter projects,
-  create a new project folder, and optionally rename the destination file.
+  folder tree on each side, filter the open folder's subfolders,
+  add a **New folder** right in the destination tree, and optionally rename the destination file.
   Left/right arrows browse; **R** replays the current preview; keys 1–9 transfer to the currently numbered destinations
   when focus is outside text fields and players; **Ctrl/Cmd+Z** (or **Undo**) reverses recent moves or unchanged copies. Non-media
   files are available under **All files**. Requires desktop Chrome/Edge with
@@ -192,7 +192,10 @@ Features:
   The editor or batch workspace then opens with the folder panel docked at the bottom of its
   first column, the files being worked on marked **Editing** / **In batch** / **In join**;
   scroll down and click another file to return to the folder view with it selected. The
-  panel's chevron collapses it. The third column, **Send to a project**, moves or copies
+  panel's chevron collapses it. **Back to 📂 …** sits above the editor, and again beside a
+  finished result, to return to the folder with the edited file selected. When an export is
+  saved into the folder being browsed (Save to pointing at it), the folder lists it at once,
+  marked **Saved**. The third column, **Send to a project**, moves or copies
   files into project folders (see below). The folder and subfolder are remembered: the
   Convert and Organize cards offer **or continue in 📂 …** on later visits (the browser asks
   for access again once per visit). Opening from Choose folder asks for read access only.
@@ -230,11 +233,13 @@ Open **Organize files** from its starting card alongside conversion, screen capt
 and camera recording. The four cards share a row on desktop, use two columns on
 medium screens, and stack on mobile; the organizer card notes its desktop browser requirement. Choose both folders,
 pick **Move** or **Copy** under **Send to a project** in the third column (Move defaults on and requires
-acknowledging permanent source deletion to enable project buttons and shortcuts).
+acknowledging permanent source deletion to enable the send arrows and shortcuts).
 Both folders show as explorer-style trees: click a folder in the source tree to list
-its files, and in the destination tree to make its subfolders the **Send to** list.
-Project-name buttons (numbered for the 1–9 shortcuts) transfer files.
-**Move into this folder** / **Copy into this folder** targets the selected destination itself.
+its files, and in the destination tree to open it. Every destination folder, the root
+and the open folder included, has a send arrow at the end of its row that moves or copies
+the selected files there (following Move / Copy). The open folder's first nine subfolders
+show the numbers of the 1–9 shortcuts, and **Filter folders** narrows them. **New folder**,
+the last row under the open folder, names and creates a subfolder in place.
 
 Click a file to select and preview it. Ctrl/Cmd-click toggles individual selections;
 Shift-click selects a range. **Select multiple files** enables ordinary-click toggling,
@@ -248,11 +253,10 @@ by the remaining content, without rebuilding surviving thumbnails.
 
 **Saved folders** (a collapsed disclosure under the destination) keeps a list of folder bookmarks across reloads. Use
 **Add folder...** to pick any destination, or **Save this folder** while browsing
-a project. Save multiple projects, then move directly to one of their saved
-buttons without choosing a destination root each time. **Open** reconnects access
-if needed and browses that folder's subfolders. **Remove** deletes only the bookmark,
-never the folder or its files. Both actions sit to the right of the folder name on
-one row. Saving the same folder twice updates its bookmark
+a project. Saved folders are rows in the tree's style: click a name to browse there
+(reconnecting access if needed), or its send arrow to move straight into it without
+choosing a destination root each time. The remove button deletes only the bookmark,
+never the folder or its files. Saving the same folder twice updates its bookmark
 rather than duplicating it. Numbered shortcuts still target the current subfolder
 list, not saved destinations.
 
@@ -269,9 +273,9 @@ chunks before removing the source. They do not transcode or intentionally change
 file contents, but filesystem timestamps/permissions are not preserved. Nothing is
 overwritten: when the destination already has that name, the incoming file is saved
 with a short random id before its extension (`photo.jpg` → `photo-k3f9x.jpg`), and
-the result under **Move into this folder** lists every rename. Undo restores the
+the result under the destination tree lists every rename. Undo restores the
 original name and refuses rather than renames if that name has been taken since.
-Transfer errors also show under the button.
+Transfer errors also show there.
 
 This is not an atomic filesystem rename: large files need copy/verification time
 and free disk space. Keep the tab open and do not change either folder from another
@@ -380,7 +384,14 @@ and helpers rather than adding one-off styles:
   📁 / 📂, indented rows) that loads folders as they open and picks one at any depth; ARIA tree with arrow
   keys, Home / End, Enter. Hidden (dot) folders are skipped. `onSelect` also hands back the directory
   handles from the root down. Used by Save to and the folder workspace. Put it in a
-  `.ui-tree-frame` for the bordered, scrolling box.
+  `.ui-tree-frame` for the bordered, scrolling box. Options: `rowAction` puts a button at the
+  end of each row (`.ui-tree-action`, e.g. the organizer's send arrows; only the focused row's
+  is a tab stop, and its clicks don't pick the folder), `trailer` keeps a row last under the
+  selected folder (`.ui-tree-trailer`, e.g. New folder), `onLoad` runs when subfolders load,
+  and `children(path)` lists loaded subfolders (hide an `item` to filter it). `.ui-tree-key`
+  shows a shortcut number beside a row action, `.ui-tree-row-button` is a quieter row button
+  (e.g. remove), and `button.ui-tree-name` makes the name clickable in a flat list of
+  `.ui-tree-row`s (the organizer's Saved folders).
 - `uiToast(root, message, { tone })` with `.ui-toast` (`--success`, `--warn`) — short corner notices, e.g.
   save confirmations; announced politely and dismissed after a few seconds.
 - `uiSwitchGroup()` / `uiSwitch()` (`src/uiKit.ts`) with `.ui-switch-group` — the one pattern for every
@@ -390,7 +401,7 @@ and helpers rather than adding one-off styles:
 - `.ui-checkerboard` — checkerboard behind media that may be transparent (cutouts, background previews).
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
   Icons include `shield` (privacy notice), `scenes` (scene detection), `transcript` (edit by
-  transcript), `text-scan` (OCR and the Text tool), `camera` (Export Frame), `close` (remove / dismiss), `arrow-right` (Move into this folder), `copy`, `play` and `download`; the gallery lists them all.
+  transcript), `text-scan` (OCR and the Text tool), `camera` (Export Frame), `close` (remove / dismiss), `arrow-right` (the organizer's send arrows), `arrow-left` (Back to folder), `check` (confirm, e.g. create a folder), `copy`, `play` and `download`; the gallery lists them all.
 - `createTimeline()` (`src/uiTimeline.ts`) with `.ui-timeline` — the shared trim / range editor used by
   video and audio trim, Join clip trims and Add Audio: a track with a filmstrip or waveform background
   (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a

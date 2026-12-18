@@ -225,6 +225,8 @@
         root.innerHTML = `<style>${toolkitCss.replaceAll(":root", ":host")}[hidden]{display:none!important}</style>${TOOLKIT_MARKUP}`;
         root.getElementById("loaded-file-section").style.display = "block";
         const get = id => root.getElementById(`organizer-${id}`);
+        // The send arrow on the open destination folder's own row (was "Move into this folder")
+        const sendHere = () => get("destination-tree").querySelector('[aria-selected="true"] > .ui-tree-row > [data-move]');
         const services = {
           pickDirectory: async side => side === "source" ? uiSource : uiDestination,
           destinationStore,
@@ -243,8 +245,8 @@
         assert(get("files").children.length === 2, "Media filter included non-media or omitted images");
         await until(() => get("image").naturalWidth === 32, "Real selected-file image preview did not load");
         assert(get("restart").disabled, "Restart was enabled for an image preview");
-        const moveAlpha = () => get("destinations").querySelector('[aria-label="Move to Alpha"]');
-        assert(moveAlpha().disabled && get("move-here").disabled, "Destructive moves enabled without acknowledgment");
+        const moveAlpha = () => get("destination-tree").querySelector('[aria-label="Move to Alpha"]');
+        assert(moveAlpha().disabled && sendHere().disabled, "Destructive moves enabled without acknowledgment");
         moveAlpha().click();
         assert(await exists(uiSource, "a.png"), "Disabled move removed a file");
         get("consent").checked = true; get("consent").dispatchEvent(new Event("change"));
@@ -274,15 +276,23 @@
         assert(root.activeElement === moveAlpha(), "Successful move did not restore project button focus");
         assert(get("history").children.length === 3 && get("history").firstElementChild.textContent.startsWith("Moved"),
           "Completed move missing from recent history");
-        passed.push("Shadow-root UI: native image preview, filtering, consent gate, rename on collision shown under Move, undo, rename, queue advance and focus");
+        passed.push("Shadow-root UI: native image preview, filtering, consent gate, rename on collision shown under the destination tree, undo, rename, queue advance and focus");
 
+        assert(get("new-folder").closest("[aria-selected=true] > ul"), "New folder row is not under the open destination folder");
+        get("new-folder").click();
+        assert(get("new-folder").hidden && !get("project-name").hidden && root.activeElement === get("project-name"),
+          "New folder did not turn into a name field");
         get("project-name").value = "Portfolio";
         get("create-project").click();
         await until(idle, "Creating project did not finish");
-        assert(get("destinations").children.length === 3, "New project missing from destinations");
+        const projectItems = () => [...get("destination-tree").querySelectorAll('[role=treeitem][aria-level="2"]')];
+        assert(projectItems().length === 3 && !get("new-folder").hidden, "New project missing from the destination tree");
+        assert(projectItems().every((item, index) => item.querySelector(".ui-tree-key")?.textContent === String(index + 1)),
+          "Project folders were not numbered for the 1-9 keys");
         get("search").value = "Beta"; get("search").dispatchEvent(new Event("input"));
-        const moveBeta = get("destinations").querySelector("[data-move]");
-        assert(moveBeta.textContent === "1Beta", "Filtered project shortcut numbering is incorrect");
+        assert(projectItems().filter(item => !item.hidden).length === 1, "Filter did not hide the other project folders");
+        const moveBeta = get("destination-tree").querySelector('[data-key="1"]');
+        assert(moveBeta?.getAttribute("aria-label") === "Move to Beta", "Filtered project shortcut numbering is incorrect");
         moveBeta.focus();
         moveBeta.dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true, composed: true }));
         await until(() => idle() && !get("files").children.length, "Keyboard move did not finish");
@@ -299,14 +309,14 @@
         sourceRows()[0].click();
         await until(() => idle() && get("filename").value === "notes.txt", "Picking the source root in the tree did not go back up");
         get("search").value = ""; get("search").dispatchEvent(new Event("input"));
-        assert(!get("destinations").querySelector("[aria-label^='Open destination']"), "Project rows still carry Open buttons");
+        assert(!get("destination-tree").querySelector("[aria-label^='Open destination']"), "Project rows still carry Open buttons");
         const destinationRow = name => [...get("destination-tree").querySelectorAll(".ui-tree-row")]
           .find(row => row.querySelector(".ui-tree-name").textContent === name);
         await until(() => destinationRow("Alpha"), "Destination tree did not list the projects");
         assert(get("destination").textContent.includes("Change destination folder"), "Destination button did not switch to Change");
         destinationRow("Alpha").click();
         await until(() => idle() && get("destination-path").textContent === "projects / Alpha", "Destination tree navigation did not finish");
-        assert(get("destinations").querySelector('[aria-label="Move to Social"]'), "Nested destination unavailable");
+        await until(() => get("destination-tree").querySelector('[aria-label="Move to Social"]'), "Nested destination unavailable");
         destinationRow("projects").click();
         await until(() => idle() && get("destination-path").textContent === "projects", "Destination tree did not go back up");
         assert(destinationRow("Portfolio"), "Created project folder did not appear in the destination tree");
@@ -326,11 +336,12 @@
           "Persisted handle did not survive reopening IndexedDB");
         assert(get("destination-path").textContent === "projects", "Adding a bookmark changed the current destination");
         const savedBetaMove = get("saved-list").querySelector('[aria-label="Move to saved Beta"]');
-        for (const row of get("saved-list").children) {
-          const bounds = [...row.children].map(button => button.getBoundingClientRect());
-          assert(bounds.every(rect => Math.abs(rect.top - bounds[0].top) < 1)
-            && bounds[1].left >= bounds[0].right && bounds[2].left >= bounds[1].right,
-            "Saved destination actions did not stay to the right on one row");
+        for (const item of get("saved-list").children) {
+          const bounds = [...item.querySelector(".ui-tree-row").children].map(part => part.getBoundingClientRect());
+          const middle = rect => rect.top + rect.height / 2;
+          assert(bounds.length === 4 && bounds.every(rect => Math.abs(middle(rect) - middle(bounds[0])) < 2)
+            && bounds.every((rect, index) => !index || rect.left >= bounds[index - 1].right - 0.5),
+            "Saved folder row did not keep its icon, name, remove and send arrow on one line");
         }
         get("consent").checked = false; get("consent").dispatchEvent(new Event("change"));
         assert(savedBetaMove.disabled, "Saved move bypassed permanent-deletion acknowledgment");
@@ -428,7 +439,7 @@
           get("next").click();
           await until(() => playCalls.length >= 2 && get("audio").getAttribute("src") !== firstUrl, "Next sample did not auto-play");
           assert(get("filename").value === "02.wav", "Next sample did not advance");
-          const copyButton = () => get("destinations").querySelector('[aria-label="Copy to Samples"]');
+          const copyButton = () => get("destination-tree").querySelector('[aria-label="Copy to Samples"]');
           assert(copyButton() && !copyButton().disabled && get("consent-label").hidden,
             "Copy is incorrectly gated on permanent-deletion consent");
           copyButton().click();
@@ -488,13 +499,13 @@
           get("autoplay").checked = false; get("autoplay").dispatchEvent(new Event("change"));
           get("transfer-move").click();
           assert(!get("consent").checked && !get("consent-label").hidden
-            && get("destinations").querySelector('[aria-label="Move to Samples"]').disabled,
+            && get("destination-tree").querySelector('[aria-label="Move to Samples"]').disabled,
             "Switching back to move bypassed explicit deletion consent");
           const restoreSampleQuery = override(samples, "queryPermission", async () => "prompt");
           const restoreSampleRequest = override(samples, "requestPermission", async () => "denied");
           try {
             get("consent").checked = true; get("consent").dispatchEvent(new Event("change"));
-            get("destinations").querySelector('[aria-label="Move to Samples"]').click();
+            get("destination-tree").querySelector('[aria-label="Move to Samples"]').click();
             await until(idle, "Denied source permission stayed busy");
             assert(get("status").textContent.includes("not granted") && await exists(samples, "01.wav"),
               "Move from a read-only source ignored denied write permission");
@@ -532,7 +543,7 @@
         assert(files.querySelectorAll('[aria-pressed="true"]').length === 2,
           "Shift-click did not select the range from the last toggled file");
         get("clear-selection").click();
-        assert(!files.querySelector('[aria-pressed="true"]') && get("move-here").disabled,
+        assert(!files.querySelector('[aria-pressed="true"]') && sendHere().disabled,
           "Clearing selection still allowed a move");
         get("multiple").checked = true; get("multiple").dispatchEvent(new Event("change"));
         clickFile(10); clickFile(12);
@@ -541,7 +552,7 @@
         files.scrollTop = 400;
         window.scrollTo(0, host.offsetTop + 100);
         const gridTop = files.scrollTop, pageTop = window.scrollY;
-        get("move-here").focus({ preventScroll: true }); get("move-here").click();
+        sendHere().focus({ preventScroll: true }); sendHere().click();
         await until(() => idle() && files.children.length === 38, "Bulk move did not finish");
         await new Promise(requestAnimationFrame);
         assert(await exists(bulkDestination, "10.png") && await exists(bulkDestination, "12.png")
@@ -564,7 +575,7 @@
           return bulkGetFileHandle.call(this, name, options);
         };
         try {
-          get("move-here").click();
+          sendHere().click();
           await until(() => idle() && files.children.length === 37, "Partial bulk failure did not finish");
         } finally { bulkProto.getFileHandle = bulkGetFileHandle; }
         assert(get("transfer-result").classList.contains("ui-callout--danger")
@@ -583,7 +594,7 @@
           throw new DOMException("Test cancellation", "AbortError");
         });
         try {
-          get("move-here").click();
+          sendHere().click();
           await until(idle, "Canceled bulk move stayed busy");
         } finally { Object.defineProperty(FileSystemFileHandle.prototype, "getFile", bulkReadDescriptor); }
         assert(await exists(bulkSource, "01.png") && await exists(bulkSource, "02.png")
@@ -736,7 +747,7 @@
 
           enter(nativeTile);
           await until(() => nativeTile.querySelector("video")?.currentTime > 0.02, "Pre-move hover did not play");
-          get("move-here").click();
+          sendHere().click();
           assert(player.paused && !player.getAttribute("src"), "Moving retained the source video player");
           await until(idle, "Moving the hovered file did not finish");
           assert(await exists(beta, "native.mp4") && !await exists(thumbnailSource, "native.mp4"),
@@ -866,7 +877,7 @@
           undoGet("transfer-copy").click();
           window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
           await until(() => undoGet("filename").value === "copy-me.wav", "ArrowLeft did not return to copy-me.wav");
-          undoGet("destinations").querySelector('[aria-label="Copy to Beta"]').click();
+          undoGet("destination-tree").querySelector('[aria-label="Copy to Beta"]').click();
           await until(() => undoIdle() && !undoGet("undo").disabled, "Copy did not finish or enable Undo");
           assert(await exists(undoBeta, "copy-me.wav") && await exists(undoSource, "copy-me.wav"), "Copy files missing");
           window.dispatchEvent(new KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true }));
@@ -875,7 +886,7 @@
             "Ctrl+Z copy undo did not remove destination copy or affected source");
           undoGet("files").children[0].click();
           await until(() => undoGet("filename").value === "copy-me.wav", "Could not re-select copy-me.wav");
-          undoGet("destinations").querySelector('[aria-label="Copy to Beta"]').click();
+          undoGet("destination-tree").querySelector('[aria-label="Copy to Beta"]').click();
           await until(() => undoIdle() && !undoGet("undo").disabled, "Second copy did not finish");
           await write(undoBeta, "copy-me.wav", "modified externally");
           undoGet("undo").click();

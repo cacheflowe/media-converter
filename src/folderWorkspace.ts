@@ -6,12 +6,17 @@
 // that workspace's [data-folder-panel-slot] with the open files marked;
 // clicking another file in it brings the folder view back. Files opened any
 // other way (drop, Choose files, a capture) send the panel home.
+//
+// While away, "Back to folder" sits above the editor and beside its finished
+// result. Exports saved into the folder being browsed show up there, marked Saved.
 import { createFolderActions } from "./folderActions";
 import { createFolderMemory, type FolderMemory } from "./folderMemory";
 import { createFolderPanelDock } from "./folderPanelDock";
 import type { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
 import { logger } from "./logger";
+import { getOutputFolder, onOutputSave } from "./outputFolder";
 import type { ToolkitRoot } from "./toolkitCore";
+import { uiIcon } from "./uiKit";
 
 type Organizer = ReturnType<typeof createFileOrganizerWorkflow>;
 type Handle = FileSystemFileHandle;
@@ -43,6 +48,85 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
   /** A file from the folder is open in another workspace (the panel follows it there). */
   let attached = false;
   let remembered: Awaited<ReturnType<FolderMemory["load"]>> = null;
+  /** Badges for files open elsewhere ("Editing", ...), and names of exports saved into the folder. */
+  let openMarks = new Map<string, string>();
+  const savedNames = new Set<string>();
+  /** The workspace the user is away in, while attached. */
+  let away: HTMLElement | null = null;
+
+  function syncMarks() {
+    const marks = new Map<string, string>();
+    savedNames.forEach((name) => marks.set(name, "Saved"));
+    openMarks.forEach((mark, name) => marks.set(name, mark));
+    organizer.markFiles(marks);
+  }
+
+  // "Back to folder": one bar above the workspaces, plus one beside each finished result
+  function backButton(extraClass = "") {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `secondary folder-back ${extraClass}`.trim();
+    button.addEventListener("click", () => {
+      if (!opts.canLeave()) return;
+      opts.show();
+      organizer.scrollToSelected();
+    });
+    return button;
+  }
+  const backBar = document.createElement("div");
+  backBar.className = "folder-back-bar";
+  backBar.hidden = true;
+  const topBack = backButton("folder-back--top");
+  backBar.append(topBack);
+  (root.getElementById("loaded-file-section") as HTMLElement | null)?.prepend(backBar);
+  const resultBacks: HTMLButtonElement[] = [];
+
+  function folderLabel() {
+    const folder = organizer.currentSource();
+    return folder?.name ?? "folder";
+  }
+
+  function syncBack() {
+    const label = folderLabel();
+    backBar.hidden = !away;
+    for (const button of [topBack, ...resultBacks]) {
+      button.innerHTML = `${uiIcon("arrow-left")}<span>Back to 📂 ${label}</span>`;
+      button.title = `Back to the folder ${label}`;
+    }
+  }
+
+  /** Shows the back buttons in `workspace` (null: hides them). */
+  function setAway(workspace: HTMLElement | null) {
+    away = workspace;
+    resultBacks.splice(0).forEach((button) => button.remove());
+    // Beside each finished result (single-file editors and Join clips); those stay hidden until done
+    workspace?.querySelectorAll<HTMLElement>(".success-note, #sequence-result").forEach((result) => {
+      const button = backButton("folder-back--result");
+      result.append(button);
+      resultBacks.push(button);
+    });
+    syncBack();
+  }
+
+  /** An export saved into the folder being browsed: show it there, marked Saved. */
+  async function noteSaved(names: string[]) {
+    const folder = organizer.currentSource();
+    const output = getOutputFolder();
+    if (!folder || !output.directory) return;
+    try {
+      let directory = output.directory;
+      for (const name of output.path) directory = await directory.getDirectoryHandle(name);
+      if (!(await directory.isSameEntry(folder))) return;
+    } catch (e) {
+        return;
+    }
+    names.forEach((name) => savedNames.add(name));
+    await organizer.refreshSource();
+    syncMarks();
+  }
+  onOutputSave((event) => {
+    if (event.type === "saved") void noteSaved(event.names);
+  });
 
   const actions = createFolderActions({
     root,
@@ -61,14 +145,17 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
       return;
     }
     attached = true;
-    organizer.markFiles(new Map(handles.map((handle) => [handle, mark])));
+    openMarks = new Map(handles.map((handle) => [handle.name, mark]));
+    syncMarks();
     await (join ? opts.openJoin(files) : opts.openFiles(files));
   }
 
   /** Forget the trip into an editor: files were opened another way, or the user went home. */
   function release() {
     attached = false;
-    organizer.markFiles(new Map());
+    openMarks = new Map();
+    syncMarks();
+    setAway(null);
     if (dock.host()) {
       dock.undock();
       organizer.setDocked(false);
@@ -135,14 +222,18 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
         organizer.setDocked(false);
         dock.undock();
         attached = false;
-        organizer.markFiles(new Map());
+        openMarks = new Map();
+        syncMarks();
+        setAway(null);
         return;
       }
       const target = attached ? opts.workspaceElement(kind) : null;
       if (target && dock.dockIn(target)) {
         organizer.setDocked(true);
         organizer.setActive(false);
+        setAway(target);
       } else {
+        setAway(null);
         organizer.setDocked(false);
         dock.undock();
         organizer.setActive(false);
@@ -164,6 +255,12 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
       if (!stack.length) return;
       remembered = { directory: stack[0], path: stack.slice(1).map((folder) => folder.name) };
       syncContinue();
+      // "Saved" marks belong to the folder they were saved in
+      if (savedNames.size) {
+        savedNames.clear();
+        syncMarks();
+      }
+      syncBack();
       void memory.save(stack);
     },
   };

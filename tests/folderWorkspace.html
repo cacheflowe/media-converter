@@ -11,6 +11,7 @@
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
       import { mountToolkit } from "../src/toolkitCore.ts";
       import { createOrganizerDestinationStore } from "../src/organizerDestinations.ts";
+      import { saveFile, setOutputFolder } from "../src/outputFolder.ts";
 
       const results = document.querySelector("#results");
       const passed = [];
@@ -171,6 +172,28 @@
         get("organizer-panel-toggle").click();
         assert(!panel.hasAttribute("data-collapsed") && get("organizer-source-fields").offsetParent !== null, "Expand should show them again");
         passed.push("The panel's toggle collapses and expands it");
+
+        // Back to folder: above the editor and beside its result; exports saved into the folder show up marked Saved
+        const backBar = root.querySelector(".folder-back-bar");
+        assert(backBar && !backBar.hidden && backBar.textContent.trim() === "Back to 📂 shoot", `Back bar: ${backBar?.hidden} ${backBar?.textContent}`);
+        assert(backBar.getBoundingClientRect().bottom <= get("audio-workspace").getBoundingClientRect().top + 1, "The back bar should sit above the editor");
+        const resultBack = get("audio-result-section").querySelector(".folder-back--result");
+        assert(resultBack?.textContent.trim() === "Back to 📂 shoot", "The finished result should offer Back to folder");
+        await until(() => !get("dropzone").classList.contains("loading"), "The audio editor did not finish loading");
+        await setOutputFolder(shoot);
+        await saveFile(new Blob(["export"], { type: "audio/wav" }), "d-tone_export.wav");
+        await until(() => marked() === "d-tone_export.wav:Saved,d-tone.wav:Editing", "An export saved into the folder should show up marked Saved");
+        backBar.querySelector("button").click();
+        await until(() => shown("organizer-workspace") && backBar.hidden && get("organizer-filename").value === "d-tone.wav",
+          "Back to folder should return with the edited file previewed");
+        assert(marked() === "d-tone_export.wav:Saved" && !resultBack.isConnected, `Back home: only the Saved mark stays: ${marked()}`);
+        await setOutputFolder(null);
+        await shoot.removeEntry("d-tone_export.wav");
+        get("organizer-refresh").click();
+        await until(() => !marked() && !tile("d-tone_export.wav"), "Refreshing should drop the export and its mark");
+        tile("d-tone.wav").dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+        await until(() => shown("audio-workspace") && slotOf("audio-workspace").contains(panel), "Reopening the audio editor failed");
+        passed.push("Back to folder sits above the editor and beside its result; exports saved into the folder appear marked Saved");
 
         // A file from elsewhere sends the panel home
         const input = get("video-file-input");

@@ -1330,6 +1330,32 @@ button.folder-panel-toggle {
   display: none;
 }
 
+/* "Back to folder" (src/folderWorkspace.ts): above an editor opened from the folder, and beside its result */
+.folder-back-bar {
+  display: flex;
+  margin: 0 0 1rem;
+}
+
+.folder-back-bar[hidden] {
+  display: none;
+}
+
+button.folder-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: auto;
+}
+
+button.folder-back--top {
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+}
+
+button.folder-back--result {
+  margin-top: 1rem;
+}
+
 .folder-panel-slot > .folder-panel {
   margin-top: var(--pico-spacing);
 }
@@ -1596,62 +1622,33 @@ button.organizer-file {
   margin-bottom: 0.75rem;
 }
 
-.organizer-destinations {
-  display: grid;
-  gap: 0.5rem;
-  max-height: 24rem;
-  overflow: auto;
-  margin-bottom: 1rem;
-}
-
 .organizer-source-tree,
 .organizer-destination-tree {
   margin-bottom: 0.75rem;
+}
+
+/* The destination tree is where files are sent: give it more room than the source tree */
+.organizer-destination-tree {
+  max-height: 26rem;
+}
+
+#organizer-search {
+  margin-bottom: 0.5rem;
 }
 
 details.organizer-saved {
   margin: 0.75rem 0 0;
 }
 
-#organizer-saved-list .organizer-destination {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: stretch;
+.organizer-saved-list {
+  margin-bottom: 0.5rem;
 }
 
-.organizer-destination {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.organizer-destination button {
-  margin: 0;
-  padding: 0.5rem;
-  font-size: 0.85rem;
-}
-
-button.organizer-project {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex: 1;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-
-.organizer-project span {
-  min-width: 0;
-}
-
-.organizer-project kbd {
-  background: var(--pico-primary-background);
-  color: var(--pico-primary-inverse);
-  font-size: 0.7rem;
-  padding: 0.1rem 0.4rem;
-}
-
-#organizer-workspace[data-transfer="move"] button.organizer-project:hover:not(:disabled) {
+/* Moves delete the original: the send arrows warn on hover */
+#organizer-workspace[data-transfer="move"] .ui-tree-row > button[data-move]:hover:not(:disabled) {
   border-color: var(--pico-del-color);
+  background: var(--pico-del-color);
+  color: #fff;
 }
 
 .organizer-history {

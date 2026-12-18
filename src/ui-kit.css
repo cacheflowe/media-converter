@@ -351,6 +351,15 @@ button.ui-chip:is(:hover, :focus):not(:disabled) {
   padding: 0;
 }
 
+/* Pico draws [role="group"] as a bordered button group: a tree's nested list is just a list */
+.ui-tree [role="group"] {
+  width: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
 .ui-tree ul[hidden] {
   display: none;
 }
@@ -418,9 +427,132 @@ button.ui-chip:is(:hover, :focus):not(:disabled) {
 }
 
 .ui-tree-name {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* A filtered-out folder (li[hidden]); the explicit display above would show it */
+.ui-tree li[hidden] {
+  display: none;
+}
+
+/* A name that is a button (e.g. a flat list of saved folders): looks like the plain name */
+.ui-tree button.ui-tree-name {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  box-shadow: none;
+}
+
+/* Row-end buttons (rowAction): always visible, compact, icon-only */
+.ui-tree-row > :is(.ui-tree-action, .ui-tree-row-button) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: calc(var(--pico-border-radius) / 2);
+  background: transparent;
+  color: var(--pico-muted-color);
+  box-shadow: none;
+}
+
+.ui-tree-row > .ui-tree-action {
+  border-color: color-mix(in srgb, var(--pico-primary) 45%, transparent);
+  color: var(--pico-primary);
+}
+
+.ui-tree-row > :is(.ui-tree-action, .ui-tree-row-button) .ui-icon {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
+.ui-tree-row > :is(.ui-tree-action, .ui-tree-row-button):hover:not(:disabled) {
+  border-color: var(--pico-primary);
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+}
+
+.ui-tree-row > .ui-tree-row-button:hover:not(:disabled) {
+  border-color: var(--pico-muted-border-color);
+  background: var(--pico-muted-border-color);
+  color: var(--pico-color);
+}
+
+.ui-tree-row > :is(.ui-tree-action, .ui-tree-row-button):focus-visible {
+  outline: 2px solid var(--pico-primary-focus, var(--pico-primary));
+  outline-offset: 1px;
+}
+
+.ui-tree-row > :is(.ui-tree-action, .ui-tree-row-button):disabled {
+  border-color: var(--pico-muted-border-color);
+  color: var(--pico-muted-color);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Shortcut key shown beside a row's action (press 1 to send here) */
+.ui-tree-key {
+  flex: none;
+  font-size: 0.7rem;
+}
+
+/* The trailer row (e.g. New folder): indented one level below the selected folder */
+.ui-tree-trailer > .ui-tree-row {
+  padding-left: calc(0.25rem + var(--ui-tree-level, 1) * 1.1rem);
+  color: var(--pico-muted-color);
+  cursor: default;
+}
+
+.ui-tree-trailer > .ui-tree-row:hover {
+  background: none;
+}
+
+.ui-tree-trailer :is(input, button) {
+  margin: 0;
+}
+
+.ui-tree-trailer input {
+  flex: 1;
+  min-width: 0;
+  height: 1.75rem;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--pico-form-element-border-color);
+  background: var(--pico-background-color);
+  color: var(--pico-color);
+  font-size: 0.85rem;
+}
+
+.ui-tree-trailer input:focus {
+  border-color: var(--pico-primary);
+  box-shadow: none;
+}
+
+.ui-tree-trailer button.ui-tree-name {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--pico-primary);
+  cursor: pointer;
+}
+
+.ui-tree-trailer button.ui-tree-name .ui-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: 0;
 }
 
 /* Section heading with trailing divider line */
