@@ -413,7 +413,8 @@ and helpers rather than adding one-off styles:
   playhead, as in narration recording progress), a ruler, and
   a drag bubble. Holding Shift while dragging (or dragging down on touch) slows a grip, range or scrub drag
   8× (finer than a frame per pixel on short clips; on long ones at most 50× slower); press or release
-  it mid-drag; grips and the playhead are
+  it mid-drag. The active range draws above its neighbors and its grips have a wider outer hit area, so
+  they stay easy to grab where ranges touch; grips and the playhead are
   keyboard sliders (arrows, Shift+arrows = 1 s, PageUp/PageDown = 10 s, Home/End).
   Ctrl/⌘ + wheel (or pinch) zooms around the pointer and horizontal / Shift wheel pans;
   `zoomBy()`, `setView()` / `getView()` and `onViewChange` drive it from code (trim adds zoom

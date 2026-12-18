@@ -673,7 +673,9 @@ details.ui-disclosure[open] > summary {
   cursor: pointer;
 }
 
+/* Above its neighbors: its grips sit outside its box, over a touching range */
 .ui-timeline-region.is-active {
+  z-index: 1;
   border-color: var(--ui-timeline-accent);
   border-width: 3px 0;
   background: color-mix(in srgb, var(--ui-timeline-accent) 12%, transparent);
@@ -718,6 +720,25 @@ details.ui-disclosure[open] > summary {
 .ui-timeline-handle--end {
   right: calc(-1 * var(--ui-timeline-grip));
   border-radius: 0 6px 6px 0;
+}
+
+/* Wider invisible hit area on the outer side, so a grip is easy to catch
+   where ranges butt up against each other */
+.ui-timeline-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.ui-timeline-handle--start::before {
+  left: -6px;
+  right: 0;
+}
+
+.ui-timeline-handle--end::before {
+  left: 0;
+  right: -6px;
 }
 
 .ui-timeline-handle:focus-visible,

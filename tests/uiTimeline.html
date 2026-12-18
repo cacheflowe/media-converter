@@ -182,6 +182,15 @@
         key(input, "ArrowUp");
         assert(committed === 63 && input.value === "1:03.00", `ArrowUp nudge: ${committed} ${input.value}`);
         passed.push("Time fields parse m:ss / seconds, revert invalid text and nudge with arrow keys");
+        // --- Touching ranges: the active range's grips sit above the neighbor they overlap ---
+        tl.setRanges([{ start: 2, end: 4 }, { start: 4, end: 6 }, { start: 6, end: 8 }], 1);
+        for (const [edge, dx] of [["end", 0], ["end", 4], ["start", 0], ["start", -4]]) {
+          const grip = tl.element.querySelector(`.ui-timeline-region.is-active [data-edge="${edge}"]`).getBoundingClientRect();
+          const x = grip.left + grip.width / 2 + (dx > 0 ? grip.width / 2 + dx : dx < 0 ? -grip.width / 2 + dx : 0);
+          const hit = document.elementFromPoint(x, grip.top + grip.height / 2);
+          assert(hit?.dataset?.edge === edge, `The ${edge} grip (offset ${dx}) is covered by ${hit?.tagName}.${hit?.className}`);
+        }
+        passed.push("Between touching ranges the active range's grips stay grabbable, with a wider outer hit area");
         tl.destroy();
         input.remove();
 
