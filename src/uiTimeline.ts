@@ -565,6 +565,9 @@ export function bindTimeField(
     }
   };
   const commit = () => {
+    // Unchanged text (e.g. the blur after an Enter commit): committing again would
+    // re-render the caller and swallow the click that moved focus away.
+    if (input.value === formatTimecode(value)) return;
     const parsed = parseTimecode(input.value);
     if (Number.isFinite(parsed)) opts.onCommit(parsed);
     input.value = formatTimecode(value);

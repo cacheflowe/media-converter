@@ -12,7 +12,9 @@ Features:
 
 - **Video**: transcode (MP4/WebM, H.264/HEVC/VP9/VP8/AV1), quality/bitrate control,
   trim on a filmstrip timeline (drag the grips or the whole range, scrub, Shift for
-  frame precision, type exact `m:ss.cc` times; multiple sections joined into one clip), crop, resize, rotate, speed change /
+  frame precision, type exact `m:ss.cc` times; multiple sections joined into one clip, or
+  exported one per file with every other setting: a download button on each section, or
+  **Export sections as separate files** for a ZIP from Convert), crop, resize, rotate, speed change /
   time-lapse (skip or motion-blur frames, pitch-preserving audio), frame-rate
   resampling (repeat or blend), audio transcode/copy/strip, **Enhance Voice**
   (same pass as in the Audio workspace), **Extract Audio** (export just the audio
@@ -216,7 +218,9 @@ encoding preferences under **Video output**, soundtrack preferences under
 imported audio/captions under **Additions**. The audio workspace also separates
 **Editing**, **Audio output**, and **Enhancements** (Enhance Voice).
 The conversion button and processed video preview stay together above
-**Additional exports** (Extract Audio and GIF).
+**Additional exports** (Extract Audio, GIF, Export Frame and transcript). Export Frame
+saves the frame under the player's playhead at full resolution (crop box applied) as
+PNG, JPEG or WebP, with frame-by-frame stepping, or opens it in the image editor.
 The stream-copy toggle lives in **Output Format & Codec** and keeps its panel
 accessible while hiding settings that require video re-encoding.
 
@@ -363,7 +367,8 @@ work identically in both the standalone page and `<media-converter>`'s shadow
 root) and `src/uiKit.ts`. New controls and workspaces should use these classes
 and helpers rather than adding one-off styles:
 
-- `.ui-field-label`, `.ui-section-title`, `.ui-hint` — form labels, divided headings, muted helper copy.
+- `.ui-field-label`, `.ui-section-title`, `.ui-hint` — form labels, divided headings, muted helper copy
+  (`.ui-hint` respects `hidden`, so a hint can be toggled with the attribute).
 - `.ui-segmented` + `.ui-segmented-item` (optional `data-tone="danger"`) — segmented button (`aria-pressed`) or radio groups.
 - `.ui-toolbar` (`.ui-toolbar--compact`), `.ui-btn-sm` — evenly spaced button rows and compact buttons.
 - `.ui-callout` (`--warn`, `--danger`, `--success`) — left-accented notice banners.
@@ -382,7 +387,7 @@ and helpers rather than adding one-off styles:
 - `.ui-checkerboard` — checkerboard behind media that may be transparent (cutouts, background previews).
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
   Icons include `shield` (privacy notice), `scenes` (scene detection), `transcript` (edit by
-  transcript), `text-scan` (OCR and the Text tool), `copy`, `play` and `download`; the gallery lists them all.
+  transcript), `text-scan` (OCR and the Text tool), `camera` (Export Frame), `close` (remove / dismiss), `copy`, `play` and `download`; the gallery lists them all.
 - `createTimeline()` (`src/uiTimeline.ts`) with `.ui-timeline` — the shared trim / range editor used by
   video and audio trim, Join clip trims and Add Audio: a track with a filmstrip or waveform background
   (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a

@@ -111,8 +111,16 @@ None detected</pre
                     <button type="button" id="trim-add-section" class="secondary outline">+ Add Section</button>
                     <small class="ui-hint">
                       Click a section to edit it with the handles. Multiple sections are joined in time order;
-                      new sections start at the player's current position.
+                      new sections start at the player's current position. ${uiIcon("download")} exports one section
+                      on its own, with all your other settings.
                     </small>
+                    <div class="ui-stack trim-separate">
+                      ${uiSwitch({ id: "trim-separate", name: "trim-separate", label: "Export sections as separate files" })}
+                      <small class="ui-hint">
+                        Convert makes one file per section instead of joining them: download them together as a ZIP,
+                        or one at a time. Fast Copy works here too, since nothing is joined.
+                      </small>
+                    </div>
                   </div>
                 </div>
                 </div>
@@ -904,6 +912,53 @@ None detected</pre
                     <a id="gif-download" role="button" class="secondary" href="#" download="animation.gif">⬇️ Download GIF</a>
                   </div>
                 `)}
+
+                <!-- Still frame at the player's playhead, full resolution, crop box applied -->
+                ${configCard({ id: "panel-frame", title: `${uiIcon("camera")} Export Frame` }, /*html*/ `
+                  <p class="ui-hint">
+                    Saves the frame under the player's playhead as an image at full resolution. Pause or scrub the
+                    player (or step frame by frame here) to pick it.
+                  </p>
+                  <div class="ui-stack">
+                    <div>
+                      <span class="ui-field-label">Frame</span>
+                      <div class="ui-timeline-transport">
+                        <button type="button" id="frame-step-prev" class="secondary outline ui-btn-sm" title="Previous frame" aria-label="Previous frame">${uiIcon("frame-prev")}</button>
+                        <output id="frame-time" class="time-val time-val-primary">0:00.000</output>
+                        <button type="button" id="frame-step-next" class="secondary outline ui-btn-sm" title="Next frame" aria-label="Next frame">${uiIcon("frame-next")}</button>
+                      </div>
+                      <small id="frame-crop-note" class="ui-hint" hidden>Uses the crop box from Crop / Frame.</small>
+                    </div>
+                    <div>
+                      <span class="ui-field-label" id="frame-format-label">Format</span>
+                      <div class="ui-segmented" role="radiogroup" aria-labelledby="frame-format-label">
+                        <label class="ui-segmented-item">
+                          <input type="radio" name="frame-format" value="png" checked />
+                          <span>PNG</span>
+                          <small>Lossless</small>
+                        </label>
+                        <label class="ui-segmented-item">
+                          <input type="radio" name="frame-format" value="jpeg" />
+                          <span>JPEG</span>
+                          <small>Smallest</small>
+                        </label>
+                        <label class="ui-segmented-item">
+                          <input type="radio" name="frame-format" value="webp" />
+                          <span>WebP</span>
+                          <small>Small, sharp</small>
+                        </label>
+                      </div>
+                    </div>
+                    ${uiRangeField({ id: "frame-quality", wrapperId: "frame-quality-field", label: "Quality", min: 50, max: 100, step: 1, value: 92, format: "{v}%", scale: ["Smaller", "Better"] })}
+                    <div class="ui-toolbar ui-toolbar--compact">
+                      <button type="button" id="frame-save-btn" class="secondary">${uiIcon("download")}Save frame</button>
+                      <button type="button" id="frame-edit-btn" class="secondary outline" title="Opens the frame in the image editor, to crop, resize, remove the background and more">
+                        ${uiIcon("image")}Open in image editor
+                      </button>
+                    </div>
+                    <small id="frame-status" class="ui-hint" role="status"></small>
+                  </div>
+                `)}
             </form>
           </div>
           <!-- Column 3: output / download -->
@@ -995,13 +1050,14 @@ None detected</pre
                     d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
                   />
                 </svg>
-                <span>Download Processed Video</span>
+                <span id="download-anchor-label">Download Processed Video</span>
               </a>
               <span id="output-size-tag" class="output-size"
                 >-</span
               >
             </div>
           </div>
+          <ol id="section-results" class="section-results ui-stack" hidden></ol>
         </ins>
       </section>
 

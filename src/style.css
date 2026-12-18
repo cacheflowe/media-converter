@@ -820,6 +820,40 @@ button.entry-continue[hidden] {
   background: rgba(255, 107, 129, 0.15);
 }
 
+/* Per-section files after "Export sections as separate files" */
+.section-results {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.section-results > li {
+  list-style: none;
+  align-items: center;
+  margin: 0;
+}
+
+.section-results > li > :is(button, a[role="button"]) {
+  flex: 0 0 auto;
+}
+
+.trim-separate {
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+
+.section-results-label {
+  flex: 1 1 12rem;
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+.trim-section-export,
+.trim-section-remove {
+  display: inline-flex;
+  align-items: center;
+}
+
 .trim-section-remove:disabled {
   opacity: 0.35;
 }

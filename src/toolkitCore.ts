@@ -25,7 +25,7 @@ import { createAudioBatchWorkflow } from "./audioBatchWorkflow";
 import { createVideoSequenceWorkflow } from "./videoSequenceWorkflow";
 import { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
 import { createFolderWorkspace, type FolderWorkspace } from "./folderWorkspace";
-import { createTrimController } from "./trimController";
+import { createTrimController, type TrimRange } from "./trimController";
 import { loadFilmstrip } from "./timelineBackgrounds";
 import { createCropEditor } from "./cropEditor";
 import { createCropProcess, type CropFrameRect } from "./cropProcess";
@@ -34,11 +34,14 @@ import { createSocialPanel } from "./socialPanel";
 import { createTimelapseProcess, type TimelapseFrameMode } from "./timelapse";
 import { createEditedAudioProcess, type AudioSpeedMode } from "./audioStretch";
 import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
-import { createSectionMapper } from "./sectionJoin";
+import { createSectionMapper, editedTimeAt, sliceAudioBuffer } from "./sectionJoin";
+import { zipStore } from "./zip";
+import { formatTimecode } from "./uiTimeline";
 import { bindPrivacySwitch, describeFindings, findingsFromTags, privacyOutputTags, privacyTags, type PrivacyFinding } from "./privacy";
 import { createVideoAudioPanel } from "./videoAudioPanel";
 import { extractAudio } from "./audioExtract";
 import { createGifPanel } from "./gifPanel";
+import { createFramePanel } from "./framePanel";
 import { createScenePanel } from "./scenePanel";
 import { mountOutputFolderPanel } from "./outputFolderPanel";
 import { createCaptionPanel } from "./captionPanel";
@@ -64,7 +67,7 @@ import {
   populateVideoCodecs,
 } from "./shared";
 import { estimateStreamBytes, estimateVideoBitrate } from "./sizeEstimate";
-import { uiProgressEnd, uiProgressStart, uiBindRanges } from "./uiKit";
+import { uiProgressEnd, uiProgressStart, uiBindRanges, uiIcon } from "./uiKit";
 
 /**
  * A root to query into. Both `Document` and `ShadowRoot` implement
@@ -171,7 +174,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       panelIds: ["panel-video-audio", "panel-captions"],
     },
   ]);
-  moveExportPanels(root, "video-extra-exports", "Additional exports", ["panel-extract-audio", "panel-gif", "panel-video-transcript"]);
+  moveExportPanels(root, "video-extra-exports", "Additional exports", ["panel-extract-audio", "panel-gif", "panel-frame", "panel-video-transcript"]);
 
   organizePanels(root, "image-form", [
     {
@@ -268,6 +271,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   // Form Toggles & Groups
   const conversionForm = root.getElementById("conversion-form") as HTMLFormElement;
   const enableTrim = root.getElementById("enable-trim") as HTMLInputElement;
+  const trimSeparate = root.getElementById("trim-separate") as HTMLInputElement;
 
   const enableResize = root.getElementById("enable-resize") as HTMLInputElement;
   const resizePreset = root.getElementById("resize-preset") as HTMLSelectElement;
@@ -374,6 +378,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   const downloadAnchor = root.getElementById("download-anchor") as HTMLAnchorElement;
   // Last exported video, kept as a Blob so the phone share sheet can get a File synchronously from the tap
   let lastVideoExport: { blob: Blob; name: string } | null = null;
+  const downloadAnchorLabel = root.getElementById("download-anchor-label") as HTMLElement;
+  const sectionResults = root.getElementById("section-results") as HTMLOListElement;
+  const resultUrls: string[] = [];
   const outputSizeTag = root.getElementById("output-size-tag") as HTMLSpanElement;
   const outputVideo = root.getElementById("output-video") as HTMLVideoElement;
   const outputPlaceholder = root.getElementById("output-placeholder") as HTMLElement;
@@ -1032,6 +1039,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       // Reveal controls block
       revealLoadedSection();
       gifPanel.onVideoLoaded();
+      framePanel.onVideoLoaded();
       scenePanel.reset();
       transcriptEdit.reset();
       captionPanel.onVideoLoaded();
@@ -1057,6 +1065,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     totalLabel: root.getElementById("trim-total") as HTMLElement,
     // Shift-drag moves a handle one frame per pixel
     fineSecondsPerPixel: () => 1 / (sourceFps || 30),
+    onExportSection: (range, index) => void runVideoExport({ range, index }),
     onChange: () => {
       addedAudioPanel?.invalidateTimeline();
       updateSizeEstimate();
@@ -1623,21 +1632,106 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   audioModeTranscode.addEventListener("change", () => (audioTranscodeControls.style.display = "block"));
 
   // --- Video Transcoding Core Execution ---
-  conversionForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  type VideoJobResult = { blob: Blob; data: Uint8Array; ext: string; ranges: TrimRange[] | null; index: number };
 
+  /**
+   * Shows finished exports: one file in the player with its download button, or
+   * several sections as a ZIP download plus a row per section to play or save.
+   */
+  function showVideoResults(results: VideoJobResult[], sourceName: string, bySection: boolean) {
+    resultUrls.splice(0).forEach((url) => URL.revokeObjectURL(url));
+    const objectUrl = (blob: Blob) => {
+      const url = URL.createObjectURL(blob);
+      resultUrls.push(url);
+      return url;
+    };
+    const dot = sourceName.lastIndexOf(".");
+    const base = dot > 0 ? sourceName.slice(0, dot) : sourceName;
+    const fileName = (r: VideoJobResult) =>
+      bySection ? `${base}_section${String(r.index + 1).padStart(2, "0")}.${r.ext}` : `${base}_web_export.${r.ext}`;
+
+    sectionResults.replaceChildren();
+    sectionResults.hidden = results.length < 2;
+    outputVideo.src = objectUrl(results[0].blob);
+
+    if (results.length === 1) {
+      const name = fileName(results[0]);
+      downloadAnchor.href = outputVideo.src;
+      downloadAnchor.download = name;
+      downloadAnchorLabel.textContent = "Download Processed Video";
+      lastVideoExport = { blob: results[0].blob, name };
+      outputSizeTag.textContent = `Size: ${formatBytes(results[0].blob.size)}`;
+    } else {
+      const zip = zipStore(results.map((r) => ({ name: fileName(r), data: r.data })));
+      const name = `${base}_sections.zip`;
+      downloadAnchor.href = objectUrl(zip);
+      downloadAnchor.download = name;
+      downloadAnchorLabel.textContent = `Download ${results.length} Sections (ZIP)`;
+      lastVideoExport = null; // a ZIP isn't for the share sheet
+      outputSizeTag.textContent = `Size: ${formatBytes(zip.size)}`;
+      for (const r of results) {
+        const url = objectUrl(r.blob);
+        const range = r.ranges![0];
+        const row = document.createElement("li");
+        row.className = "ui-toolbar ui-toolbar--compact";
+        const text = document.createElement("span");
+        text.className = "section-results-label";
+        text.textContent = `${r.index + 1}. ${formatTimecode(range.start)} – ${formatTimecode(range.end)} · ${formatBytes(r.blob.size)}`;
+        const play = document.createElement("button");
+        play.type = "button";
+        play.className = "secondary outline ui-btn-sm";
+        play.innerHTML = `${uiIcon("play")}Play`;
+        play.setAttribute("aria-label", `Play section ${r.index + 1}`);
+        play.addEventListener("click", () => {
+          outputVideo.src = url;
+          void outputVideo.play();
+        });
+        const save = document.createElement("a");
+        save.role = "button";
+        save.className = "secondary outline ui-btn-sm";
+        save.href = url;
+        save.download = fileName(r);
+        save.innerHTML = `${uiIcon("download")}Download`;
+        save.setAttribute("aria-label", `Download section ${r.index + 1}`);
+        row.append(text, play, save);
+        sectionResults.append(row);
+      }
+    }
+    const total = results.reduce((sum, r) => sum + r.blob.size, 0);
+    logger.log(`🎉 Transcoding successfully finished! ${results.length > 1 ? `${results.length} files, ` : ""}Outfile Size: ${formatBytes(total)}.`);
+    resultSection.style.display = "block";
+    resultSection.scrollIntoView({ behavior: "smooth" });
+  }
+
+  conversionForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    void runVideoExport(null);
+  });
+
+  let videoExportRunning = false;
+
+  /**
+   * Runs the video export with every setting: the whole edit (`only` null), or
+   * one Time Crop section on its own. With "Export sections as separate files"
+   * on, the whole edit becomes one file per section.
+   */
+  async function runVideoExport(only: { range: TrimRange; index: number } | null) {
     if (!currentFile || !currentSourceInput) {
       alert("Please load a source media file before executing transcription.");
       return;
     }
+    if (videoExportRunning) return;
     if (addedAudioPanel?.isLoading()) {
       alert("Finish audio loading or narration recording before exporting.");
       return;
     }
     const hasAddedAudio = addedAudioPanel?.isEnabled() ?? false;
+    const sourceFile = currentFile;
+    const sourceInput = currentSourceInput;
+    videoExportRunning = true;
     audioMixAbort = new AbortController();
     const mixSignal = audioMixAbort.signal;
-    let composedOutput: Output | null = null;
+    let composedOutput = null as Output | null;
     addedAudioPanel?.setExporting(true);
 
     // Reset custom interpolation state variables
@@ -1659,6 +1753,81 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     const startTime = performance.now();
 
     try {
+      const allRanges = videoTrim.getRanges();
+      const jobs: { ranges: TrimRange[] | null; index: number }[] = only
+        ? [{ ranges: [only.range], index: only.index }]
+        : trimSeparate.checked && allRanges && allRanges.length > 1
+          ? allRanges.map((range, index) => ({ ranges: [range], index }))
+          : [{ ranges: allRanges, index: -1 }];
+
+      // Added audio is mixed once over the whole edited timeline; a section takes its slice of it
+      let fullMix: { buffer: AudioBuffer; clipped: boolean } | null = null;
+      if (hasAddedAudio && addedAudioPanel) {
+        fullMix = await addedAudioPanel.prepare(mixSignal, (text) => (progressTitle.textContent = text));
+        mixSignal.throwIfAborted();
+        if (fullMix.clipped) logger.warn("The audio mix clips. Lower the original or added audio volume.");
+      }
+      const mixSpeed = fastCopyTag.checked ? 1 : getSpeed() ?? 1;
+
+      const results: VideoJobResult[] = [];
+      for (let k = 0; k < jobs.length; k++) {
+        const { ranges, index } = jobs[k];
+        if (jobs.length > 1 || only) logger.log(`✂️ Exporting section ${index + 1}${jobs.length > 1 ? ` (${k + 1} of ${jobs.length})` : " on its own"}.`);
+        let mixBuffer: AudioBuffer | null = null;
+        if (fullMix) {
+          mixBuffer =
+            ranges === allRanges
+              ? fullMix.buffer
+              : sliceAudioBuffer(
+                  fullMix.buffer,
+                  editedTimeAt(allRanges ?? [], ranges![0].start) / mixSpeed,
+                  (ranges![0].end - ranges![0].start) / mixSpeed,
+                );
+        }
+        const label = jobs.length > 1 ? `Section ${k + 1} of ${jobs.length}: ` : only ? `Section ${index + 1}: ` : "";
+        results.push({ ...(await convertVideoJob(ranges, mixBuffer, label, k, jobs.length)), index });
+        mixSignal.throwIfAborted();
+      }
+
+      // 5. Package output and reveal details
+      showVideoResults(results, sourceFile.name, only !== null || results.length > 1);
+    } catch (error: any) {
+      if (mixSignal.aborted || error.name === "AbortError" || error.name === "ConversionCanceledError" || error.message?.includes("canceled")) {
+        logger.warn("Transcoding canceled by the operator.");
+      } else {
+        logger.error("Transcoder failure: ", error);
+        alert(`Conversion failure: ${error.message || error}`);
+      }
+    } finally {
+      if (composedOutput && composedOutput.state !== "finalized" && composedOutput.state !== "canceled") {
+        if (currentActiveConversion) await currentActiveConversion.cancel();
+        await composedOutput.cancel();
+      }
+      audioMixAbort = null;
+      addedAudioPanel?.setExporting(false);
+      // Clear custom interpolation state reference buffers to avoid memory leaks
+      resetInterpolationState();
+
+      // Reset visual layouts back
+      convertBtn.style.display = "inline-block";
+      cancelBtn.style.display = "none";
+      progressSection.style.display = "none";
+      uiProgressEnd(progressSection);
+      // Restore the placeholder if no result was produced (cancel/error)
+      if (resultSection.style.display === "none") outputPlaceholder.style.display = "";
+      currentActiveConversion = null;
+      videoExportRunning = false;
+    }
+
+    /** Builds and runs one conversion over `ranges` (null = the whole video) with every setting. */
+    async function convertVideoJob(
+      ranges: TrimRange[] | null,
+      mixBuffer: AudioBuffer | null,
+      label: string,
+      jobIndex: number,
+      jobCount: number,
+    ): Promise<Omit<VideoJobResult, "index">> {
+      resetInterpolationState();
       // 1. Prepare target containers and formats
       const isMp4 = outFormat.value === "mp4";
       const outputFormat = isMp4 ? new Mp4OutputFormat() : new WebMOutputFormat();
@@ -1930,7 +2099,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       // first section's start to the last section's end; with several sections,
       // process hooks drop samples in the gaps and close up the timeline.
       const trimConfig: { start?: number; end?: number } = {};
-      const ranges = videoTrim.getRanges();
       let outputDuration = sourceVideoDuration;
       if (ranges) {
         trimConfig.start = ranges[0].start;
@@ -1973,7 +2141,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       // change. It needs the audio re-encoded, so it overrides a raw copy.
       const enhance = !wantsFastCopy && !audioConfig.discard && sourceHasAudio ? voiceEnhance.getOptions() : null;
       if (enhance) {
-        const track = await currentSourceInput.getPrimaryAudioTrack();
+        const track = await sourceInput.getPrimaryAudioTrack();
         if (track) {
           voiceCancelRequested = false;
           const setup = await setupVoiceEnhance({
@@ -2046,7 +2214,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       if (captionBurn && wantsFastCopy) {
         logger.log("💬 Captions not burned in: Fast Copy doesn't re-encode the video.");
       } else if (captionBurn) {
-        const base = trimConfig.start ?? Math.max(0, await currentSourceInput.getFirstTimestamp());
+        const base = trimConfig.start ?? Math.max(0, await sourceInput.getFirstTimestamp());
         videoConfig.process = createCaptionProcess(
           captionBurn.cues, captionBurn.style, (t) => captionBurn.toCaptionTime(t + base), videoConfig.process,
         );
@@ -2084,25 +2252,21 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         }
       }
 
-      let mixedAudio: { buffer: AudioBuffer; clipped: boolean } | null = null;
       let mixSource: AudioBufferSource | null = null;
-      if (hasAddedAudio && addedAudioPanel) {
-        mixedAudio = await addedAudioPanel.prepare(mixSignal, (text) => (progressTitle.textContent = text));
-        mixSignal.throwIfAborted();
+      if (mixBuffer) {
         composedOutput = output;
         mixSource = new AudioBufferSource({ codec: isMp4 ? "aac" : "opus", bitrate: 128_000 });
         output.addAudioTrack(mixSource);
-        output.setMetadataTags(privacyOutputTags(await currentSourceInput.getMetadataTags()));
-        if (mixedAudio.clipped) logger.warn("The audio mix clips. Lower the original or added audio volume.");
+        output.setMetadataTags(privacyOutputTags(await sourceInput.getMetadataTags()));
       }
 
       // Initialize the Conversion engine thread
       currentActiveConversion = await Conversion.init({
-        input: currentSourceInput,
+        input: sourceInput,
         output,
         video: videoConfig,
         audio: audioConfig,
-        trim: enableTrim.checked ? trimConfig : undefined,
+        trim: ranges ? trimConfig : undefined,
         composable: hasAddedAudio,
         tags: privacyTags(),
       });
@@ -2122,10 +2286,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
       // Progress updates mapping
       currentActiveConversion.onProgress = (progress, processedTime) => {
-        const pct = Math.min(100, Math.round(progress * 100));
+        const pct = Math.min(100, Math.round(((jobIndex + progress) / jobCount) * 100));
         progressPercentage.textContent = `${pct}%`;
         conversionProgress.value = pct;
-        progressTitle.textContent = `🐰 Transcoding active clip frames (${pct}%)`;
+        progressTitle.textContent = `🐰 ${label}Transcoding active clip frames (${Math.round(progress * 100)}%)`;
 
         progressTimeProcessed.textContent = `Processed Time: ${processedTime.toFixed(1)}s / ${totalToProcess.toFixed(1)}s`;
 
@@ -2139,12 +2303,12 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
       logger.log("🚀 Launching conversion backend. Please wait...");
       mixSignal.throwIfAborted();
-      if (mixSource && mixedAudio) {
+      if (mixSource && mixBuffer) {
         await output.start();
         const source = mixSource;
         await Promise.all([
           currentActiveConversion.execute(),
-          source.add(mixedAudio.buffer).then(() => source.close()),
+          source.add(mixBuffer).then(() => source.close()),
         ]);
         mixSignal.throwIfAborted();
         await output.finalize();
@@ -2162,52 +2326,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       const mime = isMp4 ? "video/mp4" : "video/webm";
       const ext = isMp4 ? "mp4" : "webm";
 
-      const outputBlob = new Blob([finalBuffer], { type: mime });
-      const outputUrl = URL.createObjectURL(outputBlob);
-
-      // Setup Download anchor elements
-      downloadAnchor.href = outputUrl;
-      const dotIndex = currentFile.name.lastIndexOf(".");
-      const baseName = dotIndex > 0 ? currentFile.name.slice(0, dotIndex) : currentFile.name;
-      downloadAnchor.download = `${baseName}_web_export.${ext}`;
-      lastVideoExport = { blob: outputBlob, name: downloadAnchor.download };
-      outputSizeTag.textContent = `Size: ${formatBytes(outputBlob.size)}`;
-
-      // Set inline output compare sources
-      outputVideo.src = outputUrl;
-
-      logger.log(`🎉 Transcoding successfully finished! Outfile Size: ${formatBytes(outputBlob.size)}.`);
-
-      // Smooth transitions
-      resultSection.style.display = "block";
-      resultSection.scrollIntoView({ behavior: "smooth" });
-    } catch (error: any) {
-      if (mixSignal.aborted || error.name === "AbortError" || error.name === "ConversionCanceledError" || error.message?.includes("canceled")) {
-        logger.warn("Transcoding canceled by the operator.");
-      } else {
-        logger.error("Transcoder failure: ", error);
-        alert(`Conversion failure: ${error.message || error}`);
-      }
-    } finally {
-      if (composedOutput && composedOutput.state !== "finalized" && composedOutput.state !== "canceled") {
-        if (currentActiveConversion) await currentActiveConversion.cancel();
-        await composedOutput.cancel();
-      }
-      audioMixAbort = null;
-      addedAudioPanel?.setExporting(false);
-      // Clear custom interpolation state reference buffers to avoid memory leaks
-      resetInterpolationState();
-
-      // Reset visual layouts back
-      convertBtn.style.display = "inline-block";
-      cancelBtn.style.display = "none";
-      progressSection.style.display = "none";
-      uiProgressEnd(progressSection);
-      // Restore the placeholder if no result was produced (cancel/error)
-      if (resultSection.style.display === "none") outputPlaceholder.style.display = "";
-      currentActiveConversion = null;
+      return { blob: new Blob([finalBuffer], { type: mime }), data: new Uint8Array(finalBuffer), ext, ranges };
     }
-  });
+  }
 
   // Cancellation hookup
   cancelBtn.addEventListener("click", async () => {
@@ -2337,6 +2458,22 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
           : { x: 0, y: 0, width: sourceVideoWidth, height: sourceVideoHeight },
     getRanges: () => videoTrim.getRanges(),
     getSpeed: () => getSpeed(),
+  });
+
+  // --- Export Frame: the frame under the playhead as an image, or into the image editor ---
+  const isVideoCropped = () => enableCropVideo.checked && !!videoCrop.width && !!videoCrop.height;
+  const framePanel = createFramePanel(root, {
+    getInput: () => currentSourceInput,
+    getFileName: () => currentFile?.name ?? null,
+    getRegion: () =>
+      !currentSourceInput || !sourceVideoWidth
+        ? null
+        : isVideoCropped()
+          ? { ...videoCrop }
+          : { x: 0, y: 0, width: sourceVideoWidth, height: sourceVideoHeight },
+    isCropped: isVideoCropped,
+    media: previewVideo,
+    openFile: (file) => handleFileLoad(file),
   });
 
   function getVideoAudioTimeline() {

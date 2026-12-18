@@ -30,6 +30,8 @@ export interface TrimControllerOptions {
   sectionList?: HTMLElement;
   addSectionButton?: HTMLButtonElement;
   totalLabel?: HTMLElement;
+  /** Adds a download button to each section row (e.g. export that section on its own). */
+  onExportSection?: (range: TrimRange, index: number) => void;
   /** One step (seconds) for keys, frame buttons and fine drags (e.g. one video frame). Default 0.01. */
   fineSecondsPerPixel?: () => number;
   /** Fired when the enable state or the selected range changes. */
@@ -258,16 +260,28 @@ export function createTrimController(
       pick.setAttribute("aria-current", String(s === active));
       pick.addEventListener("click", () => selectSection(s));
 
+      if (opts.onExportSection) {
+        const exportOne = document.createElement("button");
+        exportOne.type = "button";
+        exportOne.className = "trim-section-export";
+        exportOne.innerHTML = uiIcon("download");
+        exportOne.title = "Export this section on its own";
+        exportOne.setAttribute("aria-label", `Export section ${i + 1} on its own`);
+        exportOne.addEventListener("click", () => opts.onExportSection!({ start: s.start, end: s.end }, i));
+        row.append(exportOne);
+      }
+
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "trim-section-remove";
-      remove.textContent = "✕";
+      remove.innerHTML = uiIcon("close");
       remove.title = "Remove section";
       remove.setAttribute("aria-label", `Remove section ${i + 1}`);
       remove.disabled = sections.length <= 1;
       remove.addEventListener("click", () => removeSection(s));
 
-      row.append(pick, remove);
+      row.prepend(pick);
+      row.append(remove);
       sectionList.append(row);
     });
     if (totalLabel) {

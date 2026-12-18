@@ -191,6 +191,10 @@ small.ui-hint {
   display: block;
 }
 
+.ui-hint[hidden] {
+  display: none;
+}
+
 /* Folder / breadcrumb pill */
 .ui-path {
   display: flex;

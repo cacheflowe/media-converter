@@ -56,3 +56,20 @@ export function createSectionAudioProcess(ranges: TimeRange[]) {
     return pieces.length === 1 ? pieces[0] : pieces;
   };
 }
+
+/** Where source time `t` lands in the joined output of `ranges` (sorted, non-overlapping). */
+export function editedTimeAt(ranges: TimeRange[], t: number) {
+  return ranges.reduce((sum, r) => sum + Math.max(0, Math.min(r.end, t) - r.start), 0);
+}
+
+/** A copy of `seconds` of `buffer` from `start` (padded with silence past its end). */
+export function sliceAudioBuffer(buffer: AudioBuffer, start: number, seconds: number): AudioBuffer {
+  const rate = buffer.sampleRate;
+  const from = Math.max(0, Math.round(start * rate));
+  const length = Math.max(1, Math.round(seconds * rate));
+  const out = new AudioBuffer({ numberOfChannels: buffer.numberOfChannels, length, sampleRate: rate });
+  for (let c = 0; c < buffer.numberOfChannels; c++) {
+    out.copyToChannel(buffer.getChannelData(c).subarray(from, Math.min(buffer.length, from + length)), c);
+  }
+  return out;
+}
