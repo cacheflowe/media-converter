@@ -266,9 +266,12 @@ retry button; ordinary folder browsing remains available.
 
 Moves stream-copy the file, close the writer, and compare every byte in bounded
 chunks before removing the source. They do not transcode or intentionally change
-file contents, but filesystem timestamps/permissions are not preserved. Existing
-file or folder names are rejected rather than overwritten; edit **Destination
-filename** or choose another project to resolve a collision.
+file contents, but filesystem timestamps/permissions are not preserved. Nothing is
+overwritten: when the destination already has that name, the incoming file is saved
+with a short random id before its extension (`photo.jpg` → `photo-k3f9x.jpg`), and
+the result under **Move into this folder** lists every rename. Undo restores the
+original name and refuses rather than renames if that name has been taken since.
+Transfer errors also show under the button.
 
 This is not an atomic filesystem rename: large files need copy/verification time
 and free disk space. Keep the tab open and do not change either folder from another

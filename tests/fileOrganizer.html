@@ -114,11 +114,17 @@
           && copyStages.some(([stage]) => stage === "verifying") && !copyStages.some(([stage]) => stage === "deleting"),
           "Copy did not preserve the source or verify the complete destination");
         await rejects(() => copyOrganizerFile(source, copySource, destination, "sample-copy.wav", signal()), /already exists/);
+        const renamedCopy = await copyOrganizerFile(source, copySource, destination, "sample-copy.wav", signal(), undefined, { renameOnCollision: true });
+        assert(renamedCopy.renamed && /^sample-copy-[a-z0-9]{5}\.wav$/.test(renamedCopy.name) && await exists(destination, renamedCopy.name)
+          && (await (await destination.getFileHandle("sample-copy.wav")).getFile()).size === payload.length,
+          `Rename on collision did not save beside the existing file: ${renamedCopy.name}`);
+        const freshCopy = await copyOrganizerFile(source, copySource, destination, "fresh-copy.wav", signal(), undefined, { renameOnCollision: true });
+        assert(!freshCopy.renamed && freshCopy.name === "fresh-copy.wav", "A free name was renamed");
         const copyCancel = new AbortController();
         await rejects(() => copyOrganizerFile(source, copySource, destination, "cancel-copy.wav", copyCancel.signal,
           (stage, fraction) => { if (stage === "verifying" && fraction > 0) copyCancel.abort(); }), /Copy canceled/);
         assert(await exists(source, "sample.wav"), "Failed or canceled copy removed the source");
-        passed.push("Verified copies retain originals, reject collisions and preserve sources on cancellation");
+        passed.push("Verified copies retain originals, reject or rename on collisions, and preserve sources on cancellation");
 
         const retained = await write(source, "keep.txt", "original data");
         await write(destination, "keep.txt", "existing data");
@@ -243,9 +249,20 @@
         assert(await exists(uiSource, "a.png"), "Disabled move removed a file");
         get("consent").checked = true; get("consent").dispatchEvent(new Event("change"));
         moveAlpha().click();
-        await until(idle, "Collision did not finish");
-        assert(/already exists/.test(get("status").textContent) && get("filename").value === "a.png"
-          && get("files").children.length === 2 && !get("history").children.length, "Collision advanced the queue or logged success");
+        await until(() => idle() && get("files").children.length === 1, "Colliding move did not finish");
+        const alphaNames = [];
+        for await (const name of alpha.keys()) alphaNames.push(name);
+        const renamedName = alphaNames.find(name => /^a-[a-z0-9]{5}\.png$/.test(name));
+        assert(renamedName && await text(alpha, "a.png") === "Existing project file" && !await exists(uiSource, "a.png"),
+          `Colliding move did not save beside the existing file: ${alphaNames}`);
+        const transferResult = get("transfer-result");
+        assert(!transferResult.hidden && transferResult.classList.contains("ui-callout--warn")
+          && transferResult.textContent.includes(`saved as "${renamedName}"`), `Rename not shown under the Move button: ${transferResult.textContent}`);
+        get("undo").click();
+        await until(() => idle() && get("files").children.length === 2, "Undoing the renamed move did not finish");
+        assert(await exists(uiSource, "a.png") && !await exists(alpha, renamedName) && await text(alpha, "a.png") === "Existing project file",
+          "Undo did not restore the original name or touched the existing file");
+        await until(() => get("filename").value === "a.png", "Undo did not reselect the restored file");
         get("filename").value = "portfolio.png";
         get("filename").dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true }));
         await tick();
@@ -255,8 +272,9 @@
         assert(await exists(alpha, "portfolio.png") && !await exists(uiSource, "a.png"), "UI move did not persist on disk");
         assert(get("filename").value === "b.png", "Successful move did not advance to the next file");
         assert(root.activeElement === moveAlpha(), "Successful move did not restore project button focus");
-        assert(get("history").children.length === 1, "Completed move missing from recent history");
-        passed.push("Shadow-root UI: native image preview, filtering, consent gate, collision recovery, rename, queue advance and focus");
+        assert(get("history").children.length === 3 && get("history").firstElementChild.textContent.startsWith("Moved"),
+          "Completed move missing from recent history");
+        passed.push("Shadow-root UI: native image preview, filtering, consent gate, rename on collision shown under Move, undo, rename, queue advance and focus");
 
         get("project-name").value = "Portfolio";
         get("create-project").click();
@@ -421,9 +439,11 @@
           await until(() => playCalls.length >= 3, "Sample after copying did not auto-play");
           get("previous").click();
           await until(() => get("filename").value === "02.wav" && !get("audio").hidden, "Could not return to copied sample");
-          copyButton().click(); await until(idle, "Copy collision did not finish");
-          assert(get("status").textContent.includes("already exists") && get("filename").value === "02.wav"
-            && await exists(samples, "02.wav"), "Copy collision advanced or removed the original");
+          copyButton().click(); await until(() => idle() && get("filename").value === "03.wav", "Copy collision did not finish");
+          const projectNames = [];
+          for await (const name of sampleProject.keys()) projectNames.push(name);
+          assert(projectNames.some(name => /^02-[a-z0-9]{5}\.wav$/.test(name)) && await exists(samples, "02.wav")
+            && get("transfer-result").classList.contains("ui-callout--warn"), `Copy collision was not saved under a new name: ${projectNames}`);
           get("autoplay").checked = false; get("autoplay").dispatchEvent(new Event("change"));
           const beforeNext = playCalls.length;
           get("next").click(); await until(() => !get("audio").hidden, "Manual preview did not load");
@@ -431,13 +451,24 @@
           get("multiple").checked = true; get("multiple").dispatchEvent(new Event("change"));
           get("clear-selection").click();
           get("files").children[0].click(); get("files").children[2].click();
-          await write(sampleProject, "03.wav", "collision");
-          copyButton().click(); await until(idle, "Partial copy did not finish");
+          // A destination write fails on the second file: the copy stops there and says why under the button
+          // (The workflow holds its own handle for the folder, so patch the prototype for this one step.)
+          const directoryProto = FileSystemDirectoryHandle.prototype;
+          const originalGetFileHandle = directoryProto.getFileHandle;
+          directoryProto.getFileHandle = function (name, options) {
+            if (name === "03.wav" && options?.create) return Promise.reject(new DOMException("The disk is full.", "QuotaExceededError"));
+            return originalGetFileHandle.call(this, name, options);
+          };
+          try {
+            copyButton().click(); await until(idle, "Partial copy did not finish");
+          } finally { directoryProto.getFileHandle = originalGetFileHandle; }
+          const failure = get("transfer-result");
           assert(get("status").textContent.includes("1 of 2 files copied")
-            && await exists(samples, "01.wav") && await exists(samples, "03.wav")
-            && await exists(sampleProject, "01.wav") && await text(sampleProject, "03.wav") === "collision"
+            && !failure.hidden && failure.classList.contains("ui-callout--danger")
+            && failure.textContent.includes('Stopped at "03.wav"') && failure.textContent.includes("The disk is full.")
+            && await exists(samples, "01.wav") && await exists(samples, "03.wav") && await exists(sampleProject, "01.wav")
             && get("files").querySelectorAll('[aria-pressed="true"]').length === 1,
-            "Partial copy did not preserve originals, stop on collision, and retain the remaining selection");
+            `Partial copy did not preserve originals, stop at the failure, report it under the button, and keep the remaining selection: ${failure.textContent}`);
           services.pickDirectory = async side => side === "source" ? samples : sampleProject;
           get("saved-add").click(); await until(idle, "Saving audio destination did not finish");
           const savedCopy = get("saved-list").querySelector('[aria-label="Copy to saved Samples"]');
@@ -525,8 +556,19 @@
         get("clear-selection").click();
         clickFile(0); clickFile(1); clickFile(2);
         await write(bulkDestination, "01.png", "Existing");
-        get("move-here").click();
-        await until(() => idle() && files.children.length === 37, "Partial bulk failure did not finish");
+        // 01.png collides (so it would be renamed), and writing it fails: the move stops there
+        const bulkProto = FileSystemDirectoryHandle.prototype;
+        const bulkGetFileHandle = bulkProto.getFileHandle;
+        bulkProto.getFileHandle = function (name, options) {
+          if (name.startsWith("01") && options?.create) return Promise.reject(new DOMException("The disk is full.", "QuotaExceededError"));
+          return bulkGetFileHandle.call(this, name, options);
+        };
+        try {
+          get("move-here").click();
+          await until(() => idle() && files.children.length === 37, "Partial bulk failure did not finish");
+        } finally { bulkProto.getFileHandle = bulkGetFileHandle; }
+        assert(get("transfer-result").classList.contains("ui-callout--danger")
+          && get("transfer-result").textContent.includes('Stopped at "01.png"'), "Bulk failure not shown under the Move button");
         assert(await exists(bulkDestination, "00.png") && !await exists(bulkSource, "00.png")
           && await exists(bulkSource, "01.png") && await exists(bulkSource, "02.png")
           && !await exists(bulkDestination, "02.png"), "Failed bulk move continued or undid a completed move");

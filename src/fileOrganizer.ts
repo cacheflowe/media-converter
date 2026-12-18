@@ -34,15 +34,46 @@ function isNamedError(error: unknown, name: string) {
   return error instanceof Error && error.name === name;
 }
 
-async function requireUnusedName(directory: OrganizerDirectory, name: string) {
+/** True when a file or folder called `name` exists in `directory`. */
+async function isNameTaken(directory: OrganizerDirectory, name: string) {
   try {
     await directory.getFileHandle(name);
   } catch (error) {
-    if (isNamedError(error, "NotFoundError")) return;
+    if (isNamedError(error, "NotFoundError")) return false;
     if (!isNamedError(error, "TypeMismatchError")) throw error;
   }
-  throw new Error(`"${name}" already exists in this destination. Choose another name or folder; nothing was overwritten.`);
+  return true;
 }
+
+async function requireUnusedName(directory: OrganizerDirectory, name: string) {
+  if (await isNameTaken(directory, name)) {
+    throw new Error(`"${name}" already exists in this destination. Choose another name or folder; nothing was overwritten.`);
+  }
+}
+
+const ID_CHARS = "abcdefghijkmnpqrstuvwxyz23456789";
+
+/** `photo.jpg` → `photo-k3f9x.jpg`: a short random id before the extension. */
+export function withShortId(name: string) {
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(5)), (n) => ID_CHARS[n % ID_CHARS.length]).join("");
+  const dot = name.lastIndexOf(".");
+  return dot > 0 ? `${name.slice(0, dot)}-${id}${name.slice(dot)}` : `${name}-${id}`;
+}
+
+/** `name` if it's free in `directory`, otherwise `name` with a short random id that is. */
+async function unusedName(directory: OrganizerDirectory, name: string) {
+  if (!(await isNameTaken(directory, name))) return name;
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const candidate = withShortId(name);
+    if (!(await isNameTaken(directory, candidate))) return candidate;
+  }
+  throw new Error(`Couldn't find a free name for "${name}" in this destination; nothing was overwritten.`);
+}
+
+export type OrganizerTransferOptions = {
+  /** When the name is taken, save under the name plus a short random id instead of refusing. */
+  renameOnCollision?: boolean;
+};
 
 export async function createOrganizerFolder(directory: OrganizerDirectory, name: string) {
   validateOrganizerName(name);
@@ -79,8 +110,9 @@ export async function moveOrganizerFile(
   name: string,
   signal: AbortSignal,
   onProgress: (stage: OrganizerMoveStage, fraction: number) => void = () => {},
+  options: OrganizerTransferOptions = {},
 ) {
-  return transferOrganizerFile(sourceDirectory, sourceHandle, destinationDirectory, name, signal, onProgress, true);
+  return transferOrganizerFile(sourceDirectory, sourceHandle, destinationDirectory, name, signal, onProgress, true, options);
 }
 
 export async function copyOrganizerFile(
@@ -90,8 +122,9 @@ export async function copyOrganizerFile(
   name: string,
   signal: AbortSignal,
   onProgress: (stage: OrganizerMoveStage, fraction: number) => void = () => {},
+  options: OrganizerTransferOptions = {},
 ) {
-  return transferOrganizerFile(sourceDirectory, sourceHandle, destinationDirectory, name, signal, onProgress, false);
+  return transferOrganizerFile(sourceDirectory, sourceHandle, destinationDirectory, name, signal, onProgress, false, options);
 }
 
 /** Removes a copied file from the destination only if its size and timestamp match the original copy. */
@@ -121,7 +154,9 @@ async function transferOrganizerFile(
   signal: AbortSignal,
   onProgress: (stage: OrganizerMoveStage, fraction: number) => void,
   removeSource: boolean,
+  options: OrganizerTransferOptions,
 ) {
+  const requestedName = name;
   let destinationCreated = false;
   let removingSource = false;
   try {
@@ -130,7 +165,8 @@ async function transferOrganizerFile(
     if (await sourceDirectory.isSameEntry(destinationDirectory)) {
       throw new Error("Choose a destination different from the source folder.");
     }
-    await requireUnusedName(destinationDirectory, name);
+    if (options.renameOnCollision) name = await unusedName(destinationDirectory, name);
+    else await requireUnusedName(destinationDirectory, name);
     const source = await sourceHandle.getFile();
     signal.throwIfAborted();
     const destinationHandle = await destinationDirectory.getFileHandle(name, { create: true });
@@ -167,12 +203,13 @@ async function transferOrganizerFile(
       throw new Error(`A file changed during the ${removeSource ? "move" : "copy"}. Check both folders before retrying.`);
     }
     signal.throwIfAborted();
-    if (!removeSource) return { name, size: source.size, lastModified: currentDestination.lastModified };
+    const renamed = name !== requestedName;
+    if (!removeSource) return { name, renamed, size: source.size, lastModified: currentDestination.lastModified };
     onProgress("deleting", 1);
     signal.throwIfAborted();
     removingSource = true;
     await sourceDirectory.removeEntry(sourceHandle.name);
-    return { name, size: source.size, lastModified: currentDestination.lastModified };
+    return { name, renamed, size: source.size, lastModified: currentDestination.lastModified };
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     const message = removingSource

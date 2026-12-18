@@ -90,6 +90,7 @@ export function createFileOrganizerWorkflow(
   const savedTitle = get<HTMLElement>("saved-title");
   const refresh = get<HTMLButtonElement>("refresh");
   const moveHere = get<HTMLButtonElement>("move-here");
+  const transferResultBox = get<HTMLElement>("transfer-result");
   const createProject = get<HTMLButtonElement>("create-project");
   const previous = get<HTMLButtonElement>("previous");
   const restart = get<HTMLButtonElement>("restart");
@@ -182,6 +183,13 @@ export function createFileOrganizerWorkflow(
     status.classList.toggle("organizer-error", error);
   }
 
+  /** The last copy/move's outcome, under the Move button where the transfer started. */
+  function transferResult(text: string | null, tone: "success" | "warn" | "danger" = "success") {
+    transferResultBox.hidden = !text;
+    transferResultBox.textContent = text ?? "";
+    transferResultBox.className = `ui-callout ui-callout--${tone}`;
+  }
+
   function sync() {
     const busy = !!operation;
     const audioMode = isAudioMode();
@@ -236,8 +244,8 @@ export function createFileOrganizerWorkflow(
     safety.classList.toggle("ui-callout--danger", !copyMode);
     safety.classList.toggle("ui-callout--success", copyMode);
     safety.textContent = copyMode
-      ? "Copies are verified byte for byte; the original stays in the source folder. Existing filenames are blocked, not overwritten. Canceled or failed copies may leave a destination file."
-      : "Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin. Existing filenames are blocked, not overwritten. Keep this tab open and avoid editing either folder during a move. Canceled or failed moves may leave a destination copy.";
+      ? "Copies are verified byte for byte; the original stays in the source folder. Nothing is overwritten: a file whose name is taken gets a short id added (photo-k3f9x.jpg). Canceled or failed copies may leave a destination file."
+      : "Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin. Nothing is overwritten: a file whose name is taken gets a short id added (photo-k3f9x.jpg). Keep this tab open and avoid editing either folder during a move. Canceled or failed moves may leave a destination copy.";
     moveHere.innerHTML = `${uiIcon(copyMode ? "copy" : "arrow-right")}<span>${copyMode ? "Copy" : "Move"} into this folder</span>`;
     sourcePath.dataset.empty = String(!sourceStack.length);
     destinationPath.dataset.empty = String(!destinationStack.length);
@@ -652,7 +660,7 @@ export function createFileOrganizerWorkflow(
     message(`Saved "${entry.label}" for future visits.`);
   }
 
-  async function run(action: (signal: AbortSignal) => Promise<void>, isMove = false) {
+  async function run(action: (signal: AbortSignal) => Promise<void>, isMove = false, reportBelow = false) {
     if (operation) return;
     stopHoverPreview();
     const controller = new AbortController();
@@ -666,8 +674,10 @@ export function createFileOrganizerWorkflow(
     } catch (error) {
       const aborted = error instanceof Error && error.name === "AbortError";
       if (!aborted) logger.error("File organizer failed:", error);
-      message(aborted && !isMove ? "Folder selection or reading canceled. Previous selections are unchanged."
-        : error instanceof Error ? error.message : String(error), !aborted);
+      const text = aborted && !isMove ? "Folder selection or reading canceled. Previous selections are unchanged."
+        : error instanceof Error ? error.message : String(error);
+      message(text, !aborted);
+      if (reportBelow) transferResult(text, aborted ? "warn" : "danger");
     } finally {
       operation = null;
       moving = false;
@@ -760,8 +770,10 @@ export function createFileOrganizerWorkflow(
     let completed = 0;
     let lastCopiedIndex = index;
     const transferred: UndoItem[] = [];
+    const renamed: string[] = [];
     video.pause();
     audio.pause();
+    transferResult(null);
     try {
       await run(async signal => {
         if (!copying && sourceReadOnly) await requestOrganizerDirectoryAccess(parent);
@@ -777,7 +789,8 @@ export function createFileOrganizerWorkflow(
               progress.value = (completed + fileProgress) / handles.length;
               cancel.disabled = stage === "deleting";
               message(`${completed + 1} of ${handles.length}: ${stage === "deleting" ? "Verified. Removing" : stage === "copying" ? "Copying" : "Verifying"} ${handle.name} - ${Math.round(fraction * 100)}%`);
-            });
+            }, { renameOnCollision: true });
+            if (result.renamed) renamed.push(`"${name ?? handle.name}" saved as "${result.name}"`);
             transferred.push({
               sourceDir: parent,
               sourceName: handle.name,
@@ -807,9 +820,14 @@ export function createFileOrganizerWorkflow(
           }
         }
         const verb = copying ? "Copied" : "Moved";
-        message(handles.length === 1 ? `${verb} "${handles[0].name}" to ${folder.name} / ${name}.`
-          : `${verb} ${completed} files to ${folder.name}.`);
-      }, true);
+        const done = handles.length === 1 ? `${verb} "${handles[0].name}" to ${folder.name} / ${transferred[0].destName}.`
+          : `${verb} ${completed} files to ${folder.name}.`;
+        message(done);
+        transferResult(
+          renamed.length ? `${done} ${renamed.length === 1 ? "A file with that name was already there, so" : `${renamed.length} names were already taken, so`} ${renamed.join(", ")}.` : done,
+          renamed.length ? "warn" : "success",
+        );
+      }, true, true);
     } finally {
       if (transferred.length) {
         undoStack.push({ mode: copying ? "copy" : "move", destLabel: folder.name, items: transferred });

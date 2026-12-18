@@ -163,7 +163,7 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                 </div>
                 <p id="organizer-safety" class="ui-callout ui-callout--danger">
                   Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin.
-                  Existing filenames are blocked, not overwritten. Keep this tab open and avoid editing either folder during a move.
+                  Nothing is overwritten: a file whose name is taken gets a short id added (photo-k3f9x.jpg). Keep this tab open and avoid editing either folder during a move.
                   Canceled or failed moves may leave a destination copy.
                 </p>
                 <label id="organizer-consent-label" class="organizer-consent">
@@ -181,6 +181,7 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                   <div class="ui-toolbar">
                     <button type="button" id="organizer-move-here">${uiIcon("arrow-right")}<span>Move into this folder</span></button>
                   </div>
+                  <p id="organizer-transfer-result" class="ui-callout" role="status" aria-live="polite" hidden></p>
                   <div class="organizer-create">
                     <input type="text" id="organizer-project-name" placeholder="New project folder" aria-label="New project folder name" autocomplete="off" />
                     <button type="button" id="organizer-create-project" class="secondary outline">Create</button>
