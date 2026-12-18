@@ -32,6 +32,33 @@ export async function decodeImageFile(file: File): Promise<ImageBitmap> {
   }
 }
 
+/**
+ * An object URL an `<img>` can show for this image file (revoke it when done).
+ * Most formats use the file itself; HEIC/HEIF, which only Safari's `<img>`
+ * decodes, is decoded with libheif and re-encoded as a JPEG at most `maxSize`
+ * px on its longer side.
+ */
+export async function imagePreviewUrl(file: File, maxSize = 320): Promise<string> {
+  if (!isHeicFile(file)) return URL.createObjectURL(file);
+  const bitmap = await decodeImageFile(file);
+  try {
+    const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+    const canvas = drawResizedHighQuality(
+      bitmap,
+      bitmap.width,
+      bitmap.height,
+      Math.max(1, Math.round(bitmap.width * scale)),
+      Math.max(1, Math.round(bitmap.height * scale)),
+    );
+    const blob = await new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not encode the preview."))), "image/jpeg", 0.85),
+    );
+    return URL.createObjectURL(blob);
+  } finally {
+    bitmap.close();
+  }
+}
+
 // --- Formatting ---
 export function formatBytes(bytes: number, decimals = 2): string {
   if (bytes === 0) return "0 Bytes";

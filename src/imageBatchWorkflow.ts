@@ -3,7 +3,7 @@
 // batch engine; this module supplies the image-specific settings + processor.
 import { logger } from "./logger";
 import { createBatchEngine } from "./batchShared";
-import { drawResizedHighQuality, decodeImageFile, isHeicFile } from "./shared";
+import { drawResizedHighQuality, decodeImageFile, imagePreviewUrl } from "./shared";
 import { bindBgRemoveControls } from "./bgRemoveControls";
 import { applyBackgroundFill, removeBackgroundCanvas } from "./backgroundRemoval";
 import { getUpscaleBackend, upscaleCanvas, type UpscaleModelId } from "./upscaler";
@@ -104,22 +104,8 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
     },
     zipName: "media-converter-images.zip",
     processButtonLabel: (n) => `🖼️ Process All Images (${n})`,
-    makeThumb: async (file) => {
-      if (!isHeicFile(file)) return URL.createObjectURL(file);
-      // <img> can't show HEIC outside Safari, so render a small decoded thumbnail
-      const bitmap = await decodeImageFile(file);
-      const scale = Math.min(1, 320 / Math.max(bitmap.width, bitmap.height));
-      const canvas = drawResizedHighQuality(
-        bitmap,
-        bitmap.width,
-        bitmap.height,
-        Math.max(1, Math.round(bitmap.width * scale)),
-        Math.max(1, Math.round(bitmap.height * scale)),
-      );
-      bitmap.close();
-      const blob = await canvasToBlob(canvas, "image/jpeg", 0.85);
-      return URL.createObjectURL(blob);
-    },
+    // <img> can't show HEIC outside Safari, so HEIC gets a small decoded thumbnail
+    makeThumb: (file) => imagePreviewUrl(file),
     process: async (file, onProgress) => {
       const bitmap = await decodeImageFile(file);
       try {

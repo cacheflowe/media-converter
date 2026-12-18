@@ -3,14 +3,14 @@ import {
   copyOrganizerFile, createOrganizerFolder, moveOrganizerFile, organizerMediaKind, readOrganizerDirectory,
   undoCopiedOrganizerFile, type OrganizerDirectory,
 } from "./fileOrganizer";
-import { formatBytes } from "./shared";
+import { formatBytes, imagePreviewUrl, isHeicFile } from "./shared";
 import { createVideoThumbnail } from "./videoThumbnail";
 import {
   createOrganizerDestinationStore, requestOrganizerDirectoryAccess,
   type OrganizerDestinationStore, type SavedOrganizerDestination,
 } from "./organizerDestinations";
 import type { ToolkitRoot } from "./toolkitCore";
-import { uiButton, uiHint } from "./uiKit";
+import { uiButton, uiHint, uiIcon } from "./uiKit";
 import { createFolderTree, type FolderTree } from "./uiFolderTree";
 
 type DirectorySide = "source" | "destination";
@@ -238,7 +238,7 @@ export function createFileOrganizerWorkflow(
     safety.textContent = copyMode
       ? "Copies are verified byte for byte; the original stays in the source folder. Existing filenames are blocked, not overwritten. Canceled or failed copies may leave a destination file."
       : "Each move copies and verifies every byte before permanently deleting the source, without the Recycle Bin. Existing filenames are blocked, not overwritten. Keep this tab open and avoid editing either folder during a move. Canceled or failed moves may leave a destination copy.";
-    moveHere.textContent = `${copyMode ? "Copy" : "Move"} into this folder`;
+    moveHere.innerHTML = `${uiIcon(copyMode ? "copy" : "arrow-right")}<span>${copyMode ? "Copy" : "Move"} into this folder</span>`;
     sourcePath.dataset.empty = String(!sourceStack.length);
     destinationPath.dataset.empty = String(!destinationStack.length);
     sourcePath.textContent = sourceStack.map(folder => folder.name).join(" / ") || "No source folder selected";
@@ -360,7 +360,17 @@ export function createFileOrganizerWorkflow(
       }
       const element = kind === "image" ? image : kind === "video" ? video : audio;
       if (kind === "audio") audio.preload = isAudioMode() && autoplay.checked ? "auto" : "metadata";
-      previewUrl = URL.createObjectURL(file);
+      if (kind === "image" && isHeicFile(file)) {
+        // Only Safari's <img> shows HEIC: decode it to a screen-sized JPEG
+        const url = await imagePreviewUrl(file, 2048);
+        if (version !== previewVersion || !active) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        previewUrl = url;
+      } else {
+        previewUrl = URL.createObjectURL(file);
+      }
       element.src = previewUrl;
       element.hidden = false;
       previewFallback.hidden = true;
@@ -488,8 +498,10 @@ export function createFileOrganizerWorkflow(
                 if (version !== listVersion || !panelShown()) return;
                 thumbnail.src = src;
               } else {
-                const url = URL.createObjectURL(file);
+                // HEIC is decoded to a small JPEG; other images load as they are
+                const url = await imagePreviewUrl(file, 480);
                 thumbnailUrls.push(url);
+                if (version !== listVersion || !panelShown()) return;
                 thumbnail.src = url;
               }
             } catch (error) {

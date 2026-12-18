@@ -178,7 +178,9 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                   <p id="organizer-destination-path" class="ui-path"></p>
                   <input type="search" id="organizer-search" placeholder="Filter project folders..." aria-label="Filter project folders" />
                   <div id="organizer-destinations" class="organizer-destinations" role="group" aria-label="Project destinations"></div>
-                  <button type="button" id="organizer-move-here" class="secondary outline organizer-wide">Move into this folder</button>
+                  <div class="ui-toolbar">
+                    <button type="button" id="organizer-move-here">${uiIcon("arrow-right")}<span>Move into this folder</span></button>
+                  </div>
                   <div class="organizer-create">
                     <input type="text" id="organizer-project-name" placeholder="New project folder" aria-label="New project folder name" autocomplete="off" />
                     <button type="button" id="organizer-create-project" class="secondary outline">Create</button>
