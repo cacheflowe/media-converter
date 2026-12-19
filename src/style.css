@@ -863,9 +863,10 @@ button.entry-continue[hidden] {
   opacity: 0.35;
 }
 
-/* Section transport: Start / Play section / Play all, under the section list */
+/* Section transport: Start / Play section / Play all, under the trim timeline */
 .trim-transport {
   align-items: center;
+  margin: -0.25rem 0 var(--pico-spacing);
 }
 
 .trim-transport-label {

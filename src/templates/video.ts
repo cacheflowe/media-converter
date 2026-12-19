@@ -97,8 +97,8 @@ None detected</pre
                   </div>
                   <div id="trim-timeline" class="ui-stack"></div>
                   <small class="ui-hint">
-                    Drag the handles to set the start and end, or drag the highlighted range to move it. Press the
-                    filmstrip to scrub. Hold <kbd>Shift</kbd> for frame-by-frame precision (touch: drag down, then
+                    Drag the handles to set the start and end, or drag the highlighted range to move it. Drag the
+                    playhead's top or the time ruler (or press a gap) to scrub. Hold <kbd>Shift</kbd> for frame-by-frame precision (touch: drag down, then
                     sideways). Type exact times (<code>1:02.5</code> or <code>62.5</code>) in Start / End.
                   </small>
 

@@ -17,7 +17,7 @@ Features:
   name, e.g. `clip_section02_Intro.mp4`): a download button on each section, or
   **Export sections as separate files** for a ZIP from Convert; **Add Section** fills the free
   time at or after the playhead, or splits the section under it; playing inside a section
-  stops at its end, and under the list **Start** / **Play section** / **Play all** rewind,
+  stops at its end, and under the timeline **Start** / **Play section** / **Play all** rewind,
   play the selected section, or preview every section joined), crop, resize, rotate, speed change /
   time-lapse (skip or motion-blur frames, pitch-preserving audio), frame-rate
   resampling (repeat or blend), audio transcode/copy/strip, **Enhance Voice**
@@ -411,7 +411,7 @@ and helpers rather than adding one-off styles:
 - `createTimeline()` (`src/uiTimeline.ts`) with `.ui-timeline` — the shared trim / range editor used by
   video and audio trim, Join clip trims and Add Audio: a track with a filmstrip or waveform background
   (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a
-  draggable body, dimmed gaps, a playhead with scrubbing (`playhead: false` to turn off; `scrubbable: false` keeps a read-only
+  draggable body, dimmed gaps, a playhead with scrubbing (press the empty track, the ruler, or drag the playhead's cap; `playhead: false` to turn off; `scrubbable: false` keeps a read-only
   playhead, as in narration recording progress), a ruler, and
   a drag bubble. Holding Shift while dragging (or dragging down on touch) slows a grip, range or scrub drag
   8× (finer than a frame per pixel on short clips; on long ones at most 50× slower); press or release

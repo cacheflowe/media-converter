@@ -770,12 +770,29 @@ details.ui-disclosure[open] > summary {
 }
 
 .ui-timeline.no-playhead .ui-timeline-track,
-.ui-timeline.no-scrub .ui-timeline-track {
+.ui-timeline.no-scrub .ui-timeline-track,
+.ui-timeline.no-playhead .ui-timeline-ruler,
+.ui-timeline.no-scrub .ui-timeline-ruler {
   cursor: default;
+}
+
+.ui-timeline.no-scrub .ui-timeline-playhead-cap {
+  pointer-events: none;
+}
+
+/* The cap is the playhead's grip: a bigger invisible hit area above the track
+   (not below, where the range grips are) */
+.ui-timeline-playhead-cap::before {
+  content: "";
+  position: absolute;
+  inset: -8px -8px 0;
 }
 
 .ui-timeline-playhead-cap {
   position: absolute;
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
   top: -4px;
   left: 50%;
   width: 12px;
@@ -822,6 +839,8 @@ details.ui-disclosure[open] > summary {
 
 .ui-timeline-ruler {
   position: relative;
+  cursor: ew-resize;
+  touch-action: none;
   height: 1.1rem;
   margin-top: 0.35rem;
   font-size: 0.68rem;

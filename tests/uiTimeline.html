@@ -191,6 +191,29 @@
           assert(hit?.dataset?.edge === edge, `The ${edge} grip (offset ${dx}) is covered by ${hit?.tagName}.${hit?.className}`);
         }
         passed.push("Between touching ranges the active range's grips stay grabbable, with a wider outer hit area");
+
+        // --- Scrubbing when ranges cover the track: drag the playhead's cap, or press the ruler ---
+        tl.setRanges([{ start: 0, end: 5 }, { start: 5, end: 10 }], 0);
+        tl.setPlayhead(3);
+        events.seeks = [];
+        const cap = tl.element.querySelector(".ui-timeline-playhead-cap");
+        const capBox = cap.getBoundingClientRect();
+        assert(document.elementFromPoint(capBox.left + capBox.width / 2, capBox.top + 2) === cap, "The playhead cap should be grabbable");
+        pointer(cap, "pointerdown", x(3) + 7);
+        pointer(track, "pointermove", x(3) + 57);
+        pointer(track, "pointerup", x(3) + 57);
+        assert(near(events.seeks[0].t, 3) && events.seeks.at(-1).final && near(events.seeks.at(-1).t, 4),
+          `Cap drag should scrub from the playhead (no jump) to 4 s: ${JSON.stringify(events.seeks)}`);
+        assert(JSON.stringify(tl.getRanges()) === JSON.stringify([{ start: 0, end: 5 }, { start: 5, end: 10 }]), "Cap drag moved a range");
+        events.seeks = [];
+        const rulerEl = tl.element.querySelector(".ui-timeline-ruler");
+        pointer(rulerEl, "pointerdown", x(8));
+        pointer(track, "pointermove", x(7));
+        pointer(track, "pointerup", x(7));
+        assert(near(events.seeks[0].t, 8) && events.seeks.at(-1).final && near(events.seeks.at(-1).t, 7),
+          `Ruler press should scrub: ${JSON.stringify(events.seeks)}`);
+        assert(JSON.stringify(tl.getRanges()) === JSON.stringify([{ start: 0, end: 5 }, { start: 5, end: 10 }]), "Ruler scrub moved a range");
+        passed.push("With ranges covering the track, the playhead's cap and the ruler scrub without moving ranges");
         tl.destroy();
         input.remove();
 

@@ -369,9 +369,39 @@ export function createTimeline(opts: TimelineOptions): Timeline {
     );
   }
 
+  /** Starts a scrub drag at `value` (the pointer, or the playhead when grabbing its cap). */
+  function startScrub(e: PointerEvent, value: number) {
+    drag = { kind: "scrub", pointerId: e.pointerId, lastX: e.clientX, startY: e.clientY, value };
+    track.focus();
+    playhead = drag.value;
+    renderPlayhead();
+    showBubble(drag.value);
+    opts.onSeek?.(drag.value, false);
+    try {
+      track.setPointerCapture(e.pointerId);
+    } catch {
+      /* synthetic or already-released pointer: moves still arrive on the track */
+    }
+    element.classList.add("is-scrubbing");
+  }
+
+  // The ruler scrubs too: with sections covering the track, pressing the track
+  // selects or moves them, so the ruler (and the playhead's cap) is where to scrub
+  ruler.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !duration || !scrubbable) return;
+    e.preventDefault();
+    startScrub(e, timeAt(e.clientX));
+  });
+
   track.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || !duration) return;
     const target = e.target as HTMLElement;
+    if (target.closest(".ui-timeline-playhead-cap")) {
+      if (!scrubbable) return;
+      e.preventDefault();
+      startScrub(e, playhead);
+      return;
+    }
     const handle = target.closest<HTMLElement>(".ui-timeline-handle");
     const region = target.closest<HTMLElement>(".ui-timeline-region");
     e.preventDefault();
@@ -397,19 +427,15 @@ export function createTimeline(opts: TimelineOptions): Timeline {
       opts.onSeek?.(r.start, false);
     } else {
       if (!scrubbable) return;
-      drag = { kind: "scrub", ...base, value: timeAt(e.clientX) };
-      track.focus();
-      playhead = drag.value;
-      renderPlayhead();
-      showBubble(drag.value);
-      opts.onSeek?.(drag.value, false);
+      startScrub(e, timeAt(e.clientX));
+      return;
     }
     try {
       track.setPointerCapture(e.pointerId);
     } catch {
       /* synthetic or already-released pointer: moves still arrive on the track */
     }
-    element.classList.add(drag.kind === "scrub" ? "is-scrubbing" : "is-editing");
+    element.classList.add("is-editing");
   });
 
   track.addEventListener("pointermove", (e) => {

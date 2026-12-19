@@ -412,7 +412,7 @@ export function createTrimController(
     void media.play().catch(() => {});
   }
 
-  // --- Section transport (under the section list) ---
+  // --- Section transport (under the timeline controls) ---
   const transport = sectionList ? document.createElement("div") : null;
   const transportLabel = document.createElement("span");
   transportLabel.className = "trim-transport-label";
@@ -428,7 +428,7 @@ export function createTrimController(
   if (transport && sectionList) {
     transport.className = "ui-toolbar ui-toolbar--compact trim-transport";
     transport.append(transportLabel, toStartButton, playSectionButton, playAllButton);
-    sectionList.after(transport);
+    controls.after(transport); // right under the timeline and its Start / End row
   }
   function setPlayButton(b: HTMLButtonElement, on: boolean, text: string, label: string) {
     b.innerHTML = `${uiIcon(on ? "pause" : "play")}${on ? "Pause" : text}`;
