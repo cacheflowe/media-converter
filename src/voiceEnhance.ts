@@ -300,14 +300,14 @@ export async function setupVoiceEnhance(args: {
 
   if (options.neuralMix !== null) {
     neural = await import("./neuralDenoise");
-    denoised = await neural.prepareDenoisedAudio(track, span, (message) => onStatus(`🧠 ${message}`), isCancelled);
+    denoised = await neural.prepareDenoisedAudio(track, span, (message) => onStatus(message), isCancelled);
     if (isCancelled()) throw canceled();
     if (denoised) pre = neural.createDenoiseSubstitute(denoised, options.neuralMix);
   }
 
   let gainDb = 0;
   if (options.targetDb !== null) {
-    onStatus("🎙️ Measuring loudness...");
+    onStatus("Measuring loudness...");
     const samples = denoised && neural ? neural.denoisedSamples(denoised, ranges) : trackSamples(track, ranges);
     gainDb = await measureNormalizeGainDb(options, samples, isCancelled);
     if (isCancelled()) throw canceled();

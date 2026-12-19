@@ -1,6 +1,7 @@
 // Batch image processing: shared format/quality/resize settings applied to many
 // images. Queue, thumbnails, and ZIP "Download all" are handled by the generic
 // batch engine; this module supplies the image-specific settings + processor.
+import { uiIcon } from "./uiKit";
 import { logger } from "./logger";
 import { createBatchEngine } from "./batchShared";
 import { drawResizedHighQuality, decodeImageFile, imagePreviewUrl } from "./shared";
@@ -46,7 +47,7 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
   enableUpscale.addEventListener("change", async () => {
     if (!enableUpscale.checked) return;
     if ((await getUpscaleBackend()) !== "webgpu") {
-      upscaleStatus.textContent = "⚠️ WebGPU isn't available in this browser, so upscaling runs on the CPU and is very slow.";
+      upscaleStatus.textContent = "WebGPU isn't available in this browser, so upscaling runs on the CPU and is very slow.";
     }
   });
   g<HTMLElement>("batch-privacy-found").textContent = "Every image is re-encoded without EXIF, GPS or XMP metadata.";
@@ -103,7 +104,7 @@ export function createImageBatchWorkflow({ root }: CreateImageBatchOptions) {
       downloadAll: g<HTMLButtonElement>("batch-download-all"),
     },
     zipName: "media-converter-images.zip",
-    processButtonLabel: (n) => `🖼️ Process All Images (${n})`,
+    processButtonLabel: (n) => `${uiIcon("zap")}Process All Images (${n})`,
     // <img> can't show HEIC outside Safari, so HEIC gets a small decoded thumbnail
     makeThumb: (file) => imagePreviewUrl(file),
     process: async (file, onProgress) => {

@@ -74,6 +74,21 @@
   vertical-align: -0.125em;
 }
 
+/* Icon + text: buttons, link-buttons and headings that start with a uiIcon().
+   Zero specificity, so any component's own display (or a hidden state) wins. */
+:where(button:has(> .ui-icon), [role="button"]:has(> .ui-icon)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+}
+
+:where(h1, h2, h3, h4):has(> .ui-icon:first-child) {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
 .ui-segmented-item > span {
   display: inline-flex;
   align-items: center;
@@ -130,6 +145,35 @@
 .ui-toolbar--compact > :is(button, a[role="button"]) {
   font-size: 0.8rem;
   padding: 0.3rem 0.6rem;
+}
+
+/* The final action of a flow (e.g. Download after converting): a large filled button */
+.ui-btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.ui-btn-lg > .ui-icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* A button that fills its row */
+.ui-btn-block {
+  width: 100%;
+}
+
+/* A wrapping inline row: an action and what goes with it (a size, a status) */
+.ui-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.ui-cluster > * {
+  margin: 0;
 }
 
 .ui-btn-sm {
@@ -936,6 +980,129 @@ input.ui-time-field {
   font-family: var(--pico-font-family-monospace, monospace);
   font-size: 0.85rem;
   text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   List rows (.ui-list / .ui-list-row): one bordered row per item, with a main
+   area (a select button, a checkbox label or text), optional fields, and
+   actions pushed to the end; they wrap under the main area when narrow.
+   Used by Time Crop sections, scene detection, per-section results and the
+   batch queues.
+   --------------------------------------------------------------------------- */
+.ui-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-list--scroll {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.ui-list > li {
+  list-style: none;
+  margin: 0;
+}
+
+.ui-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  font-size: 0.85rem;
+}
+
+.ui-list-row.is-active {
+  border-color: var(--pico-primary-border);
+  background: color-mix(in srgb, var(--pico-primary-background) 12%, transparent);
+}
+
+.ui-list--compact .ui-list-row {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* The row's main area: grows, and the rest wraps below it when narrow */
+.ui-list-main {
+  flex: 1 1 12rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+button.ui-list-main {
+  width: auto;
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  box-shadow: none;
+}
+
+button.ui-list-main:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
+}
+
+label.ui-list-main {
+  cursor: pointer;
+}
+
+label.ui-list-main input {
+  flex: none;
+  margin: 0;
+}
+
+/* Title + muted detail stacked */
+.ui-list-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.ui-list-text small,
+.ui-list-meta {
+  color: var(--pico-muted-color);
+}
+
+/* A single-line name that truncates */
+.ui-list-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-list-meta {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.ui-list-actions > :is(button, a[role="button"]) {
+  width: auto;
+  margin: 0;
 }
 
 /* Compact text input for dense rows (e.g. a Time Crop section's label), sized

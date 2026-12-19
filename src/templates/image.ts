@@ -32,13 +32,13 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                   </label>
                 </div>
               </div>
-              <small class="ui-hint" style="text-align: center; margin-top: 0.5rem">
+              <small class="ui-hint player-caption">
                 Enable Crop or Redaction to activate a tool. Drag crop corners directly on the preview, or paint
                 redactions over sensitive areas. After Extract Text, the Text tool selects lines to copy.
               </small>
             </article>
 
-            ${configCard({ id: "panel-img-ocr", title: `${uiIcon("text-scan")} Extract Text (OCR)` }, /*html*/ `
+            ${configCard({ id: "panel-img-ocr", icon: "text-scan", title: "Extract Text (OCR)" }, /*html*/ `
             <p class="ui-hint">
               Reads the text in the image, such as a screenshot, so you can copy all of it or just the lines you pick.
               Runs in your browser with PaddleOCR; the models (about 12.5 MB) download once and are cached. Best with
@@ -70,7 +70,7 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
               <div class="meta-grid">
                 <div class="meta-item">
                   <span class="meta-label">File Name</span>
-                  <span id="img-meta-name" style="word-break: break-all; font-weight: 500">-</span>
+                  <span id="img-meta-name" class="meta-file-name">-</span>
                 </div>
                 <div class="meta-item">
                   <span class="meta-label">File Size</span>
@@ -97,8 +97,8 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
           <!-- Column 2: image settings -->
           <div class="workshop-main">
             <h3 class="column-heading"><span class="column-step">2</span>Edit & Configure</h3>
-            <form id="image-form" class="settings-stack" style="margin-bottom: 0">
-              ${configCard({ id: "panel-img-rotation", title: "🔄 Rotate Image" }, /*html*/ `
+            <form id="image-form" class="settings-stack">
+              ${configCard({ id: "panel-img-rotation", icon: "rotate", title: "Rotate Image" }, /*html*/ `
                 <label for="img-rotation">Rotation clockwise</label>
                 <select id="img-rotation">
                   <option value="0" selected>None</option>
@@ -108,11 +108,11 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                 </select>
                 <small>Rotation happens before crop and resize. Quarter turns swap the output width and height.</small>
               `)}
-              ${configCard({ id: "panel-img-crop", title: "✂️ Crop Region" }, /*html*/ `
+              ${configCard({ id: "panel-img-crop", icon: "crop", title: "Crop Region" }, /*html*/ `
                 <div class="ui-switch-group">
                   ${uiSwitch({ id: "img-enable-crop", label: "Crop the image", checked: true })}
                   <div class="ui-switch-body">
-                <div class="grid" style="margin-bottom: 0.5rem">
+                <div class="grid">
                   <div>
                     <label for="img-crop-x">X</label>
                     <input type="number" id="img-crop-x" min="0" value="0" />
@@ -122,7 +122,7 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                     <input type="number" id="img-crop-y" min="0" value="0" />
                   </div>
                 </div>
-                <div class="grid" style="margin-bottom: 0.5rem">
+                <div class="grid">
                   <div>
                     <label for="img-crop-width">Crop Width</label>
                     <input type="number" id="img-crop-width" min="1" value="1" />
@@ -132,7 +132,7 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                     <input type="number" id="img-crop-height" min="1" value="1" />
                   </div>
                 </div>
-                <div class="grid" style="margin-bottom: 0">
+                <div class="grid">
                   <button type="button" id="img-crop-full" class="secondary">Use Full Image</button>
                   <button type="button" id="img-crop-square" class="secondary">Centered Square</button>
                 </div>
@@ -146,11 +146,11 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
 
               ${bgRemoveCard("img", "image")}
 
-              ${configCard({ id: "panel-img-resize", title: "📐 Output Resize" }, /*html*/ `
+              ${configCard({ id: "panel-img-resize", icon: "resize", title: "Output Resize" }, /*html*/ `
                 <div class="ui-switch-group">
                   ${uiSwitch({ id: "img-enable-resize", label: "Resize the output" })}
                   <div class="ui-switch-body">
-                <div class="grid" style="margin-bottom: 0.5rem">
+                <div class="grid">
                   <div>
                     <label for="img-out-width">Output Width</label>
                     <input type="number" id="img-out-width" min="1" value="1" />
@@ -160,7 +160,7 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                     <input type="number" id="img-out-height" min="1" value="1" />
                   </div>
                 </div>
-                <div class="grid" style="margin-bottom: 0.5rem">
+                <div class="grid">
                   <div>
                     <label for="img-scale-preset">Scale Preset</label>
                     <select id="img-scale-preset">
@@ -202,14 +202,14 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                 </fieldset>
                   </div>
                 </div>
-                <small id="img-resize-status" style="display: block; color: var(--pico-muted-color)"></small>
+                <small class="ui-hint" id="img-resize-status"></small>
               `)}
 
-              ${configCard({ id: "panel-img-redact", title: "🙈 Redaction Brush" }, /*html*/ `
+              ${configCard({ id: "panel-img-redact", icon: "redact", title: "Redaction Brush" }, /*html*/ `
                 <div class="ui-switch-group">
                   ${uiSwitch({ id: "img-enable-blur", label: "Paint redactions (blur, pixelate or black out)", checked: true })}
                   <div class="ui-switch-body">
-                <div class="grid" style="margin-bottom: 0.5rem">
+                <div class="grid">
                   <div>
                     <label for="img-redaction-mode">Redaction Effect</label>
                     <select id="img-redaction-mode">
@@ -225,8 +225,8 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                     ${uiRangeField({ id: "img-blur-strength", label: "Effect strength", min: 2, max: 100, step: 0.25, value: 4, format: "{v}" })}
                   </div>
                 </div>
-                <div class="grid" style="margin-bottom: 0">
-                  <label for="img-erase-mode" style="align-self: center; margin-bottom: 0">
+                <div class="grid">
+                  <label for="img-erase-mode" class="grid-cell-center">
                     <input type="checkbox" id="img-erase-mode" />
                     Erase Mask Mode
                   </label>
@@ -236,8 +236,8 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                 </div>
               `)}
 
-              ${configCard({ id: "panel-img-format", title: "💾 Format & Compression" }, /*html*/ `
-                  <div class="grid" style="margin-bottom: 0.5rem">
+              ${configCard({ id: "panel-img-format", icon: "format", title: "Format & Compression" }, /*html*/ `
+                  <div class="grid">
                   <div>
                     <label for="img-out-format">Output Format</label>
                     <select id="img-out-format">
@@ -253,13 +253,13 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                 </div>
               `)}
 
-              ${configCard({ id: "panel-img-base64", title: "📋 Lightweight Base64 PNG" }, /*html*/ `
-                  <p style="margin-top: 0; font-size: 0.85rem; color: var(--pico-muted-color)">
+              ${configCard({ id: "panel-img-base64", icon: "code", title: "Lightweight Base64 PNG" }, /*html*/ `
+                  <p class="ui-hint">
                     Quantizes the current crop/redaction/resize result to an indexed-color PNG and copies
                     the base64 data URI to your clipboard — paste it directly into markdown
                     (<code>![](data:image/png;base64,...)</code>) or an &lt;img src&gt; attribute.
                   </p>
-                  <div class="grid" style="margin-bottom: 0.5rem">
+                  <div class="grid">
                   <div>
                     <label for="img-base64-colors">Palette Size (quantization)</label>
                     <select id="img-base64-colors">
@@ -274,30 +274,23 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                   </div>
                 </div>
 
-                  <button type="button" id="image-copy-base64-btn" class="secondary" style="width: 100%">
-                    📋 Convert & Copy to Clipboard
+                  <button type="button" id="image-copy-base64-btn" class="secondary ui-btn-block">
+                    ${uiIcon("copy")}Convert & Copy to Clipboard
                   </button>
-                  <small id="image-copy-base64-status" style="display: block; margin-top: 0.4rem"></small>
+                  <small id="image-copy-base64-status" class="ui-hint"></small>
 
-                  <div id="image-base64-preview-wrap" style="display: none; margin-top: 0.75rem">
+                  <div id="image-base64-preview-wrap" class="result-block" style="display: none">
                     <img
                       id="image-base64-preview"
                       alt="Quantized PNG preview"
-                      style="
-                        max-width: 100%;
-                        display: block;
-                        margin: 0 auto;
-                        border: 1px solid var(--pico-muted-border-color);
-                        border-radius: 4px;
-                        background: repeating-conic-gradient(#8883 0% 25%, transparent 0% 50%) 50% / 20px 20px;
-                      "
+                      class="base64-preview ui-checkerboard"
                     />
-                    <label for="image-base64-output" style="margin-top: 0.6rem">Base64 data URI</label>
+                    <label for="image-base64-output" class="ui-field-label">Base64 data URI</label>
                     <textarea
                       id="image-base64-output"
                       readonly
                       rows="4"
-                      style="font-family: ui-monospace, Consolas, monospace; font-size: 0.7rem; resize: vertical"
+                    class="code-output"
                     ></textarea>
                   </div>
               `)}
@@ -310,7 +303,7 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
             ${outputFolderCard("img")}
             <div class="output-actions">
               <button type="submit" form="image-form" id="image-process-btn" class="contrast">
-                🖼️ Process & Export Image
+                ${uiIcon("zap")}Process & Export Image
               </button>
             </div>
 
@@ -335,33 +328,23 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
               <p>Your processed image will appear here</p>
             </div>
 
-            <section id="image-result-section" style="display: none; margin-top: 2rem">
+            <section id="image-result-section" class="output-section" style="display: none">
         <!-- Processed image shown first; the original already lives in the input column -->
         <article class="result-card">
           <header class="card-header success">Processed Image</header>
-          <img id="image-output-preview" class="ui-checkerboard" alt="Processed image" style="width: 100%; height: auto; display: block" />
+          <img id="image-output-preview" class="ui-checkerboard media-player" alt="Processed image" />
         </article>
 
         <ins class="success-note">
-          <h3>🎉 Image Ready</h3>
-          <p style="margin-bottom: 1rem; font-size: 0.95rem">
+          <h3>${uiIcon("check")}Image ready</h3>
+          <p>
             Your image was cropped, redacted, scaled, and re-encoded directly in browser memory.
           </p>
-          <div class="grid" style="align-items: center; margin-bottom: 0">
-            <div>
-              <a
-                href="#"
-                id="image-download-anchor"
-                download="processed-image.jpg"
-                class="button download-btn"
-              >
-                Download Processed Image
-              </a>
-              <span
-                id="image-output-size-tag" class="output-size"
-                >-</span
-              >
-            </div>
+          <div class="ui-cluster">
+            <a href="#" id="image-download-anchor" download="processed-image.jpg" role="button" class="ui-btn-lg">
+              ${uiIcon("download")}Download Processed Image
+            </a>
+            <span id="image-output-size-tag" class="output-size">-</span>
           </div>
         </ins>
       </section>

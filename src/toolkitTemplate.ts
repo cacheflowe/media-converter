@@ -82,16 +82,7 @@ ${VIDEO_SEQUENCE_MARKUP}
       </section>
     </main>
 
-    <footer
-      style="
-        margin-top: 4rem;
-        padding: 1.5rem 0;
-        border-top: 1px solid var(--pico-muted-border-color);
-        text-align: center;
-        font-size: 0.85rem;
-        color: var(--pico-muted-color);
-      "
-    >
+    <footer class="app-footer">
       <p>Powered by <strong>WebCodecs</strong> & <strong>MediaBunny</strong>. Built by Cacheflowe 👋</p>
     </footer>
 `;

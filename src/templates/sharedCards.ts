@@ -1,11 +1,11 @@
 // Cards shared by more than one workspace template.
 import { SOCIAL_PRESETS } from "../socialFormat";
-import { uiIcon, uiRangeField, uiSwitch } from "../uiKit";
+import { uiIcon, uiRangeField, uiSwitch, type UiIconName } from "../uiKit";
 
 /** "Enhance Voice" card, used by both the video and audio workspaces (IDs are `${prefix}-enhance-*`). */
 export const enhanceVoiceCard = (prefix: string) => /*html*/ `
 <details class="config-card" id="panel-${prefix}-enhance">
-                <summary class="card-header">🎙️ Enhance Voice</summary>
+                <summary class="card-header">${uiIcon("mic")}Enhance Voice</summary>
                 <div class="config-card-body">
                   <div class="ui-switch-group">
                     ${uiSwitch({ id: `${prefix}-enhance-enable`, label: "Clean up and master a voiceover (re-encodes the audio)" })}
@@ -58,7 +58,7 @@ export const enhanceVoiceCard = (prefix: string) => /*html*/ `
  * shared by Captions, Edit by Transcript and the transcript exports.
  */
 export const whisperSettings = (prefix: string) => /*html*/ `
-    <div class="grid" style="margin-bottom: 0.25rem">
+    <div class="grid">
       <div>
         <label for="${prefix}-model">Model</label>
         <select id="${prefix}-model">
@@ -86,7 +86,7 @@ export const whisperSettings = (prefix: string) => /*html*/ `
 
 export const transcriptExportCard = (prefix: "audio" | "video") => /*html*/ `
 <details class="config-card" id="panel-${prefix}-transcript">
-  <summary class="card-header">📝 Export transcript (.txt / .vtt)</summary>
+  <summary class="card-header">${uiIcon("transcript")}Export transcript (.txt / .vtt)</summary>
   <div class="config-card-body">
     <small>Transcribes the entire original ${prefix === "video" ? "soundtrack" : "audio"} in your browser with Whisper.
       Trims${prefix === "video" ? ", enhancements, added audio, and caption edits are" : " and enhancements are"} not applied.
@@ -110,25 +110,27 @@ export interface ConfigCardOptions {
   id?: string;
   /** Summary text; may contain inline HTML. */
   title: string;
+  /** Stroke icon before the title (`UI_ICONS`); panels use these instead of emoji. */
+  icon?: UiIconName;
   open?: boolean;
   /** Extra classes after `config-card`. */
   className?: string;
 }
 
 /** Collapsible settings panel: `<details class="config-card">` with a header and padded body. */
-export const configCard = ({ id, title, open, className }: ConfigCardOptions, body: string) => /*html*/ `
+export const configCard = ({ id, title, icon, open, className }: ConfigCardOptions, body: string) => /*html*/ `
 <details class="config-card${className ? ` ${className}` : ""}"${id ? ` id="${id}"` : ""}${open ? " open" : ""}>
-  <summary class="card-header">${title}</summary>
+  <summary class="card-header">${icon ? uiIcon(icon) : ""}${title}</summary>
   <div class="config-card-body">${body}</div>
 </details>`;
 
 /** The collapsible diagnostics console at the bottom of each workspace's output column. */
 export const consoleCard = (clearButtonId: string, consoleId: string) =>
   configCard(
-    { title: "🔍 System Console & Transcoding logs (verbose)", className: "log-section" },
+    { icon: "terminal", title: "System Console & Transcoding logs (verbose)", className: "log-section" },
     /*html*/ `
-  <div style="position: relative">
-    <button id="${clearButtonId}" class="outline secondary" style="position: absolute; right: 10px; top: 10px; font-size: 0.7rem; padding: 4px 10px; margin: 0; width: auto">
+  <div class="console-wrap">
+    <button id="${clearButtonId}" class="outline secondary ui-btn-sm console-clear">
       Clear Log
     </button>
     <pre id="${consoleId}">System diagnostic logger initialized. Waiting for media file drop...</pre>
@@ -141,7 +143,7 @@ export const consoleCard = (clearButtonId: string, consoleId: string) =>
  */
 export const socialFormatCard = (prefix: "video" | "img") =>
   configCard(
-    { id: `panel-${prefix}-social`, title: "📱 Social Format" },
+    { id: `panel-${prefix}-social`, icon: "phone", title: "Social Format" },
     /*html*/ `
   <div class="ui-switch-group">
     ${uiSwitch({ id: `${prefix}-social-enable`, label: "Export for social media" })}
@@ -206,7 +208,7 @@ export const privacyNotice = (prefix: string, canKeep = true) => /*html*/ `
  */
 export const bgRemoveCard = (prefix: string, kind: "image" | "video", { preview = false } = {}) => {
   const video = kind === "video";
-  return configCard({ id: `panel-${prefix}-bg-remove`, title: `${uiIcon("bg-remove")} Remove Background (AI)` }, /*html*/ `
+  return configCard({ id: `panel-${prefix}-bg-remove`, icon: "bg-remove", title: "Remove Background (AI)" }, /*html*/ `
     <div class="ui-switch-group">
     ${uiSwitch({ id: `${prefix}-enable-bg-remove`, label: "Remove background" })}
     <div class="ui-switch-body">
@@ -267,7 +269,7 @@ export const bgRemoveCard = (prefix: string, kind: "image" | "video", { preview 
  */
 export const upscaleCard = (prefix: string, { defaultModel = "quality", hint }: { defaultModel?: "quality" | "fast"; hint: string }) => {
   const p = prefix ? `${prefix}-` : "";
-  return configCard({ id: `panel-${p}upscale`, title: "✨ AI Upscale (2x)" }, /*html*/ `
+  return configCard({ id: `panel-${p}upscale`, icon: "upscale", title: "AI Upscale (2x)" }, /*html*/ `
     <div class="ui-switch-group">
     ${uiSwitch({ id: `${p}enable-upscale`, name: `${p}enable-upscale`, label: "Enable AI upscale" })}
     <div class="ui-switch-body">

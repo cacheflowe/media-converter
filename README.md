@@ -383,6 +383,15 @@ and helpers rather than adding one-off styles:
   (`.ui-hint` respects `hidden`, so a hint can be toggled with the attribute).
 - `.ui-segmented` + `.ui-segmented-item` (optional `data-tone="danger"`) — segmented button (`aria-pressed`) or radio groups.
 - `.ui-toolbar` (`.ui-toolbar--compact`), `.ui-btn-sm` — evenly spaced button rows and compact buttons.
+- `.ui-list` / `.ui-list-row` — the one list-of-rows pattern: bordered rows (`.is-active` for the selected
+  one, theme-token highlight) with a growing `.ui-list-main` (a select button, a checkbox label or text),
+  `.ui-list-text` (title + muted detail), `.ui-list-name` (truncating name), `.ui-list-meta` and
+  `.ui-list-actions` (pushed to the end, wraps under the main area when narrow). `.ui-list--scroll` caps the
+  height, `.ui-list--compact` tightens rows. Used by Time Crop sections, scene detection, per-section
+  results and the batch queues / audio batch file list.
+- `.ui-btn-block` — a button that fills its row.
+- `.ui-btn-lg` — the final action of a flow (the Download button after converting, with the `download` icon);
+  `.ui-cluster` — a wrapping inline row for an action and what goes with it (e.g. the output size).
 - `input.ui-input-sm` — a compact text input sized to sit beside `.ui-btn-sm` in dense rows (Time Crop section labels).
 - `.ui-callout` (`--warn`, `--danger`, `--success`) — left-accented notice banners.
 - `.ui-path`, `.ui-chip-list` / `.ui-chip`, `.ui-switch`, `details.ui-disclosure`, `.ui-stack`.
@@ -408,6 +417,12 @@ and helpers rather than adding one-off styles:
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
   Icons include `shield` (privacy notice), `scenes` (scene detection), `transcript` (edit by
   transcript), `text-scan` (OCR and the Text tool), `camera` (Export Frame), `close` (remove / dismiss), `arrow-right` (the organizer's send arrows), `arrow-left` (Back to folder), `check` (confirm, e.g. create a folder), `copy`, `play` / `pause` (play toggles, e.g. Time Crop's section transport) and `download`; the gallery lists them all.
+  Panel and action icons replace emoji throughout: `scissors`, `crop`, `resize`, `format`, `compress`, `rotate`,
+  `sparkles` (AI interpolation), `speed`, `music`, `volume`, `captions`, `waveform`, `film` (GIF), `code`,
+  `upscale`, `phone` (Social Format), `terminal` (console), `mic`, `screen`, `record` / `stop`, `zap` (the
+  Convert / Process buttons) and `alert`. A button, link-button or heading that starts with a `uiIcon()` lays
+  out icon + text with a gap on its own (a zero-specificity rule, so components keep their own display);
+  emoji stay only in log lines and the 📁 / 📂 folder labels.
 - `createTimeline()` (`src/uiTimeline.ts`) with `.ui-timeline` — the shared trim / range editor used by
   video and audio trim, Join clip trims and Add Audio: a track with a filmstrip or waveform background
   (`loadFilmstrip()` / `waveformPaint()` in `src/timelineBackgrounds.ts`), kept ranges with grips and a
@@ -435,7 +450,12 @@ and helpers rather than adding one-off styles:
   long task's output region `aria-busy` (without Pico's inline spinner) and keeps the
   `<progress>` indeterminate until the first progress update.
 
-Settings panels are built with `configCard()` (a collapsible `details.config-card`)
+Settings panels are built with `configCard()` (a collapsible `details.config-card`; pass `icon` for the
+header's stroke icon, never an emoji in the title). Templates keep no inline styles except the
+`display: none` state that scripts toggle: spacing and layout live in classes (`.ui-*` in the kit, workspace
+layout pieces such as `.grid--center`, `.panel-subsection`, `.result-block` and `.output-section` in
+`src/style.css`), and colors come from Pico tokens (`--pico-primary-background`, `--pico-ins-color`,
+`--pico-del-color`), not literals
 and `consoleCard()` from `src/templates/sharedCards.ts` (which also has `whisperSettings()`, the
 Whisper model + language selects used by every transcription panel, and the AI cards shared by
 single-file and batch workspaces: `upscaleCard()`, `bgRemoveCard()` (wired by

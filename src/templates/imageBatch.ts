@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
+import { uiIcon, uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
 import { configCard, consoleCard, privacyNotice, upscaleCard, bgRemoveCard, outputFolderCard } from "./sharedCards";
 
 /** Image batch workspace (`src/imageBatchWorkflow.ts`). */
@@ -13,7 +13,7 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
                   Batch Input (<span id="batch-input-count">0</span>)
                 </header>
                 <div id="batch-thumbs" class="batch-thumbs"></div>
-                <small style="display: block; margin-top: 0.75rem; color: var(--pico-muted-color)">
+                <small class="ui-hint">
                   Total input size: <strong id="batch-total-size">-</strong>
                 </small>
                 ${privacyNotice("batch", false)}
@@ -24,8 +24,8 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
             <!-- Column 2: shared settings applied to every image -->
             <div class="workshop-main">
               <h3 class="column-heading"><span class="column-step">2</span>Conversion Settings</h3>
-              ${configCard({ id: "panel-batch-format", title: "💾 Output Format & Quality", open: true }, /*html*/ `
-                <div class="grid" style="margin-bottom: 0.5rem">
+              ${configCard({ id: "panel-batch-format", icon: "format", title: "Output Format & Quality", open: true }, /*html*/ `
+                <div class="grid">
                   <div>
                     <label for="batch-out-format">Output Format</label>
                     <select id="batch-out-format">
@@ -41,11 +41,11 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
                 </div>
               `)}
 
-              ${configCard({ id: "panel-batch-resize", title: "📐 Resize", open: true }, /*html*/ `
+              ${configCard({ id: "panel-batch-resize", icon: "resize", title: "Resize", open: true }, /*html*/ `
                 <div class="ui-switch-group">
                   ${uiSwitch({ id: "batch-enable-resize", label: "Resize (applied to all)" })}
                 <div id="batch-resize-controls" class="ui-switch-body">
-                  <div class="grid" style="margin-bottom: 0">
+                  <div class="grid">
                     <div>
                       <label for="batch-maxdim-preset">Max Dimension Preset</label>
                       <select id="batch-maxdim-preset">
@@ -62,8 +62,8 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
                       ${uiNumberField({ id: "batch-maxdim", label: "Max dimension", unit: "px", min: 1, placeholder: "e.g. 1920" })}
                     </div>
                   </div>
-                  <small style="display: block; color: var(--pico-muted-color); margin-top: 0.5rem; font-size: 0.75rem">
-                    💡 Caps the longest side to this value (downscale only — never enlarged; aspect ratio preserved).
+                  <small class="ui-hint">
+                    Caps the longest side to this value (downscale only — never enlarged; aspect ratio preserved).
                     Pick a preset or type an exact size.
                   </small>
                 </div>
@@ -81,9 +81,9 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
               <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
               ${outputFolderCard("batch")}
               <div class="output-actions">
-                <button type="button" id="batch-process-btn" class="contrast">🖼️ Process All Images</button>
+                <button type="button" id="batch-process-btn" class="contrast">${uiIcon("zap")}Process All Images</button>
                 <button type="button" id="batch-download-all" class="secondary" style="display: none">
-                  ⬇️ Download All (.zip)
+                  ${uiIcon("download")}Download All (.zip)
                 </button>
               </div>
 
@@ -91,7 +91,7 @@ export const IMAGE_BATCH_MARKUP = /*html*/ `        <div id="batch-workspace" st
                 <header class="card-header">
                   Batch Queue (<span id="batch-count">0</span>)
                 </header>
-                <div id="batch-queue"></div>
+                <div id="batch-queue" class="ui-list batch-queue"></div>
               </article>
 
               ${consoleCard("clear-console-btn-batch", "log-console-batch")}

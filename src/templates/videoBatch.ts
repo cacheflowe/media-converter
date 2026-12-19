@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
+import { uiIcon, uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
 import { configCard, consoleCard, privacyNotice, upscaleCard, bgRemoveCard, enhanceVoiceCard, outputFolderCard } from "./sharedCards";
 
 /** Video batch workspace (`src/videoBatchWorkflow.ts`). */
@@ -18,7 +18,7 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
                 </div>
                 <small class="ui-hint">Batch converts each video separately. Join combines trimmed clips into one video.</small>
                 <div id="vbatch-thumbs" class="batch-thumbs"></div>
-                <small style="display: block; margin-top: 0.75rem; color: var(--pico-muted-color)">
+                <small class="ui-hint">
                   Total input size: <strong id="vbatch-total-size">-</strong>
                 </small>
                 ${privacyNotice("vbatch")}
@@ -29,8 +29,8 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
             <!-- Column 2: shared settings applied to every video -->
             <div class="workshop-main settings-stack">
               <h3 class="column-heading"><span class="column-step">2</span>Conversion Settings</h3>
-              ${configCard({ id: "panel-vbatch-codec", title: "💿 Output Format & Codec", open: true }, /*html*/ `
-                <div class="grid" style="margin-bottom: 0">
+              ${configCard({ id: "panel-vbatch-codec", icon: "format", title: "Output Format & Codec", open: true }, /*html*/ `
+                <div class="grid">
                   <div>
                     <label for="vbatch-out-format">Output Format</label>
                     <select id="vbatch-out-format">
@@ -48,21 +48,21 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
                 </div>
               `)}
 
-              ${configCard({ id: "panel-vbatch-compress", title: "🗜️ Compression & Audio", open: true }, /*html*/ `
+              ${configCard({ id: "panel-vbatch-compress", icon: "compress", title: "Compression & Audio", open: true }, /*html*/ `
                 ${uiRangeField({ id: "vbatch-quality", label: "Video quality", min: 1, max: 5, step: 1, value: 3, readoutId: "vbatch-quality-val", readout: "Medium", readoutClass: "time-val-primary", after: '<span id="vbatch-quality-rate" class="quality-rate">~3.5 Mbps</span>', scale: ["Smaller file", "Better quality"] })}
-                <fieldset style="margin-top: 1rem; margin-bottom: 0">
+                <fieldset class="panel-subsection">
                   <label for="vbatch-mute">
                     <input type="checkbox" id="vbatch-mute" />
-                    🔇 Remove audio track
+                    Remove audio track
                   </label>
                 </fieldset>
               `)}
 
-              ${configCard({ id: "panel-vbatch-resize", title: "📐 Resize", open: true }, /*html*/ `
+              ${configCard({ id: "panel-vbatch-resize", icon: "resize", title: "Resize", open: true }, /*html*/ `
                 <div class="ui-switch-group">
                   ${uiSwitch({ id: "vbatch-enable-resize", label: "Resize (applied to all)" })}
                 <div id="vbatch-resize-controls" class="ui-switch-body">
-                  <div class="grid" style="margin-bottom: 0">
+                  <div class="grid">
                     <div>
                       <label for="vbatch-maxdim-preset">Max Dimension Preset</label>
                       <select id="vbatch-maxdim-preset">
@@ -78,8 +78,8 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
                       ${uiNumberField({ id: "vbatch-maxdim", label: "Max dimension", unit: "px", min: 1, placeholder: "e.g. 1080" })}
                     </div>
                   </div>
-                  <small style="display: block; color: var(--pico-muted-color); margin-top: 0.5rem; font-size: 0.75rem">
-                    💡 Caps the longest side (downscale only — never enlarged; aspect ratio preserved).
+                  <small class="ui-hint">
+                    Caps the longest side (downscale only — never enlarged; aspect ratio preserved).
                   </small>
                 </div>
                 </div>
@@ -100,9 +100,9 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
               <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
               ${outputFolderCard("vbatch")}
               <div class="output-actions">
-                <button type="button" id="vbatch-process-btn" class="contrast">🎬 Process All Videos</button>
+                <button type="button" id="vbatch-process-btn" class="contrast">${uiIcon("zap")}Process All Videos</button>
                 <button type="button" id="vbatch-download-all" class="secondary" style="display: none">
-                  ⬇️ Download All (.zip)
+                  ${uiIcon("download")}Download All (.zip)
                 </button>
               </div>
 
@@ -110,7 +110,7 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
                 <header class="card-header">
                   Batch Queue (<span id="vbatch-count">0</span>)
                 </header>
-                <div id="vbatch-queue"></div>
+                <div id="vbatch-queue" class="ui-list batch-queue"></div>
               </article>
 
               ${consoleCard("clear-console-btn-vbatch", "log-console-vbatch")}

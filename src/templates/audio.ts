@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiSwitch } from "../uiKit";
+import { uiIcon, uiSwitch } from "../uiKit";
 import { configCard, consoleCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, outputFolderCard } from "./sharedCards";
 
 /** Single-audio workspace (`src/audioWorkflow.ts`). */
@@ -11,10 +11,10 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
               <header class="card-header">
                 Original Audio Player
               </header>
-              <audio id="audio-preview" controls style="width: 100%; display: block"></audio>
+              <audio id="audio-preview" class="media-player" controls></audio>
               <canvas id="audio-waveform" class="audio-waveform"></canvas>
-              <small style="display: block; text-align: center; margin-top: 0.5rem; color: var(--pico-muted-color)">
-                💡 Play to preview, click the waveform to seek; enable trimming below to clip a time range.
+              <small class="ui-hint player-caption">
+                Play to preview, click the waveform to seek; enable trimming below to clip a time range.
               </small>
             </article>
 
@@ -25,7 +25,7 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
               <div class="meta-grid">
                 <div class="meta-item">
                   <span class="meta-label">File Name</span>
-                  <span id="audio-meta-name" style="word-break: break-all; font-weight: 500">-</span>
+                  <span id="audio-meta-name" class="meta-file-name">-</span>
                 </div>
                 <div class="meta-item"><span class="meta-label">File Size</span><span id="audio-meta-size">-</span></div>
                 <div class="meta-item"><span class="meta-label">Duration</span><span id="audio-meta-duration">-</span></div>
@@ -45,8 +45,8 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
           <!-- Column 2: audio settings -->
           <div class="workshop-main">
             <h3 class="column-heading"><span class="column-step">2</span>Edit & Configure</h3>
-            <form id="audio-form" class="settings-stack" style="margin-bottom: 0">
-              ${configCard({ id: "panel-audio-trim", title: "✂️ Time Crop & Trim" }, /*html*/ `
+            <form id="audio-form" class="settings-stack">
+              ${configCard({ id: "panel-audio-trim", icon: "scissors", title: "Time Crop & Trim" }, /*html*/ `
                 <div class="ui-switch-group">
                   ${uiSwitch({ id: "audio-enable-trim", label: "Trim" })}
                 <div id="audio-trim-controls" class="ui-switch-body">
@@ -61,8 +61,8 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
 
               ${enhanceVoiceCard("audio")}
 
-              ${configCard({ id: "panel-audio-output", title: "🎧 Output Format & Encoding" }, /*html*/ `
-                <div class="grid" style="margin-bottom: 0.5rem">
+              ${configCard({ id: "panel-audio-output", icon: "audio", title: "Output Format & Encoding" }, /*html*/ `
+                <div class="grid">
                   <div>
                     <label for="audio-out-format">Output Format</label>
                     <select id="audio-out-format" name="audio-out-format">
@@ -84,7 +84,7 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
                     </select>
                   </div>
                 </div>
-                <div class="grid" style="margin-bottom: 0">
+                <div class="grid">
                   <div>
                     <label for="audio-out-samplerate">Sample Rate</label>
                     <select id="audio-out-samplerate" name="audio-out-samplerate">
@@ -113,11 +113,11 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
             <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
             ${outputFolderCard("audio")}
             <div class="output-actions">
-              <button type="submit" form="audio-form" id="audio-process-btn" class="contrast">🎵 Convert & Process Audio</button>
-              <button type="button" id="audio-cancel-btn" class="secondary" style="display: none">🛑 Cancel Conversion</button>
+              <button type="submit" form="audio-form" id="audio-process-btn" class="contrast">${uiIcon("zap")}Convert & Process Audio</button>
+              <button type="button" id="audio-cancel-btn" class="secondary" style="display: none">${uiIcon("close")}Cancel Conversion</button>
               <div class="size-estimate">
                 Estimated output: <strong id="audio-size-estimate">—</strong>
-                <small style="display: block; color: var(--pico-muted-color); margin-top: 0.15rem">
+                <small class="ui-hint">
                   Rough estimate (bitrate × duration; trim-aware).
                 </small>
               </div>
@@ -137,8 +137,8 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
 
             <section id="audio-progress-section" style="display: none">
               <article>
-                <h4 style="margin-bottom: 0.5rem; display: flex; justify-content: space-between">
-                  <span id="audio-progress-title">🎵 Processing audio...</span>
+                <h4 class="progress-heading">
+                  <span id="audio-progress-title">Processing audio...</span>
                   <strong id="audio-progress-pct">0%</strong>
                 </h4>
                 <progress id="audio-progress" value="0" max="100"></progress>
@@ -148,17 +148,19 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
             <section id="audio-result-section" style="display: none">
               <article class="result-card">
                 <header class="card-header success">Processed Audio</header>
-                <audio id="audio-output-preview" controls style="width: 100%; display: block"></audio>
+                <audio id="audio-output-preview" class="media-player" controls></audio>
               </article>
               <ins class="success-note">
-                <h3>🎉 Audio Ready</h3>
-                <p style="margin-bottom: 1rem; font-size: 0.95rem">
+                <h3>${uiIcon("check")}Audio ready</h3>
+                <p>
                   Processed directly in your browser. No server uploads occurred.
                 </p>
-                <a href="#" id="audio-download-anchor" download="audio_web_export.mp3" class="button download-btn">
-                  Download Processed Audio
-                </a>
-                <span id="audio-output-size-tag" class="output-size">-</span>
+                <div class="ui-cluster">
+                  <a href="#" id="audio-download-anchor" download="audio_web_export.mp3" role="button" class="ui-btn-lg">
+                    ${uiIcon("download")}Download Processed Audio
+                  </a>
+                  <span id="audio-output-size-tag" class="output-size">-</span>
+                </div>
               </ins>
             </section>
 

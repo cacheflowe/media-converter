@@ -4,6 +4,7 @@
 // is in gifExport.ts / gifEncode.ts; this module only reads the page's controls
 // and the video workspace's trim / crop / speed state through `deps`.
 
+import { uiIcon } from "./uiKit";
 import { logger } from "./logger";
 import type { Input } from "mediabunny";
 import { exportGif, MAX_GIF_FPS, type GifExportOptions, type GifExportResult } from "./gifExport";
@@ -256,7 +257,7 @@ export function createGifPanel(root: ToolkitRoot, deps: GifPanelDeps) {
       if (estimate) {
         const est = result.blob.size * (full / Math.max(0.01, result.clipDuration));
         const budget = budgetBytes();
-        status.style.color = budget && est > budget ? "var(--pico-del-color, #c0392b)" : "";
+        status.style.color = budget && est > budget ? "var(--pico-del-color)" : "";
         status.textContent =
           `Estimated size ≈ ${fmtMB(est)} (rough, from the first ${result.clipDuration.toFixed(1)} s of ${full.toFixed(1)} s)` +
           (budget ? (est > budget ? ` — likely over the ${fmtMB(budget)} budget.` : ` — within the ${fmtMB(budget)} budget.`) : ".");
@@ -268,7 +269,7 @@ export function createGifPanel(root: ToolkitRoot, deps: GifPanelDeps) {
         status.textContent = "Canceled.";
       } else {
         logger.error("GIF export failed: ", error);
-        status.style.color = "var(--pico-del-color, #c0392b)";
+        status.style.color = "var(--pico-del-color)";
         status.textContent = `GIF export failed: ${error?.message || error}`;
       }
     } finally {
@@ -306,7 +307,7 @@ export function createGifPanel(root: ToolkitRoot, deps: GifPanelDeps) {
     if (budget) {
       const over = size > budget;
       lines.push(
-        `<strong style="color: ${over ? "var(--pico-del-color, #c0392b)" : "inherit"}">${over ? "⚠️ " : "✅ "}` +
+        `<strong style="color: ${over ? "var(--pico-del-color)" : "inherit"}">${uiIcon(over ? "alert" : "check")} ` +
           `${fmtMB(size)} of ${fmtMB(budget)} budget (${Math.round((size / budget) * 100)}%)` +
           `${over ? ` — over by ${fmtMB(size - budget)}. Try fewer colors, a lower frame rate, a higher tolerance or a shorter clip.` : ""}</strong>`,
       );

@@ -55,7 +55,7 @@ export function bindBgRemoveControls(root: Document | ShadowRoot, prefix: string
     status.textContent =
       backend === "webgpu"
         ? defaultStatus
-        : "⚠️ WebGPU isn't available here, so this runs on the CPU (WASM) and is much slower. The model downloads once and is cached.";
+        : "WebGPU isn't available here, so this runs on the CPU (WASM) and is much slower. The model downloads once and is cached.";
   }
 
   enable.addEventListener("change", () => {

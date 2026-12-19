@@ -16,8 +16,8 @@ export const VIDEO_MARKUP = /*html*/ `        <div id="video-workspace" class="w
                 <video id="preview-video" controls muted playsinline preload="auto"></video>
                 <!-- crop overlay is injected by src/cropEditor.ts -->
               </div>
-              <small style="display: block; text-align: center; margin-top: 0.5rem; color: var(--pico-muted-color)">
-                💡 Use player's controls or sliders to scrub frames for cutouts
+              <small class="ui-hint player-caption">
+                Use player's controls or sliders to scrub frames for cutouts
               </small>
             </article>
 
@@ -30,7 +30,7 @@ export const VIDEO_MARKUP = /*html*/ `        <div id="video-workspace" class="w
               <div class="meta-grid">
                 <div class="meta-item">
                   <span class="meta-label">File Name</span>
-                  <span id="meta-name" style="word-break: break-all; font-weight: 500">-</span>
+                  <span id="meta-name" class="meta-file-name">-</span>
                 </div>
                 <div class="meta-item">
                   <span class="meta-label">File Size</span>
@@ -62,18 +62,10 @@ export const VIDEO_MARKUP = /*html*/ `        <div id="video-workspace" class="w
                 </div>
               </div>
 
-              <div
-                style="
-                  background-color: var(--pico-card-sectioning-background-color);
-                  border: 1px solid var(--pico-muted-border-color);
-                  border-radius: 6px;
-                  padding: 0.75rem;
-                "
-              >
-                <strong style="font-size: 0.85rem; display: block; margin-bottom: 0.25rem"
-                  >📝 Embedded Metadata Tags</strong
+              <div class="meta-tags-box">
+                <strong class="meta-tags-title">Embedded Metadata Tags</strong
                 >
-                <pre id="meta-tags" style="margin: 0; font-size: 0.8rem; max-height: 120px; overflow-y: auto">
+                <pre id="meta-tags">
 None detected</pre
                 >
               </div>
@@ -86,8 +78,8 @@ None detected</pre
           <div class="workshop-main">
             <h3 class="column-heading"><span class="column-step">2</span>Edit & Configure</h3>
             <!-- Settings & Form Options Block -->
-            <form id="conversion-form" class="settings-stack" style="margin-bottom: 0">
-                ${configCard({ id: "panel-trim", title: "✂️ Time Crop & Trim" }, /*html*/ `
+            <form id="conversion-form" class="settings-stack">
+                ${configCard({ id: "panel-trim", icon: "scissors", title: "Time Crop & Trim" }, /*html*/ `
                 <div class="ui-switch-group">
                   ${uiSwitch({ id: "enable-trim", name: "enable-trim", label: "Trim / keep sections" })}
                 <div id="trim-controls-group" class="ui-switch-body">
@@ -104,11 +96,11 @@ None detected</pre
 
                   <div class="trim-sections">
                     <div class="trim-sections-header">
-                      <span style="font-weight: 500; font-size: 0.9rem">Sections</span>
+                      <span class="trim-sections-title">Sections</span>
                       <span>Output length: <span class="time-val" id="trim-total">0.00s</span></span>
                     </div>
-                    <ol id="trim-section-list" class="trim-section-list"></ol>
-                    <button type="button" id="trim-add-section" class="secondary outline">+ Add Section</button>
+                    <ol id="trim-section-list" class="ui-list"></ol>
+                    <button type="button" id="trim-add-section" class="secondary outline">${uiIcon("plus")}Add Section</button>
                     <small class="ui-hint">
                       Click a section to edit it with the handles. Multiple sections are joined in time order;
                       new sections start at the player's current position (with no room left, the section there splits in two). ${uiIcon("download")} exports one section
@@ -127,9 +119,9 @@ None detected</pre
               
                 `)}
 
-                ${configCard({ id: "panel-scenes", title: `${uiIcon("scenes")} Scene Detection` }, /*html*/ `
+                ${configCard({ id: "panel-scenes", icon: "scenes", title: "Scene Detection" }, /*html*/ `
                 <p class="ui-hint">Finds the cuts between shots. Each scene can be played, downloaded as its own clip, or sent to Time Crop. Tick several to keep them as Time Crop sections and export one re-stitched video.</p>
-                <div class="grid" style="margin-bottom: 0">
+                <div class="grid">
                   <div>
                     ${uiRangeField({ id: "scene-sensitivity", label: "Sensitivity", min: 0, max: 100, step: 1, value: 45, format: "{v}", scale: ["Hard cuts only", "Every subtle change"] })}
                     <small id="scene-sensitivity-hint" class="ui-hint">Medium: clear cuts between shots.</small>
@@ -155,7 +147,7 @@ None detected</pre
                     <button type="button" id="scene-select-all" class="secondary outline ui-btn-sm">Select all</button>
                     <button type="button" id="scene-select-none" class="secondary outline ui-btn-sm">Select none</button>
                   </div>
-                  <ol id="scene-list" class="scene-list"></ol>
+                  <ol id="scene-list" class="ui-list ui-list--scroll"></ol>
                   <div class="ui-toolbar ui-toolbar--compact">
                     <button type="button" id="scene-keep-btn">Copy scenes to trim</button>
                     <button type="button" id="scene-export-btn" class="secondary">${uiIcon("download")}Download clips</button>
@@ -168,7 +160,7 @@ None detected</pre
                 </div>
                 `)}
 
-                ${configCard({ id: "panel-transcript-edit", title: `${uiIcon("transcript")} Edit by Transcript` }, /*html*/ `
+                ${configCard({ id: "panel-transcript-edit", icon: "transcript", title: "Edit by Transcript" }, /*html*/ `
                 <p class="ui-hint">
                   Edit the video like a document: cut words, sentences, pauses and filler sounds from the transcript.
                   Cuts become Time Crop sections, so the preview and every export follow them. Transcribed in your
@@ -209,14 +201,14 @@ None detected</pre
                 `)}
 
                 <!-- Spatial crop / framing -->
-                ${configCard({ id: "panel-crop", title: "🔲 Crop / Frame" }, /*html*/ `
+                ${configCard({ id: "panel-crop", icon: "crop", title: "Crop / Frame" }, /*html*/ `
                   <div class="ui-switch-group">
                     ${uiSwitch({ id: "enable-crop-video", name: "enable-crop-video", label: "Crop the frame" })}
                   <div id="crop-controls-group" class="ui-switch-body">
-                    <small style="display: block; color: var(--pico-muted-color); margin-bottom: 0.75rem; font-size: 0.75rem">
-                      💡 Drag the box or its corners on the preview to set the crop region.
+                    <small class="ui-hint">
+                      Drag the box or its corners on the preview to set the crop region.
                     </small>
-                    <div class="grid" style="margin-bottom: 0.5rem">
+                    <div class="grid">
                       <div>
                         <label for="crop-x">X</label>
                         <input type="number" id="crop-x" min="0" value="0" />
@@ -226,7 +218,7 @@ None detected</pre
                         <input type="number" id="crop-y" min="0" value="0" />
                       </div>
                     </div>
-                    <div class="grid" style="margin-bottom: 0.5rem">
+                    <div class="grid">
                       <div>
                         <label for="crop-w">Width</label>
                         <input type="number" id="crop-w" min="1" value="1" />
@@ -236,7 +228,7 @@ None detected</pre
                         <input type="number" id="crop-h" min="1" value="1" />
                       </div>
                     </div>
-                    <div class="grid" style="margin-bottom: 0">
+                    <div class="grid">
                       <button type="button" id="crop-full" class="secondary">Use Full Frame</button>
                       <button type="button" id="crop-square" class="secondary">Centered Square</button>
                     </div>
@@ -254,7 +246,7 @@ None detected</pre
 
                 ${bgRemoveCard("video", "video", { preview: true })}
 
-                ${configCard({ id: "panel-resize", title: "📐 Resolution & Aspect Ratio Resize" }, /*html*/ `
+                ${configCard({ id: "panel-resize", icon: "resize", title: "Resolution & Aspect Ratio Resize" }, /*html*/ `
                 <div class="ui-switch-group">
                   ${uiSwitch({ id: "enable-resize", name: "enable-resize", label: "Resize the video" })}
                 <div id="resize-controls-group" class="ui-switch-body">
@@ -271,7 +263,7 @@ None detected</pre
                     </select>
                   </fieldset>
 
-                  <div class="grid" style="margin-bottom: 0.5rem">
+                  <div class="grid">
                     <div>
                       ${uiNumberField({ id: "resize-width", name: "resize-width", label: "Width", unit: "px", min: 16, placeholder: "Original width" })}
                     </div>
@@ -280,7 +272,7 @@ None detected</pre
                     </div>
                   </div>
 
-                  <div class="grid" style="align-items: center; margin-top: 0.5rem">
+                  <div class="grid grid--center">
                     <div>
                       <label for="preserve-aspect">
                         <input type="checkbox" id="preserve-aspect" name="preserve-aspect" checked />
@@ -301,7 +293,7 @@ None detected</pre
               
                 `)}
 
-                ${configCard({ id: "panel-codec", title: "💿 Output Format & Codec" }, /*html*/ `
+                ${configCard({ id: "panel-codec", icon: "format", title: "Output Format & Codec" }, /*html*/ `
                   <fieldset>
                     <label for="fast-copy-tag">
                       <input type="checkbox" id="fast-copy-tag" name="fast-copy-tag" />
@@ -311,7 +303,7 @@ None detected</pre
                       Trim without quality loss. Video transforms and encoding settings are unavailable while copying.
                     </small>
                   </fieldset>
-                  <div id="video-codec-controls" class="grid" style="margin-bottom: 0">
+                  <div id="video-codec-controls" class="grid">
                     <div>
                       <label for="out-format">Output Format / Container</label>
                       <select id="out-format" name="out-format">
@@ -329,25 +321,19 @@ None detected</pre
                   </div>
                 `)}
 
-                ${configCard({ id: "panel-compression", title: "🗜️ Compression & Quality" }, /*html*/ `
-                  <div class="slider-group" style="margin-bottom: 0">
+                ${configCard({ id: "panel-compression", icon: "compress", title: "Compression & Quality" }, /*html*/ `
+                  <div class="slider-group">
                     ${uiRangeField({ id: "out-quality", name: "out-quality", label: "Video quality", min: 1, max: 5, step: 1, value: 3, readoutId: "out-quality-val", readout: "Medium", readoutClass: "time-val-primary", after: '<span id="out-quality-rate" class="quality-rate">~3.5 Mbps</span>', scale: ["Smaller file", "Better quality"] })}
                     <small id="quality-help" class="ui-hint">Balanced bitrate and visual fidelity for typical social/web sharing.</small>
 
                     <!-- Custom Bitrate Override Option -->
-                    <div
-                      style="
-                        margin-top: 1rem;
-                        border-top: 1px dashed var(--pico-muted-border-color);
-                        padding-top: 0.75rem;
-                      "
-                    >
+                    <div class="panel-subsection panel-subsection--dashed">
                       <div class="ui-switch-group">
                         ${uiSwitch({ id: "use-custom-bitrate", name: "use-custom-bitrate", label: "Set an explicit target bitrate" })}
                       <div id="custom-bitrate-group" class="ui-switch-body">
-                        <div class="grid" style="align-items: center; margin-bottom: 0">
+                        <div class="grid grid--center">
                           <div>
-                            <label for="custom-bitrate" style="font-size: 0.8rem">Target Bitrate (bps):</label>
+                            <label for="custom-bitrate" class="ui-field-label">Target Bitrate (bps)</label>
                             <input
                               type="number"
                               id="custom-bitrate"
@@ -356,15 +342,14 @@ None detected</pre
                               min="100000"
                               step="50000"
                               value="3500000"
-                              style="margin-bottom: 0"
                             />
                           </div>
-                          <div style="display: flex; align-items: flex-end; padding-top: 1.4rem">
-                            <span class="time-val" id="custom-bitrate-mbps-label" style="font-weight: bold; padding: 8px 12px">3.50 Mbps</span>
+                          <div class="bitrate-readout">
+                            <span class="time-val" id="custom-bitrate-mbps-label">3.50 Mbps</span>
                           </div>
                         </div>
-                        <small style="display: block; color: var(--pico-muted-color); margin-top: 0.25rem">
-                          💡 Provide standard bits per second (e.g. 5,000,000 is 5.0 Mbps, 800,000 is 800 kbps).
+                        <small class="ui-hint">
+                          Provide standard bits per second (e.g. 5,000,000 is 5.0 Mbps, 800,000 is 800 kbps).
                         </small>
                       </div>
                       </div>
@@ -372,8 +357,8 @@ None detected</pre
                   </div>
                 `)}
 
-                ${configCard({ id: "panel-rotation", title: "🔄 Rotation" }, /*html*/ `
-                  <div class="grid" style="align-items: center; margin-bottom: 0">
+                ${configCard({ id: "panel-rotation", icon: "rotate", title: "Rotation" }, /*html*/ `
+                  <div class="grid grid--center">
                     <div>
                       <label for="rotate-correction">Rotation Correction</label>
                       <select id="rotate-correction" name="rotate-correction">
@@ -384,7 +369,7 @@ None detected</pre
                       </select>
                     </div>
                     <div>
-                      <fieldset style="margin-bottom: 0; padding-top: 1.25rem">
+                      <fieldset class="grid-cell-center">
                         <label for="allow-rot-metadata">
                           <input type="checkbox" id="allow-rot-metadata" name="allow-rot-metadata" checked />
                           Allow Rotation Metadata
@@ -394,7 +379,7 @@ None detected</pre
                   </div>
                 `)}
 
-                ${configCard({ id: "panel-rife", title: "✨ AI Frame Interpolation (RIFE)" }, /*html*/ `
+                ${configCard({ id: "panel-rife", icon: "sparkles", title: "AI Frame Interpolation (RIFE)" }, /*html*/ `
                 <div class="ui-switch-group">
                   ${uiSwitch({ id: "enable-rife", name: "enable-rife", label: "Enable AI frame interpolation" })}
                 <div id="rife-controls-group" class="ui-switch-body">
@@ -405,8 +390,8 @@ None detected</pre
                   </div>
                   <div class="rife-grid">
                     <div>
-                      <label for="rife-speed" style="font-size: 0.8rem">Playback speed:</label>
-                      <select id="rife-speed" name="rife-speed" style="margin-bottom: 0">
+                      <label for="rife-speed" class="ui-field-label">Playback speed</label>
+                      <select id="rife-speed" name="rife-speed">
                         <option value="1" selected>1× (normal)</option>
                         <option value="0.75">0.75×</option>
                         <option value="0.5">0.5×</option>
@@ -415,8 +400,8 @@ None detected</pre
                       </select>
                     </div>
                     <div>
-                      <label for="rife-fps" style="font-size: 0.8rem">Output frame rate:</label>
-                      <select id="rife-fps" name="rife-fps" style="margin-bottom: 0">
+                      <label for="rife-fps" class="ui-field-label">Output frame rate</label>
+                      <select id="rife-fps" name="rife-fps">
                         <option value="source">Source rate</option>
                         <option value="24">24 FPS</option>
                         <option value="30">30 FPS</option>
@@ -428,8 +413,8 @@ None detected</pre
                       </select>
                     </div>
                     <div id="rife-audio-wrap" class="rife-audio">
-                      <label for="rife-audio" style="font-size: 0.8rem">Audio:</label>
-                      <select id="rife-audio" name="rife-audio" style="margin-bottom: 0">
+                      <label for="rife-audio" class="ui-field-label">Audio</label>
+                      <select id="rife-audio" name="rife-audio">
                         <option value="stretch" selected>Keep pitch</option>
                         <option value="pitch">Pitch follows speed</option>
                         <option value="remove">Remove</option>
@@ -437,7 +422,7 @@ None detected</pre
                     </div>
                   </div>
                   <small id="rife-summary" class="ui-callout"></small>
-                  <small style="display: block; color: var(--pico-muted-color); font-size: 0.8rem">
+                  <small class="ui-hint">
                     RIFE synthesizes in-between frames from motion on your GPU (21 MB model, downloaded once).
                     It takes over frame timing, so the Speed &amp; Frame Rate panel is hidden while it's on.
                   </small>
@@ -445,14 +430,14 @@ None detected</pre
                 </div>
                 `)}
 
-                ${configCard({ id: "panel-resample", title: "⏩ Speed & Frame Rate" }, /*html*/ `
+                ${configCard({ id: "panel-resample", icon: "speed", title: "Speed & Frame Rate" }, /*html*/ `
                   <div class="ui-switch-group">
                     ${uiSwitch({ id: "enable-speed", name: "enable-speed", label: "Change speed / time-lapse" })}
                   <div id="speed-controls-group" class="ui-switch-body">
-                    <div class="grid" style="align-items: end; margin-bottom: 0">
+                    <div class="grid grid--end">
                       <div>
-                        <label for="speed-factor" style="font-size: 0.8rem">Speed:</label>
-                        <select id="speed-factor" name="speed-factor" style="margin-bottom: 0">
+                        <label for="speed-factor" class="ui-field-label">Speed</label>
+                        <select id="speed-factor" name="speed-factor">
                           <option value="0.5">0.5× (slow motion)</option>
                           <option value="2">2×</option>
                           <option value="4" selected>4×</option>
@@ -464,26 +449,26 @@ None detected</pre
                         </select>
                       </div>
                       <div id="speed-custom-wrap" style="display: none">
-                        <label for="speed-custom" style="font-size: 0.8rem">Custom speed (×):</label>
-                        <input type="number" id="speed-custom" min="0.1" max="1000" step="0.1" value="10" style="margin-bottom: 0" />
+                        <label for="speed-custom" class="ui-field-label">Custom speed (×)</label>
+                        <input type="number" id="speed-custom" min="0.1" max="1000" step="0.1" value="10" />
                       </div>
                       <div>
-                        <label for="speed-frames" style="font-size: 0.8rem">Frames:</label>
-                        <select id="speed-frames" name="speed-frames" style="margin-bottom: 0">
+                        <label for="speed-frames" class="ui-field-label">Frames</label>
+                        <select id="speed-frames" name="speed-frames">
                           <option value="skip" selected>Skip (sharp)</option>
                           <option value="blend">Blend (motion blur)</option>
                         </select>
                       </div>
                       <div>
-                        <label for="speed-audio" style="font-size: 0.8rem">Audio:</label>
-                        <select id="speed-audio" name="speed-audio" style="margin-bottom: 0">
+                        <label for="speed-audio" class="ui-field-label">Audio</label>
+                        <select id="speed-audio" name="speed-audio">
                           <option value="stretch" selected>Keep pitch</option>
                           <option value="pitch">Pitch follows speed</option>
                           <option value="remove">Remove</option>
                         </select>
                       </div>
                     </div>
-                    <small style="display: block; color: var(--pico-muted-color); margin-top: 0.5rem; font-size: 0.8rem">
+                    <small class="ui-hint">
                       Output length: <span class="time-val" id="speed-output-length">-</span><br />
                       <strong>Keep pitch</strong> time-stretches the audio so voices and music stay in tune;
                       <strong>Pitch follows speed</strong> plays it faster like a tape. The audio panel's Mute still
@@ -497,10 +482,10 @@ None detected</pre
                   <div class="ui-switch-group">
                     ${uiSwitch({ id: "enable-fps", name: "enable-fps", label: "Resample / normalize frame rate (FPS)" })}
                   <div id="fps-controls-group" class="ui-switch-body">
-                    <div class="grid" style="align-items: center; margin-bottom: 0">
+                    <div class="grid grid--center">
                       <div>
-                        <label for="target-fps" style="font-size: 0.8rem">Target Frame Rate (FPS):</label>
-                        <select id="target-fps" name="target-fps" style="margin-bottom: 0">
+                        <label for="target-fps" class="ui-field-label">Target Frame Rate (FPS)</label>
+                        <select id="target-fps" name="target-fps">
                           <option value="15">15 FPS (Classic / Low bandwidth)</option>
                           <option value="24">24 FPS (Cinematic standard)</option>
                           <option value="25">25 FPS (PAL standard)</option>
@@ -510,15 +495,15 @@ None detected</pre
                         </select>
                       </div>
                       <div id="fps-mode-wrap">
-                        <label for="fps-mode" style="font-size: 0.8rem">Resampling Mode:</label>
-                        <select id="fps-mode" name="fps-mode" style="margin-bottom: 0">
+                        <label for="fps-mode" class="ui-field-label">Resampling Mode</label>
+                        <select id="fps-mode" name="fps-mode">
                           <option value="duplicate" selected>Frame Repeating (Fast / Standard)</option>
                           <option value="blend">Traditional Bidirectional Blending (Smooth)</option>
                         </select>
                       </div>
                     </div>
-                    <small style="display: block; color: var(--pico-muted-color); margin-top: 0.5rem; font-size: 0.8rem">
-                      💡 <strong>Bidirectional Blending</strong> uses hardware-accelerated 2D canvas interpolation to
+                    <small class="ui-hint">
+                      <strong>Bidirectional Blending</strong> uses hardware-accelerated 2D canvas interpolation to
                       blend adjacent source frames dynamically, making video playback look cinematic and ultra-smooth
                       on higher frame rates.
                     </small>
@@ -526,7 +511,7 @@ None detected</pre
                   </div>
                 `)}
 
-                ${configCard({ id: "panel-video-audio", title: "🎵 Add Audio" }, /*html*/ `
+                ${configCard({ id: "panel-video-audio", icon: "music", title: "Add Audio" }, /*html*/ `
                   <fieldset id="video-audio-fields">
                     <label for="video-audio-file">Import an audio file</label>
                     <input type="file" id="video-audio-file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.opus,.aac,.weba" />
@@ -604,35 +589,27 @@ None detected</pre
                 `)}
 
                 <!-- Box 4: Audio Track Handling -->
-                ${configCard({ id: "panel-audio", title: "🔊 Audio Stream Handlers" }, /*html*/ `
+                ${configCard({ id: "panel-audio", icon: "volume", title: "Audio Stream Handlers" }, /*html*/ `
                 <fieldset>
-                  <legend style="font-weight: 500; font-size: 0.95rem; margin-bottom: 0.5rem">
+                  <legend class="ui-field-label">
                     Audio Mode Select
                   </legend>
                   <label for="audio-mode-copy">
                     <input type="radio" id="audio-mode-copy" name="audio-mode" value="copy" checked />
-                    ⚡ Retain Original Audio Stream (Raw Copy)
+                    Retain Original Audio Stream (Raw Copy)
                   </label>
                   <label for="audio-mode-transcode">
                     <input type="radio" id="audio-mode-transcode" name="audio-mode" value="transcode" />
-                    ⚙️ Transcode / Convert Audio
+                    Transcode / Convert Audio
                   </label>
                   <label for="audio-mode-mute">
                     <input type="radio" id="audio-mode-mute" name="audio-mode" value="mute" />
-                    🔇 Strip Audio Track (Mute Video)
+                    Strip Audio Track (Mute Video)
                   </label>
                 </fieldset>
 
-                <div
-                  id="audio-transcode-controls"
-                  style="
-                    display: none;
-                    border-top: 1px solid var(--pico-muted-border-color);
-                    padding-top: 1rem;
-                    margin-top: 0.5rem;
-                  "
-                >
-                  <div class="grid" style="margin-bottom: 0.5rem">
+                <div id="audio-transcode-controls" class="panel-subsection" style="display: none">
+                  <div class="grid">
                     <div>
                       <label for="audio-codec">Audio Codec</label>
                       <select id="audio-codec" name="audio-codec">
@@ -653,7 +630,7 @@ None detected</pre
                     </div>
                   </div>
 
-                  <div class="grid" style="margin-bottom: 0">
+                  <div class="grid">
                     <div>
                       <label for="audio-channels">Channels</label>
                       <select id="audio-channels" name="audio-channels">
@@ -679,8 +656,8 @@ None detected</pre
                 ${enhanceVoiceCard("video")}
 
                 <!-- Speech-to-text captions (src/captionPanel.ts): transcribe, export subtitles, burn in -->
-                ${configCard({ id: "panel-captions", title: "💬 Captions" }, /*html*/ `
-                  <small style="color: var(--pico-muted-color); display: block; margin-bottom: 0.75rem">
+                ${configCard({ id: "panel-captions", icon: "captions", title: "Captions" }, /*html*/ `
+                  <small class="ui-hint">
                     Transcribes the selected audio with Whisper, in your browser. The whole source is transcribed,
                     so you can adjust trims and placement afterwards without transcribing again.
                   </small>
@@ -693,18 +670,18 @@ None detected</pre
                     Editor times refer to the original video. Preview, subtitle downloads, and burn-in follow the edited video.
                   </small>
                   ${whisperSettings("caption")}
-                  <small style="color: var(--pico-muted-color); display: block; margin-bottom: 0.75rem">
+                  <small class="ui-hint">
                     Downloads the model on first use, then it's cached: base is about 80 MB (200 MB with a GPU), small
                     about 250 MB (600 MB with a GPU). Fast with a GPU (WebGPU); much slower without. Phones use the CPU, where Fast is the better pick.
                   </small>
-                  <div class="grid" style="margin-bottom: 0.25rem">
-                    <button type="button" id="caption-transcribe" class="secondary">📝 Transcribe</button>
+                  <div class="grid">
+                    <button type="button" id="caption-transcribe" class="secondary">${uiIcon("transcript")}Transcribe</button>
                     <button type="button" id="caption-cancel" class="secondary outline" style="display: none">Cancel</button>
                   </div>
                   <progress id="caption-progress" style="display: none"></progress>
-                  <small id="caption-status" style="color: var(--pico-muted-color)"></small>
+                  <small class="ui-hint" id="caption-status"></small>
 
-                  <div id="caption-results" style="display: none; margin-top: 0.75rem">
+                  <div id="caption-results" class="result-block" style="display: none">
                     <div class="ui-switch-group">
                     ${uiSwitch({ id: "caption-burn", label: "Burn captions into the video (shown on the player)", checked: true })}
                     <div class="ui-switch-body">
@@ -746,8 +723,8 @@ None detected</pre
                     <div class="caption-results-header">
                       <span id="caption-summary"></span>
                       <span>
-                        <button type="button" id="caption-download-srt" class="secondary outline">⬇️ .srt</button>
-                        <button type="button" id="caption-download-vtt" class="secondary outline">⬇️ .vtt</button>
+                        <button type="button" id="caption-download-srt" class="secondary outline">${uiIcon("download")}.srt</button>
+                        <button type="button" id="caption-download-vtt" class="secondary outline">${uiIcon("download")}.vtt</button>
                       </span>
                     </div>
                     <!-- Copy of the player (crop area + captions), so the frame stays in view while editing -->
@@ -767,19 +744,19 @@ None detected</pre
                       </span>
                     </div>
                     <ol id="caption-list" class="caption-list"></ol>
-                    <small style="color: var(--pico-muted-color); display: block; margin-top: 0.35rem">
+                    <small class="ui-hint">
                       Click a caption to jump there and edit it. Edits keep the word timing, so the highlight stays in sync.
                     </small>
                   </div>
                 `)}
 
                 <!-- Extract just the audio track, as a download or straight into the audio editor -->
-                ${configCard({ id: "panel-extract-audio", title: "🎵 Extract Audio" }, /*html*/ `
-                  <small style="color: var(--pico-muted-color); display: block; margin-bottom: 0.75rem">
+                ${configCard({ id: "panel-extract-audio", icon: "waveform", title: "Extract Audio" }, /*html*/ `
+                  <small class="ui-hint">
                     Pull the audio out of this video. Follows the trim / sections above; Export also applies
                     Enhance Voice if it's on.
                   </small>
-                  <div class="grid" style="margin-bottom: 0.5rem">
+                  <div class="grid">
                     <div>
                       <label for="extract-format">Format</label>
                       <select id="extract-format" name="extract-format">
@@ -800,18 +777,18 @@ None detected</pre
                       </select>
                     </div>
                   </div>
-                  <div class="grid" style="margin-bottom: 0.25rem">
-                    <button type="button" id="extract-export-btn" class="secondary">⬇️ Export audio file</button>
+                  <div class="grid">
+                    <button type="button" id="extract-export-btn" class="secondary">${uiIcon("download")}Export audio file</button>
                     <button type="button" id="extract-edit-btn" class="secondary outline" title="Sends the audio (as lossless WAV) to the audio editor, where you can trim it and enhance the voice">
-                      ✂️ Open in audio editor
+                      ${uiIcon("scissors")}Open in audio editor
                     </button>
                   </div>
-                  <small id="extract-status" style="color: var(--pico-muted-color)"></small>
+                  <small class="ui-hint" id="extract-status"></small>
                 `)}
 
                 <!-- Animated GIF export: honors trim, crop and speed from the panels above -->
-                ${configCard({ id: "panel-gif", title: "🎞️ Export as GIF" }, /*html*/ `
-                  <small style="color: var(--pico-muted-color); display: block; margin-bottom: 0.75rem">
+                ${configCard({ id: "panel-gif", icon: "film", title: "Export as GIF" }, /*html*/ `
+                  <small class="ui-hint">
                     Makes an animated GIF from this video. Follows the trim / sections, crop box and speed set above.
                     Frames are area-averaged down, share one palette, and unchanged pixels are skipped to keep it small.
                   </small>
@@ -824,7 +801,7 @@ None detected</pre
                     <option value="led64x32">LED panel 64×32</option>
                     <option value="custom" disabled>Custom</option>
                   </select>
-                  <div class="grid" style="margin-bottom: 0.25rem">
+                  <div class="grid">
                     <div>
                       ${uiNumberField({ id: "gif-width", label: "Width", unit: "px", min: 1, max: 1920, step: 1, value: 480 })}
                     </div>
@@ -836,7 +813,7 @@ None detected</pre
                       <input type="number" id="gif-fps" min="1" max="50" step="1" value="12" />
                     </div>
                   </div>
-                  <div class="grid" style="margin-bottom: 0.25rem">
+                  <div class="grid">
                     <div>
                       <label for="gif-colors">Palette</label>
                       <select id="gif-colors" name="gif-colors">
@@ -862,10 +839,10 @@ None detected</pre
                   </select>
                   ${uiNumberField({ id: "gif-budget", label: "Size budget (0 = none)", unit: "MB", min: 0, max: 100, step: 0.1, value: 0 })}
                   ${uiRangeField({ id: "gif-tolerance", label: "Change tolerance", min: 0, max: 40, step: 1, value: 8, readoutId: "gif-tolerance-val", readout: "8", scale: ["Exact", "Smaller file"] })}
-                  <small style="color: var(--pico-muted-color); display: block; margin: -0.5rem 0 0.75rem">
+                  <small class="ui-hint">
                     Pixels (and whole frames) that change less than this are kept as they were. Higher = smaller file.
                   </small>
-                  <fieldset style="margin-bottom: 0.5rem">
+                  <fieldset>
                     <label for="gif-diff">
                       <input type="checkbox" id="gif-diff" checked />
                       Skip unchanged pixels (transparent)
@@ -883,33 +860,33 @@ None detected</pre
                       Loop forever
                     </label>
                   </fieldset>
-                  <div class="grid" style="margin-bottom: 0.25rem">
-                    <button type="button" id="gif-export-btn" class="secondary">🎞️ Create GIF</button>
+                  <div class="grid">
+                    <button type="button" id="gif-export-btn" class="secondary">${uiIcon("film")}Create GIF</button>
                     <button type="button" id="gif-estimate-btn" class="secondary outline" title="Encodes the first second or two and extrapolates">
-                      📏 Estimate size
+                      Estimate size
                     </button>
                   </div>
-                  <button type="button" id="gif-cancel-btn" class="secondary outline" style="display: none">🛑 Cancel</button>
+                  <button type="button" id="gif-cancel-btn" class="secondary outline" style="display: none">${uiIcon("close")}Cancel</button>
                   <progress id="gif-progress" value="0" max="100" style="display: none"></progress>
-                  <small id="gif-status" style="color: var(--pico-muted-color); display: block" role="status"></small>
-                  <div id="gif-result" style="display: none; margin-top: 0.75rem">
-                    <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start">
-                      <figure style="margin: 0">
-                        <img id="gif-preview-real" alt="GIF preview at actual size" style="image-rendering: pixelated; display: block; background: #000" />
+                  <small class="ui-hint" id="gif-status" role="status"></small>
+                  <div id="gif-result" class="result-block" style="display: none">
+                    <div class="gif-previews">
+                      <figure>
+                        <img id="gif-preview-real" class="pixelated" alt="GIF preview at actual size" />
                         <figcaption><small id="gif-real-caption">Actual size</small></figcaption>
                       </figure>
-                      <figure id="gif-zoom-fig" style="margin: 0">
-                        <img id="gif-preview-zoom" alt="GIF preview enlarged" style="image-rendering: pixelated; display: block; background: #000" />
+                      <figure id="gif-zoom-fig">
+                        <img id="gif-preview-zoom" class="pixelated" alt="GIF preview enlarged" />
                         <figcaption><small id="gif-zoom-caption">Enlarged</small></figcaption>
                       </figure>
                     </div>
-                    <div id="gif-stats" style="margin: 0.75rem 0 0.5rem; font-size: 0.85rem"></div>
-                    <a id="gif-download" role="button" class="secondary" href="#" download="animation.gif">⬇️ Download GIF</a>
+                    <div id="gif-stats"></div>
+                    <a id="gif-download" role="button" class="secondary" href="#" download="animation.gif">${uiIcon("download")}Download GIF</a>
                   </div>
                 `)}
 
                 <!-- Still frame at the player's playhead, full resolution, crop box applied -->
-                ${configCard({ id: "panel-frame", title: `${uiIcon("camera")} Export Frame` }, /*html*/ `
+                ${configCard({ id: "panel-frame", icon: "camera", title: "Export Frame" }, /*html*/ `
                   <p class="ui-hint">
                     Saves the frame under the player's playhead as an image at full resolution. Pause or scrub the
                     player (or step frame by frame here) to pick it.
@@ -962,12 +939,12 @@ None detected</pre
             ${outputFolderCard("video")}
             <div class="output-actions">
               <button type="submit" form="conversion-form" id="convert-btn" class="contrast">
-                🚀 Convert & Process Video File
+                ${uiIcon("zap")}Convert & Process Video File
               </button>
-              <button type="button" id="cancel-btn" class="secondary" style="display: none">🛑 Cancel Conversion</button>
+              <button type="button" id="cancel-btn" class="secondary" style="display: none">${uiIcon("close")}Cancel Conversion</button>
               <div class="size-estimate">
                 Estimated output: <strong id="size-estimate">—</strong>
-                <small style="display: block; color: var(--pico-muted-color); margin-top: 0.15rem">
+                <small class="ui-hint">
                   Rough estimate (bitrate × duration; accounts for crop, trim, resize & frame rate).
                 </small>
               </div>
@@ -992,22 +969,20 @@ None detected</pre
               <p>Your processed video will appear here</p>
             </div>
 
-            <section id="progress-section" style="display: none; margin-top: 2rem">
+            <section id="progress-section" class="output-section" style="display: none">
         <article>
-          <h4 style="margin-bottom: 0.5rem; display: flex; justify-content: space-between">
-            <span id="progress-title">🐰 Processing Video Sample...</span>
+          <h4 class="progress-heading">
+            <span id="progress-title">Processing video...</span>
             <strong id="progress-percentage">0%</strong>
           </h4>
           <progress id="conversion-progress" value="0" max="100"></progress>
-          <div
-            style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--pico-muted-color)"
-          >
+          <div class="progress-stats">
             <span id="progress-time-processed">Processed Time: 0s / 0s</span>
             <span id="progress-speed">Processing speed: Normal</span>
           </div>
         </article>
       </section>
-            <section id="result-section" style="display: none; margin-top: 2rem">
+            <section id="result-section" class="output-section" style="display: none">
         <!-- Processed output shown first; the original already lives in the input column -->
         <article class="result-card">
           <header class="card-header success">Processed Output</header>
@@ -1017,42 +992,18 @@ None detected</pre
         </article>
 
         <ins class="success-note">
-          <h3>🎉 Success! Conversion Completed Successfully</h3>
-          <p style="margin-bottom: 1rem; font-size: 0.95rem">
+          <h3>${uiIcon("check")}Conversion complete</h3>
+          <p>
             Your media has been processed on-the-fly and packaged directly in your browser. No server uploads occurred.
           </p>
 
-          <div class="grid" style="align-items: center; margin-bottom: 0">
-            <div>
-              <a
-                href="#"
-                id="download-anchor"
-                download="mediabunny_result.mp4"
-                class="button download-btn"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
-                  />
-                </svg>
-                <span id="download-anchor-label">Download Processed Video</span>
-              </a>
-              <span id="output-size-tag" class="output-size"
-                >-</span
-              >
-            </div>
+          <div class="ui-cluster">
+            <a href="#" id="download-anchor" download="mediabunny_result.mp4" role="button" class="ui-btn-lg">
+              ${uiIcon("download")}<span id="download-anchor-label">Download Processed Video</span>
+            </a>
+            <span id="output-size-tag" class="output-size">-</span>
           </div>
-          <ol id="section-results" class="section-results ui-stack" hidden></ol>
+          <ol id="section-results" class="ui-list section-results" hidden></ol>
         </ins>
       </section>
 

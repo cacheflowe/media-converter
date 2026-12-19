@@ -83,7 +83,28 @@
             <input type="checkbox" role="switch" checked /> Auto-play selected audio
           </label>
           <button type="button" class="secondary outline ui-btn-sm">Compact action (.ui-btn-sm) <kbd class="ui-kbd">Ctrl+Z</kbd></button>
+          <div class="ui-cluster" style="margin: 0.75rem 0">
+            <a href="#" role="button" class="ui-btn-lg" onclick="return false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Final action (.ui-btn-lg)</a>
+            <span>in a .ui-cluster with its size · 4.2 MB</span>
+          </div>
           <input type="text" class="ui-input-sm" placeholder="Compact input (.ui-input-sm)" aria-label="Compact input example" style="max-width: 16rem" />
+
+          <h4 class="ui-section-title">List rows (.ui-list, .ui-list-row)</h4>
+          <ol class="ui-list" id="demo-list">
+            <li class="ui-list-row is-active">
+              <button type="button" class="ui-list-main" aria-current="true">1. 0:00.00 – 0:03.60 (3.60s)</button>
+              <input type="text" class="ui-input-sm" placeholder="Label" aria-label="Label for row 1" style="flex: 0 1 8rem" />
+              <div class="ui-list-actions">
+                <button type="button" class="secondary outline ui-btn-sm" aria-label="Download row 1"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></button>
+                <button type="button" class="secondary outline ui-btn-sm" aria-label="Remove row 1"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+              </div>
+            </li>
+            <li class="ui-list-row">
+              <label class="ui-list-main"><input type="checkbox" checked /><span class="ui-list-text"><strong>Scene 2</strong><small>0:03.60 – 0:06.00 · 2.4 s</small></span></label>
+              <div class="ui-list-actions"><button type="button" class="secondary outline ui-btn-sm">Play</button><button type="button" class="secondary outline ui-btn-sm">Download</button></div>
+            </li>
+            <li class="ui-list-row"><span class="ui-list-name">a_very_long_file_name_that_truncates_with_an_ellipsis_in_the_row.mp4</span><span class="ui-list-meta">12.4 MB</span></li>
+          </ol>
 
           <h4 class="ui-section-title">Feature switch (.ui-switch-group, uiSwitchGroup())</h4>
           <div id="demo-switch-groups"></div>

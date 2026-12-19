@@ -289,11 +289,11 @@ export function createTrimController(
     sectionList.innerHTML = "";
     chronological().forEach((s, i) => {
       const row = document.createElement("li");
-      row.className = "trim-section-row" + (s === active ? " active" : "");
+      row.className = "ui-list-row trim-section-row" + (s === active ? " is-active" : "");
 
       const pick = document.createElement("button");
       pick.type = "button";
-      pick.className = "trim-section-pick";
+      pick.className = "ui-list-main trim-section-pick";
       pick.textContent = `${i + 1}. ${formatTimecode(s.start)} – ${formatTimecode(s.end)} (${(s.end - s.start).toFixed(2)}s)`;
       pick.setAttribute("aria-current", String(s === active));
       pick.addEventListener("click", () => selectSection(s));
@@ -315,28 +315,30 @@ export function createTrimController(
         name.setSelectionRange(typing.from, typing.to);
       });
 
+      const actions = document.createElement("div");
+      actions.className = "ui-list-actions";
       if (opts.onExportSection) {
         const exportOne = document.createElement("button");
         exportOne.type = "button";
-        exportOne.className = "trim-section-export";
+        exportOne.className = "secondary outline ui-btn-sm trim-section-export";
         exportOne.innerHTML = uiIcon("download");
         exportOne.title = "Export this section on its own";
         exportOne.setAttribute("aria-label", `Export section ${i + 1} on its own`);
         exportOne.addEventListener("click", () => opts.onExportSection!({ start: s.start, end: s.end, label: s.label }, i));
-        row.append(exportOne);
+        actions.append(exportOne);
       }
 
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.className = "trim-section-remove";
+      remove.className = "secondary outline ui-btn-sm trim-section-remove";
       remove.innerHTML = uiIcon("close");
       remove.title = "Remove section";
       remove.setAttribute("aria-label", `Remove section ${i + 1}`);
       remove.disabled = sections.length <= 1;
       remove.addEventListener("click", () => removeSection(s));
 
-      row.prepend(pick, name);
-      row.append(remove);
+      actions.append(remove);
+      row.append(pick, name, actions);
       sectionList.append(row);
     });
     if (totalLabel) {

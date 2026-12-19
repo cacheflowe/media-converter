@@ -323,14 +323,14 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
     }
 
     processBtn.style.display = "none";
-    cancelBtn.style.display = "inline-block";
+    cancelBtn.style.display = "";
     cancelRequested = false;
     progressSection.style.display = "block";
     resultSection.style.display = "none";
     outputPlaceholder.style.display = "none";
     uiProgressStart(progressSection, progressBar);
     progressPct.textContent = "";
-    progressTitle.textContent = "🎵 Initializing audio pipeline...";
+    progressTitle.textContent = "Initializing audio pipeline...";
 
     try {
       const spec = currentFormatSpec();
@@ -372,7 +372,7 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
         logger.log(
           `🎙️ Voice enhance on${setup.denoised ? " (AI noise reduction)" : ""}${enhance.targetDb !== null ? `, loudness gain ${setup.gainDb >= 0 ? "+" : ""}${setup.gainDb.toFixed(1)} dB` : ""}.`,
         );
-        progressTitle.textContent = "🎵 Initializing audio pipeline...";
+        progressTitle.textContent = "Initializing audio pipeline...";
       }
 
       currentConversion = await Conversion.init({ input: currentInput, output, audio: audioConfig, trim, tags: privacyTags() });
@@ -386,7 +386,7 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
         const pct = Math.min(100, Math.round(progress * 100));
         progressBar.value = pct;
         progressPct.textContent = `${pct}%`;
-        progressTitle.textContent = `🎵 Transcoding audio (${pct}%)`;
+        progressTitle.textContent = `Transcoding audio (${pct}%)`;
       };
 
       logger.log(`🚀 Converting audio to ${spec.ext.toUpperCase()} (${spec.codec})...`);
@@ -417,7 +417,7 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
         alert(`Audio conversion failed: ${error.message || error}`);
       }
     } finally {
-      processBtn.style.display = "inline-block";
+      processBtn.style.display = "";
       cancelBtn.style.display = "none";
       progressSection.style.display = "none";
       uiProgressEnd(progressSection);

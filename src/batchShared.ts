@@ -2,6 +2,7 @@
 // a per-file status list, runs a caller-supplied async `process` over each item
 // sequentially, and bundles the outputs into a single ZIP download. Shared by
 // the image and video batch workflows.
+import { uiIcon } from "./uiKit";
 import { logger } from "./logger";
 import { formatBytes } from "./shared";
 import { zipStore, type ZipEntry } from "./zip";
@@ -32,6 +33,7 @@ export interface BatchEngineOptions {
     downloadAll: HTMLButtonElement;
   };
   zipName: string;
+  /** Process button HTML for `n` files (icon + text). */
   processButtonLabel: (n: number) => string;
   /** Return a thumbnail src for the input file (blob: URLs are revoked on reset). */
   makeThumb?: (file: File) => Promise<string | null>;
@@ -64,30 +66,32 @@ export function createBatchEngine(opts: BatchEngineOptions) {
     el.queue.innerHTML = "";
     items.forEach((it, i) => {
       const row = document.createElement("div");
-      row.className = "batch-item";
+      row.className = "ui-list-row batch-item";
       row.dataset.status = it.status;
 
       const name = document.createElement("span");
-      name.className = "batch-item-name";
+      name.className = "ui-list-name";
       name.textContent = it.file.name;
 
       const status = document.createElement("span");
-      status.className = "batch-item-status";
+      status.className = "ui-list-meta batch-item-status";
       status.textContent = statusLabel(it);
 
       row.append(name, status);
 
       if (it.status === "done" && it.url) {
         const dl = document.createElement("a");
-        dl.className = "batch-item-dl";
+        dl.className = "secondary outline ui-btn-sm";
+        dl.role = "button";
+        dl.innerHTML = uiIcon("download");
         dl.href = it.url;
         dl.download = it.outName || `output_${i}`;
-        dl.textContent = "Download";
+        dl.append("Download");
         row.appendChild(dl);
       }
       el.queue.appendChild(row);
     });
-    el.downloadAll.style.display = items.some((it) => it.status === "done") ? "inline-block" : "none";
+    el.downloadAll.style.display = items.some((it) => it.status === "done") ? "" : "none";
   }
 
   async function renderInput(files: File[]) {
@@ -189,9 +193,9 @@ export function createBatchEngine(opts: BatchEngineOptions) {
   el.processBtn.addEventListener("click", () => void processAll());
   el.downloadAll.addEventListener("click", () => void downloadAll());
   // With an output folder the files are saved one by one, not zipped
-  const zipLabel = el.downloadAll.textContent?.trim() ?? "Download All (.zip)";
+  const zipLabel = el.downloadAll.innerHTML.trim();
   const syncDownloadAllLabel = () =>
-    (el.downloadAll.textContent = getOutputFolder().directory ? "⬇️ Save All to Folder" : zipLabel);
+    (el.downloadAll.innerHTML = getOutputFolder().directory ? `${uiIcon("download")}Save All to Folder` : zipLabel);
   onOutputFolderChange(syncDownloadAllLabel);
   syncDownloadAllLabel();
 
@@ -202,7 +206,7 @@ export function createBatchEngine(opts: BatchEngineOptions) {
       revokeAll();
       items = files.map((file) => ({ file, status: "pending" as BatchStatus, progress: 0 }));
       el.processBtn.disabled = false;
-      el.processBtn.textContent = processButtonLabel(items.length);
+      el.processBtn.innerHTML = processButtonLabel(items.length);
       void renderInput(files);
       renderQueue();
       logger.log(`Batch queued: ${items.length} file(s).`);

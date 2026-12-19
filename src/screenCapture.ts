@@ -391,7 +391,7 @@ export function createScreenCapture({ root, onCaptured }: ScreenCaptureOptions) 
       stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
       const track = stream.getVideoTracks()[0];
       for (let s = delay; s > 0; s--) {
-        status.textContent = `📸 Capturing in ${s}…`;
+        status.textContent = `Capturing in ${s}…`;
         await wait(1000);
       }
       // Let the browser's share picker finish fading out of the first frames

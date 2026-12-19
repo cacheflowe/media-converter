@@ -1,4 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
+import { uiIcon } from "../uiKit";
 import { configCard, consoleCard, privacyNotice, enhanceVoiceCard, outputFolderCard } from "./sharedCards";
 
 /** Audio batch workspace (`src/audioBatchWorkflow.ts`). */
@@ -11,7 +12,7 @@ export const AUDIO_BATCH_MARKUP = /*html*/ `        <div id="audio-batch-workspa
                 <header class="card-header">
                   Batch Input (<span id="abatch-input-count">0</span>)
                 </header>
-                <div id="abatch-thumbs" class="batch-audio-list"></div>
+                <div id="abatch-thumbs" class="ui-list ui-list--compact batch-audio-list"></div>
                 <small class="ui-hint">
                   Total input size: <strong id="abatch-total-size">-</strong> ·
                   Total length: <strong id="abatch-total-duration">-</strong>
@@ -24,8 +25,8 @@ export const AUDIO_BATCH_MARKUP = /*html*/ `        <div id="audio-batch-workspa
             <!-- Column 2: shared settings applied to every file -->
             <div class="workshop-main settings-stack">
               <h3 class="column-heading"><span class="column-step">2</span>Conversion Settings</h3>
-              ${configCard({ id: "panel-abatch-output", title: "🎧 Output Format & Encoding", open: true }, /*html*/ `
-                <div class="grid" style="margin-bottom: 0.5rem">
+              ${configCard({ id: "panel-abatch-output", icon: "audio", title: "Output Format & Encoding", open: true }, /*html*/ `
+                <div class="grid">
                   <div>
                     <label for="abatch-out-format">Output Format</label>
                     <select id="abatch-out-format">
@@ -47,7 +48,7 @@ export const AUDIO_BATCH_MARKUP = /*html*/ `        <div id="audio-batch-workspa
                     </select>
                   </div>
                 </div>
-                <div class="grid" style="margin-bottom: 0">
+                <div class="grid">
                   <div>
                     <label for="abatch-out-samplerate">Sample Rate</label>
                     <select id="abatch-out-samplerate">
@@ -78,9 +79,9 @@ export const AUDIO_BATCH_MARKUP = /*html*/ `        <div id="audio-batch-workspa
               <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
               ${outputFolderCard("abatch")}
               <div class="output-actions">
-                <button type="button" id="abatch-process-btn" class="contrast">🎵 Process All Audio</button>
+                <button type="button" id="abatch-process-btn" class="contrast">${uiIcon("zap")}Process All Audio</button>
                 <button type="button" id="abatch-download-all" class="secondary" style="display: none">
-                  ⬇️ Download All (.zip)
+                  ${uiIcon("download")}Download All (.zip)
                 </button>
               </div>
               <small class="ui-hint">Estimated total output: <strong id="abatch-size-estimate">—</strong></small>
@@ -89,7 +90,7 @@ export const AUDIO_BATCH_MARKUP = /*html*/ `        <div id="audio-batch-workspa
                 <header class="card-header">
                   Batch Queue (<span id="abatch-count">0</span>)
                 </header>
-                <div id="abatch-queue"></div>
+                <div id="abatch-queue" class="ui-list batch-queue"></div>
               </article>
 
               ${consoleCard("clear-console-btn-abatch", "log-console-abatch")}

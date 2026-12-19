@@ -95,10 +95,10 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     list.innerHTML = "";
     scenes.forEach((scene, i) => {
       const row = document.createElement("li");
-      row.className = "scene-row";
+      row.className = "ui-list-row";
 
       const label = document.createElement("label");
-      label.className = "scene-pick";
+      label.className = "ui-list-main scene-pick";
       const box = document.createElement("input");
       box.type = "checkbox";
       box.checked = selected.has(i);
@@ -109,12 +109,12 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
       });
       scene.thumb.className = "scene-thumb";
       const text = document.createElement("span");
-      text.className = "scene-text";
+      text.className = "ui-list-text";
       text.innerHTML = `<strong>Scene ${i + 1}</strong><small>${fmt(scene.start)} – ${fmt(scene.end)} · ${(scene.end - scene.start).toFixed(1)} s</small>`;
       label.append(box, scene.thumb, text);
 
       const actions = document.createElement("div");
-      actions.className = "scene-actions";
+      actions.className = "ui-list-actions";
       actions.append(
         rowButton("play", "Play", `Play scene ${i + 1}`, () => {
           opts.media.currentTime = scene.start;

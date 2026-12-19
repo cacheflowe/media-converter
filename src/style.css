@@ -83,8 +83,8 @@ body {
 
 #dropzone.dragging {
   border-color: var(--pico-primary-background);
-  background-color: rgba(255, 107, 129, 0.05);
-  box-shadow: 0 0 15px rgba(255, 107, 129, 0.15);
+  background-color: color-mix(in srgb, var(--pico-primary-background) 5%, transparent);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--pico-primary-background) 15%, transparent);
 }
 
 #dropzone.dragging svg {
@@ -300,13 +300,13 @@ button.entry-continue[hidden] {
 }
 
 .capture-card.is-recording {
-  border-color: #e5484d;
-  background-color: rgba(229, 72, 77, 0.05);
-  box-shadow: 0 0 15px rgba(229, 72, 77, 0.15);
+  border-color: var(--pico-del-color);
+  background-color: color-mix(in srgb, var(--pico-del-color) 5%, transparent);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--pico-del-color) 15%, transparent);
 }
 
 .capture-card.is-recording .entry-intro svg {
-  color: #e5484d;
+  color: var(--pico-del-color);
   animation: capture-pulse 1.4s ease-in-out infinite;
 }
 
@@ -358,7 +358,7 @@ button.entry-continue[hidden] {
   display: block;
   height: 100%;
   width: 0;
-  background: #30a46c;
+  background: var(--pico-ins-color);
 }
 
 /* The camera feed only supplies frames to the layout preview canvas. Kept
@@ -498,7 +498,7 @@ button.entry-continue[hidden] {
 }
 
 .capture-card.is-recording .capture-status {
-  color: #e5484d;
+  color: var(--pico-del-color);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -571,7 +571,7 @@ button.entry-continue[hidden] {
   left: 0.5rem;
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
-  background: rgba(229, 72, 77, 0.9);
+  background: color-mix(in srgb, var(--pico-del-color) 90%, transparent);
   color: #fff;
   font-size: 0.8rem;
   font-weight: 700;
@@ -579,7 +579,7 @@ button.entry-continue[hidden] {
 }
 
 .capture-card.is-recording .camera-stage {
-  box-shadow: 0 0 0 2px #e5484d;
+  box-shadow: 0 0 0 2px var(--pico-del-color);
 }
 
 .camera-panel .capture-options.is-locked {
@@ -621,7 +621,7 @@ button.entry-continue[hidden] {
 .crop-box {
   position: absolute;
   box-sizing: border-box;
-  border: 2px solid var(--primary-color, #ff6b81);
+  border: 2px solid var(--pico-primary-background);
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45); /* dims everything outside the box */
   pointer-events: none;
 }
@@ -630,7 +630,7 @@ button.entry-continue[hidden] {
 .crop-move {
   position: absolute;
   box-sizing: border-box;
-  background: var(--primary-color, #ff6b81);
+  background: var(--pico-primary-background);
   border: 2px solid #fff;
   border-radius: 50%;
   pointer-events: auto;
@@ -677,7 +677,7 @@ button.entry-continue[hidden] {
   z-index: 1000;
   width: 168px;
   pointer-events: none;
-  border: 2px solid var(--primary-color, #ff6b81);
+  border: 2px solid var(--pico-primary-background);
   border-radius: 6px;
   overflow: hidden;
   background: #111;
@@ -785,61 +785,9 @@ button.entry-continue[hidden] {
   margin-bottom: 0.5rem;
 }
 
-.trim-section-list {
-  /* Capture the page text color here; Pico redefines --pico-color on buttons */
-  --trim-row-color: var(--pico-color);
-  list-style: none;
-  padding: 0;
-  margin: 0 0 0.75rem 0;
-}
-
-.trim-section-row {
-  display: flex;
-  gap: 0.4rem;
-  margin-bottom: 0.35rem;
-  list-style: none;
-}
-
-.trim-section-row button {
-  margin: 0;
-  padding: 0.3rem 0.6rem;
-  font-size: 0.8rem;
-  border: 1px solid var(--pico-muted-border-color);
-  background: transparent;
-  color: var(--trim-row-color);
-}
-
 .trim-section-label {
   flex: 0 1 8rem;
   min-width: 4rem;
-}
-
-.trim-section-pick {
-  flex: 1;
-  text-align: left;
-  font-family: monospace;
-}
-
-.trim-section-row.active .trim-section-pick {
-  border-color: var(--pico-primary-background);
-  background: rgba(255, 107, 129, 0.15);
-}
-
-/* Per-section files after "Export sections as separate files" */
-.section-results {
-  list-style: none;
-  padding: 0;
-  margin: 1rem 0 0;
-}
-
-.section-results > li {
-  list-style: none;
-  align-items: center;
-  margin: 0;
-}
-
-.section-results > li > :is(button, a[role="button"]) {
-  flex: 0 0 auto;
 }
 
 .trim-separate {
@@ -847,20 +795,15 @@ button.entry-continue[hidden] {
   margin-top: 1rem;
 }
 
-.section-results-label {
-  flex: 1 1 12rem;
-  font-family: monospace;
+/* Times in section rows and per-section results (beats .ui-list-main's font reset) */
+.ui-list-row .trim-section-pick,
+.ui-list-row .section-results-label {
+  font-family: var(--pico-font-family-monospace, monospace);
   font-size: 0.8rem;
 }
 
-.trim-section-export,
-.trim-section-remove {
-  display: inline-flex;
-  align-items: center;
-}
-
-.trim-section-remove:disabled {
-  opacity: 0.35;
+.section-results {
+  margin-top: 1rem;
 }
 
 /* Section transport: Start / Play section / Play all, under the trim timeline */
@@ -896,8 +839,8 @@ header.card-header {
 
 /* Green "success" tint for processed-output headers */
 header.card-header.success {
-  background: rgba(46, 204, 113, 0.05);
-  color: rgb(46, 204, 113);
+  background: color-mix(in srgb, var(--pico-ins-color) 5%, transparent);
+  color: var(--pico-ins-color);
 }
 
 /* Sidebar info card (preview + attributes) */
@@ -910,7 +853,7 @@ header.card-header.success {
 .result-card {
   padding: 1rem;
   margin-bottom: 2rem;
-  border: 1px solid rgb(46, 204, 113);
+  border: 1px solid var(--pico-ins-color);
 }
 
 #result-section > .result-card {
@@ -924,29 +867,20 @@ header.card-header.success {
 /* Green result callout ("Success! …" / "… Ready") */
 .success-note {
   display: block;
-  background: rgba(46, 204, 113, 0.1);
-  border: 1px solid rgb(46, 204, 113);
+  background: color-mix(in srgb, var(--pico-ins-color) 10%, transparent);
+  border: 1px solid var(--pico-ins-color);
   padding: 1.5rem;
   border-radius: 8px;
   margin-bottom: 2rem;
 }
 
 .success-note h3 {
-  color: rgb(46, 204, 113);
+  color: var(--pico-ins-color);
   margin-bottom: 0.5rem;
 }
 
 /* Download link button + its size tag */
-.download-btn {
-  border: none;
-  font-weight: bold;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .output-size {
-  margin-left: 1rem;
   font-size: 0.9rem;
   font-weight: bold;
   opacity: 0.85;
@@ -974,6 +908,13 @@ details.config-card > summary.card-header {
   cursor: pointer;
   list-style: none;
   transition: background-color 0.15s ease;
+}
+
+/* Panel icon (configCard's `icon`) */
+details.config-card > summary.card-header > .ui-icon {
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--pico-primary);
 }
 
 details.config-card > summary.card-header:hover {
@@ -1781,34 +1722,9 @@ details.organizer-saved {
 
 /* Audio batch: one row per file (name + length) instead of thumbnails */
 .batch-audio-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
   max-height: 40vh;
   overflow-y: auto;
   margin-bottom: 0.5rem;
-}
-
-.batch-audio-item {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.5rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: 4px;
-  font-size: 0.8rem;
-}
-
-.batch-audio-item-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.batch-audio-item-duration {
-  color: var(--pico-muted-color);
-  font-variant-numeric: tabular-nums;
 }
 
 .batch-thumb {
@@ -1820,50 +1736,21 @@ details.organizer-saved {
   background: var(--pico-card-sectioning-background-color);
 }
 
-#batch-queue,
-#vbatch-queue,
-#abatch-queue {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.batch-queue {
   max-height: 60vh;
   overflow-y: auto;
 }
 
-.batch-item {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: 6px;
-  font-size: 0.85rem;
-}
-
-.batch-item-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .batch-item-status {
-  font-family: monospace;
-  font-size: 0.78rem;
-  color: var(--pico-muted-color);
+  font-family: var(--pico-font-family-monospace, monospace);
 }
 
 .batch-item[data-status="done"] .batch-item-status {
-  color: rgb(46, 204, 113);
+  color: var(--pico-ins-color);
 }
 
 .batch-item[data-status="error"] .batch-item-status {
-  color: #f92672;
-}
-
-.batch-item-dl {
-  font-size: 0.78rem;
-  font-weight: 600;
+  color: var(--pico-del-color);
 }
 
 /* Lightweight clip sequence, without a timeline editor. */
@@ -2007,14 +1894,14 @@ details.organizer-saved {
 
 .tool-badge-crop {
   color: #fff;
-  background: rgba(255, 107, 129, 0.85);
-  border-color: rgba(255, 107, 129, 1);
+  background: color-mix(in srgb, var(--pico-primary-background) 85%, transparent);
+  border-color: var(--pico-primary-background);
 }
 
 .tool-badge-paint {
   color: #fff;
-  background: rgba(46, 204, 113, 0.85);
-  border-color: rgba(46, 204, 113, 1);
+  background: color-mix(in srgb, var(--pico-ins-color) 85%, transparent);
+  border-color: var(--pico-ins-color);
 }
 
 @media (max-width: 640px) {
@@ -2179,11 +2066,11 @@ details.organizer-saved {
 }
 
 .caption-list .caption-row:hover {
-  background: rgba(255, 107, 129, 0.08);
+  background: color-mix(in srgb, var(--pico-primary-background) 8%, transparent);
 }
 
 .caption-list li.active .caption-row {
-  background: rgba(255, 107, 129, 0.18);
+  background: color-mix(in srgb, var(--pico-primary-background) 18%, transparent);
 }
 
 .caption-list .caption-time {
@@ -2199,7 +2086,7 @@ details.organizer-saved {
 /* Caption editor (src/captionPanel.ts): opens under the selected caption */
 .caption-editor {
   padding: 0.5rem 0.6rem 0.6rem;
-  background: rgba(255, 107, 129, 0.06);
+  background: color-mix(in srgb, var(--pico-primary-background) 6%, transparent);
   border-top: 1px solid var(--pico-muted-border-color);
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
@@ -2300,39 +2187,9 @@ details.config-card#panel-captions {
   margin: 0;
 }
 
-/* Scene detection results */
-.scene-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-height: 22rem;
-  overflow-y: auto;
-  display: grid;
-  gap: 0.4rem;
-}
-.scene-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem;
-  margin: 0;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--pico-border-radius);
-}
 .scene-pick {
   /* Wide enough for the thumbnail and times; the actions wrap below when they don't fit */
-  flex: 1 1 15rem;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  cursor: pointer;
-}
-.scene-pick input {
-  margin: 0;
-  flex: none;
+  flex-basis: 15rem;
 }
 .scene-thumb {
   width: 96px;
@@ -2341,27 +2198,6 @@ details.config-card#panel-captions {
   border-radius: calc(var(--pico-border-radius) / 2);
   background: #000;
 }
-.scene-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.3;
-}
-.scene-text small {
-  color: var(--pico-muted-color);
-}
-/* Per-scene Play / Trim to scene / Download; wraps under the scene when the column is narrow */
-.scene-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-left: auto;
-}
-.scene-actions > button {
-  width: auto;
-  margin: 0;
-}
-
 /* Edit by Transcript: the transcript as a selectable document */
 .transcript-doc {
   position: relative; /* word offsetTop is measured from here when following playback */
@@ -2402,7 +2238,7 @@ details.config-card#panel-captions {
 }
 .transcript-word.is-cut {
   color: var(--pico-muted-color);
-  text-decoration: line-through var(--pico-del-color, #c62828);
+  text-decoration: line-through var(--pico-del-color);
   opacity: 0.7;
 }
 .transcript-word.is-current {
@@ -2429,7 +2265,7 @@ details.config-card#panel-captions {
 }
 .transcript-pause.is-cut {
   border-style: solid;
-  text-decoration: line-through var(--pico-del-color, #c62828);
+  text-decoration: line-through var(--pico-del-color);
   opacity: 0.6;
 }
 
@@ -2459,6 +2295,193 @@ details.config-card#panel-captions {
   font-size: 1.05rem;
 }
 .narration-progress.is-ending .narration-clock output.time-val-primary {
-  background: var(--pico-del-color, #c62828);
+  background: var(--pico-del-color);
   color: #fff;
+}
+
+/* ---------------------------------------------------------------------------
+   Workspace layout pieces that used to be inline styles in the templates
+   --------------------------------------------------------------------------- */
+/* Grids inside settings panels: one spacing between rows; fields fill their cells */
+.config-card-body .grid {
+  margin-bottom: 0.5rem;
+}
+
+.config-card-body .grid:last-child {
+  margin-bottom: 0;
+}
+
+.config-card-body :is(.grid, .rife-grid) > div > :is(select, input:not([type="checkbox"], [type="radio"])):last-child {
+  margin-bottom: 0;
+}
+
+.grid--center {
+  align-items: center;
+}
+
+.grid--end {
+  align-items: end;
+}
+
+/* A checkbox or label sitting level with the fields beside it in a grid */
+.grid-cell-center {
+  align-self: center;
+  margin-bottom: 0;
+}
+
+/* A sub-block inside a panel, set apart by a rule above it */
+.panel-subsection {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.panel-subsection--dashed {
+  border-top-style: dashed;
+}
+
+/* Results that appear under a panel's action buttons */
+.result-block {
+  margin-top: 0.75rem;
+}
+
+/* Progress and result sections in the output column */
+.output-section {
+  margin-top: 2rem;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.progress-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--pico-muted-color);
+}
+
+.success-note > p {
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Full-width players and result images */
+.media-player {
+  display: block;
+  width: 100%;
+}
+
+img.media-player {
+  height: auto;
+}
+
+.player-caption {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* Attributes card */
+.meta-file-name {
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.meta-tags-box {
+  padding: 0.75rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  background-color: var(--pico-card-sectioning-background-color);
+}
+
+.meta-tags-title {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+}
+
+#meta-tags {
+  max-height: 120px;
+  margin: 0;
+  overflow-y: auto;
+  font-size: 0.8rem;
+}
+
+.trim-sections-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Compression: the custom bitrate's Mbps readout, level with the field */
+.bitrate-readout {
+  display: flex;
+  align-items: flex-end;
+  padding-top: 1.4rem;
+}
+
+.bitrate-readout .time-val {
+  padding: 0.5rem 0.75rem;
+  font-weight: bold;
+}
+
+/* Export as GIF previews */
+.gif-previews {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.gif-previews figure {
+  margin: 0;
+}
+
+img.pixelated {
+  display: block;
+  image-rendering: pixelated;
+  background: #000;
+}
+
+#gif-stats {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* Base64 PNG panel */
+.base64-preview {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+}
+
+textarea.code-output {
+  font-family: var(--pico-font-family-monospace, monospace);
+  font-size: 0.7rem;
+  resize: vertical;
+}
+
+/* Console card: Clear button in the log's corner */
+.console-wrap {
+  position: relative;
+}
+
+.console-wrap > .console-clear {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  /* Pico's outline buttons set --pico-background-color to transparent */
+  background-color: var(--pico-card-background-color);
+}
+
+.app-footer {
+  margin-top: 4rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--pico-muted-border-color);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--pico-muted-color);
 }

@@ -1,6 +1,7 @@
 // Batch video processing: shared codec/quality/resize/audio settings applied to
 // many videos via sequential mediabunny conversions (with per-file progress).
 // Queue, thumbnails, and ZIP "Download all" come from the generic batch engine.
+import { uiIcon } from "./uiKit";
 import { logger } from "./logger";
 import {
   Input,
@@ -101,7 +102,7 @@ export function createVideoBatchWorkflow({ root }: CreateVideoBatchOptions) {
       downloadAll: g<HTMLButtonElement>("vbatch-download-all"),
     },
     zipName: "media-converter-videos.zip",
-    processButtonLabel: (n) => `🎬 Process All Videos (${n})`,
+    processButtonLabel: (n) => `${uiIcon("zap")}Process All Videos (${n})`,
     makeThumb: (file) => createVideoThumbnail(file).catch(error => {
       logger.warn(`Video thumbnail unavailable for "${file.name}":`, error);
       return null;

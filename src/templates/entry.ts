@@ -1,4 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
+import { uiIcon } from "../uiKit";
 
 /** Start screen: drop zone, screen/camera capture cards, organizer entry and feature overview. */
 export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout ui-callout--danger" role="alert" hidden></p>
@@ -65,7 +66,7 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
             <p class="capture-subtitle">Record or screenshot a screen, window, or tab, then edit it below</p>
           </div>
         </div>
-        <button type="button" id="capture-open" class="secondary" aria-controls="capture-panel" aria-expanded="false">🎥 Start Screen Capture</button>
+        <button type="button" id="capture-open" class="secondary" aria-controls="capture-panel" aria-expanded="false">${uiIcon("screen")}Start Screen Capture</button>
         <div id="capture-panel" class="screen-capture-panel" style="display: none">
         <div id="capture-options" class="capture-options screen-capture-options">
           <fieldset class="capture-settings-group">
@@ -152,14 +153,14 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
           </fieldset>
         </div>
         <div class="screen-record-actions">
-          <button type="button" id="capture-start" class="secondary">🎥 Start Recording</button>
-          <button type="button" id="capture-audio" class="secondary outline" title="Record tab/system audio (and mic if checked) to the audio editor">🎧 Record Audio Only</button>
-          <button type="button" id="capture-stop" class="contrast" style="display: none">⏹ Stop Recording</button>
+          <button type="button" id="capture-start" class="secondary">${uiIcon("record")}Start Recording</button>
+          <button type="button" id="capture-audio" class="secondary outline" title="Record tab/system audio (and mic if checked) to the audio editor">${uiIcon("audio")}Record Audio Only</button>
+          <button type="button" id="capture-stop" class="contrast" style="display: none">${uiIcon("stop")}Stop Recording</button>
           <!-- While recording with the webcam: a small copy of the frames being recorded -->
           <canvas id="capture-live-preview" class="capture-layout-preview" style="display: none" title="What's being recorded"></canvas>
         </div>
         <div id="capture-shot" class="capture-shot screen-shot-actions">
-          <button type="button" id="capture-screenshot" class="secondary outline">📸 Screenshot</button>
+          <button type="button" id="capture-screenshot" class="secondary outline">${uiIcon("camera")}Screenshot</button>
           <div class="capture-field">
             <label for="capture-shot-delay">Screenshot delay</label>
             <select id="capture-shot-delay" title="Wait before grabbing, e.g. to open a menu">
@@ -197,7 +198,7 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
             <p class="capture-subtitle">Talk to the camera (no screen), in its own framing or cropped to portrait, then edit it below</p>
           </div>
         </div>
-        <button type="button" id="camera-open" class="secondary">📷 Open Camera</button>
+        <button type="button" id="camera-open" class="secondary">${uiIcon("video")}Open Camera</button>
         <div id="camera-panel" class="camera-panel" style="display: none">
           <!-- The live camera, cropped by CSS to the framing the recording will use -->
           <div id="camera-stage" class="camera-stage">
@@ -212,11 +213,11 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
               <option value="split">Two cameras: split screen</option>
             </select>
             <span class="capture-device-row">
-              <span class="capture-device-label">📷</span>
+              <span class="capture-device-label">${uiIcon("video")}</span>
               <select id="camera-device" aria-label="Main camera"></select>
             </span>
             <span id="camera-secondary-row" class="capture-device-row" hidden>
-              <span class="capture-device-label">📷</span>
+              <span class="capture-device-label">${uiIcon("video")}</span>
               <select id="camera-secondary-device" aria-label="Second camera"></select>
             </span>
             <select id="camera-framing" aria-label="Framing" title="Crop the recording">
@@ -226,15 +227,15 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
             </select>
             <label><input type="checkbox" id="camera-mic" checked /> Microphone</label>
             <span id="camera-mic-row" class="capture-device-row">
-              <span class="capture-device-label">🎤</span>
+              <span class="capture-device-label">${uiIcon("mic")}</span>
               <select id="camera-mic-device" aria-label="Microphone"></select>
               <span class="capture-meter" title="Microphone level"><span id="camera-mic-level"></span></span>
             </span>
           </div>
           <small class="capture-subtitle">Two cameras require compatible hardware and browser support; iPhone browsers may only allow one at a time. Choose the main and second camera after opening.</small>
           <div class="ui-toolbar">
-            <button type="button" id="camera-start" class="secondary">⏺ Start Recording</button>
-            <button type="button" id="camera-stop" class="contrast" style="display: none">⏹ Stop Recording</button>
+            <button type="button" id="camera-start" class="secondary">${uiIcon("record")}Start Recording</button>
+            <button type="button" id="camera-stop" class="contrast" style="display: none">${uiIcon("stop")}Stop Recording</button>
             <button type="button" id="camera-close" class="secondary outline">Close Camera</button>
           </div>
         </div>

@@ -75,15 +75,16 @@ export function createAudioBatchWorkflow({ root }: CreateAudioBatchOptions) {
 
   function renderInputItem(file: File) {
     const row = document.createElement("div");
-    row.className = "batch-audio-item";
+    row.className = "ui-list-row";
     row.title = file.name;
     const icon = document.createElement("span");
+    icon.className = "ui-list-meta";
     icon.innerHTML = uiIcon("audio");
     const name = document.createElement("span");
-    name.className = "batch-audio-item-name";
+    name.className = "ui-list-name";
     name.textContent = file.name;
     const length = document.createElement("span");
-    length.className = "batch-audio-item-duration";
+    length.className = "ui-list-meta batch-audio-item-duration";
     length.textContent = "…";
     row.append(icon, name, length);
     const d = durations.get(file);
@@ -133,7 +134,7 @@ export function createAudioBatchWorkflow({ root }: CreateAudioBatchOptions) {
       downloadAll: g<HTMLButtonElement>("abatch-download-all"),
     },
     zipName: "media-converter-audio.zip",
-    processButtonLabel: (n) => `🎵 Process All Audio (${n})`,
+    processButtonLabel: (n) => `${uiIcon("zap")}Process All Audio (${n})`,
     renderInputItem,
     process: async (file, onProgress) => {
       const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(file) });

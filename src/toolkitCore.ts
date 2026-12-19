@@ -1271,7 +1271,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       backend === "webgpu"
         ? "Every frame is upscaled on your GPU, so expect well below real time. " +
           "Applied after crop and before resize; the model downloads once and is cached."
-        : "⚠️ WebGPU isn't available in this browser, so every frame would be upscaled on the CPU — extremely slow.";
+        : "WebGPU isn't available in this browser, so every frame would be upscaled on the CPU — extremely slow.";
   }
 
   enableUpscale.addEventListener("change", updateUpscaleUI);
@@ -1677,9 +1677,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         const url = objectUrl(r.blob);
         const range = r.ranges![0];
         const row = document.createElement("li");
-        row.className = "ui-toolbar ui-toolbar--compact";
+        row.className = "ui-list-row";
         const text = document.createElement("span");
-        text.className = "section-results-label";
+        text.className = "ui-list-main section-results-label";
         text.textContent = `${r.index + 1}. ${range.label ? `${range.label} · ` : ""}${formatTimecode(range.start)} – ${formatTimecode(range.end)} · ${formatBytes(r.blob.size)}`;
         const play = document.createElement("button");
         play.type = "button";
@@ -1697,7 +1697,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         save.download = fileName(r);
         save.innerHTML = `${uiIcon("download")}Download`;
         save.setAttribute("aria-label", `Download section ${r.index + 1}`);
-        row.append(text, play, save);
+        const actions = document.createElement("div");
+        actions.className = "ui-list-actions";
+        actions.append(play, save);
+        row.append(text, actions);
         sectionResults.append(row);
       }
     }
@@ -1743,13 +1746,13 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
     // Visual UI states shifts
     convertBtn.style.display = "none";
-    cancelBtn.style.display = "inline-block";
+    cancelBtn.style.display = "";
     progressSection.style.display = "block";
     resultSection.style.display = "none";
     outputPlaceholder.style.display = "none";
 
     // Progress presets initialization
-    progressTitle.textContent = "🐰 Initializing conversion pipeline...";
+    progressTitle.textContent = "Initializing conversion pipeline...";
     progressPercentage.textContent = "";
     uiProgressStart(progressSection, conversionProgress);
     progressTimeProcessed.textContent = "Processed Time: 0s / 0s";
@@ -1813,7 +1816,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       resetInterpolationState();
 
       // Reset visual layouts back
-      convertBtn.style.display = "inline-block";
+      convertBtn.style.display = "";
       cancelBtn.style.display = "none";
       progressSection.style.display = "none";
       uiProgressEnd(progressSection);
@@ -1942,7 +1945,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         if (enableRife.checked) {
           const outFps = rifeOutputFps();
           const interp = await createFrameInterpolator((message) => {
-            progressTitle.textContent = `✨ ${message}`;
+            progressTitle.textContent = message;
           });
           videoConfig.process = createInterpolationProcess(interp, outFps, speed ?? 1);
           logger.log(
@@ -2175,7 +2178,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       if (wantsUpscale) {
         const modelId = upscaleModel.value as UpscaleModelId;
         const upscaler = await createFrameUpscaler(modelId, (message) => {
-          progressTitle.textContent = `✨ ${message}`;
+          progressTitle.textContent = message;
         });
         videoConfig.process = createUpscaleProcess(upscaler, videoConfig.process, upscaleResize);
 
@@ -2235,7 +2238,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         if (problem) throw new Error(problem);
         if (bgOptions.fill === "transparent") videoConfig.alpha = "keep";
         const matter = await createBackgroundMatter(bgOptions.model, (message) => {
-          progressTitle.textContent = `🪄 ${message}`;
+          progressTitle.textContent = message;
         });
         const kept = ranges && ranges.length > 1 ? createSectionMapper(ranges) : null;
         videoConfig.process = createBackgroundProcess(
@@ -2293,7 +2296,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         const pct = Math.min(100, Math.round(((jobIndex + progress) / jobCount) * 100));
         progressPercentage.textContent = `${pct}%`;
         conversionProgress.value = pct;
-        progressTitle.textContent = `🐰 ${label}Transcoding active clip frames (${Math.round(progress * 100)}%)`;
+        progressTitle.textContent = `${label}Transcoding active clip frames (${Math.round(progress * 100)}%)`;
 
         progressTimeProcessed.textContent = `Processed Time: ${processedTime.toFixed(1)}s / ${totalToProcess.toFixed(1)}s`;
 
@@ -2373,10 +2376,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
     voiceCancelRequested = false;
     extractExportBtn.disabled = extractEditBtn.disabled = convertBtn.disabled = true;
-    cancelBtn.style.display = "inline-block";
+    cancelBtn.style.display = "";
     progressSection.style.display = "block";
     outputPlaceholder.style.display = "none";
-    progressTitle.textContent = "🎵 Extracting audio...";
+    progressTitle.textContent = "Extracting audio...";
     progressPercentage.textContent = "";
     uiProgressStart(progressSection, conversionProgress);
     progressTimeProcessed.textContent = "";
@@ -2396,7 +2399,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
           const pct = Math.min(100, Math.round(fraction * 100));
           progressPercentage.textContent = `${pct}%`;
           conversionProgress.value = pct;
-          progressTitle.textContent = `🎵 Extracting audio (${pct}%)`;
+          progressTitle.textContent = `Extracting audio (${pct}%)`;
         },
         onConversion: (conversion) => (currentActiveConversion = conversion),
         isCancelled: () => voiceCancelRequested,

@@ -176,7 +176,7 @@ export function createFramePanel(root: ToolkitRoot, deps: FramePanelDeps) {
       }
     } catch (error: any) {
       logger.error("Frame export failed: ", error);
-      status.style.color = "var(--pico-del-color, #c0392b)";
+      status.style.color = "var(--pico-del-color)";
       status.textContent = `Frame export failed: ${error?.message || error}`;
     } finally {
       setBusy(false);

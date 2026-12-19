@@ -638,7 +638,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
 
   /** Disables the export controls while a (possibly long) AI upscale runs. */
   async function runExclusive<T>(task: () => Promise<T>): Promise<T> {
-    const label = imageProcessBtn.textContent;
+    const label = imageProcessBtn.innerHTML; // icon + text
     imageProcessBtn.disabled = true;
     imageCopyBase64Btn.disabled = true;
     imgRotation.disabled = true;
@@ -650,7 +650,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       imageCopyBase64Btn.disabled = false;
       imgRotation.disabled = false;
       imageProcessBtn.removeAttribute("aria-busy");
-      imageProcessBtn.textContent = label;
+      imageProcessBtn.innerHTML = label;
       if (imgEnableUpscale.checked) void updateUpscaleStatus();
       if (bgRemove.isEnabled()) void bgRemove.refreshStatus();
     }
@@ -661,7 +661,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     imgUpscaleStatus.textContent =
       backend === "webgpu"
         ? "Runs locally on your GPU (WebGPU). The model downloads once on first use and is cached."
-        : "⚠️ WebGPU isn't available in this browser, so upscaling will run on the CPU and be very slow.";
+        : "WebGPU isn't available in this browser, so upscaling will run on the CPU and be very slow.";
   }
 
   async function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality?: number) {
