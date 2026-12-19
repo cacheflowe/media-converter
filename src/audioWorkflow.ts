@@ -12,7 +12,9 @@ import { AUDIO_FORMATS, markSupportedAudioFormats } from "./audioFormats";
 import { formatDuration } from "./shared";
 import { estimateAudioBytes } from "./sizeEstimate";
 import { uiProgressEnd, uiProgressStart } from "./uiKit";
-import { createTrimController } from "./trimController";
+import { createTrimController, type TrimRange } from "./trimController";
+import { createEditedAudioProcess } from "./audioStretch";
+import { showSectionExports, type SectionExport } from "./sectionResults";
 import { peaksFromBuffer, waveformPaint } from "./timelineBackgrounds";
 import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
 import { createTranscriptPanel } from "./transcriptPanel";
@@ -67,6 +69,11 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
   const outputPreview = getElement<HTMLAudioElement>("audio-output-preview", "audio");
   const downloadAnchor = getElement<HTMLAnchorElement>("audio-download-anchor", "a");
   const outputSizeTag = getElement<HTMLElement>("audio-output-size-tag", "span");
+  const downloadAnchorLabel = getElement<HTMLElement>("audio-download-anchor-label", "span");
+  const sectionResults = getElement<HTMLElement>("audio-section-results", "ol");
+  const trimSeparate = getElement<HTMLInputElement>("audio-trim-separate", "input");
+  /** Object URLs of the last export's files (revoked on the next export or load). */
+  const resultUrls: string[] = [];
 
   let currentFile: File | null = null;
   let currentInput: Input | null = null;
@@ -74,7 +81,6 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
   let currentConversion: Conversion | null = null;
   let cancelRequested = false;
   let objectUrl: string | null = null;
-  let outputUrl: string | null = null;
   const transcript = createTranscriptPanel(root, "audio", {
     getInput: () => currentInput,
     getFileName: () => currentFile?.name ?? null,
@@ -90,10 +96,7 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
       URL.revokeObjectURL(objectUrl);
       objectUrl = null;
     }
-    if (outputUrl) {
-      URL.revokeObjectURL(outputUrl);
-      outputUrl = null;
-    }
+    resultUrls.splice(0).forEach((url) => URL.revokeObjectURL(url));
   }
 
   function currentFormatSpec() {
@@ -106,8 +109,8 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
       return;
     }
     let duration = sourceDuration;
-    const range = audioTrim.getRange();
-    if (range && range.end > range.start) duration = range.end - range.start;
+    const ranges = audioTrim.getRanges();
+    if (ranges?.length) duration = ranges.reduce((sum, r) => sum + (r.end - r.start), 0);
 
     const bytes = estimateAudioBytes({
       duration,
@@ -299,6 +302,10 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
     enable: enableTrim,
     host: trimTimelineHost,
     label: "Audio trim",
+    sectionList: getElement<HTMLElement>("audio-trim-section-list", "ol"),
+    addSectionButton: getElement<HTMLButtonElement>("audio-trim-add-section", "button"),
+    totalLabel: getElement<HTMLElement>("audio-trim-total", "span"),
+    onExportSection: (range, index) => void runAudioExport({ range, index }),
     onChange: () => {
       drawWaveform();
       updateSizeEstimate();
@@ -315,12 +322,26 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
   form.addEventListener("change", updateSizeEstimate);
 
   // --- Conversion ---
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
+    void runAudioExport(null);
+  });
+
+  let exportRunning = false;
+
+  /**
+   * Exports with every setting: the whole edit (`only` null, sections joined in
+   * time order), or one Time Crop section on its own. With "Export sections as
+   * separate files" on, the whole edit becomes one file per section.
+   */
+  async function runAudioExport(only: { range: TrimRange; index: number } | null) {
     if (!currentFile || !currentInput) {
       alert("Please load an audio file first.");
       return;
     }
+    if (exportRunning) return;
+    exportRunning = true;
+    const sourceName = currentFile.name;
 
     processBtn.style.display = "none";
     cancelBtn.style.display = "";
@@ -333,90 +354,46 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
     progressTitle.textContent = "Initializing audio pipeline...";
 
     try {
-      const spec = currentFormatSpec();
-      const target = new BufferTarget();
-      const output = new Output({ format: spec.makeFormat(), target });
-
-      const audioConfig: ConversionAudioOptions = {
-        forceTranscode: true,
-        codec: spec.codec,
-      };
-      if (!spec.lossless) audioConfig.bitrate = parseInt(outBitrate.value) || 192000;
-      const sr = parseInt(outSampleRate.value);
-      if (sr > 0) audioConfig.sampleRate = sr;
-      const ch = parseInt(outChannels.value);
-      if (ch > 0) audioConfig.numberOfChannels = ch;
-
-      const trim =
-        sourceDuration ? (audioTrim.getRange() ?? undefined) : undefined;
-
-      const enhance = enhanceControls.getOptions();
-      if (enhance) {
-        const track = await currentInput.getPrimaryAudioTrack();
-        if (!track) throw new Error("No audio track found.");
-        const setup = await setupVoiceEnhance({
-          track,
-          options: enhance,
-          span: trim ?? null,
-          ranges: trim ? [trim] : [],
-          onStatus: (message) => (progressTitle.textContent = message),
-          isCancelled: () => cancelRequested,
-        });
-        if (setup.sampleRate) {
-          if (audioConfig.sampleRate && audioConfig.sampleRate !== setup.sampleRate) {
-            logger.log(`🧠 AI noise reduction works at ${setup.sampleRate} Hz; overriding the ${audioConfig.sampleRate} Hz output setting.`);
-          }
-          audioConfig.sampleRate = setup.sampleRate;
-        }
-        audioConfig.process = setup.wrap(audioConfig.process);
-        logger.log(
-          `🎙️ Voice enhance on${setup.denoised ? " (AI noise reduction)" : ""}${enhance.targetDb !== null ? `, loudness gain ${setup.gainDb >= 0 ? "+" : ""}${setup.gainDb.toFixed(1)} dB` : ""}.`,
-        );
-        progressTitle.textContent = "Initializing audio pipeline...";
+      const allRanges = sourceDuration ? audioTrim.getRanges() : null;
+      const jobs: { ranges: TrimRange[] | null; index: number }[] = only
+        ? [{ ranges: [only.range], index: only.index }]
+        : trimSeparate.checked && allRanges && allRanges.length > 1
+          ? allRanges.map((range, index) => ({ ranges: [range], index }))
+          : [{ ranges: allRanges, index: -1 }];
+      const results: SectionExport[] = [];
+      for (let k = 0; k < jobs.length; k++) {
+        const { ranges, index } = jobs[k];
+        if (jobs.length > 1 || only) logger.log(`✂️ Exporting section ${index + 1}${jobs.length > 1 ? ` (${k + 1} of ${jobs.length})` : " on its own"}.`);
+        const label = jobs.length > 1 ? `Section ${k + 1} of ${jobs.length}: ` : only ? `Section ${index + 1}: ` : "";
+        results.push({ ...(await convertAudioJob(ranges, label)), range: ranges?.[0] ?? null, index });
+        if (cancelRequested) throw new Error("Audio conversion canceled.");
       }
 
-      currentConversion = await Conversion.init({ input: currentInput, output, audio: audioConfig, trim, tags: privacyTags() });
-
-      if (!currentConversion.isValid) {
-        currentConversion.discardedTracks.forEach((t) => logger.warn(`Track discarded: ${t.reason}`));
-        throw new Error("This audio format/codec combination is not supported.");
-      }
-
-      currentConversion.onProgress = (progress) => {
-        const pct = Math.min(100, Math.round(progress * 100));
-        progressBar.value = pct;
-        progressPct.textContent = `${pct}%`;
-        progressTitle.textContent = `Transcoding audio (${pct}%)`;
-      };
-
-      logger.log(`🚀 Converting audio to ${spec.ext.toUpperCase()} (${spec.codec})...`);
-      await currentConversion.execute();
-
-      const buffer = target.buffer;
-      if (!buffer) throw new Error("Conversion produced an empty buffer.");
-
-      const blob = new Blob([buffer], { type: spec.mime });
-      if (outputUrl) URL.revokeObjectURL(outputUrl);
-      outputUrl = URL.createObjectURL(blob);
-
-      const dot = currentFile.name.lastIndexOf(".");
-      const base = dot > 0 ? currentFile.name.slice(0, dot) : currentFile.name;
-      downloadAnchor.href = outputUrl;
-      downloadAnchor.download = `${base}_web_export.${spec.ext}`;
-      outputPreview.src = outputUrl;
-      outputSizeTag.textContent = `Size: ${formatBytes(blob.size)}`;
-
-      logger.log(`🎉 Audio conversion complete! Output: ${formatBytes(blob.size)} (${spec.ext.toUpperCase()}).`);
+      showSectionExports({
+        results,
+        sourceName,
+        bySection: only !== null || results.length > 1,
+        anchor: downloadAnchor,
+        anchorLabel: downloadAnchorLabel,
+        singleLabel: "Download Processed Audio",
+        sizeTag: outputSizeTag,
+        list: sectionResults,
+        player: outputPreview,
+        urls: resultUrls,
+      });
+      const total = results.reduce((sum, r) => sum + r.blob.size, 0);
+      logger.log(`🎉 Audio conversion complete! ${results.length > 1 ? `${results.length} files, ` : ""}Output: ${formatBytes(total)}.`);
       resultSection.style.display = "block";
       resultSection.scrollIntoView({ behavior: "smooth" });
     } catch (error: any) {
-      if (error.name === "ConversionCanceledError" || error.message?.includes("canceled")) {
+      if (cancelRequested || error.name === "ConversionCanceledError" || error.message?.includes("canceled")) {
         logger.warn("Audio conversion canceled.");
       } else {
         logger.error("Audio conversion failed: ", error);
         alert(`Audio conversion failed: ${error.message || error}`);
       }
     } finally {
+      exportRunning = false;
       processBtn.style.display = "";
       cancelBtn.style.display = "none";
       progressSection.style.display = "none";
@@ -424,7 +401,80 @@ export function createAudioWorkflow({ root, formatBytes, revealLoadedSection }: 
       if (resultSection.style.display === "none") outputPlaceholder.style.display = "";
       currentConversion = null;
     }
-  });
+  }
+
+  /**
+   * One audio file from the kept ranges (null = the whole file). The conversion
+   * spans the first range's start to the last one's end; with several ranges a
+   * process hook drops the gaps and closes up the timeline (as in the video export).
+   */
+  async function convertAudioJob(ranges: TrimRange[] | null, label: string) {
+    const spec = currentFormatSpec();
+    const target = new BufferTarget();
+    const output = new Output({ format: spec.makeFormat(), target });
+
+    const audioConfig: ConversionAudioOptions = {
+      forceTranscode: true,
+      codec: spec.codec,
+    };
+    if (!spec.lossless) audioConfig.bitrate = parseInt(outBitrate.value) || 192000;
+    const sr = parseInt(outSampleRate.value);
+    if (sr > 0) audioConfig.sampleRate = sr;
+    const ch = parseInt(outChannels.value);
+    if (ch > 0) audioConfig.numberOfChannels = ch;
+
+    const span = ranges?.length ? { start: ranges[0].start, end: ranges[ranges.length - 1].end } : undefined;
+    if (ranges && ranges.length > 1) {
+      audioConfig.process = createEditedAudioProcess(ranges, null, "stretch");
+      logger.log(`Joining ${ranges.length} sections: ${ranges.map((r) => `${r.start.toFixed(2)}s–${r.end.toFixed(2)}s`).join(", ")}.`);
+    }
+
+    const enhance = enhanceControls.getOptions();
+    if (enhance) {
+      const track = await currentInput!.getPrimaryAudioTrack();
+      if (!track) throw new Error("No audio track found.");
+      const setup = await setupVoiceEnhance({
+        track,
+        options: enhance,
+        span: span ?? null,
+        ranges: ranges ?? [],
+        onStatus: (message) => (progressTitle.textContent = label + message),
+        isCancelled: () => cancelRequested,
+      });
+      if (setup.sampleRate) {
+        if (audioConfig.sampleRate && audioConfig.sampleRate !== setup.sampleRate) {
+          logger.log(`🧠 AI noise reduction works at ${setup.sampleRate} Hz; overriding the ${audioConfig.sampleRate} Hz output setting.`);
+        }
+        audioConfig.sampleRate = setup.sampleRate;
+      }
+      audioConfig.process = setup.wrap(audioConfig.process);
+      logger.log(
+        `🎙️ Voice enhance on${setup.denoised ? " (AI noise reduction)" : ""}${enhance.targetDb !== null ? `, loudness gain ${setup.gainDb >= 0 ? "+" : ""}${setup.gainDb.toFixed(1)} dB` : ""}.`,
+      );
+      progressTitle.textContent = `${label}Initializing audio pipeline...`;
+    }
+
+    currentConversion = await Conversion.init({ input: currentInput!, output, audio: audioConfig, trim: span, tags: privacyTags() });
+
+    if (!currentConversion.isValid) {
+      currentConversion.discardedTracks.forEach((t) => logger.warn(`Track discarded: ${t.reason}`));
+      throw new Error("This audio format/codec combination is not supported.");
+    }
+
+    currentConversion.onProgress = (progress) => {
+      const pct = Math.min(100, Math.round(progress * 100));
+      progressBar.value = pct;
+      progressPct.textContent = `${pct}%`;
+      progressTitle.textContent = `${label}Transcoding audio (${pct}%)`;
+    };
+
+    logger.log(`🚀 Converting audio to ${spec.ext.toUpperCase()} (${spec.codec})...`);
+    await currentConversion.execute();
+
+    const buffer = target.buffer;
+    if (!buffer) throw new Error("Conversion produced an empty buffer.");
+    return { blob: new Blob([buffer], { type: spec.mime }), data: new Uint8Array(buffer), ext: spec.ext };
+  }
 
   cancelBtn.addEventListener("click", async () => {
     cancelRequested = true;

@@ -3,12 +3,12 @@
   <head><meta charset="utf-8" /><title>Timeline component tests</title></head>
   <body>
     <h1>Timeline component tests</h1>
-    <p>Time parsing, pointer and keyboard editing of <code>createTimeline()</code>, time fields, then the video trim panel in the full toolkit.</p>
+    <p>Time parsing, pointer and keyboard editing of <code>createTimeline()</code>, time fields, then the video and audio Time Crop panels in the full toolkit.</p>
     <pre id="results" role="status">Running...</pre>
     <div id="stage" style="width: 528px"></div>
     <script type="module">
       import "../src/style.css";
-      import { ALL_FORMATS, BufferTarget, CanvasSource, Output, WebMOutputFormat } from "mediabunny";
+      import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, Input, Output, WebMOutputFormat } from "mediabunny";
       import { bindTimeField, createTimeline, formatTimecode, parseTimecode } from "../src/uiTimeline.ts";
       import { mountToolkit } from "../src/toolkitCore.ts";
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
@@ -312,6 +312,58 @@
         get("trim-add-section").click();
         assert(rows().at(-1) === "0:02.75 – 0:03.00" && rows().length === 5, `Add at the clip end splits the last section in the middle: ${rows().join(" | ")}`);
         passed.push("Add Section fills free time at or after the playhead, else splits the section there; sections never overlap");
+
+        // --- Audio editor: the same sections, labels and per-section exports ---
+        const wav = (() => {
+          const rate = 8000, seconds = 4, n = rate * seconds;
+          const view = new DataView(new ArrayBuffer(44 + n * 2));
+          const text = (o, t) => [...t].forEach((c, i) => view.setUint8(o + i, c.charCodeAt(0)));
+          text(0, "RIFF"); view.setUint32(4, 36 + n * 2, true); text(8, "WAVEfmt ");
+          view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+          view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+          text(36, "data"); view.setUint32(40, n * 2, true);
+          for (let i = 0; i < n; i++) view.setInt16(44 + i * 2, Math.sin(i / 8) * 8000, true);
+          return new File([view.buffer], "tone.wav", { type: "audio/wav" });
+        })();
+        const durationOf = async (blob) => {
+          const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(blob) });
+          try { return await input.computeDuration(); } finally { input.dispose(); }
+        };
+        const audioFiles = new DataTransfer();
+        audioFiles.items.add(wav);
+        get("video-file-input").files = audioFiles.files;
+        get("video-file-input").dispatchEvent(new Event("change", { bubbles: true }));
+        await until(() => get("audio-trim-timeline-end")?.value === "0:04.00", "Audio did not load into the editor");
+        get("audio-enable-trim").checked = true;
+        get("audio-enable-trim").dispatchEvent(new Event("change"));
+        const audioRows = () => [...get("audio-trim-section-list").querySelectorAll(".trim-section-pick")].map(b => b.textContent.replace(/^\d+\. /, "").replace(/ \(.*/, ""));
+        get("audio-trim-timeline-end").value = "1";
+        get("audio-trim-timeline-end").dispatchEvent(new Event("change"));
+        get("audio-preview").currentTime = 3;
+        get("audio-trim-add-section").click();
+        assert(audioRows().join(" | ") === "0:00.00 – 0:01.00 | 0:03.00 – 0:04.00", `Audio sections: ${audioRows().join(" | ")}`);
+        assert(root.querySelector("#panel-audio-trim .trim-transport-label")?.textContent === "Section 2 of 2", "Audio trim has the section transport");
+        get("audio-result-section").style.display = "none";
+        get("audio-form").requestSubmit();
+        await until(() => get("audio-result-section").style.display === "block", "Joined audio export did not finish");
+        const joined = await durationOf(await (await fetch(get("audio-download-anchor").href)).blob());
+        assert(near(joined, 2, 0.1), `Joined audio should be ~2 s (two 1 s sections), got ${joined}`);
+        const audioLabel = get("audio-trim-section-list").children[1].querySelector(".trim-section-label");
+        audioLabel.value = "Outro";
+        audioLabel.dispatchEvent(new Event("input"));
+        get("audio-result-section").style.display = "none";
+        get("audio-trim-section-list").children[1].querySelector(".trim-section-export").click();
+        await until(() => get("audio-result-section").style.display === "block", "Single audio section export did not finish");
+        assert(get("audio-download-anchor").download.startsWith("tone_section02_Outro."), `Audio section file name: ${get("audio-download-anchor").download}`);
+        get("audio-trim-separate").click();
+        get("audio-result-section").style.display = "none";
+        get("audio-form").requestSubmit();
+        await until(() => get("audio-result-section").style.display === "block", "Separate audio files export did not finish");
+        const audioNames = [...get("audio-section-results").querySelectorAll("a[download]")].map(a => a.download.replace(/\.[^.]+$/, ""));
+        assert(audioNames.join(",") === "tone_section01,tone_section02_Outro" && /sections\.zip$/.test(get("audio-download-anchor").download),
+          `Separate audio files: ${audioNames} / ${get("audio-download-anchor").download}`);
+        get("audio-trim-separate").click();
+        passed.push("Audio editor: sections join on export, a labelled section exports on its own, separate files go in a ZIP");
 
         document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");

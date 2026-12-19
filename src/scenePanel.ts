@@ -61,6 +61,9 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     return dot > 0 ? name.slice(0, dot) : name;
   };
 
+  /** Section label for a scene ("scene03"), so per-section files keep the scene's number. */
+  const sceneTag = (index: number) => `scene${String(index + 1).padStart(2, "0")}`;
+
   function selectedScenes() {
     return scenes.filter((_, i) => selected.has(i));
   }
@@ -122,7 +125,7 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
           void opts.media.play();
         }),
         rowButton("scissors", "Trim to scene", `Trim the video to scene ${i + 1}`, () => {
-          opts.keepRanges([{ start: scene.start, end: scene.end }]);
+          opts.keepRanges([{ start: scene.start, end: scene.end, label: sceneTag(i) }]);
           status.textContent = `Time Crop now keeps only ${sceneLabel(scene, i)}. Export the video to save it with your other settings.`;
         }, true),
         rowButton("download", "Download", `Download scene ${i + 1} as a clip`, () => void exportScenes([{ scene, index: i }]), true),
@@ -219,7 +222,7 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
   keepBtn.addEventListener("click", () => {
     const keep = selectedScenes();
     if (!keep.length) return;
-    opts.keepRanges(keep.map((s) => ({ start: s.start, end: s.end })));
+    opts.keepRanges(keep.map((s) => ({ start: s.start, end: s.end, label: sceneTag(scenes.indexOf(s)) })));
     status.textContent = `Copied ${keep.length} scene${keep.length === 1 ? "" : "s"} to Time Crop, one section each. Adjust them there; exporting the video re-stitches them.`;
   });
 
@@ -273,7 +276,7 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
         status.textContent = `Encoding scene ${index + 1} (${k + 1} of ${chosen.length})…`;
         const clip = await encodeScene(input, scene, controller.signal, (f) => (progress.value = (k + f) / chosen.length));
         controller.signal.throwIfAborted();
-        entries.push({ name: `${baseName()}_scene${String(index + 1).padStart(2, "0")}.${clip.ext}`, data: clip.data, mime: clip.mime });
+        entries.push({ name: `${baseName()}_${sceneTag(index)}.${clip.ext}`, data: clip.data, mime: clip.mime });
       }
       const clips = entries.map(({ name, data, mime }) => ({ name, blob: new Blob([data], { type: mime }) }));
       const where =

@@ -160,6 +160,8 @@
         assert(get("enable-trim").checked, "Keeping scenes did not enable Time Crop");
         const sectionRows = get("trim-section-list").children.length;
         assert(sectionRows === 2, `Expected 2 trim sections, got ${sectionRows}`);
+        const sceneLabels = [...get("trim-section-list").querySelectorAll(".trim-section-label")].map(i => i.value).join(",");
+        assert(sceneLabels === "scene01,scene03", `Copied sections should be labelled with their scenes: ${sceneLabels}`);
         get("result-section").style.display = "none";
         get("conversion-form").requestSubmit();
         await until(() => get("result-section").style.display === "block", "Re-stitched export did not finish");
@@ -181,7 +183,7 @@
         get("conversion-form").requestSubmit();
         await until(() => get("result-section").style.display === "block", "Separate-files export did not finish");
         const resultNames = [...get("section-results").querySelectorAll("a[download]")].map(a => a.download);
-        assert(resultNames.join(",") === "scenes_section01.webm,scenes_section02_Intro-shot.webm", `Separate file names: ${resultNames}`);
+        assert(resultNames.join(",") === "scenes_section01_scene01.webm,scenes_section02_Intro-shot.webm", `Separate file names: ${resultNames}`);
         assert(/Intro shot\?/.test(get("section-results").textContent), "Results list should show the label");
         assert(get("trim-section-list").children[1].querySelector(".trim-section-label").value === "Intro shot?", "Label lost on re-render");
         get("trim-separate").click();

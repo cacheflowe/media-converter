@@ -70,7 +70,10 @@ Features:
   nothing selected, Copy and Download .txt use all the text — see below.
   Rotation precedes crop and resize; quarter turns swap the output dimensions
   and preserve the selected crop and redaction mask.
-- **Audio**: waveform with trim, transcode to MP3/M4A/Opus/WAV/FLAC, and an
+- **Audio**: waveform with the same Time Crop as video (multiple sections joined
+  in order or exported one per file, section labels in file names, the
+  **Start** / **Play section** / **Play all** transport, a download button per
+  section), transcode to MP3/M4A/Opus/WAV/FLAC, and an
   optional **Enhance Voice** pass for voiceovers (AI noise reduction with the
   Resemble denoiser, low-cut, warmth/presence EQ, compressor, gentle noise gate,
   loudness normalization).
@@ -105,7 +108,8 @@ Features:
   changes, but may split shots with steady camera motion; past 90 lighting changes and camera
   moves split too, so raise the shortest scene with it. Tick several scenes and
   **Copy scenes to trim** to turn on Time Crop with one section per selected
-  scene, ready to fine-tune there, so the main export re-stitches them with every other setting;
+  scene, ready to fine-tune there (each section is labelled `scene01`, `scene03`…, so
+  separate-file exports keep the scene number in their names), so the main export re-stitches them with every other setting;
   **Download clips** saves the selected scenes as separate files (a ZIP for several)
   using the Output Format, codec and quality.
 - **Edit by transcript** (video): transcribe the soundtrack with Whisper and edit
@@ -318,7 +322,8 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/toolkitTemplate.ts` | The UI markup (one shared HTML string). **Edit the UI here.** |
 | `src/toolkitCore.ts` | Core behavior and the video workspace: `mountToolkit(root, { themeElement })`, scoped to whatever root it's given (a `Document` or a `ShadowRoot`). |
 | `src/imageWorkflow.ts` | Image crop / redact / AI upscale / export workflow (also root-scoped). |
-| `src/audioWorkflow.ts` | Audio workspace: waveform, trim, transcode. |
+| `src/audioWorkflow.ts` | Audio workspace: waveform, Time Crop sections, transcode. |
+| `src/sectionResults.ts` | Shared result list for joined / per-section exports (file naming with section labels, ZIP, per-section Play / Download rows), used by video and audio. |
 | `src/audioFormats.ts`, `src/audioExtract.ts`, `src/sectionJoin.ts` | Shared audio output formats; extracting a video's audio track; joining trim sections. |
 | `src/videoAudioPanel.ts`, `src/audioMix.ts` | Imported video audio controls, synchronized mix preview, and shared PCM mixing for preview/export. |
 | `src/videoNarration.ts` | Microphone narration recording with edited-video playback, device preview, placement, and capture cleanup. |
@@ -459,7 +464,9 @@ layout pieces such as `.grid--center`, `.panel-subsection`, `.result-block` and 
 and `consoleCard()` from `src/templates/sharedCards.ts` (which also has `whisperSettings()`, the
 Whisper model + language selects used by every transcription panel, and the AI cards shared by
 single-file and batch workspaces: `upscaleCard()`, `bgRemoveCard()` (wired by
-`bindBgRemoveControls()` in `src/bgRemoveControls.ts`) and `enhanceVoiceCard()`); each workspace's markup
+`bindBgRemoveControls()` in `src/bgRemoveControls.ts`) and `enhanceVoiceCard()`, plus the controls
+video and audio share so each exists once: `trimSectionsMarkup()` / `trimTimelineHint()` for Time
+Crop's section list, and `audioOutputCard()` for the audio and audio-batch output settings); each workspace's markup
 lives in its own fragment under `src/templates/`, composed by `src/toolkitTemplate.ts`.
 Output-size estimates share `src/sizeEstimate.ts`.
 

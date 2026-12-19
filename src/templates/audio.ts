@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiSwitch } from "../uiKit";
-import { configCard, consoleCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, outputFolderCard } from "./sharedCards";
+import { audioOutputCard, configCard, consoleCard, trimSectionsMarkup, trimTimelineHint, enhanceVoiceCard, transcriptExportCard, privacyNotice, outputFolderCard } from "./sharedCards";
 
 /** Single-audio workspace (`src/audioWorkflow.ts`). */
 export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="workshop-layout" style="display: none">
@@ -48,63 +48,19 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
             <form id="audio-form" class="settings-stack">
               ${configCard({ id: "panel-audio-trim", icon: "scissors", title: "Time Crop & Trim" }, /*html*/ `
                 <div class="ui-switch-group">
-                  ${uiSwitch({ id: "audio-enable-trim", label: "Trim" })}
+                  ${uiSwitch({ id: "audio-enable-trim", label: "Trim / keep sections" })}
                 <div id="audio-trim-controls" class="ui-switch-body">
                   <div id="audio-trim-timeline" class="ui-stack"></div>
-                  <small class="ui-hint">
-                    Drag the handles or the highlighted range; press the waveform to scrub. Hold <kbd>Shift</kbd> for
-                    fine control. Type exact times in Start / End.
-                  </small>
+                  ${trimTimelineHint("audio")}
+
+                  ${trimSectionsMarkup("audio-", "audio")}
                 </div>
                 </div>
               `)}
 
               ${enhanceVoiceCard("audio")}
 
-              ${configCard({ id: "panel-audio-output", icon: "audio", title: "Output Format & Encoding" }, /*html*/ `
-                <div class="grid">
-                  <div>
-                    <label for="audio-out-format">Output Format</label>
-                    <select id="audio-out-format" name="audio-out-format">
-                      <option value="mp3" selected>MP3 (.mp3)</option>
-                      <option value="m4a">M4A / AAC (.m4a)</option>
-                      <option value="opus">Opus (.ogg)</option>
-                      <option value="wav">WAV (.wav, lossless)</option>
-                      <option value="flac">FLAC (.flac, lossless)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="audio-out-bitrate">Bitrate</label>
-                    <select id="audio-out-bitrate" name="audio-out-bitrate">
-                      <option value="96000">96 kbps</option>
-                      <option value="128000">128 kbps</option>
-                      <option value="192000" selected>192 kbps</option>
-                      <option value="256000">256 kbps</option>
-                      <option value="320000">320 kbps</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="grid">
-                  <div>
-                    <label for="audio-out-samplerate">Sample Rate</label>
-                    <select id="audio-out-samplerate" name="audio-out-samplerate">
-                      <option value="0" selected>Original</option>
-                      <option value="48000">48,000 Hz</option>
-                      <option value="44100">44,100 Hz</option>
-                      <option value="32000">32,000 Hz</option>
-                      <option value="22050">22,050 Hz</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="audio-out-channels">Channels</label>
-                    <select id="audio-out-channels" name="audio-out-channels">
-                      <option value="0" selected>Original</option>
-                      <option value="1">1 (Mono)</option>
-                      <option value="2">2 (Stereo)</option>
-                    </select>
-                  </div>
-                </div>
-              `)}
+              ${audioOutputCard("audio")}
             </form>
           </div>
 
@@ -157,10 +113,11 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
                 </p>
                 <div class="ui-cluster">
                   <a href="#" id="audio-download-anchor" download="audio_web_export.mp3" role="button" class="ui-btn-lg">
-                    ${uiIcon("download")}Download Processed Audio
+                    ${uiIcon("download")}<span id="audio-download-anchor-label">Download Processed Audio</span>
                   </a>
                   <span id="audio-output-size-tag" class="output-size">-</span>
                 </div>
+                <ol id="audio-section-results" class="ui-list section-results" hidden></ol>
               </ins>
             </section>
 

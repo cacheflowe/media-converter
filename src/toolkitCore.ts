@@ -25,7 +25,8 @@ import { createAudioBatchWorkflow } from "./audioBatchWorkflow";
 import { createVideoSequenceWorkflow } from "./videoSequenceWorkflow";
 import { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
 import { createFolderWorkspace, type FolderWorkspace } from "./folderWorkspace";
-import { createTrimController, sectionFileLabel, type TrimRange } from "./trimController";
+import { createTrimController, type TrimRange } from "./trimController";
+import { showSectionExports } from "./sectionResults";
 import { loadFilmstrip } from "./timelineBackgrounds";
 import { createCropEditor } from "./cropEditor";
 import { createCropProcess, type CropFrameRect } from "./cropProcess";
@@ -35,8 +36,6 @@ import { createTimelapseProcess, type TimelapseFrameMode } from "./timelapse";
 import { createEditedAudioProcess, type AudioSpeedMode } from "./audioStretch";
 import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
 import { createSectionMapper, editedTimeAt, sliceAudioBuffer } from "./sectionJoin";
-import { zipStore } from "./zip";
-import { formatTimecode } from "./uiTimeline";
 import { bindPrivacySwitch, describeFindings, findingsFromTags, privacyOutputTags, privacyTags, type PrivacyFinding } from "./privacy";
 import { createVideoAudioPanel } from "./videoAudioPanel";
 import { extractAudio } from "./audioExtract";
@@ -67,7 +66,7 @@ import {
   populateVideoCodecs,
 } from "./shared";
 import { estimateStreamBytes, estimateVideoBitrate } from "./sizeEstimate";
-import { uiProgressEnd, uiProgressStart, uiBindRanges, uiIcon } from "./uiKit";
+import { uiProgressEnd, uiProgressStart, uiBindRanges } from "./uiKit";
 
 /**
  * A root to query into. Both `Document` and `ShadowRoot` implement
@@ -1639,71 +1638,18 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
    * several sections as a ZIP download plus a row per section to play or save.
    */
   function showVideoResults(results: VideoJobResult[], sourceName: string, bySection: boolean) {
-    resultUrls.splice(0).forEach((url) => URL.revokeObjectURL(url));
-    const objectUrl = (blob: Blob) => {
-      const url = URL.createObjectURL(blob);
-      resultUrls.push(url);
-      return url;
-    };
-    const dot = sourceName.lastIndexOf(".");
-    const base = dot > 0 ? sourceName.slice(0, dot) : sourceName;
-    // Per-section files: base_section02.mp4, or base_section02_Intro-shot.mp4 with a label
-    const fileName = (r: VideoJobResult) => {
-      if (!bySection) return `${base}_web_export.${r.ext}`;
-      const label = sectionFileLabel(r.ranges?.[0]?.label);
-      return `${base}_section${String(r.index + 1).padStart(2, "0")}${label ? `_${label}` : ""}.${r.ext}`;
-    };
-
-    sectionResults.replaceChildren();
-    sectionResults.hidden = results.length < 2;
-    outputVideo.src = objectUrl(results[0].blob);
-
-    if (results.length === 1) {
-      const name = fileName(results[0]);
-      downloadAnchor.href = outputVideo.src;
-      downloadAnchor.download = name;
-      downloadAnchorLabel.textContent = "Download Processed Video";
-      lastVideoExport = { blob: results[0].blob, name };
-      outputSizeTag.textContent = `Size: ${formatBytes(results[0].blob.size)}`;
-    } else {
-      const zip = zipStore(results.map((r) => ({ name: fileName(r), data: r.data })));
-      const name = `${base}_sections.zip`;
-      downloadAnchor.href = objectUrl(zip);
-      downloadAnchor.download = name;
-      downloadAnchorLabel.textContent = `Download ${results.length} Sections (ZIP)`;
-      lastVideoExport = null; // a ZIP isn't for the share sheet
-      outputSizeTag.textContent = `Size: ${formatBytes(zip.size)}`;
-      for (const r of results) {
-        const url = objectUrl(r.blob);
-        const range = r.ranges![0];
-        const row = document.createElement("li");
-        row.className = "ui-list-row";
-        const text = document.createElement("span");
-        text.className = "ui-list-main section-results-label";
-        text.textContent = `${r.index + 1}. ${range.label ? `${range.label} · ` : ""}${formatTimecode(range.start)} – ${formatTimecode(range.end)} · ${formatBytes(r.blob.size)}`;
-        const play = document.createElement("button");
-        play.type = "button";
-        play.className = "secondary outline ui-btn-sm";
-        play.innerHTML = `${uiIcon("play")}Play`;
-        play.setAttribute("aria-label", `Play section ${r.index + 1}`);
-        play.addEventListener("click", () => {
-          outputVideo.src = url;
-          void outputVideo.play();
-        });
-        const save = document.createElement("a");
-        save.role = "button";
-        save.className = "secondary outline ui-btn-sm";
-        save.href = url;
-        save.download = fileName(r);
-        save.innerHTML = `${uiIcon("download")}Download`;
-        save.setAttribute("aria-label", `Download section ${r.index + 1}`);
-        const actions = document.createElement("div");
-        actions.className = "ui-list-actions";
-        actions.append(play, save);
-        row.append(text, actions);
-        sectionResults.append(row);
-      }
-    }
+    lastVideoExport = showSectionExports({
+      results: results.map((r) => ({ ...r, range: r.ranges?.[0] ?? null })),
+      sourceName,
+      bySection,
+      anchor: downloadAnchor,
+      anchorLabel: downloadAnchorLabel,
+      singleLabel: "Download Processed Video",
+      sizeTag: outputSizeTag,
+      list: sectionResults,
+      player: outputVideo,
+      urls: resultUrls,
+    }); // a ZIP isn't for the share sheet
     const total = results.reduce((sum, r) => sum + r.blob.size, 0);
     logger.log(`🎉 Transcoding successfully finished! ${results.length > 1 ? `${results.length} files, ` : ""}Outfile Size: ${formatBytes(total)}.`);
     resultSection.style.display = "block";

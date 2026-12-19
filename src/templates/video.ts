@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
-import { configCard, consoleCard, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, upscaleCard, bgRemoveCard, outputFolderCard } from "./sharedCards";
+import { configCard, consoleCard, trimSectionsMarkup, trimTimelineHint, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, upscaleCard, bgRemoveCard, outputFolderCard } from "./sharedCards";
 
 /** Single-video workspace: info | settings | output. */
 export const VIDEO_MARKUP = /*html*/ `        <div id="video-workspace" class="workshop-layout">
@@ -88,32 +88,9 @@ None detected</pre
                     <canvas id="trim-mobile-canvas" aria-label="Frame at the trim handles"></canvas>
                   </div>
                   <div id="trim-timeline" class="ui-stack"></div>
-                  <small class="ui-hint">
-                    Drag the handles to set the start and end, or drag the highlighted range to move it. Drag the
-                    playhead's top or the time ruler (or press a gap) to scrub. Hold <kbd>Shift</kbd> for frame-by-frame precision (touch: drag down, then
-                    sideways). Type exact times (<code>1:02.5</code> or <code>62.5</code>) in Start / End.
-                  </small>
+                  ${trimTimelineHint("video")}
 
-                  <div class="trim-sections">
-                    <div class="trim-sections-header">
-                      <span class="trim-sections-title">Sections</span>
-                      <span>Output length: <span class="time-val" id="trim-total">0.00s</span></span>
-                    </div>
-                    <ol id="trim-section-list" class="ui-list"></ol>
-                    <button type="button" id="trim-add-section" class="secondary outline">${uiIcon("plus")}Add Section</button>
-                    <small class="ui-hint">
-                      Click a section to edit it with the handles. Multiple sections are joined in time order;
-                      new sections start at the player's current position (with no room left, the section there splits in two). ${uiIcon("download")} exports one section
-                      on its own, with all your other settings. A section's label is added to its file name.
-                    </small>
-                    <div class="ui-stack trim-separate">
-                      ${uiSwitch({ id: "trim-separate", name: "trim-separate", label: "Export sections as separate files" })}
-                      <small class="ui-hint">
-                        Convert makes one file per section instead of joining them: download them together as a ZIP,
-                        or one at a time. Fast Copy works here too, since nothing is joined.
-                      </small>
-                    </div>
-                  </div>
+                  ${trimSectionsMarkup("", "video")}
                 </div>
                 </div>
               

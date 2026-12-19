@@ -315,3 +315,93 @@ export const outputFolderCard = (prefix: string) => /*html*/ `
     </p>
   </div>
 </details>`;
+
+/**
+ * Time Crop's sections block (list, Add Section, separate-files switch), shared
+ * by the video and audio editors; wired by createTrimController's section
+ * options. IDs: `${prefix}trim-section-list`, `${prefix}trim-add-section`,
+ * `${prefix}trim-total`, `${prefix}trim-separate`.
+ */
+export const trimSectionsMarkup = (prefix: "" | "audio-", media: "video" | "audio") => /*html*/ `
+<div class="trim-sections">
+  <div class="trim-sections-header">
+    <span class="trim-sections-title">Sections</span>
+    <span>Output length: <span class="time-val" id="${prefix}trim-total">0.00s</span></span>
+  </div>
+  <ol id="${prefix}trim-section-list" class="ui-list"></ol>
+  <button type="button" id="${prefix}trim-add-section" class="secondary outline ui-btn-block trim-add-section">${uiIcon("plus")}Add Section</button>
+  <small class="ui-hint">
+    Click a section to edit it with the handles. Multiple sections are joined in time order; new sections start
+    at the player's current position (with no room left, the section there splits in two). ${uiIcon("download")} exports
+    one section on its own, with all your other settings. A section's label is added to its file name.
+  </small>
+  <div class="ui-stack trim-separate">
+    ${uiSwitch({ id: `${prefix}trim-separate`, name: `${prefix}trim-separate`, label: "Export sections as separate files" })}
+    <small class="ui-hint">
+      Convert makes one file per section instead of joining them: download them together as a ZIP, or one at a
+      time.${media === "video" ? " Fast Copy works here too, since nothing is joined." : ""}
+    </small>
+  </div>
+</div>`;
+
+/** The hint under a Time Crop timeline (video and audio editors). */
+export const trimTimelineHint = (media: "video" | "audio") => /*html*/ `
+<small class="ui-hint">
+  Drag the handles to set the start and end, or drag the highlighted range to move it. Drag the playhead's top or
+  the time ruler (or press a gap) to scrub. Hold <kbd>Shift</kbd> for ${media === "video" ? "frame-by-frame" : "fine"}
+  precision (touch: drag down, then sideways). Type exact times (<code>1:02.5</code> or <code>62.5</code>) in Start / End.
+</small>`;
+
+/**
+ * Audio "Output Format & Encoding" panel, shared by the audio editor and the
+ * audio batch (IDs are `${prefix}-out-format`, `-out-bitrate`, `-out-samplerate`,
+ * `-out-channels`; the bitrate field sits in `${prefix}-bitrate-wrap`).
+ */
+export const audioOutputCard = (prefix: "audio" | "abatch", opts: { open?: boolean; hint?: string } = {}) =>
+  configCard(
+    { id: `panel-${prefix}-output`, icon: "audio", title: "Output Format & Encoding", open: opts.open },
+    /*html*/ `
+  <div class="grid">
+    <div>
+      <label for="${prefix}-out-format">Output Format</label>
+      <select id="${prefix}-out-format" name="${prefix}-out-format">
+        <option value="mp3" selected>MP3 (.mp3)</option>
+        <option value="m4a">M4A / AAC (.m4a)</option>
+        <option value="opus">Opus (.ogg)</option>
+        <option value="wav">WAV (.wav, lossless)</option>
+        <option value="flac">FLAC (.flac, lossless)</option>
+      </select>
+    </div>
+    <div id="${prefix}-bitrate-wrap">
+      <label for="${prefix}-out-bitrate">Bitrate</label>
+      <select id="${prefix}-out-bitrate" name="${prefix}-out-bitrate">
+        <option value="96000">96 kbps</option>
+        <option value="128000">128 kbps</option>
+        <option value="192000" selected>192 kbps</option>
+        <option value="256000">256 kbps</option>
+        <option value="320000">320 kbps</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="${prefix}-out-samplerate">Sample Rate</label>
+      <select id="${prefix}-out-samplerate" name="${prefix}-out-samplerate">
+        <option value="0" selected>Original</option>
+        <option value="48000">48,000 Hz</option>
+        <option value="44100">44,100 Hz</option>
+        <option value="32000">32,000 Hz</option>
+        <option value="22050">22,050 Hz</option>
+      </select>
+    </div>
+    <div>
+      <label for="${prefix}-out-channels">Channels</label>
+      <select id="${prefix}-out-channels" name="${prefix}-out-channels">
+        <option value="0" selected>Original</option>
+        <option value="1">1 (Mono)</option>
+        <option value="2">2 (Stereo)</option>
+      </select>
+    </div>
+  </div>${opts.hint ? `
+  <small class="ui-hint">${opts.hint}</small>` : ""}`,
+  );

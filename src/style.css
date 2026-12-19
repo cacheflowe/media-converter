@@ -818,8 +818,7 @@ button.entry-continue[hidden] {
   color: var(--pico-muted-color);
 }
 
-#trim-add-section {
-  width: 100%;
+.trim-add-section {
   margin-bottom: 0.5rem;
   padding: 0.4rem 0.75rem;
   font-size: 0.9rem;
