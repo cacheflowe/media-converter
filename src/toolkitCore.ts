@@ -29,6 +29,7 @@ import { createTrimController, type TrimRange } from "./trimController";
 import { showSectionExports } from "./sectionResults";
 import { loadFilmstrip } from "./timelineBackgrounds";
 import { createCropEditor } from "./cropEditor";
+import { executeCancelable } from "./cancelableConversion";
 import { createCropProcess, type CropFrameRect } from "./cropProcess";
 import { aspectCropRect, createLetterboxProcess, lockRectAspect } from "./socialFormat";
 import { createSocialPanel } from "./socialPanel";
@@ -430,7 +431,12 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     blendCtx: null,
   };
 
+  /** Closes the frame AI interpolation holds between calls; set while a conversion uses it. */
+  let releaseInterpolation: (() => void) | null = null;
+
   function resetInterpolationState() {
+    releaseInterpolation?.();
+    releaseInterpolation = null;
     if (intState.lastSample) {
       try {
         intState.lastSample.close();
@@ -1893,7 +1899,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
           const interp = await createFrameInterpolator((message) => {
             progressTitle.textContent = message;
           });
-          videoConfig.process = createInterpolationProcess(interp, outFps, speed ?? 1);
+          const interpolation = createInterpolationProcess(interp, outFps, speed ?? 1);
+          releaseInterpolation = interpolation.release;
+          videoConfig.process = interpolation.process;
           logger.log(
             `✨ ${interp.label} frame interpolation: ${formatFps(sourceFps || 30)} source → ` +
               `${speed ?? 1}× speed at ${formatFps(outFps)}.`,
@@ -2260,14 +2268,14 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         await output.start();
         const source = mixSource;
         await Promise.all([
-          currentActiveConversion.execute(),
+          executeCancelable(currentActiveConversion, mixSignal),
           source.add(mixBuffer).then(() => source.close()),
         ]);
         mixSignal.throwIfAborted();
         await output.finalize();
         mixSignal.throwIfAborted();
       } else {
-        await currentActiveConversion.execute();
+        await executeCancelable(currentActiveConversion, mixSignal);
       }
 
       // 5. Package output buffer and reveal details
@@ -2289,7 +2297,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     audioMixAbort?.abort();
     if (currentActiveConversion) {
       logger.log("Requesting cancellation of active codec processors...");
-      await currentActiveConversion.cancel();
+      // A video export stops through the abort signal above (see src/cancelableConversion.ts)
+      if (!videoExportRunning) await currentActiveConversion.cancel();
     }
   });
 
@@ -2502,7 +2511,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     captionPanel.dispose();
     transcriptEdit.reset();
     videoTranscript.reset();
-    if (currentActiveConversion) void currentActiveConversion.cancel();
+    // A video export stops through the abort signal above (see src/cancelableConversion.ts)
+    if (currentActiveConversion && !videoExportRunning) void currentActiveConversion.cancel();
     imageWorkflow?.setActive(false);
     audioWorkflow?.setActive(false);
     imageWorkflow?.dispose();

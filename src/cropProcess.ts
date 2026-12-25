@@ -30,7 +30,7 @@ export function createCropProcess(crop: CropFrameRect, inner: VideoProcess | und
   const full = document.createElement("canvas");
   const fullCtx = full.getContext("2d")!;
 
-  return (sample: VideoSample) => {
+  return async (sample: VideoSample) => {
     if (full.width !== sample.displayWidth || full.height !== sample.displayHeight) {
       full.width = sample.displayWidth;
       full.height = sample.displayHeight;
@@ -41,6 +41,11 @@ export function createCropProcess(crop: CropFrameRect, inner: VideoProcess | und
     ctx.drawImage(full, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
     // VideoSample copies the canvas on construction, so reusing it is safe
     const cropped = new VideoSample(canvas, { timestamp: sample.timestamp, duration: sample.duration });
-    return inner ? inner(cropped) : cropped;
+    if (!inner) return cropped;
+    const result = await inner(cropped);
+    // Close our frame unless the inner step passed it on
+    const passedOn = result === cropped || (Array.isArray(result) && result.includes(cropped));
+    if (!passedOn) cropped.close();
+    return result;
   };
 }

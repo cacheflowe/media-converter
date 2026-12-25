@@ -130,14 +130,16 @@ export async function createFrameInterpolator(onProgress: ModelProgress = () => 
 /**
  * Resamples video onto `fps`, synthesizing in-between frames with RIFE. `speed`
  * below 1 gives smooth slow motion (source time is divided by `speed`).
+ * It holds on to the last source frame, so call `release` when the conversion ends.
  */
-export function createInterpolationProcess(interp: FrameInterpolator, fps: number, speed = 1): VideoProcess {
+export function createInterpolationProcess(interp: FrameInterpolator, fps: number, speed = 1): { process: VideoProcess; release: () => void } {
   const interval = 1 / fps;
   const eps = interval * 1e-3;
   let prev: VideoSample | null = null;
   let prevTime = 0;
   let nextSlot = 0;
   let cuts = 0;
+  let released = false;
 
   const retimed = (s: VideoSample, timestamp: number) => {
     const copy = s.clone();
@@ -146,7 +148,8 @@ export function createInterpolationProcess(interp: FrameInterpolator, fps: numbe
     return copy;
   };
 
-  return async (sample) => {
+  const process: VideoProcess = async (sample) => {
+    if (released) return null;
     const time = sample.timestamp / speed;
     interp.push(sample.toCanvasImageSource(), sample.displayWidth, sample.displayHeight);
 
@@ -162,17 +165,32 @@ export function createInterpolationProcess(interp: FrameInterpolator, fps: numbe
     if (isCut && ++cuts <= 5) logger.log(`RIFE: scene cut at ${sample.timestamp.toFixed(2)}s — using nearest frames.`);
 
     const out: VideoSample[] = [];
-    while (nextSlot <= time + eps) {
-      const t = step > 0 ? Math.min(1, Math.max(0, (nextSlot - prevTime) / step)) : 1;
-      if (t < 0.02 || (isCut && t < 0.5)) out.push(retimed(prev, nextSlot));
-      else if (t > 0.98 || isCut) out.push(retimed(sample, nextSlot));
-      else out.push(new VideoSample(await interp.interpolate(t), { timestamp: nextSlot, duration: interval }));
-      nextSlot += interval;
+    try {
+      while (nextSlot <= time + eps) {
+        const t = step > 0 ? Math.min(1, Math.max(0, (nextSlot - prevTime) / step)) : 1;
+        if (t < 0.02 || (isCut && t < 0.5)) out.push(retimed(prev, nextSlot));
+        else if (t > 0.98 || isCut) out.push(retimed(sample, nextSlot));
+        else out.push(new VideoSample(await interp.interpolate(t), { timestamp: nextSlot, duration: interval }));
+        nextSlot += interval;
+      }
+    } catch (error) {
+      for (const frame of out) frame.close();
+      throw error;
     }
+    // Released while a frame was being synthesized: don't store another one
+    if (released) return out.length ? out : null;
 
     prev.close();
     prev = sample.clone();
     prevTime = time;
     return out.length ? out : null;
   };
+
+  const release = () => {
+    released = true;
+    prev?.close();
+    prev = null;
+  };
+
+  return { process, release };
 }
