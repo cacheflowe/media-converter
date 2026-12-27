@@ -47,6 +47,28 @@
         assert(!visibleWhileOff.length, `Settings visible while off: ${visibleWhileOff.map(g => g.querySelector("input").id).join(", ")}`);
         passed.push(`All ${groups.length} feature switches in the app are well formed and hide their settings while off`);
 
+        // Closed settings panels say when something inside is on
+        const badge = card => shown(card.querySelector(":scope > summary > .ui-status"));
+        const closed = [...root.querySelectorAll("details.config-card")].filter(c => c.querySelector(".ui-switch-group"));
+        const missing = closed.filter(c => !c.querySelector(":scope > summary > .ui-status"));
+        assert(!missing.length, `Panels without a badge: ${missing.map(c => c.id)}`);
+        for (const card of closed) {
+          const switches = [...card.querySelectorAll(".ui-switch-group > .ui-switch input")];
+          switches.forEach(s => (s.checked = false));
+          assert(!badge(card), `${card.id}: badge shown with everything off`);
+          switches.at(-1).checked = true;
+          assert(badge(card), `${card.id}: no badge with ${switches.at(-1).id} on`);
+          card.toggleAttribute("data-idle", true);
+          assert(!badge(card), `${card.id}: data-idle should hide the badge`);
+          card.removeAttribute("data-idle");
+        }
+        assert(!badge(get("panel-rotation")) && !badge(get("panel-audio")) && !badge(get("panel-codec")), "Default settings: no badge");
+        get("rotate-correction").value = "90";
+        get("audio-mode-mute").checked = true;
+        get("fast-copy-tag").checked = true;
+        assert(badge(get("panel-rotation")) && badge(get("panel-audio")) && badge(get("panel-codec")), "Rotation, mute and stream copy should show a badge");
+        passed.push(`All ${closed.length} settings panels with a switch show a badge while it's on; rotation, audio mode and stream copy do too`);
+
         document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");
       } catch (error) {

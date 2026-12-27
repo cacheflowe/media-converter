@@ -292,8 +292,14 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     mctx.drawImage(sourceImageMaskCanvas, 0, 0, imageMaskCanvas.width, imageMaskCanvas.height);
   }
 
+  // Crop and Redaction start switched on; their panels say "On" only once they'd change the export
+  const cropPanel = root.getElementById("panel-img-crop")!;
+  const redactPanel = root.getElementById("panel-img-redact")!;
+
   function renderImageWorkspace() {
     if (!sourceImageBitmap) return;
+    const cropped = getNormalizedCrop();
+    cropPanel.toggleAttribute("data-idle", cropped.width === sourceImageWidth && cropped.height === sourceImageHeight);
     const stageRect = imageCanvasStage.getBoundingClientRect();
     const containerWidth = Math.max(1, Math.floor(stageRect.width));
     if (containerWidth <= 1) return;
@@ -326,6 +332,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
   }
 
   function clearImageMask() {
+    redactPanel.toggleAttribute("data-idle", true);
     if (!sourceImageMaskCtx || !sourceImageMaskCanvas) return;
     sourceImageMaskCtx.clearRect(0, 0, sourceImageMaskCanvas.width, sourceImageMaskCanvas.height);
     renderMaskPreview();
@@ -348,6 +355,7 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
 
   function paintMaskStroke(from: { x: number; y: number }, to: { x: number; y: number }) {
     if (!sourceImageMaskCtx) return;
+    if (!imgEraseMode.checked) redactPanel.removeAttribute("data-idle");
     const brush = parseInt(imgBrushSize.value) || 40;
     sourceImageMaskCtx.save();
     sourceImageMaskCtx.lineCap = "round";

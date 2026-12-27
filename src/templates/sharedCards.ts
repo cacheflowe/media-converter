@@ -1,11 +1,11 @@
 // Cards shared by more than one workspace template.
 import { SOCIAL_PRESETS } from "../socialFormat";
-import { uiIcon, uiRangeField, uiSwitch, type UiIconName } from "../uiKit";
+import { uiIcon, uiRangeField, uiStatus, uiSwitch, type UiIconName } from "../uiKit";
 
 /** "Enhance Voice" card, used by both the video and audio workspaces (IDs are `${prefix}-enhance-*`). */
 export const enhanceVoiceCard = (prefix: string) => /*html*/ `
 <details class="config-card" id="panel-${prefix}-enhance">
-                <summary class="card-header">${uiIcon("mic")}Enhance Voice</summary>
+                <summary class="card-header">${uiIcon("mic")}Enhance Voice${uiStatus()}</summary>
                 <div class="config-card-body">
                   <div class="ui-switch-group">
                     ${uiSwitch({ id: `${prefix}-enhance-enable`, label: "Clean up and master a voiceover (re-encodes the audio)" })}
@@ -113,14 +113,16 @@ export interface ConfigCardOptions {
   /** Stroke icon before the title (`UI_ICONS`); panels use these instead of emoji. */
   icon?: UiIconName;
   open?: boolean;
+  /** Text of the summary's badge while something in the panel is on (see uiStatus()). */
+  status?: string;
   /** Extra classes after `config-card`. */
   className?: string;
 }
 
 /** Collapsible settings panel: `<details class="config-card">` with a header and padded body. */
-export const configCard = ({ id, title, icon, open, className }: ConfigCardOptions, body: string) => /*html*/ `
+export const configCard = ({ id, title, icon, open, status, className }: ConfigCardOptions, body: string) => /*html*/ `
 <details class="config-card${className ? ` ${className}` : ""}"${id ? ` id="${id}"` : ""}${open ? " open" : ""}>
-  <summary class="card-header">${icon ? uiIcon(icon) : ""}${title}</summary>
+  <summary class="card-header">${icon ? uiIcon(icon) : ""}${title}${uiStatus(status)}</summary>
   <div class="config-card-body">${body}</div>
 </details>`;
 

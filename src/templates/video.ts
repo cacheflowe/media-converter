@@ -270,10 +270,10 @@ None detected</pre
               
                 `)}
 
-                ${configCard({ id: "panel-codec", icon: "format", title: "Output Format & Codec" }, /*html*/ `
+                ${configCard({ id: "panel-codec", icon: "format", title: "Output Format & Codec", status: "Stream copy" }, /*html*/ `
                   <fieldset>
                     <label for="fast-copy-tag">
-                      <input type="checkbox" id="fast-copy-tag" name="fast-copy-tag" />
+                      <input type="checkbox" id="fast-copy-tag" name="fast-copy-tag" data-marks-on />
                       Copy original video stream (no re-encoding)
                     </label>
                     <small class="ui-hint">
@@ -298,7 +298,7 @@ None detected</pre
                   </div>
                 `)}
 
-                ${configCard({ id: "panel-compression", icon: "compress", title: "Compression & Quality" }, /*html*/ `
+                ${configCard({ id: "panel-compression", icon: "compress", title: "Compression & Quality", status: "Custom bitrate" }, /*html*/ `
                   <div class="slider-group">
                     ${uiRangeField({ id: "out-quality", name: "out-quality", label: "Video quality", min: 1, max: 5, step: 1, value: 3, readoutId: "out-quality-val", readout: "Medium", readoutClass: "time-val-primary", after: '<span id="out-quality-rate" class="quality-rate">~3.5 Mbps</span>', scale: ["Smaller file", "Better quality"] })}
                     <small id="quality-help" class="ui-hint">Balanced bitrate and visual fidelity for typical social/web sharing.</small>
@@ -340,9 +340,9 @@ None detected</pre
                       <label for="rotate-correction">Rotation Correction</label>
                       <select id="rotate-correction" name="rotate-correction">
                         <option value="0" selected>0° (Keep natural state)</option>
-                        <option value="90">90° Clockwise</option>
-                        <option value="180">180° Half-flip</option>
-                        <option value="270">270° Counter-Clockwise</option>
+                        <option value="90" data-marks-on>90° Clockwise</option>
+                        <option value="180" data-marks-on>180° Half-flip</option>
+                        <option value="270" data-marks-on>270° Counter-Clockwise</option>
                       </select>
                     </div>
                     <div>
@@ -566,7 +566,7 @@ None detected</pre
                 `)}
 
                 <!-- Box 4: Audio Track Handling -->
-                ${configCard({ id: "panel-audio", icon: "volume", title: "Audio Stream Handlers" }, /*html*/ `
+                ${configCard({ id: "panel-audio", icon: "volume", title: "Audio Stream Handlers", status: "Changed" }, /*html*/ `
                 <fieldset>
                   <legend class="ui-field-label">
                     Audio Mode Select
@@ -576,11 +576,11 @@ None detected</pre
                     Retain Original Audio Stream (Raw Copy)
                   </label>
                   <label for="audio-mode-transcode">
-                    <input type="radio" id="audio-mode-transcode" name="audio-mode" value="transcode" />
+                    <input type="radio" id="audio-mode-transcode" name="audio-mode" value="transcode" data-marks-on />
                     Transcode / Convert Audio
                   </label>
                   <label for="audio-mode-mute">
-                    <input type="radio" id="audio-mode-mute" name="audio-mode" value="mute" />
+                    <input type="radio" id="audio-mode-mute" name="audio-mode" value="mute" data-marks-on />
                     Strip Audio Track (Mute Video)
                   </label>
                 </fieldset>

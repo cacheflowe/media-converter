@@ -239,6 +239,15 @@ export function uiSwitchGroup(o: UiSwitchOptions & { bodyId?: string; bodyClass?
 </div>`;
 }
 
+/**
+ * A badge for a collapsible card's `<summary>` that shows only while something
+ * inside the card is on: a feature switch (uiSwitchGroup()), or a checked
+ * control or option marked `data-marks-on`. CSS does the work, so it also
+ * follows code that sets `.checked`. Set `data-idle` on the `<details>` while
+ * a switch is on but has nothing to do yet (e.g. a crop of the full frame).
+ */
+export const uiStatus = (label = "On") => /*html*/ `<span class="ui-status"><span>${label}</span></span>`;
+
 export type UiToastTone = "info" | "success" | "warn";
 
 /**

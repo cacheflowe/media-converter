@@ -331,6 +331,29 @@ button.ui-chip:is(:hover, :focus):not(:disabled) {
   margin-top: 0.75rem;
 }
 
+/* "On" badge at the end of a collapsible card's summary (uiStatus()): shows while a feature switch
+   in the card, or a control marked data-marks-on, is checked. data-idle on the card holds it back. */
+.ui-status {
+  display: none;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+details:not([data-idle]):has(.ui-switch-group > .ui-switch input:checked:not(:disabled), [data-marks-on]:checked) > summary > .ui-status {
+  display: flex;
+}
+
+.ui-status > span {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--pico-primary-background);
+  color: var(--pico-primary-inverse);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
 /* Corner notices (uiToast()): stack bottom-right, accent by tone */
 .ui-toast-region {
   position: fixed;

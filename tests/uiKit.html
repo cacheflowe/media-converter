@@ -110,6 +110,10 @@
           <h4 class="ui-section-title">Feature switch (.ui-switch-group, uiSwitchGroup())</h4>
           <div id="demo-switch-groups"></div>
           <p class="ui-hint">Every toggleable tool uses this: the switch, then its settings, which show only while it's on (CSS <code>:has()</code>, so code that sets <code>.checked</code> stays in sync).</p>
+
+          <h4 class="ui-section-title">Status badge on a closed card (.ui-status, uiStatus())</h4>
+          <div id="demo-status"></div>
+          <p class="ui-hint">Shows while a switch in the card (or a control marked <code>data-marks-on</code>) is on.</p>
         </article>
 
         <article class="info-card">
@@ -192,7 +196,7 @@
 
     <script type="module">
       import "../src/style.css";
-      import { UI_ICONS, uiBindRanges, uiIcon, uiNumberField, uiProgressEnd, uiProgressStart, uiRangeField, uiSwitchGroup, uiToast } from "../src/uiKit.ts";
+      import { UI_ICONS, uiBindRanges, uiIcon, uiNumberField, uiProgressEnd, uiProgressStart, uiRangeField, uiStatus, uiSwitchGroup, uiToast } from "../src/uiKit.ts";
       import { createFolderTree } from "../src/uiFolderTree.ts";
       import { bindTimeField, createTimeline, formatTimecode } from "../src/uiTimeline.ts";
       import { waveformPaint } from "../src/timelineBackgrounds.ts";
@@ -208,6 +212,8 @@
       }
 
       // Feature switches: settings revealed while on
+      document.getElementById("demo-status").innerHTML = `<details class="config-card"><summary class="card-header">${uiIcon("sparkles")}Closed card, feature on${uiStatus()}</summary>
+        <div class="config-card-body">${uiSwitchGroup({ id: "demo-status-switch", label: "Feature", checked: true }, "<p>Settings</p>")}</div></details>`;
       document.getElementById("demo-switch-groups").innerHTML = [
         uiSwitchGroup({ id: "demo-feature-on", label: "Remove background", checked: true },
           `<label for="demo-feature-model">Model</label><select id="demo-feature-model"><option>Quality</option><option>Fast</option></select>`),

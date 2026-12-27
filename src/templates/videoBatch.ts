@@ -48,11 +48,11 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
                 </div>
               `)}
 
-              ${configCard({ id: "panel-vbatch-compress", icon: "compress", title: "Compression & Audio", open: true }, /*html*/ `
+              ${configCard({ id: "panel-vbatch-compress", icon: "compress", title: "Compression & Audio", open: true, status: "Muted" }, /*html*/ `
                 ${uiRangeField({ id: "vbatch-quality", label: "Video quality", min: 1, max: 5, step: 1, value: 3, readoutId: "vbatch-quality-val", readout: "Medium", readoutClass: "time-val-primary", after: '<span id="vbatch-quality-rate" class="quality-rate">~3.5 Mbps</span>', scale: ["Smaller file", "Better quality"] })}
                 <fieldset class="panel-subsection">
                   <label for="vbatch-mute">
-                    <input type="checkbox" id="vbatch-mute" />
+                    <input type="checkbox" id="vbatch-mute" data-marks-on />
                     Remove audio track
                   </label>
                 </fieldset>

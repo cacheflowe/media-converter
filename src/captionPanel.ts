@@ -386,7 +386,12 @@ export function createCaptionPanel(
     if (playhead !== null) cueTimeline.setPlayhead(playhead);
   }
 
+  /** Burn-in starts switched on; the panel says "On" only once there are captions to burn. */
+  const syncIdle = () => root.getElementById("panel-captions")!.toggleAttribute("data-idle", !cues.length);
+  syncIdle();
+
   function renderList() {
+    syncIdle();
     results.style.display = words.length || cues.length ? "" : "none";
     summary.textContent = `${cues.length} caption${cues.length === 1 ? "" : "s"}`;
     undoBtn.disabled = !history.length;
@@ -653,6 +658,7 @@ export function createCaptionPanel(
     history = [];
     selected = -1;
     textBase = null;
+    syncIdle();
     list.replaceChildren();
     results.style.display = "none";
     status.textContent = "";

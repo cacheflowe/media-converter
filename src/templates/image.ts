@@ -102,9 +102,9 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
                 <label for="img-rotation">Rotation clockwise</label>
                 <select id="img-rotation">
                   <option value="0" selected>None</option>
-                  <option value="90">90°</option>
-                  <option value="180">180°</option>
-                  <option value="270">270°</option>
+                  <option value="90" data-marks-on>90°</option>
+                  <option value="180" data-marks-on>180°</option>
+                  <option value="270" data-marks-on>270°</option>
                 </select>
                 <small>Rotation happens before crop and resize. Quarter turns swap the output width and height.</small>
               `)}

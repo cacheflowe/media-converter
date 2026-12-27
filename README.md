@@ -422,6 +422,11 @@ and helpers rather than adding one-off styles:
   toggleable tool: a styled `.ui-switch`, then a `.ui-switch-body` with the tool's settings, shown only
   while the switch is on. The hiding is CSS (`:has()`), so it follows code that sets `.checked`; don't
   toggle the body's display in JS. `/tests/uiSwitch.html` checks every group in the app.
+- `uiStatus(label = "On")` with `.ui-status`: a badge at the end of a collapsible card's `<summary>`, shown only
+  while something inside is on, so it's visible with the card closed. `configCard()` adds it to every settings
+  panel (`status` changes its text). It follows any `.ui-switch-group` switch in the card plus controls or
+  `<option>`s marked `data-marks-on`, in CSS; `data-idle` on the card hides it while a switch is on but has
+  nothing to do yet (a full-frame crop, no captions).
 - `.ui-checkerboard` — checkerboard behind media that may be transparent (cutouts, background previews).
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
   Icons include `shield` (privacy notice), `scenes` (scene detection), `transcript` (edit by
