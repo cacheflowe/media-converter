@@ -11,7 +11,7 @@
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
       import { mountToolkit } from "../src/toolkitCore.ts";
       import { createOrganizerDestinationStore } from "../src/organizerDestinations.ts";
-      import { saveFile, setOutputFolder } from "../src/outputFolder.ts";
+      import { getOutputFolder, saveFile, setOutputFolder } from "../src/outputFolder.ts";
 
       const results = document.querySelector("#results");
       const passed = [];
@@ -79,10 +79,16 @@
         const day2 = await shoot.getDirectoryHandle("day2", { create: true });
         await writeFile(day2, "z.png", await png(120, 80, "#dd3"));
 
+        await opfs.removeEntry("project", { recursive: true }).catch(() => {});
+        const project = await opfs.getDirectoryHandle("project", { create: true });
+        const renders = await project.getDirectoryHandle("renders", { create: true });
+        await project.getDirectoryHandle("stills", { create: true });
+        const mine = await opfs.getDirectoryHandle("mine", { create: true });
+
         await new Promise(resolve => { const r = indexedDB.deleteDatabase("media-converter-folder"); r.onsuccess = r.onerror = r.onblocked = resolve; });
         localStorage.removeItem("media-converter-folder-path");
         const modes = [];
-        window.showDirectoryPicker = async (options) => { modes.push(options.mode); return shoot; };
+        window.showDirectoryPicker = async (options) => { modes.push(options.mode); return options.id.endsWith("destination") ? project : shoot; };
 
         const mount = () => {
           const host = document.createElement("div");
@@ -102,6 +108,12 @@
         const marked = () => tiles().filter(t => t.dataset.mark).map(t => `${t.lastElementChild.textContent}:${t.dataset.mark}`).join();
         const treeRow = name => [...get("organizer-source-tree").querySelectorAll(".ui-tree-row")]
           .find(row => row.querySelector(".ui-tree-name").textContent === name);
+        // Continue shows the last listing at once, then reads the folder again: wait for that read
+        const continueWith = async button => {
+          get("organizer-status").textContent = "";
+          button.click();
+          await until(() => get("organizer-status").textContent.startsWith("Choose a file") && !get("organizer-source-fields").disabled, "Continue did not reopen the folder");
+        };
         const slotOf = id => get(id).querySelector("[data-folder-panel-slot]");
 
         // Entry: Choose files and Choose folder stacked in the Convert card
@@ -211,7 +223,7 @@
         const continues = [...root.querySelectorAll(".folder-continue")];
         assert(continues.length === 2 && continues.every(button => !button.hidden && button.textContent === "or continue in 📂 shoot"),
           `Both cards should offer to continue: ${continues.map(b => b.hidden + b.textContent)}`);
-        continues[0].click();
+        await continueWith(continues[0]);
         await until(() => shown("organizer-workspace") && tiles().length >= 6, "Continue did not reopen the folder");
         get("organizer-multiple").checked = true; get("organizer-multiple").dispatchEvent(new Event("change"));
         ["e-clip.webm", "f-clip.webm"].forEach(name => tile(name).click());
@@ -226,7 +238,7 @@
         // Subfolders are remembered between visits
         get("home-link").click();
         assert(slotOf("organizer-workspace").contains(panel), "Going home sends the panel home");
-        continues[1].click();
+        await continueWith(continues[1]);
         await until(() => shown("organizer-workspace") && treeRow("day2"), "The Organize card's continue did not reopen");
         treeRow("day2").click();
         await until(() => names().join() === "z.png", "Picking a subfolder did not list its files");
@@ -259,6 +271,75 @@
           "A dropped folder should open in the folder workspace");
         assert(modes.length === 1, "Dropping a folder should not open the picker");
         passed.push("Dropping a folder on the Convert card opens it in the folder workspace");
+
+        // Destination folder: exports from files opened here save into it
+        modes.length = 0;
+        const root3 = mount();
+        const get3 = id => root3.getElementById(id);
+        await setOutputFolder(mine); // the user's own Save to setting
+        const has = (dir, name) => dir.getFileHandle(name).then(() => true, () => false);
+        const hint = () => get3("folder-actions-output").textContent;
+        const card = get3("img-output-folder");
+        const cardLabel = () => card.querySelector(".output-folder-label").textContent;
+        const destRow = name => [...get3("organizer-destination-tree").querySelectorAll(".ui-tree-row")]
+          .find(row => row.querySelector(".ui-tree-name").textContent === name);
+        const openFile = async name => {
+          await until(() => [...get3("organizer-files").querySelectorAll(".organizer-file")].some(t => t.textContent.endsWith(name)), `${name} is not listed`);
+          [...get3("organizer-files").querySelectorAll(".organizer-file")].find(t => t.textContent.endsWith(name))
+            .dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+          await until(() => get3("image-workspace").style.display === "grid" && !get3("dropzone").classList.contains("loading"), `${name} did not open`);
+        };
+        const back = async () => {
+          root3.querySelector(".folder-back--top").click();
+          await until(() => get3("organizer-workspace").style.display === "block" && !get3("organizer-destination-fields").disabled, "Did not return to the folder");
+        };
+        get3("folder-open").click();
+        await until(() => get3("organizer-files").querySelector(".organizer-file"), "Folder did not open");
+        assert(hint().includes("mine"), `Without a destination the own setting applies: ${hint()}`);
+        get3("organizer-destination").click();
+        await until(() => destRow("renders"), "Destination tree");
+        destRow("renders").click();
+        await until(() => hint().includes("project / renders"), `Hint: ${hint()}`);
+        await openFile("a-red.png");
+        assert(cardLabel() === "project / renders", `Save to should show the destination: ${cardLabel()}`);
+        const imageLink = get3("image-download-anchor");
+        assert(imageLink.querySelector("[data-save-target]").textContent === "to 📁 renders", "The download button should name the folder");
+        get3("image-process-btn").click();
+        await until(() => get3("image-result-section").style.display !== "none" && imageLink.href.startsWith("blob:"), "Image export did not finish");
+        imageLink.click();
+        await until(() => has(renders, imageLink.download), "The export did not land in the destination folder");
+        assert(!(await has(mine, imageLink.download)), "The export should not go to the user's own folder");
+        passed.push("Exports from a file opened here save into the open destination folder, shown on Save to and the download button");
+
+        // Changing it on the card changes the destination too, including a new folder
+        card.open = true;
+        await until(() => card.querySelector(".output-folder-tree [aria-selected=true] .ui-tree-name")?.textContent === "renders", "Card tree");
+        card.querySelector(".output-folder-new-btn").click();
+        card.querySelector(".output-folder-new-name").value = "web";
+        card.querySelector(".output-folder-new-create").click();
+        await until(() => cardLabel() === "project / renders / web" && hint().includes("project / renders / web"), `New folder: ${cardLabel()} / ${hint()}`);
+        await back();
+        assert(getOutputFolder().directory === mine, "Back in the folder, the own setting is active again");
+        await until(() => get3("organizer-destination-tree").querySelector("[aria-selected=true] .ui-tree-name")?.textContent === "web", "The destination tree should follow the card");
+        await openFile("b-green.png");
+        assert(cardLabel() === "project / renders / web", `The next file should keep the folder: ${cardLabel()}`);
+        card.querySelector(".output-folder-clear").click();
+        await until(() => cardLabel() === "Downloads" && imageLink.querySelector("[data-save-target]").hidden, "Stop using folder should go to Downloads");
+        await back();
+        assert(hint().includes("Downloads"), `Hint after stopping: ${hint()}`);
+        await openFile("c-blue.png");
+        assert(cardLabel() === "Downloads", "Stop using folder should last for the next file");
+        await back();
+        destRow("stills").click();
+        await until(() => hint().includes("project / stills"), `Choosing a destination again: ${hint()}`);
+        await openFile("c-blue.png");
+        assert(cardLabel() === "project / stills", cardLabel());
+        get3("home-link").click();
+        assert(getOutputFolder().directory === mine && cardLabel() === "mine", `Leaving should restore the own setting: ${cardLabel()}`);
+        const saved = (await createOrganizerDestinationStore("media-converter-output-folder").list()).find(item => item.id === "output-folder");
+        assert(await saved?.directory.isSameEntry(mine), "The own setting should not be overwritten");
+        await setOutputFolder(null);
+        passed.push("Save to and the destination follow each other; Stop using folder lasts until a destination is chosen; the own setting is untouched");
 
         document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");

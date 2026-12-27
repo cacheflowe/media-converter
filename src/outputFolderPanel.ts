@@ -87,7 +87,11 @@ function bindCard(card: HTMLDetailsElement, toast: Toast) {
     label.textContent = where;
     card.title = set ? `Exports are saved to ${where}` : "Exports download to your browser's Downloads folder";
     card.classList.toggle("is-set", set);
-    summary.textContent = set
+    summary.textContent = s.linked
+      ? set
+        ? "This is the destination folder from your folder view, used while you work on files from there. Existing files are never overwritten."
+        : "Exports download to your browser's Downloads folder while you work on files from this folder. Choose a folder to save them straight into it."
+      : set
       ? "Every export and download is saved into the folder selected below until you change it. Existing files are never overwritten."
       : "Exports download to your browser's Downloads folder. Choose a folder to save them straight into a project.";
     const needsAccess = set && s.permission !== "granted";
@@ -169,6 +173,15 @@ export function mountOutputFolderPanel(root: Document | ShadowRoot) {
       toast(`Couldn't save to the output folder (${event.error}) so the browser downloaded it instead.`, "warn");
     }
   });
+  // Finished results' download buttons say when they save into a folder, and which one
+  const targets = [...root.querySelectorAll<HTMLElement>("[data-save-target]")];
+  const syncTargets = (s: OutputFolderState) =>
+    targets.forEach((target) => {
+      target.hidden = !s.directory;
+      target.textContent = s.directory ? `to 📁 ${s.path.at(-1) ?? s.directory.name}` : "";
+    });
+  onOutputFolderChange(syncTargets);
+  syncTargets(getOutputFolder());
   bindOutputFolderDownloads(root);
   void loadOutputFolder();
 }

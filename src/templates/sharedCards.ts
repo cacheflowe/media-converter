@@ -283,6 +283,9 @@ export const upscaleCard = (prefix: string, { defaultModel = "quality", hint }: 
     </div>`);
 };
 
+/** Follows a download button's label: "to 📁 renders" while exports save into a folder (src/outputFolderPanel.ts). */
+export const saveTarget = /*html*/ `<span class="save-target" data-save-target hidden></span>`;
+
 /**
  * "Save to" output folder control for a workspace's output column, above its
  * export button (wired by src/outputFolderPanel.ts; one setting for all workspaces).

@@ -7,6 +7,10 @@
 // uses for saved destinations) and the subfolder path in localStorage, so the
 // choice survives reloads. After a reload the browser may ask once to allow
 // access again; that's requested on the next save or by "Reconnect".
+//
+// While a file from the folder workspace is open, that workspace's destination
+// folder takes over (linkOutputFolder): changes then apply to it, and the
+// user's own setting is neither used nor touched until it is unlinked.
 
 import { createOrganizerFolder, validateOrganizerName } from "./fileOrganizer";
 import { createOrganizerDestinationStore, requestOrganizerDirectoryAccess } from "./organizerDestinations";
@@ -21,14 +25,28 @@ export type OutputFolderState = {
   path: string[];
   /** "granted" once the page may write there; anything else needs Reconnect (a click). */
   permission: PermissionState;
+  /** True while the folder workspace's destination stands in for the user's own setting. */
+  linked: boolean;
 };
 
 export type OutputSaveEvent =
-  | { type: "saved"; names: string[]; where: string }
+  | { type: "saved"; names: string[]; where: string; directory: FileSystemDirectoryHandle }
   | { type: "fallback"; names: string[]; error: string };
 
 let store: ReturnType<typeof createOrganizerDestinationStore> | null = null;
-let state: OutputFolderState = { directory: null, path: [], permission: "prompt" };
+const DOWNLOADS: OutputFolderState = { directory: null, path: [], permission: "prompt", linked: false };
+/** The user's own setting, kept between visits. */
+let own: OutputFolderState = DOWNLOADS;
+/** The folder workspace's destination, while one of its files is open. */
+let link: OutputFolderState | null = null;
+let linkVersion = 0;
+/** What exports use right now. */
+const active = () => link ?? own;
+/** Changes whichever setting is in use. */
+function update(change: Partial<OutputFolderState>) {
+  if (link) link = { ...link, ...change };
+  else own = { ...own, ...change };
+}
 let loading: Promise<void> | null = null;
 const changeListeners = new Set<(state: OutputFolderState) => void>();
 const saveListeners = new Set<(event: OutputSaveEvent) => void>();
@@ -47,7 +65,7 @@ function emit() {
   changeListeners.forEach((listener) => listener(snapshot));
 }
 
-export const getOutputFolder = (): OutputFolderState => ({ ...state, path: [...state.path] });
+export const getOutputFolder = (): OutputFolderState => ({ ...active(), path: [...active().path] });
 
 /** Subscribes to folder, subfolder and permission changes. Returns an unsubscribe function. */
 export function onOutputFolderChange(listener: (state: OutputFolderState) => void) {
@@ -97,7 +115,7 @@ export function loadOutputFolder() {
     try {
       const saved = (await getStore().list()).find((record) => record.id === RECORD_ID);
       if (!saved) return;
-      state = { directory: saved.directory, path: readPath(), permission: await queryPermission(saved.directory) };
+      own = { directory: saved.directory, path: readPath(), permission: await queryPermission(saved.directory), linked: false };
       emit();
     } catch (error) {
       logger.warn("Could not restore the output folder:", error);
@@ -106,16 +124,38 @@ export function loadOutputFolder() {
   return loading;
 }
 
-/** Uses `directory` for every export from now on (null: back to browser downloads). */
+/** Uses `directory` for every export from now on (null: back to browser downloads); while linked, only until unlinked. */
 export async function setOutputFolder(directory: FileSystemDirectoryHandle | null) {
+  if (link) {
+    await linkOutputFolder({ directory, path: [] });
+    return;
+  }
   if (directory) {
     await getStore().put({ id: RECORD_ID, label: directory.name, directory });
-    state = { directory, path: [], permission: await queryPermission(directory) };
+    own = { directory, path: [], permission: await queryPermission(directory), linked: false };
   } else {
     await getStore().remove(RECORD_ID);
-    state = { directory: null, path: [], permission: "prompt" };
+    own = DOWNLOADS;
   }
   writePath([]);
+  emit();
+}
+
+/**
+ * Puts another target in place of the user's own setting, without saving it
+ * (directory null: browser downloads). Pass null to return to that setting.
+ */
+export async function linkOutputFolder(target: { directory: FileSystemDirectoryHandle | null; path: string[] } | null) {
+  const version = ++linkVersion;
+  if (!target) {
+    if (!link) return;
+    link = null;
+  } else {
+    const permission = target.directory ? await queryPermission(target.directory) : "prompt";
+    // Unlinked or linked elsewhere while asking
+    if (version !== linkVersion) return;
+    link = { directory: target.directory, path: [...target.path], permission, linked: true };
+  }
   emit();
 }
 
@@ -133,23 +173,25 @@ export async function chooseOutputFolder() {
 
 /** Picks the subfolder exports go to ([] for the folder itself). */
 export function setOutputPath(path: string[]) {
-  state = { ...state, path: [...path] };
-  writePath(path);
+  update({ path: [...path] });
+  if (!link) writePath(path);
   emit();
 }
 
 /** Asks for write access again (call from a click). */
 export async function reconnectOutputFolder() {
-  if (!state.directory) return;
+  const { directory } = active();
+  if (!directory) return;
   try {
-    await requestOrganizerDirectoryAccess(state.directory);
+    await requestOrganizerDirectoryAccess(directory);
   } finally {
-    state = { ...state, permission: await queryPermission(state.directory) };
+    const permission = await queryPermission(directory);
+    if (active().directory === directory) update({ permission });
     emit();
   }
 }
 
-async function resolveDirectory() {
+async function resolveDirectory(state = active()) {
   let directory = state.directory!;
   for (const name of state.path) {
     try {
@@ -166,12 +208,12 @@ export async function createOutputSubfolder(name: string) {
   const trimmed = name.trim();
   validateOrganizerName(trimmed);
   await createOrganizerFolder(await resolveDirectory(), trimmed);
-  setOutputPath([...state.path, trimmed]);
+  setOutputPath([...active().path, trimmed]);
   return getOutputFolder().path;
 }
 
 /** "Project / renders" style label for the current target. */
-export function describeOutputTarget(s: OutputFolderState = state) {
+export function describeOutputTarget(s: OutputFolderState = active()) {
   return s.directory ? [s.directory.name, ...s.path].join(" / ") : "Downloads";
 }
 
@@ -193,14 +235,16 @@ async function freeName(directory: FileSystemDirectoryHandle, name: string) {
 }
 
 async function ensureAccess() {
-  if (state.permission === "granted") return;
+  if (active().permission === "granted") return;
   await reconnectOutputFolder();
-  if (getOutputFolder().permission !== "granted") throw new Error(`Access to "${state.directory!.name}" wasn't allowed.`);
+  if (getOutputFolder().permission !== "granted") throw new Error(`Access to "${active().directory?.name}" wasn't allowed.`);
 }
 
 async function writeFiles(files: { blob: Blob | Promise<Blob>; name: string }[]) {
   await ensureAccess();
-  const directory = await resolveDirectory();
+  // Decided once: the target may change while files are still being written
+  const target = getOutputFolder();
+  const directory = await resolveDirectory(target);
   const names: string[] = [];
   for (const file of files) {
     const name = await freeName(directory, file.name.replace(/[/\\\0]/g, "_") || "download");
@@ -215,7 +259,7 @@ async function writeFiles(files: { blob: Blob | Promise<Blob>; name: string }[])
     }
     names.push(name);
   }
-  return names;
+  return { names, directory, where: describeOutputTarget(target) };
 }
 
 /** A plain browser download. */
@@ -238,12 +282,11 @@ export function browserDownload(blob: Blob, name: string) {
  */
 export async function saveFiles(files: { blob: Blob | Promise<Blob>; name: string }[]): Promise<"folder" | "browser"> {
   if (!files.length) return "browser";
-  if (state.directory) {
+  if (hasOutputFolder()) {
     try {
-      const names = await writeFiles(files);
-      const where = describeOutputTarget();
+      const { names, directory, where } = await writeFiles(files);
       logger.log(`Saved ${names.join(", ")} to ${where}.`);
-      saveListeners.forEach((listener) => listener({ type: "saved", names, where }));
+      saveListeners.forEach((listener) => listener({ type: "saved", names, where, directory }));
       return "folder";
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -262,7 +305,7 @@ export async function saveFiles(files: { blob: Blob | Promise<Blob>; name: strin
 export const saveFile = (blob: Blob | Promise<Blob>, name: string) => saveFiles([{ blob, name }]);
 
 /** True while exports go to a folder (callers may skip ZIPs then). */
-export const hasOutputFolder = () => state.directory !== null;
+export const hasOutputFolder = () => active().directory !== null;
 
 /**
  * Routes clicks on the toolkit's own download links (`a[download]` with a
@@ -272,13 +315,13 @@ export function bindOutputFolderDownloads(root: Document | ShadowRoot) {
   root.addEventListener(
     "click",
     (event) => {
-      if (!state.directory) return;
-      const link = (event.target as Element | null)?.closest?.("a[download]") as HTMLAnchorElement | null;
-      if (!link || !/^(blob|data):/.test(link.href)) return;
+      if (!hasOutputFolder()) return;
+      const anchor = (event.target as Element | null)?.closest?.("a[download]") as HTMLAnchorElement | null;
+      if (!anchor || !/^(blob|data):/.test(anchor.href)) return;
       event.preventDefault();
       void saveFile(
-        fetch(link.href).then((res) => res.blob()),
-        link.download || "download",
+        fetch(anchor.href).then((res) => res.blob()),
+        anchor.download || "download",
       );
     },
     true,

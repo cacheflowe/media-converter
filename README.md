@@ -204,7 +204,10 @@ Features:
   panel's chevron collapses it. **Back to 📂 …** sits above the editor, and again beside a
   finished result, to return to the folder with the edited file selected. When an export is
   saved into the folder being browsed (Save to pointing at it), the folder lists it at once,
-  marked **Saved**. The third column, **Send to a project**, moves or copies
+  marked **Saved**. If a destination folder is open under **Send to a project**, exports from
+  files opened here save straight into it: the editor's **Save to** card and its download
+  button show that folder, changing it there changes the destination too, and your own
+  **Save to** setting returns once you open files another way. The third column, **Send to a project**, moves or copies
   files into project folders (see below). The folder and subfolder are remembered: the
   Convert and Organize cards offer **or continue in 📂 …** on later visits (the browser asks
   for access again once per visit). Opening from Choose folder asks for read access only.
@@ -542,6 +545,7 @@ selection, synced subfolder, intercepted download links, no-overwrite names, new
 folder, missing-subfolder fallback, and Stop using folder.
 Open `/tests/folderWorkspace.html` for the folder workspace (private origin storage, never
 your disk): Choose folder (read-only), Edit and double-click with the docked panel and marks,
+exports saved into the open destination folder and changed from the Save to card,
 returning to the folder from the docked panel, batch convert, join, releasing the panel when
 other files are opened, the collapse toggle, reopening the remembered subfolder, and dropping
 a folder on the Convert card.

@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
-import { configCard, consoleCard, trimSectionsMarkup, trimTimelineHint, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, upscaleCard, bgRemoveCard, outputFolderCard } from "./sharedCards";
+import { configCard, consoleCard, trimSectionsMarkup, trimTimelineHint, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, upscaleCard, bgRemoveCard, outputFolderCard, saveTarget } from "./sharedCards";
 
 /** Single-video workspace: info | settings | output. */
 export const VIDEO_MARKUP = /*html*/ `        <div id="video-workspace" class="workshop-layout">
@@ -858,7 +858,7 @@ None detected</pre
                       </figure>
                     </div>
                     <div id="gif-stats"></div>
-                    <a id="gif-download" role="button" class="secondary" href="#" download="animation.gif">${uiIcon("download")}Download GIF</a>
+                    <a id="gif-download" role="button" class="secondary" href="#" download="animation.gif">${uiIcon("download")}Download GIF ${saveTarget}</a>
                   </div>
                 `)}
 
@@ -976,7 +976,7 @@ None detected</pre
 
           <div class="ui-cluster">
             <a href="#" id="download-anchor" download="mediabunny_result.mp4" role="button" class="ui-btn-lg">
-              ${uiIcon("download")}<span id="download-anchor-label">Download Processed Video</span>
+              ${uiIcon("download")}<span id="download-anchor-label">Download Processed Video</span> ${saveTarget}
             </a>
             <span id="output-size-tag" class="output-size">-</span>
           </div>

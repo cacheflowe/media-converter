@@ -32,6 +32,8 @@ export interface OrganizerEvents {
   onOpenFile?: (file: FileSystemFileHandle) => void;
   /** The source folder being shown changed (root first). */
   onSourceChange?: (stack: OrganizerDirectory[]) => void;
+  /** The open destination folder changed. */
+  onDestinationChange?: () => void;
 }
 
 export function createFileOrganizerWorkflow(
@@ -774,6 +776,7 @@ export function createFileOrganizerWorkflow(
       search.value = "";
       syncTree("destination");
       renderDestinations();
+      events.onDestinationChange?.();
     }
     message(`Choose a file, then click a folder's arrow to ${isCopyMode() ? "copy" : "move"} it there.`);
   }
@@ -1194,6 +1197,20 @@ export function createFileOrganizerWorkflow(
     });
   }
 
+  /** Opens `path` below `directory` as the destination (e.g. picked in an editor's Save to card), once idle. */
+  async function openDestination(directory: OrganizerDirectory, path: string[]) {
+    while (operation) await new Promise(resolve => setTimeout(resolve, 50));
+    await run(async signal => {
+      const stack = [directory];
+      for (const name of path) stack.push(await stack[stack.length - 1].getDirectoryHandle(name));
+      // The tree may not know the last folder yet (just created)
+      const current = trees.destination;
+      if (path.length && current?.root === directory) await current.tree.refresh(path.slice(0, -1));
+      signal.throwIfAborted();
+      await readFolder("destination", stack, signal);
+    });
+  }
+
   return {
     isMoving: () => moving,
     /** True while a folder read, move or copy is running. */
@@ -1232,6 +1249,9 @@ export function createFileOrganizerWorkflow(
     hasSource: () => sourceStack.length > 0,
     /** The folder whose files are shown. */
     currentSource: () => source() ?? null,
+    /** The open destination folder, root first (empty: none chosen). */
+    currentDestination: () => [...destinationStack],
+    openDestination,
     /** Reads the shown folder again (e.g. after an export saved into it), keeping the selection by name. */
     async refreshSource() {
       const directory = source();

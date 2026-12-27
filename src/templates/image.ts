@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiRangeField, uiSwitch } from "../uiKit";
-import { configCard, consoleCard, socialFormatCard, privacyNotice, upscaleCard, bgRemoveCard, outputFolderCard } from "./sharedCards";
+import { configCard, consoleCard, socialFormatCard, privacyNotice, upscaleCard, bgRemoveCard, outputFolderCard, saveTarget } from "./sharedCards";
 
 /** Single-image workspace (`src/imageWorkflow.ts`). */
 export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="workshop-layout" style="display: none">
@@ -342,7 +342,7 @@ export const IMAGE_MARKUP = /*html*/ `        <div id="image-workspace" class="w
           </p>
           <div class="ui-cluster">
             <a href="#" id="image-download-anchor" download="processed-image.jpg" role="button" class="ui-btn-lg">
-              ${uiIcon("download")}Download Processed Image
+              ${uiIcon("download")}Download Processed Image ${saveTarget}
             </a>
             <span id="image-output-size-tag" class="output-size">-</span>
           </div>

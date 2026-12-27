@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiNumberField } from "../uiKit";
-import { configCard, outputFolderCard } from "./sharedCards";
+import { configCard, outputFolderCard, saveTarget } from "./sharedCards";
 
 /** Join videos workspace (`src/videoSequenceWorkflow.ts`). */
 export const VIDEO_SEQUENCE_MARKUP = /*html*/ `        <div id="video-sequence-workspace" style="display: none">
@@ -95,7 +95,7 @@ export const VIDEO_SEQUENCE_MARKUP = /*html*/ `        <div id="video-sequence-w
                 <header class="card-header">Processed video</header>
                 <video id="sequence-output" controls playsinline preload="metadata"></video>
                 <p id="sequence-result-info"></p>
-                <a id="sequence-download" role="button" download>Download joined video</a>
+                <a id="sequence-download" role="button" download>Download joined video ${saveTarget}</a>
                 <button type="button" id="sequence-edit" class="outline">Edit joined video</button>
               </article>
             </div>

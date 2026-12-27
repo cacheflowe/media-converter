@@ -8,13 +8,15 @@
 // other way (drop, Choose files, a capture) send the panel home.
 //
 // While away, "Back to folder" sits above the editor and beside its finished
-// result. Exports saved into the folder being browsed show up there, marked Saved.
+// result. While away, exports save into the destination folder open under Send
+// to a project (the editors' Save to card shows it, and changing it there
+// changes the destination). Exports saved into the folder being browsed show up there, marked Saved.
 import { createFolderActions } from "./folderActions";
 import { createFolderMemory, type FolderMemory } from "./folderMemory";
 import { createFolderPanelDock } from "./folderPanelDock";
 import type { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
 import { logger } from "./logger";
-import { getOutputFolder, onOutputSave } from "./outputFolder";
+import { describeOutputTarget, getOutputFolder, linkOutputFolder, onOutputFolderChange, onOutputSave } from "./outputFolder";
 import type { ToolkitRoot } from "./toolkitCore";
 import { uiIcon } from "./uiKit";
 
@@ -109,24 +111,76 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
   }
 
   /** An export saved into the folder being browsed: show it there, marked Saved. */
-  async function noteSaved(names: string[]) {
+  async function noteSaved(names: string[], directory: FileSystemDirectoryHandle) {
     const folder = organizer.currentSource();
-    const output = getOutputFolder();
-    if (!folder || !output.directory) return;
-    try {
-      let directory = output.directory;
-      for (const name of output.path) directory = await directory.getDirectoryHandle(name);
-      if (!(await directory.isSameEntry(folder))) return;
-    } catch (e) {
-        return;
-    }
+    if (!folder || !(await directory.isSameEntry(folder).catch(() => false))) return;
     names.forEach((name) => savedNames.add(name));
     await organizer.refreshSource();
     syncMarks();
   }
   onOutputSave((event) => {
-    if (event.type === "saved") void noteSaved(event.names);
+    if (event.type === "saved") void noteSaved(event.names, event.directory);
   });
+
+  // Exports go to the destination folder while a file from the folder is open
+  const outputHint = root.getElementById("folder-actions-output") as HTMLElement;
+  /** The user picked Stop using folder in an editor; choosing a destination again undoes it. */
+  let useDownloads = false;
+  /** The destination is being changed to match an editor's Save to card. */
+  let followingOutput = false;
+
+  function destinationTarget() {
+    const [directory, ...below] = organizer.currentDestination();
+    return directory ? { directory, path: below.map((folder) => folder.name) } : null;
+  }
+
+  function linkDestination() {
+    const target = destinationTarget();
+    return linkOutputFolder(target && useDownloads ? { directory: null, path: [] } : target);
+  }
+
+  function syncOutputHint() {
+    const target = destinationTarget();
+    const own = getOutputFolder();
+    if (target && !useDownloads) {
+      outputHint.textContent = `Exports save to 📁 ${[target.directory.name, ...target.path].join(" / ")}, the destination folder open under Send to a project.`;
+    } else if (!target && own.directory) {
+      outputHint.textContent = `Exports save to 📁 ${describeOutputTarget(own)}. Choose a destination folder under Send to a project to save them there instead.`;
+    } else {
+      outputHint.textContent = `Exports go to your browser's Downloads. ${target ? "Click a" : "Choose a destination"} folder under Send to a project to save them straight there.`;
+    }
+  }
+
+  /** The Save to card changed the linked folder: open the same one as the destination. */
+  async function followOutput() {
+    if (followingOutput) return;
+    followingOutput = true;
+    try {
+      const key = (target: { directory: FileSystemDirectoryHandle | null; path: string[] } | null) => target?.path.join("/");
+      for (;;) {
+        const output = getOutputFolder();
+        const current = destinationTarget();
+        if (!output.linked || !output.directory) break;
+        if (current?.directory === output.directory && key(current) === key(output)) break;
+        await organizer.openDestination(output.directory, output.path);
+        // Go again only if the card changed meanwhile
+        const next = getOutputFolder();
+        if (next.directory === output.directory && key(next) === key(output)) break;
+      }
+    } finally {
+      followingOutput = false;
+      syncOutputHint();
+    }
+  }
+
+  onOutputFolderChange((output) => {
+    if (attached && output.linked) {
+      useDownloads = !output.directory;
+      if (output.directory) void followOutput();
+    }
+    syncOutputHint();
+  });
+  syncOutputHint();
 
   const actions = createFolderActions({
     root,
@@ -147,12 +201,14 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
     attached = true;
     openMarks = new Map(handles.map((handle) => [handle.name, mark]));
     syncMarks();
+    await linkDestination();
     await (join ? opts.openJoin(files) : opts.openFiles(files));
   }
 
   /** Forget the trip into an editor: files were opened another way, or the user went home. */
   function release() {
     attached = false;
+    void linkOutputFolder(null);
     openMarks = new Map();
     syncMarks();
     setAway(null);
@@ -222,6 +278,7 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
         organizer.setDocked(false);
         dock.undock();
         attached = false;
+        void linkOutputFolder(null);
         openMarks = new Map();
         syncMarks();
         setAway(null);
@@ -249,6 +306,10 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
     // Organizer events
     selectionChanged(current: Handle | null, selection: Handle[]) {
       actions.update(current, selection, organizer.isBusy());
+    },
+    destinationChanged() {
+      if (!followingOutput) useDownloads = false;
+      syncOutputHint();
     },
     edit: (file: Handle) => void open([file], "Editing"),
     sourceChanged(stack: FileSystemDirectoryHandle[]) {

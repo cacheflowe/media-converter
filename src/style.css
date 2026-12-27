@@ -1188,6 +1188,11 @@ nav.brand-nav > ul:last-child {
   color: var(--pico-primary);
 }
 
+/* "to 📁 renders" after a finished result's download label */
+.save-target {
+  overflow-wrap: anywhere;
+}
+
 .output-folder-body {
   padding: 0 0.75rem 0.75rem;
 }

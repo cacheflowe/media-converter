@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiSwitch } from "../uiKit";
-import { audioOutputCard, configCard, consoleCard, trimSectionsMarkup, trimTimelineHint, enhanceVoiceCard, transcriptExportCard, privacyNotice, outputFolderCard } from "./sharedCards";
+import { audioOutputCard, configCard, consoleCard, trimSectionsMarkup, trimTimelineHint, enhanceVoiceCard, transcriptExportCard, privacyNotice, outputFolderCard, saveTarget } from "./sharedCards";
 
 /** Single-audio workspace (`src/audioWorkflow.ts`). */
 export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="workshop-layout" style="display: none">
@@ -113,7 +113,7 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
                 </p>
                 <div class="ui-cluster">
                   <a href="#" id="audio-download-anchor" download="audio_web_export.mp3" role="button" class="ui-btn-lg">
-                    ${uiIcon("download")}<span id="audio-download-anchor-label">Download Processed Audio</span>
+                    ${uiIcon("download")}<span id="audio-download-anchor-label">Download Processed Audio</span> ${saveTarget}
                   </a>
                   <span id="audio-output-size-tag" class="output-size">-</span>
                 </div>

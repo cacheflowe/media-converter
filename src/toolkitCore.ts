@@ -511,6 +511,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     onSelectionChange: (current, selection) => folderWorkspace?.selectionChanged(current, selection),
     onOpenFile: (file) => folderWorkspace?.edit(file),
     onSourceChange: (stack) => folderWorkspace?.sourceChanged(stack),
+    onDestinationChange: () => folderWorkspace?.destinationChanged(),
   });
   const workspaceElements: Record<string, HTMLElement> = {
     video: videoWorkspace,
@@ -560,7 +561,15 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       videoBatchWorkflow?.start(files);
       root.getElementById("vbatch-mode-batch")?.focus();
     },
-    onEdit: (file) => withLoadingIndicator([file], () => handleFileLoad(file)),
+    // Joined clips from the folder workspace are still its files: keep its panel and destination
+    onEdit: async (file) => {
+      openingFromFolder = true;
+      try {
+        await withLoadingIndicator([file], () => handleFileLoad(file));
+      } finally {
+        openingFromFolder = false;
+      }
+    },
   });
   root.getElementById("vbatch-join")!.addEventListener("click", () => {
     if (videoBatchWorkflow?.isProcessing()) {
