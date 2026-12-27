@@ -155,7 +155,7 @@ Features:
   recording, using the main camera's framing and one microphone. Availability
   depends on the device and browser; iPhone Safari may not support simultaneous
   cameras. If opening both fails, the app returns to one camera.
-- **Input**: the **Convert your media** card's **Choose files** button (or a click on the
+- **Input**: the **Convert and edit media** card's **Choose files** button (or a click on the
   card), drag & drop, or paste an image from the clipboard. A file
   that can't be opened returns to the start screen with an explanation and the
   supported formats.
@@ -399,6 +399,7 @@ and helpers rather than adding one-off styles:
   `.ui-cluster` — a wrapping inline row for an action and what goes with it (e.g. the output size).
 - `input.ui-input-sm` — a compact text input sized to sit beside `.ui-btn-sm` in dense rows (Time Crop section labels).
 - `.ui-callout` (`--warn`, `--danger`, `--success`) — left-accented notice banners.
+- `.ui-tag`: small non-interactive label after a name, e.g. **AI** on a start-screen feature.
 - `.ui-path`, `.ui-chip-list` / `.ui-chip`, `.ui-switch`, `details.ui-disclosure`, `.ui-stack`.
 - `createFolderTree()` (`src/uiFolderTree.ts`) with `.ui-tree` — an explorer-style folder tree (chevrons,
   📁 / 📂, indented rows) that loads folders as they open and picks one at any depth; ARIA tree with arrow

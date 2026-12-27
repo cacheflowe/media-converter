@@ -226,29 +226,88 @@ button.entry-continue[hidden] {
   font-size: 0.9rem;
 }
 
+/* One group per starting point; Video has the most tools, so it takes two columns */
+.feature-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.feature-group {
+  margin: 0;
+}
+
+.feature-group h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.feature-group > p {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  color: var(--pico-muted-color);
+  font-size: 0.8rem;
+}
+
 .feature-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: 0.75rem 1.5rem;
   padding: 0;
   margin: 0;
-  list-style: none;
 }
 
 .feature-list li {
-  font-size: 0.9rem;
-  color: var(--pico-muted-color);
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
   list-style: none;
 }
 
-.feature-list strong {
+.feature-list .ui-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.05rem;
+  color: var(--pico-primary);
+}
+
+.feature-text {
   display: block;
+  color: var(--pico-muted-color);
+}
+
+.feature-overview .feature-formats {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.feature-formats strong {
   color: var(--pico-color);
 }
 
-/* Formats read as one footnote line across the whole list */
-.feature-list .feature-formats {
-  grid-column: 1 / -1;
+@container (min-width: 600px) {
+  .feature-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-group--wide {
+    grid-column: span 2;
+  }
+
+  .feature-group--wide .feature-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1100px) {
+  .feature-groups {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* Capture cards use a quieter treatment than the conversion drop zone. */

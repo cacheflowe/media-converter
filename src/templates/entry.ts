@@ -1,5 +1,106 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiIcon } from "../uiKit";
+import { uiIcon, type UiIconName } from "../uiKit";
+
+type Feature = { icon: UiIconName; name: string; text: string; ai?: boolean };
+type FeatureGroup = { title: string; how: string; wide?: boolean; features: Feature[] };
+
+/** Everything the toolkit does, grouped by what you start with. Keep in step with new features. */
+const FEATURE_GROUPS: FeatureGroup[] = [
+  {
+    title: "Open a video",
+    how: "Most of these can be combined in one export.",
+    wide: true,
+    features: [
+      { icon: "scissors", name: "Trim and cut", text: "Keep one or more sections, joined or as separate files." },
+      { icon: "transcript", name: "Edit by transcript", text: "Delete words, pauses and “ums” to cut the video.", ai: true },
+      { icon: "scenes", name: "Find scenes", text: "Detect the cuts, then keep or download the shots you want." },
+      { icon: "crop", name: "Crop, resize, rotate", text: "Drag a crop box on the picture or type exact sizes." },
+      { icon: "phone", name: "Format for social", text: "Vertical, square, portrait or landscape, cropped or with blurred bars." },
+      { icon: "speed", name: "Change speed", text: "Slow motion or time-lapse, with or without the pitch change." },
+      { icon: "captions", name: "Caption it", text: "Transcribe speech, fix the words, burn in or save SRT / VTT.", ai: true },
+      { icon: "music", name: "Add music or narration", text: "Mix in an audio file, or record your voice while the video plays." },
+      { icon: "bg-remove", name: "Remove the background", text: "Replace it with a blur, a color, an image or transparency.", ai: true },
+      { icon: "film", name: "Smooth the motion", text: "Create in-between frames for higher frame rates or slow motion.", ai: true },
+      { icon: "upscale", name: "Upscale 2×", text: "Enlarge low-resolution footage with sharper detail.", ai: true },
+      { icon: "image", name: "Pull out a piece", text: "Save a GIF, a still frame, the soundtrack or a transcript." },
+      { icon: "compress", name: "Convert or shrink", text: "MP4 or WebM at the quality you choose, or trim without re-encoding." },
+    ],
+  },
+  {
+    title: "Open an image",
+    how: "Or paste a screenshot from the clipboard.",
+    features: [
+      { icon: "format", name: "Convert or shrink", text: "JPEG, PNG, WebP or AVIF, including from iPhone HEIC." },
+      { icon: "crop", name: "Crop, resize, rotate", text: "By hand, by exact size or to a social format." },
+      { icon: "redact", name: "Hide private details", text: "Brush over them with blur, pixels or solid color." },
+      { icon: "text-scan", name: "Copy text from a picture", text: "Pick lines from a screenshot or photo.", ai: true },
+      { icon: "bg-remove", name: "Remove the background", text: "Transparent or a solid color.", ai: true },
+      { icon: "upscale", name: "Upscale 2×", text: "Enlarge small images with sharper detail.", ai: true },
+      { icon: "code", name: "Copy as Base64", text: "A lightweight PNG to paste into code." },
+    ],
+  },
+  {
+    title: "Open an audio file",
+    how: "Edit on the waveform.",
+    features: [
+      { icon: "scissors", name: "Trim and cut", text: "Keep one or more sections, joined or as separate files." },
+      { icon: "mic", name: "Clean up a voice", text: "Reduce noise, balance the tone and even out loudness. Works on video too.", ai: true },
+      { icon: "transcript", name: "Transcribe speech", text: "Download plain text or timed VTT.", ai: true },
+      { icon: "format", name: "Convert", text: "MP3, M4A, Opus, WAV or FLAC." },
+    ],
+  },
+  {
+    title: "Open several files or a folder",
+    how: "Drop them all at once.",
+    features: [
+      { icon: "copy", name: "Batch convert", text: "Same settings for every image, video or audio file, in one ZIP." },
+      { icon: "sparkles", name: "Batch AI cleanup", text: "Upscale, remove backgrounds or clean up voices across the set.", ai: true },
+      { icon: "merge", name: "Join videos", text: "Order and trim clips, then export them as one video." },
+      { icon: "media", name: "Browse a folder", text: "Preview its media and open files to edit without leaving it." },
+    ],
+  },
+  {
+    title: "Record something new",
+    how: "Recordings open in the editor.",
+    features: [
+      { icon: "screen", name: "Record your screen", text: "A screen, window or tab, with sound, mic and a webcam overlay." },
+      { icon: "camera", name: "Take a screenshot", text: "Right away or on a short delay." },
+      { icon: "video", name: "Record your camera", text: "Original, vertical or square, with one or two cameras." },
+      { icon: "audio", name: "Record audio only", text: "From a tab, the system or your microphone." },
+    ],
+  },
+  {
+    title: "Organize a folder",
+    how: "Desktop Chrome or Edge.",
+    features: [
+      { icon: "arrow-right", name: "Sort into projects", text: "Preview each file, then move or copy it with one key." },
+      { icon: "waveform", name: "Audition audio samples", text: "Each one plays as you step through the list." },
+      { icon: "undo", name: "Undo mistakes", text: "Rename as you go and reverse recent moves." },
+    ],
+  },
+  {
+    title: "On every export",
+    how: "Your files never leave this device.",
+    features: [
+      { icon: "shield", name: "Remove metadata", text: "Location, device, dates and author are stripped by default." },
+      { icon: "download", name: "Save to a folder", text: "Write straight to a project folder in desktop Chrome or Edge." },
+    ],
+  },
+];
+
+const featureItem = (f: Feature) => /*html*/ `
+              <li>
+                ${uiIcon(f.icon)}
+                <div><strong>${f.name}</strong>${f.ai ? ' <span class="ui-tag">AI</span>' : ""}<span class="feature-text">${f.text}</span></div>
+              </li>`;
+
+const featureGroup = (g: FeatureGroup) => /*html*/ `
+          <section class="feature-group${g.wide ? " feature-group--wide" : ""}">
+            <h3>${g.title}</h3>
+            <p>${g.how}</p>
+            <ul class="feature-list">${g.features.map(featureItem).join("")}
+            </ul>
+          </section>`;
 
 /** Start screen: drop zone, screen/camera capture cards, organizer entry and feature overview. */
 export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout ui-callout--danger" role="alert" hidden></p>
@@ -23,9 +124,9 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
           />
         </svg>
           <div>
-            <h3 id="dropzone-title">Convert your media</h3>
+            <h3 id="dropzone-title">Convert and edit media</h3>
             <p class="dropzone-hint">
-              Drag &amp; drop files or a folder here, or choose them from your device
+              Drop videos, images, audio or a whole folder here. The right editor opens for what you add.
             </p>
           </div>
         </div>
@@ -63,7 +164,7 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
         </svg>
           <div>
             <h3>Capture your screen</h3>
-            <p class="capture-subtitle">Record or screenshot a screen, window, or tab, then edit it below</p>
+            <p class="capture-subtitle">Record or screenshot a screen, window or tab, with sound, mic and webcam. Then edit it here.</p>
           </div>
         </div>
         <button type="button" id="capture-open" class="secondary" aria-controls="capture-panel" aria-expanded="false">${uiIcon("screen")}Start Screen Capture</button>
@@ -195,7 +296,7 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
           </svg>
           <div>
             <h3>Record your camera</h3>
-            <p class="capture-subtitle">Talk to the camera (no screen), in its own framing or cropped to portrait, then edit it below</p>
+            <p class="capture-subtitle">Film yourself in landscape, vertical or square, with one or two cameras. Then edit it here.</p>
           </div>
         </div>
         <button type="button" id="camera-open" class="secondary">${uiIcon("video")}Open Camera</button>
@@ -261,7 +362,7 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
           </svg>
           <div>
             <h3 id="organizer-entry-title">Organize your files</h3>
-            <p class="capture-subtitle">Sort files into projects or copy audio samples without changing the originals. Requires desktop Chrome or Edge.</p>
+            <p class="capture-subtitle">Preview a folder of media and sort it into project folders, one key per file. Requires desktop Chrome or Edge.</p>
           </div>
         </div>
         <button type="button" id="organizer-open" class="secondary">Organize files</button>
@@ -271,16 +372,8 @@ export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout
 
       <section id="feature-overview" class="feature-overview" aria-labelledby="feature-overview-title">
         <h2 id="feature-overview-title">What you can do</h2>
-        <p>Process media locally in your browser. AI models download on first use; some features depend on browser or device support.</p>
-        <ul class="feature-list">
-          <li><strong>Video</strong> Convert, trim and join sections, crop, rotate, resize, change speed, and export GIFs.</li>
-          <li><strong>Images</strong> Convert formats, rotate, crop, resize, redact, and copy a lightweight Base64 PNG.</li>
-          <li><strong>Audio</strong> Convert and trim audio, extract a soundtrack, and clean up or enhance voices.</li>
-          <li><strong>Audio for video</strong> Add or mix audio, record narration, and adjust timing, volume, and fades.</li>
-          <li><strong>Transcripts &amp; captions</strong> Transcribe speech to text or VTT; edit, download, or burn captions into video.</li>
-          <li><strong>AI tools</strong> Upscale images and video, interpolate video frames, and reduce voice noise.</li>
-          <li><strong>Batch &amp; join</strong> Convert multiple images, videos or audio files, download a ZIP, or join video clips. Open a folder to browse its media and pick files.</li>
-          <li><strong>Capture &amp; organize</strong> Record your screen or camera, take screenshots, or sort files into project folders.</li>
-          <li class="feature-formats"><strong>Supported formats</strong> Video: MP4, WebM, MOV · Images: PNG, JPG, WebP, AVIF, HEIC/HEIF · Audio: MP3, WAV, M4A, FLAC, OGG.</li>
-        </ul>
+        <p>Everything runs in your browser, with no uploads and no account. Tools marked <span class="ui-tag">AI</span> download a model the first time you use them. Some features depend on your browser or device.</p>
+        <div class="feature-groups">${FEATURE_GROUPS.map(featureGroup).join("")}
+        </div>
+        <p class="feature-formats"><strong>Opens</strong> Video: MP4, WebM, MOV · Images: PNG, JPG, WebP, AVIF, HEIC/HEIF · Audio: MP3, WAV, M4A, FLAC, OGG</p>
       </section>`;
