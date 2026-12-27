@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Crop editor test</title>
+  </head>
+  <body>
+    <div id="stage" style="position: relative; width: 500px; height: 300px"></div>
+    <pre id="results">Running…</pre>
+    <script type="module">
+      import "/src/style.css";
+      import { createCropEditor } from "/src/cropEditor.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (ok, message) => {
+        if (!ok) throw new Error(message);
+      };
+
+      // Builds an editor over a source shown at 500×300 and starts dragging its top-left corner
+      function setup(W, H) {
+        const stage = document.querySelector("#stage");
+        stage.replaceChildren();
+        const source = document.createElement("canvas");
+        source.width = W;
+        source.height = H;
+        const g = source.getContext("2d");
+        for (let y = 0; y < H; y += 10) for (let x = 0; x < W; x += 10) {
+          g.fillStyle = (x + y) % 20 ? "#39c" : "#fc6";
+          g.fillRect(x, y, 10, 10);
+        }
+        let crop = { x: W / 5, y: H / 5, width: W / 2, height: H / 2 };
+        const editor = createCropEditor({
+          container: stage,
+          getSourceSize: () => ({ width: W, height: H }),
+          getCrop: () => crop,
+          setCrop: (c) => { crop = c; editor.render(); },
+          getLoupeSource: () => source,
+        });
+        editor.setVisible(true);
+        const handle = stage.querySelector('[data-handle="nw"]');
+        handle.setPointerCapture = () => {};
+        const send = (type, x, shiftKey = false) =>
+          handle.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, clientX: x, clientY: 100, shiftKey }));
+        return {
+          send,
+          crop: () => crop,
+          loupe: stage.querySelector(".crop-loupe"),
+          pixels: () => stage.querySelector(".crop-loupe canvas").toDataURL(),
+          zoom: () => stage.querySelector(".crop-loupe-label").textContent.match(/(\d+)%/)[1],
+        };
+      }
+      const key = (type) => window.dispatchEvent(new KeyboardEvent(type, { key: "Shift" }));
+
+      try {
+        const big = setup(2000, 1200);
+        big.send("pointerdown", 100);
+        assert(big.zoom() === "100", `Starts at 100%: ${big.zoom()}`);
+        const plain = big.pixels();
+        key("keydown");
+        assert(big.zoom() === "200" && big.pixels() !== plain, `Shift alone should zoom: ${big.zoom()}`);
+        key("keyup");
+        assert(big.zoom() === "100" && big.pixels() === plain, "Releasing Shift should restore the view");
+        passed.push("Shift doubles the loupe's zoom without moving the pointer");
+
+        big.send("pointermove", 110);
+        assert(big.crop().x === 440, `Normal drag follows the cursor: ${big.crop().x}`);
+        big.send("pointermove", 120, true);
+        assert(big.crop().x === 450 && big.zoom() === "200", `Shift drag is 1:1 at 200%: ${big.crop().x}`);
+        big.send("pointermove", 130);
+        assert(big.crop().x === 490 && big.zoom() === "100", `Back to normal: ${big.crop().x}`);
+        passed.push("Shift slows the drag to 1:1; releasing it mid-drag doesn't jump");
+
+        big.send("pointerup", 130);
+        const last = big.zoom();
+        key("keydown");
+        assert(big.loupe.style.display === "none" && big.zoom() === last, "Shift does nothing after the drag");
+        big.send("pointerdown", 130, true);
+        assert(big.zoom() === "200", "Starting with Shift held zooms right away");
+        big.send("pointerup", 130);
+        passed.push("Drag end and starting with Shift held");
+
+        const small = setup(100, 60);
+        small.send("pointerdown", 100);
+        assert(small.zoom() === "500", `Enlarged preview: ${small.zoom()}`);
+        small.send("pointermove", 120, true);
+        assert(small.zoom() === "1000" && small.crop().x === 24, `Shift must not speed up small sources: ${small.crop().x}`);
+        passed.push("Small sources: zoom doubles and Shift is never faster");
+
+        // Left open for a visual check
+        const view = setup(2000, 1200);
+        view.send("pointerdown", 100, true);
+        results.textContent = `PASS\n${passed.join("\n")}`;
+        document.body.dataset.result = "pass";
+      } catch (error) {
+        results.textContent = `FAIL: ${error.message}\n${passed.join("\n")}`;
+        document.body.dataset.result = "fail";
+      }
+    </script>
+  </body>
+</html>

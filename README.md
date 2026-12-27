@@ -159,6 +159,8 @@ Features:
   card), drag & drop, or paste an image from the clipboard. A file
   that can't be opened returns to the start screen with an explanation and the
   supported formats.
+- **Precise crop**: dragging a crop corner shows a loupe at 100%; hold Shift to double
+  its zoom and move the corner more slowly (video and image).
 - **Keyboard crop**: Tab to the crop box's center grip, then use the arrow keys to
   move it, Shift+arrows to resize it, and Alt for 10-pixel steps (video and image).
 - **Organize files**: open a source folder and a destination with project
@@ -532,6 +534,8 @@ Open `/tests/aiBatch.html` for AI batch mode: Enhance Voice across audio and vid
 batches, and the background-removal cards' format checks in the batch workspaces.
 Open `/tests/audioBatch.html` to drop generated WAV files through the real file
 input and check routing, length probing, the size estimate, and shared settings.
+Open `/tests/cropEditor.html` for the crop loupe: zoom and drag speed with and without Shift.
+
 Open `/tests/uiTimeline.html` for the timeline component: timecode parsing, pointer
 editing (grips, moving a range, clamping, Shift fine drag), scrubbing and range
 selection, keyboard sliders, time fields, and the video trim panel in the full toolkit.

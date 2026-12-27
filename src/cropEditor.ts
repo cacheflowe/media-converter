@@ -4,8 +4,8 @@
 // center move grip take pointer input, so the media element underneath (e.g.
 // the video's native controls) keeps working. While a corner is dragged, a
 // loupe shows the source pixels at 100% (or more, when the preview is already
-// zoomed in) around that corner; holding Shift moves the corner one source
-// pixel per screen pixel for exact placement.
+// zoomed in) around that corner; holding Shift doubles the loupe's zoom and moves
+// the corner at most one source pixel per screen pixel for exact placement.
 //
 // The host owns the crop state and its rules (clamping, even sizes, syncing
 // inputs): the editor proposes rects via `setCrop`, then the host calls
@@ -46,6 +46,8 @@ type Handle = "nw" | "ne" | "sw" | "se" | "move";
 
 const LOUPE_CSS_SIZE = 168;
 const LOUPE_GAP = 28;
+/** Extra loupe magnification while Shift is held. */
+const FINE_ZOOM = 2;
 
 export function createCropEditor(opts: CropEditorOptions): CropEditor {
   const { container, getSourceSize, getCrop, setCrop, getLoupeSource } = opts;
@@ -60,7 +62,7 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
     const el = document.createElement("span");
     el.className = h === "move" ? "crop-move" : "crop-handle";
     el.dataset.handle = h;
-    el.title = h === "move" ? "Drag to move the crop" : "Drag to resize (hold Shift for 1:1 precision)";
+    el.title = h === "move" ? "Drag to move the crop" : "Drag to resize (hold Shift for 2× zoom and finer movement)";
     if (h === "move") {
       // Keyboard access: the move grip is the crop box's focus target
       el.tabIndex = 0;
@@ -90,6 +92,8 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
     dx: number;
     dy: number;
     start: CropRect;
+    /** Shift is held: slower movement and a closer loupe. */
+    fine: boolean;
   } | null = null;
 
   function render() {
@@ -120,7 +124,7 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
 
     const dpr = window.devicePixelRatio || 1;
     // 1 source px per CSS px, or more when the preview already shows it larger
-    const zoom = Math.max(1, Math.ceil(rect.width / W));
+    const zoom = Math.max(1, Math.ceil(rect.width / W)) * (drag.fine ? FINE_ZOOM : 1);
     const size = LOUPE_CSS_SIZE;
     if (loupeCanvas.width !== size * dpr) {
       loupeCanvas.width = size * dpr;
@@ -188,14 +192,27 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
     loupe.style.top = `${Math.max(8, top)}px`;
   }
 
+  function setFine(fine: boolean) {
+    if (!drag || drag.handle === "move" || drag.fine === fine) return;
+    drag.fine = fine;
+    drawLoupe();
+  }
+
+  // Zoom as soon as Shift goes down or up, without waiting for the pointer to move
+  const onShiftKey = (e: KeyboardEvent) => {
+    if (e.key === "Shift") setFine(e.type === "keydown");
+  };
+
   box.addEventListener("pointerdown", (e) => {
     const handle = (e.target as HTMLElement).dataset?.handle as Handle | undefined;
     if (!handle) return;
     e.preventDefault();
     e.stopPropagation();
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
-    drag = { handle, pointerId: e.pointerId, lastX: e.clientX, lastY: e.clientY, dx: 0, dy: 0, start: { ...getCrop() } };
+    drag = { handle, pointerId: e.pointerId, lastX: e.clientX, lastY: e.clientY, dx: 0, dy: 0, start: { ...getCrop() }, fine: handle !== "move" && e.shiftKey };
     if (handle !== "move") {
+      window.addEventListener("keydown", onShiftKey);
+      window.addEventListener("keyup", onShiftKey);
       loupe.style.display = "block";
       drawLoupe();
       positionLoupe(handle, e.clientX, e.clientY);
@@ -208,10 +225,12 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
     const rect = container.getBoundingClientRect();
     if (!W || !H || !rect.width || !rect.height) return;
 
-    // Screen movement -> source px: follows the cursor, or 1:1 with Shift held
-    const fine = e.shiftKey && drag.handle !== "move";
-    drag.dx += (e.clientX - drag.lastX) * (fine ? 1 : W / rect.width);
-    drag.dy += (e.clientY - drag.lastY) * (fine ? 1 : H / rect.height);
+    // Screen movement -> source px: follows the cursor, or at most 1:1 with Shift
+    // held (a preview shown larger than its source is already finer than that)
+    setFine(e.shiftKey);
+    const maxRate = drag.fine ? 1 : Infinity;
+    drag.dx += (e.clientX - drag.lastX) * Math.min(maxRate, W / rect.width);
+    drag.dy += (e.clientY - drag.lastY) * Math.min(maxRate, H / rect.height);
     drag.lastX = e.clientX;
     drag.lastY = e.clientY;
 
@@ -249,6 +268,8 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
   const endDrag = (e: PointerEvent) => {
     if (!drag || e.pointerId !== drag.pointerId) return;
     drag = null;
+    window.removeEventListener("keydown", onShiftKey);
+    window.removeEventListener("keyup", onShiftKey);
     loupe.style.display = "none";
   };
   box.addEventListener("pointerup", endDrag);

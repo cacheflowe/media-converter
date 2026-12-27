@@ -730,7 +730,7 @@ button.entry-continue[hidden] {
   display: none;
 }
 
-/* 100% loupe shown while dragging a crop corner */
+/* Loupe shown while dragging a crop corner (100%, doubled while Shift is held) */
 .crop-loupe {
   position: fixed;
   z-index: 1000;
