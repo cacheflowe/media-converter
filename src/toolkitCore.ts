@@ -31,8 +31,10 @@ import { loadFilmstrip } from "./timelineBackgrounds";
 import { createCropEditor } from "./cropEditor";
 import { executeCancelable } from "./cancelableConversion";
 import { createCropProcess, type CropFrameRect } from "./cropProcess";
-import { aspectCropRect, createLetterboxProcess, lockRectAspect } from "./socialFormat";
+import { aspectCropRect, createLetterboxProcess, lockRectAspect, type SocialTarget } from "./socialFormat";
 import { createSocialPanel } from "./socialPanel";
+import { createFollowPanel } from "./followPanel";
+import type { CropPath } from "./subjectTracking";
 import { createTimelapseProcess, type TimelapseFrameMode } from "./timelapse";
 import { createEditedAudioProcess, type AudioSpeedMode } from "./audioStretch";
 import { bindEnhanceControls, setupVoiceEnhance } from "./voiceEnhance";
@@ -1010,6 +1012,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         });
 
         // Reset spatial crop to the full new frame
+        cropFollow.reset();
         resetVideoCropToFull();
       } else {
         logger.warn("No video track detected inside this clip! Options might behave differently.");
@@ -1399,6 +1402,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     getSourceSize: () => ({ width: sourceVideoWidth, height: sourceVideoHeight }),
     getCrop: () => videoCrop,
     setCrop: (c) => setVideoCrop(c),
+    onCommit: (moved) => (moved ? cropFollow.windowMoved() : cropFollow.windowResized()),
     getLoupeSource: () => (previewVideo.videoWidth ? previewVideo : null),
     minSize: CROP_MIN,
   });
@@ -1406,7 +1410,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   function setVideoCrop(c: { x: number; y: number; width: number; height: number }) {
     // Social "crop to fill" keeps the box at the target aspect
     if (socialFillAspect) c = lockRectAspect(c, socialFillAspect, { width: sourceVideoWidth, height: sourceVideoHeight });
+    const before = videoCrop;
     videoCrop = clampVideoCrop(c);
+    const resized = before.width !== videoCrop.width || before.height !== videoCrop.height;
     cropX.value = String(videoCrop.x);
     cropY.value = String(videoCrop.y);
     cropW.value = String(videoCrop.width);
@@ -1414,6 +1420,48 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     videoCropEditor.render();
     syncResizeToBase();
     updateSizeEstimate();
+    if (resized && !videoCropEditor.isDragging()) cropFollow.windowResized();
+  }
+
+  // "Follow a person": drives the box's position; its size stays the user's
+  const cropFollow = createFollowPanel(root, {
+    getInput: () => currentSourceInput,
+    media: previewVideo,
+    getSpan: () => {
+      const ranges = videoTrim.getRanges();
+      return ranges?.length
+        ? { start: ranges[0].start, end: ranges[ranges.length - 1].end }
+        : { start: 0, end: sourceVideoDuration };
+    },
+    getWindow: () =>
+      enableCropVideo.checked && videoCrop.width && sourceVideoWidth
+        ? {
+            x: videoCrop.x / sourceVideoWidth,
+            y: videoCrop.y / sourceVideoHeight,
+            width: videoCrop.width / sourceVideoWidth,
+            height: videoCrop.height / sourceVideoHeight,
+          }
+        : null,
+    moveWindow: (x, y) => {
+      if (videoCropEditor.isDragging()) return;
+      videoCrop.x = Math.round(x * sourceVideoWidth);
+      videoCrop.y = Math.round(y * sourceVideoHeight);
+      cropX.value = String(videoCrop.x);
+      cropY.value = String(videoCrop.y);
+      videoCropEditor.render();
+    },
+    onActive: (active) => (cropX.disabled = cropY.disabled = active),
+  });
+
+  /** The moving crop for an export in source pixels, or null when the crop stays put. */
+  async function getCropPath(onStatus: (message: string) => void, signal: AbortSignal): Promise<CropPath | null> {
+    const path = await cropFollow.prepare(onStatus, signal);
+    if (!path) return null;
+    const [w, h] = [sourceVideoWidth, sourceVideoHeight];
+    return (time) => {
+      const { x, y } = path(time);
+      return { x: x * w, y: y * h };
+    };
   }
 
   function resetVideoCropToFull() {
@@ -1424,6 +1472,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     const on = enableCropVideo.checked;
     if (on && (!videoCrop.width || !videoCrop.height)) resetVideoCropToFull();
     videoCropEditor.setVisible(on);
+    if (on) cropFollow.windowResized();
+    else cropFollow.stop();
     syncResizeToBase();
     updateSizeEstimate();
   });
@@ -1456,6 +1506,16 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       setVideoCrop(aspectCropRect(sourceVideoWidth, sourceVideoHeight, fillAspect));
     }
     updateSizeEstimate();
+  });
+  root.getElementById("video-social-follow")!.addEventListener("click", () => {
+    if (!enableCropVideo.checked) {
+      enableCropVideo.checked = true;
+      enableCropVideo.dispatchEvent(new Event("change"));
+    }
+    const panel = root.getElementById("panel-crop") as HTMLDetailsElement;
+    panel.open = true;
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    cropFollow.start();
   });
   cropSquareBtn.addEventListener("click", () => {
     const size = Math.min(sourceVideoWidth, sourceVideoHeight);
@@ -1735,6 +1795,14 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         mixSignal.throwIfAborted();
         if (fullMix.clipped) logger.warn("The audio mix clips. Lower the original or added audio volume.");
       }
+      // A crop that follows a person: worked out once for the whole edit
+      const cropPath =
+        fastCopyTag.checked || !enableCropVideo.checked
+          ? null
+          : await getCropPath((message) => (progressTitle.textContent = message), mixSignal);
+      if (cropPath && parseInt(rotateCorrection.value) !== 0) {
+        throw new Error("Follow a person can't be combined with Rotation Correction. Export the rotated video first, then crop that file.");
+      }
       const mixSpeed = fastCopyTag.checked ? 1 : getSpeed() ?? 1;
 
       const results: VideoJobResult[] = [];
@@ -1753,7 +1821,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
                 );
         }
         const label = jobs.length > 1 ? `Section ${k + 1} of ${jobs.length}: ` : only ? `Section ${index + 1}: ` : "";
-        results.push({ ...(await convertVideoJob(ranges, mixBuffer, label, k, jobs.length)), index });
+        results.push({ ...(await convertVideoJob(ranges, mixBuffer, label, k, jobs.length, cropPath)), index });
         mixSignal.throwIfAborted();
       }
 
@@ -1794,6 +1862,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       label: string,
       jobIndex: number,
       jobCount: number,
+      cropPath: CropPath | null,
     ): Promise<Omit<VideoJobResult, "index">> {
       resetInterpolationState();
       // 1. Prepare target containers and formats
@@ -1808,13 +1877,15 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
       // 2. Setup Video Settings
       const videoConfig: ConversionVideoOptions = {};
-      // Crop done by our canvas hook on phones (see src/cropProcess.ts), else null
-      let mobileCrop: CropFrameRect | null = null;
+      // Crop done by our canvas hook (src/cropProcess.ts) on phones and when it moves, else null.
+      // The hook runs after Mediabunny's resize, so any resizing then happens in a later hook too.
+      let hookCrop: CropFrameRect | null = null;
       const wantsFastCopy = fastCopyTag.checked;
       const wantsUpscale = !wantsFastCopy && enableUpscale.checked;
       const social = wantsFastCopy ? null : videoSocial.get();
       // With AI upscale, resizing happens after it (in the process hook), not in Mediabunny
       let upscaleResize: UpscaleResizeTarget | null = null;
+      let hookResize: UpscaleResizeTarget | null = null;
 
       if (wantsFastCopy) {
         logger.log("⚡ Fast Copy trim mode enabled. Omitting size / quality alterations.");
@@ -1840,9 +1911,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         }
 
         if (enableCropVideo.checked) {
-          if (window.matchMedia("(pointer: coarse)").matches) {
-            // Phones: crop with our own canvas hook (Mediabunny's crop is wrong on iOS)
-            mobileCrop = { x: videoCrop.x, y: videoCrop.y, width: videoCrop.width, height: videoCrop.height };
+          if (cropPath || window.matchMedia("(pointer: coarse)").matches) {
+            // Mediabunny's crop can't move, and is wrong on iOS
+            hookCrop = { x: videoCrop.x, y: videoCrop.y, width: videoCrop.width, height: videoCrop.height };
           } else {
             videoConfig.crop = {
               left: videoCrop.x,
@@ -1852,7 +1923,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
             };
           }
           logger.log(
-            `Cropping frame to ${videoCrop.width}x${videoCrop.height} at (${videoCrop.x}, ${videoCrop.y})${mobileCrop ? " via canvas (touch device)" : ""}.`,
+            `Cropping frame to ${videoCrop.width}x${videoCrop.height} ${cropPath ? "following a person" : `at (${videoCrop.x}, ${videoCrop.y})${hookCrop ? " via canvas (touch device)" : ""}`}.`,
           );
         } else if (
           !enableResize.checked &&
@@ -1875,8 +1946,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
           // Crop box is already at the target aspect; cover-fit absorbs even-size rounding
           const { width, height } = social.target;
           if (wantsUpscale) upscaleResize = { width, height, fit: "cover" };
-          // Phones crop in a process hook, which runs after Mediabunny's resize: size in the letterbox hook instead
-          else if (!mobileCrop) Object.assign(videoConfig, { width, height, fit: "cover" as const });
+          // With a crop hook, the letterbox hook below does the sizing
+          else if (!hookCrop) Object.assign(videoConfig, { width, height, fit: "cover" as const });
           logger.log(`📱 Social format: ${social.preset.label}, crop to fill ${width}x${height}.`);
         } else if (social) {
           // "fit": sized by the letterbox hook below
@@ -1892,6 +1963,17 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
             logger.log(
               `Resizing upscaled frames to ${upscaleResize.width}x${upscaleResize.height} (${upscaleResize.fit})`,
             );
+          }
+        } else if (enableResize.checked && hookCrop) {
+          const rw = parseInt(resizeWidth.value);
+          const rh = parseInt(resizeHeight.value);
+          if (rw > 0 || rh > 0) {
+            hookResize = {
+              width: roundEven(rw > 0 ? rw : calculateAspectWidth(rh)),
+              height: roundEven(rh > 0 ? rh : calculateAspectHeight(rw)),
+              fit: resizeFit.value as "fill" | "contain" | "cover",
+            };
+            logger.log(`Resizing cropped frames to ${hookResize.width}x${hookResize.height} (${hookResize.fit})`);
           }
         } else if (enableResize.checked) {
           if (resizeWidth.value) videoConfig.width = roundEven(parseInt(resizeWidth.value));
@@ -2146,7 +2228,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         videoConfig.process = createUpscaleProcess(upscaler, videoConfig.process, upscaleResize);
 
         // Tell the encoder the final frame size (crop is applied after rotation)
-        const cropForFrames = videoConfig.crop ?? mobileCrop;
+        const cropForFrames = videoConfig.crop ?? hookCrop;
         let frameW = cropForFrames?.width ?? sourceVideoWidth;
         let frameH = cropForFrames?.height ?? sourceVideoHeight;
         if (!cropForFrames && (rVal === 90 || rVal === 270)) [frameW, frameH] = [frameH, frameW];
@@ -2158,18 +2240,22 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         );
       }
 
-      // Social "fit": letterbox the finished frames (after upscale) into the target size
-      const letterboxTarget =
+      // Social "fit": letterbox the finished frames (after upscale) into the target size.
+      // The same hook sizes frames that our own crop hook cut out.
+      const behind = videoBg.getVideoOptions()?.fill === "transparent" ? "transparent" : "#000000";
+      const letterboxTarget: SocialTarget | null =
         social?.mode === "fit"
           ? social.target
-          : social && mobileCrop && !wantsUpscale
-            ? { ...social.target, background: "#000000" }
-            : null;
-      if (social && letterboxTarget) {
+          : social && hookCrop && !wantsUpscale
+            ? { ...social.target, background: behind, fit: "cover" }
+            : hookResize
+              ? { ...hookResize, background: behind }
+              : null;
+      if (letterboxTarget) {
         videoConfig.process = createLetterboxProcess(letterboxTarget, videoConfig.process);
-        videoConfig.processedWidth = social.target.width;
-        videoConfig.processedHeight = social.target.height;
-        if (social.mode === "fit") {
+        videoConfig.processedWidth = letterboxTarget.width;
+        videoConfig.processedHeight = letterboxTarget.height;
+        if (social?.mode === "fit") {
           logger.log(
             `📱 Social format: ${social.preset.label}, fit over ${social.target.background === "blur" ? "a blurred background" : social.target.background}.`,
           );
@@ -2212,13 +2298,17 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         logger.log(`🪄 Removing the background on every frame (${matter.label}, ${bgOptions.fill === "image" && !bgOptions.image ? "color" : bgOptions.fill} background).`);
       }
 
-      // Phone crop runs first in the frame chain (outermost hook). With AI upscale
+      // Our own crop runs first in the frame chain (outermost hook). With AI upscale
       // on, the upscale step already set the processed size from the cropped frame.
-      if (mobileCrop) {
-        videoConfig.process = createCropProcess(mobileCrop, videoConfig.process);
+      if (hookCrop) {
+        // Frame times count from the trim start (or the file's first timestamp); the path uses source time
+        const base = trimConfig.start ?? Math.max(0, await sourceInput.getFirstTimestamp());
+        videoConfig.process = createCropProcess(
+          hookCrop, videoConfig.process, cropPath ? (t) => cropPath(t + base) : undefined,
+        );
         if (!wantsUpscale && !letterboxTarget) {
-          videoConfig.processedWidth = mobileCrop.width;
-          videoConfig.processedHeight = mobileCrop.height;
+          videoConfig.processedWidth = hookCrop.width;
+          videoConfig.processedHeight = hookCrop.height;
         }
       }
 
@@ -2427,6 +2517,18 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         : enableCropVideo.checked && videoCrop.width && videoCrop.height
           ? { ...videoCrop }
           : { x: 0, y: 0, width: sourceVideoWidth, height: sourceVideoHeight },
+    getRegionPath: async (onStatus, isCancelled) => {
+      if (!enableCropVideo.checked) return null;
+      const controller = new AbortController();
+      const poll = setInterval(() => isCancelled() && controller.abort(), 100);
+      try {
+        return await getCropPath(onStatus, controller.signal);
+      } catch (error) {
+        throw controller.signal.aborted ? new Error("GIF export canceled.") : error;
+      } finally {
+        clearInterval(poll);
+      }
+    },
     getRanges: () => videoTrim.getRanges(),
     getSpeed: () => getSpeed(),
   });

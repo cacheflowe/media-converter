@@ -16,6 +16,7 @@ const FEATURE_GROUPS: FeatureGroup[] = [
       { icon: "scenes", name: "Find scenes", text: "Detect the cuts, then keep or download the shots you want." },
       { icon: "crop", name: "Crop, resize, rotate", text: "Drag a crop box on the picture or type exact sizes." },
       { icon: "phone", name: "Format for social", text: "Vertical, square, portrait or landscape, cropped or with blurred bars." },
+      { icon: "person", name: "Follow a person", text: "The crop moves to keep them in frame, ready for vertical video.", ai: true },
       { icon: "speed", name: "Change speed", text: "Slow motion or time-lapse, with or without the pitch change." },
       { icon: "captions", name: "Caption it", text: "Transcribe speech, fix the words, burn in or save SRT / VTT.", ai: true },
       { icon: "music", name: "Add music or narration", text: "Mix in an audio file, or record your voice while the video plays." },

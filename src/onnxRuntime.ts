@@ -48,7 +48,8 @@ export function getOrtBackend() {
   return backendPromise;
 }
 
-async function fetchModel(model: OnnxModel, onProgress: ModelProgress): Promise<Uint8Array> {
+/** Downloads a model file, or reads it from the browser's cache. */
+export async function fetchModel(model: OnnxModel, onProgress: ModelProgress): Promise<Uint8Array> {
   let cache: Cache | null = null;
   try {
     cache = await caches.open(MODEL_CACHE_NAME);

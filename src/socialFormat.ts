@@ -34,6 +34,8 @@ export interface SocialTarget {
   width: number;
   height: number;
   background: SocialBackground;
+  /** How the frame is sized to the target: "contain" (default), "cover" or "fill" (stretched). */
+  fit?: "contain" | "cover" | "fill";
 }
 
 /** Largest rect of the target aspect inside `width`×`height`, centered, even-sized. */
@@ -86,7 +88,7 @@ export function createLetterboxCanvases(): LetterboxCanvases {
 }
 
 /**
- * Draws `source` (sw×sh) contained in `target`, over a blurred cover-scaled copy
+ * Draws `source` (sw×sh) contained in `target` (or sized by `target.fit`), over a blurred cover-scaled copy
  * or a solid color. The blur is a downscale/upscale (works everywhere, unlike
  * `ctx.filter`, and is cheap enough per video frame).
  */
@@ -123,13 +125,15 @@ export function drawLetterboxed(
     ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
     ctx.fillRect(0, 0, target.width, target.height);
   } else {
+    ctx.clearRect(0, 0, target.width, target.height); // for a transparent background
     ctx.fillStyle = target.background;
     ctx.fillRect(0, 0, target.width, target.height);
   }
 
-  const scale = Math.min(target.width / sw, target.height / sh);
-  const dw = sw * scale;
-  const dh = sh * scale;
+  const [kx, ky] = [target.width / sw, target.height / sh];
+  const scale = target.fit === "cover" ? Math.max(kx, ky) : Math.min(kx, ky);
+  const dw = target.fit === "fill" ? target.width : sw * scale;
+  const dh = target.fit === "fill" ? target.height : sh * scale;
   ctx.drawImage(source, (target.width - dw) / 2, (target.height - dh) / 2, dw, dh);
   return out;
 }

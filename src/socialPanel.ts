@@ -37,6 +37,8 @@ export function createSocialPanel(
   const bg = q<HTMLSelectElement>("bg");
   const color = q<HTMLInputElement>("color");
   const hint = q<HTMLElement>("hint");
+  // Video only: the crop box can follow a person (wired by the workspace)
+  const follow = root.getElementById(`${prefix}-social-follow`);
   const modeRadios = Array.from(
     (controls.querySelectorAll(`input[name="${prefix}-social-mode"]`) as NodeListOf<HTMLInputElement>),
   );
@@ -53,6 +55,7 @@ export function createSocialPanel(
   function update() {
     const s = get();
     bgWrap.hidden = s?.mode !== "fit";
+    if (follow) follow.hidden = s?.mode !== "fill";
     color.hidden = bg.value !== "custom";
     if (s) {
       const size = `${s.preset.width}×${s.preset.height}`;

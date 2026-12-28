@@ -1,4 +1,5 @@
-// Frame crop as a Mediabunny video `process` hook, used on phones.
+// Frame crop as a Mediabunny video `process` hook, used on phones and for a crop
+// that moves (following a person).
 //
 // Mediabunny's built-in `crop` option gives wrong output on iPhone (the whole
 // frame is squeezed into the crop size), while the same file crops correctly on
@@ -17,12 +18,22 @@ export interface CropFrameRect {
 
 type VideoProcess = NonNullable<ConversionVideoOptions["process"]>;
 
-export function createCropProcess(crop: CropFrameRect, inner: VideoProcess | undefined): VideoProcess {
+/**
+ * Crops every frame to `crop`. With `positionAt`, the crop's top-left corner moves:
+ * it is asked for each frame's position, in (fractional) source pixels.
+ */
+export function createCropProcess(
+  crop: CropFrameRect,
+  inner: VideoProcess | undefined,
+  positionAt?: (timestamp: number) => { x: number; y: number },
+): VideoProcess {
   const canvas = document.createElement("canvas");
   canvas.width = crop.width;
   canvas.height = crop.height;
   const ctx = canvas.getContext("2d")!;
-  ctx.imageSmoothingEnabled = false; // crop is a 1:1 copy, so no resampling
+  // A fixed crop is a 1:1 copy, so no resampling. A moving one lands between pixels,
+  // and resampling keeps slow moves from stepping a pixel at a time.
+  ctx.imageSmoothingEnabled = !!positionAt;
 
   // Full-frame staging canvas. iOS ignores the source rectangle when drawing a
   // decoded video frame directly (the whole frame lands in the destination), but
@@ -37,8 +48,9 @@ export function createCropProcess(crop: CropFrameRect, inner: VideoProcess | und
     }
     // sample.draw() applies rotation metadata, so coordinates are in display space
     sample.draw(fullCtx, 0, 0);
+    const { x, y } = positionAt?.(sample.timestamp) ?? crop;
     ctx.clearRect(0, 0, crop.width, crop.height);
-    ctx.drawImage(full, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
+    ctx.drawImage(full, x, y, crop.width, crop.height, 0, 0, crop.width, crop.height);
     // VideoSample copies the canvas on construction, so reusing it is safe
     const cropped = new VideoSample(canvas, { timestamp: sample.timestamp, duration: sample.duration });
     if (!inner) return cropped;

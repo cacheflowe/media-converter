@@ -18,6 +18,8 @@ export interface GifPanelDeps {
   getSourceDuration(): number;
   /** Crop box (or the full frame) in source pixels; null when no video is loaded. */
   getRegion(): { x: number; y: number; width: number; height: number } | null;
+  /** The crop box's top-left corner over time while it follows a person; may analyze the video first. */
+  getRegionPath(onStatus: (message: string) => void, isCancelled: () => boolean): Promise<GifExportOptions["regionAt"]>;
   getRanges(): TimeRange[] | null;
   getSpeed(): number | null;
 }
@@ -253,6 +255,9 @@ export function createGifPanel(root: ToolkitRoot, deps: GifPanelDeps) {
     if (!estimate) clearResult();
     setBusy(true, estimate ? "Encoding a short sample…" : "Creating GIF…");
     try {
+      const working = status.textContent;
+      opts.regionAt = await deps.getRegionPath((message) => (status.textContent = message), () => cancelRequested);
+      status.textContent = working;
       const result = await exportGif(opts);
       if (estimate) {
         const est = result.blob.size * (full / Math.max(0.01, result.clipDuration));

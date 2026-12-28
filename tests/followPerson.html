@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Follow a person tests</title></head>
+  <body>
+    <h1>Follow a person tests</h1>
+    <p>Tracking and camera-path checks on made-up detections, then the full toolkit with the real MediaPipe model on a generated clip (downloads about 20 MB once, plus a sample photo).</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, CanvasSink, Input, Output, WebMOutputFormat } from "mediabunny";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { planCropPath, smoothMove, trackPeople } from "../src/subjectTracking.ts";
+
+      performance.setResourceTimingBufferSize(5000); // the last check reads every request
+      const results = document.querySelector("#results");
+      const passed = [];
+      const pass = (name) => { passed.push(name); results.textContent = passed.map(n => `PASS ${n}`).join("\n"); };
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const near = (a, b, tol = 0.02) => Math.abs(a - b) <= tol;
+      const until = async (predicate, message, ms = 60000) => {
+        const deadline = performance.now() + ms;
+        while (!predicate()) {
+          if (performance.now() > deadline) throw new Error(message);
+          await new Promise(resolve => setTimeout(resolve, 25));
+        }
+      };
+
+      // --- Made-up detections: a person centered at (cx, cy), `h` tall ---
+      const person = (cx, h = 0.6, cy = 0.5) => ({ x: cx - h / 6, y: cy - h / 2, width: h / 3, height: h, score: 0.9 });
+      const shotOf = (start, count, peopleAt) => {
+        const samples = Array.from({ length: count }, (_, i) => ({ time: start + i / 8, people: peopleAt(i / 8, i) }));
+        return { start, samples, tracks: trackPeople(samples) };
+      };
+      const analysisOf = (...shots) => ({ start: 0, end: 100, shots });
+      const W = 0.3;
+      const plan = (analysis, extra = {}) =>
+        planCropPath(analysis, { width: W, height: 1, rest: { x: 0.5, y: 0.5 }, pins: [], motion: "balanced", ...extra });
+      const center = (path, t) => path(t).x + W / 2;
+
+      function unitTests() {
+        // Two people cross; each keeps their own track, and a short dropout doesn't split one
+        let shot = shotOf(0, 40, (t, i) => [
+          ...(i > 10 && i < 14 ? [] : [person(0.3 + t * 0.03, 0.8)]),
+          person(0.8 - t * 0.03, 0.3),
+        ]);
+        assert(shot.tracks.length === 2, `Expected 2 tracks, got ${shot.tracks.length}`);
+        assert(near(shot.tracks[0].boxes[0].height, 0.8), "The larger person should be the main one");
+        pass("Detections link into one track per person through a dropout; the largest leads");
+
+        // Walking across: followed, always inside the frame, never far off
+        const walk = analysisOf(shotOf(0, 80, (t) => [person(0.1 + t * 0.08)]));
+        let path = plan(walk);
+        for (let t = 0; t < 10; t += 0.05) {
+          const { x } = path(t);
+          assert(x >= 0 && x <= 1 - W + 1e-9, `Window left the frame at ${t}: ${x}`);
+          const target = Math.min(0.85, Math.max(0.15, 0.1 + t * 0.08));
+          assert(Math.abs(center(path, t) - target) < 0.06, `Off by ${center(path, t) - target} at ${t}`);
+        }
+        let worst = 0;
+        for (let t = 0; t < 9.9; t += 1 / 30) worst = Math.max(worst, Math.abs(path(t + 1 / 30).x - path(t).x));
+        assert(worst < 0.006, `Per-frame step too large: ${worst}`);
+        pass("Following a walk keeps the person centered, in small steps, inside the frame");
+
+        // Swaying in place: a still camera. Detector noise too.
+        path = plan(analysisOf(shotOf(0, 80, (t) => [person(0.5 + Math.sin(t * 5) * 0.015)])));
+        assert(near(path(1).x, path(7).x, 1e-9), "Small movement should leave the camera still");
+        pass("Small movements are ignored");
+
+        const jump = Array.from({ length: 80 }, (_, i) => (i < 40 ? 0.2 : 0.7));
+        const times = jump.map((_, i) => i / 8);
+        const speed = (sigma) => Math.max(...smoothMove(jump, times, 0.01, sigma).map((v, i, a) => (i ? v - a[i - 1] : 0)));
+        assert(speed(0.8) < speed(0.2) / 2, "More smoothing should move more slowly");
+        pass("Movement settings change how fast the camera moves");
+
+        // A cut: the window jumps on the cut and doesn't drift before it
+        path = plan(analysisOf(shotOf(0, 24, () => [person(0.2)]), shotOf(3, 24, () => [person(0.8)])));
+        assert(near(center(path, 2.99), 0.2) && near(center(path, 3), 0.8), `Cut: ${center(path, 2.99)} → ${center(path, 3)}`);
+        pass("The window jumps exactly at a cut");
+
+        // Nobody in a shot: the box rests where it was put
+        path = plan(analysisOf(shotOf(0, 24, () => [])), { rest: { x: 0.4, y: 0.5 } });
+        assert(near(center(path, 1), 0.4), "An empty shot should rest where the user put the box");
+        // The main person leaves for good: whoever is left takes over
+        path = plan(analysisOf(shotOf(0, 80, (t) => [...(t < 5 ? [person(0.25, 0.9)] : []), person(0.75, 0.4)])));
+        assert(near(center(path, 1), 0.25) && near(center(path, 9), 0.75), `Handover: ${center(path, 1)} → ${center(path, 9)}`);
+        pass("Empty shots rest; someone else takes over when the main person leaves");
+
+        // Pins
+        const pair = analysisOf(shotOf(0, 80, () => [person(0.25, 0.9), person(0.75, 0.4)]), shotOf(10, 24, () => [person(0.25, 0.9), person(0.75, 0.4)]));
+        path = plan(pair, { pins: [{ time: 4, x: 0.76, y: 0.5 }] });
+        assert(near(center(path, 0.5), 0.75) && near(center(path, 9), 0.75), "A pin should pick that person for its whole shot");
+        assert(near(center(path, 11), 0.25), "A pin should end at the next cut");
+        path = plan(pair, { pins: [{ time: 1, x: 0.25, y: 0.5 }, { time: 5, x: 0.75, y: 0.5 }] });
+        assert(near(center(path, 1), 0.25) && near(center(path, 9), 0.75), "A second pin should switch from its time on");
+        path = plan(pair, { pins: [{ time: 4, x: 0.5, y: 0.5 }] });
+        assert(near(center(path, 5), 0.5), "A pin on an empty spot should hold there");
+        pass("Pins pick a person for a shot, switch midway, or hold a spot");
+
+        // A window shorter than the person keeps their head in it
+        path = planCropPath(analysisOf(shotOf(0, 24, () => [person(0.5, 0.9)])), {
+          width: 0.3, height: 0.4, rest: { x: 0.5, y: 0.5 }, pins: [], motion: "balanced",
+        });
+        assert(path(1).y <= 0.05 && path(1).y >= 0, `Head cut off: window starts at ${path(1).y}, head at 0.05`);
+        pass("A window smaller than the person keeps their head in frame");
+      }
+
+      // --- Real clip: a photo of a person slides right for 3 s, then a cut puts them on the left ---
+      const PHOTO = "https://storage.googleapis.com/mediapipe-assets/pose.jpg";
+      const WIDTH = 640, HEIGHT = 360;
+      async function makeClip() {
+        const photo = await createImageBitmap(await (await fetch(PHOTO)).blob(), 330, 0, 420, 667); // around the person
+        const h = HEIGHT, w = (photo.width * h) / photo.height;
+        const canvas = document.createElement("canvas");
+        canvas.width = WIDTH; canvas.height = HEIGHT;
+        const ctx = canvas.getContext("2d");
+        const target = new BufferTarget();
+        const output = new Output({ target, format: new WebMOutputFormat() });
+        const source = new CanvasSource(canvas, { codec: "vp8", bitrate: 2_000_000 });
+        output.addVideoTrack(source, { frameRate: 10 });
+        await output.start();
+        const travel = WIDTH - w;
+        for (let f = 0; f < 45; f++) {
+          const x = f < 30 ? (travel * f) / 29 : 0;
+          ctx.fillStyle = f < 30 ? "#777777" : "#224488";
+          ctx.fillRect(0, 0, WIDTH, HEIGHT);
+          ctx.drawImage(photo, x, 0, w, h);
+          await source.add(f / 10, 0.1);
+        }
+        source.close();
+        await output.finalize();
+        return { file: new File([target.buffer], "walk.webm", { type: "video/webm" }), photo, travel, photoWidth: w };
+      }
+
+      // Where the photo sits in an exported frame: compares columns with the photo at candidate offsets
+      function findPhoto(frame, clip, scale) {
+        const probe = document.createElement("canvas");
+        const [pw, ph] = [Math.round(clip.photoWidth / 4), HEIGHT / 4];
+        const read = (draw, w, h) => {
+          probe.width = w; probe.height = h;
+          const c = probe.getContext("2d", { willReadFrequently: true });
+          draw(c);
+          return c.getImageData(0, 0, w, h).data;
+        };
+        const fw = Math.round(frame.width / scale / 4);
+        const a = read(c => c.drawImage(frame, 0, 0, fw, ph), fw, ph);
+        const b = read(c => c.drawImage(clip.photo, 0, 0, pw, ph), pw, ph);
+        let best = { error: Infinity, x: 0 };
+        for (let dx = -pw + 20; dx < fw - 20; dx++) {
+          let sum = 0, n = 0;
+          for (let y = 0; y < ph; y += 3) for (let x = Math.max(0, dx); x < Math.min(fw, dx + pw); x++) {
+            for (let k = 0; k < 3; k++) sum += Math.abs(a[(y * fw + x) * 4 + k] - b[(y * pw + x - dx) * 4 + k]);
+            n++;
+          }
+          if (sum / n < best.error) best = { error: sum / n, x: dx };
+        }
+        return best.x * 4; // the photo's left edge in the export, in source pixels
+      }
+
+      async function toolkitTests() {
+        const host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = `<div id="theme">${TOOLKIT_MARKUP}</div>`;
+        document.body.append(host);
+        const get = id => root.getElementById(id);
+        mountToolkit(root, { themeElement: get("theme") });
+        const change = (el, value) => {
+          if (value !== undefined) el.value = value;
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        };
+        const check = (el, on) => { el.checked = on; change(el); };
+        const video = get("preview-video") ?? root.querySelector("#video-workspace video");
+        const seek = async (t) => {
+          video.currentTime = t;
+          await new Promise(resolve => video.addEventListener("seeked", resolve, { once: true }));
+          await new Promise(resolve => setTimeout(resolve, 30));
+        };
+        async function exportVideo() {
+          get("result-section").style.display = "none";
+          get("conversion-form").requestSubmit();
+          await until(() => get("result-section").style.display === "block", "Video export did not finish");
+          const blob = await (await fetch(get("download-anchor").href)).blob();
+          const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(blob) });
+          const sink = new CanvasSink(await input.getPrimaryVideoTrack());
+          const frames = [];
+          for await (const { canvas, timestamp } of sink.canvases()) frames.push({ canvas, timestamp });
+          input.dispose();
+          return frames;
+        }
+
+        const clip = await makeClip();
+        const dt = new DataTransfer();
+        dt.items.add(clip.file);
+        get("video-file-input").files = dt.files;
+        change(get("video-file-input"));
+        await until(() => get("video-workspace").style.display === "grid" && get("crop-w").value === String(WIDTH), "Video did not load");
+        change(get("out-format"), "webm");
+        change(get("out-vcodec"), "vp8");
+
+        check(get("enable-crop-video"), true);
+        check(get("crop-follow-enable"), true);
+        assert(/no room/.test(get("crop-follow-status").textContent), "A full-frame crop should explain there's no room to move");
+        check(get("crop-follow-enable"), false);
+        check(get("video-social-enable"), true); // 9:16, crop to fill
+        assert(!get("video-social-follow").hidden && getComputedStyle(get("crop-follow-next")).display === "none", "Follow buttons shown wrongly");
+        get("video-social-follow").click();
+        assert(get("panel-crop").open && get("crop-follow-enable").checked, "The Social Format button should turn following on");
+        await until(() => !get("crop-follow-find").disabled, "Finding people did not finish", 90000);
+        const status = get("crop-follow-status").textContent;
+        assert(/both shots/.test(status), `Unexpected status: ${status}`);
+        pass(`The real detector finds the person in both shots (“${status}”)`);
+
+        const cropWidth = Number(get("crop-w").value);
+        assert(get("crop-x").disabled, "X should be read-only while following");
+        const boxAt = async (t) => { await seek(t); return Number(get("crop-x").value); };
+        const [early, late, cut] = [await boxAt(0.3), await boxAt(2.7), await boxAt(3.5)];
+        assert(late - early > clip.travel * 0.5 && cut < early + 60, `Preview box should move: ${[early, late, cut]}`);
+        pass(`The box on the player follows the person (x ${early} → ${late}, then ${cut} after the cut)`);
+
+        // Export: the photo's place in the frame matches the box, and stays put relative to the window
+        let frames = await exportVideo();
+        assert(frames.length >= 44, `Frames lost: ${frames.length}`);
+        const { width, height } = frames[0].canvas;
+        assert(width === 1080 && height === 1920, `Export is ${width}×${height}`);
+        const scale = height / HEIGHT;
+        const photoAt = (t) => (t < 2.95 ? (clip.travel * Math.round(t * 10)) / 29 : 0);
+        const checkFrames = async (list, offset = 0) => {
+          for (const t of [0.5, 1.5, 2.5, 3.2, 4]) {
+            const frame = list.find(f => near(f.timestamp + offset, t, 0.04));
+            if (!frame) continue;
+            const expected = photoAt(t) - (await boxAt(t + 0.01));
+            const found = findPhoto(frame.canvas, clip, list[0].canvas.height / HEIGHT);
+            assert(near(found, expected, 14), `At ${t}s the photo is at ${found}, the box says ${expected}`);
+          }
+        };
+        await checkFrames(frames);
+        pass("The 1080×1920 export has the same moving crop as the preview, cut included");
+
+        // Trimmed, and resized instead of a social format
+        check(get("video-social-enable"), false);
+        assert(Number(get("crop-w").value) === cropWidth, "Crop size changed");
+        check(get("enable-resize"), true);
+        change(get("resize-height"), "180");
+        change(get("resize-width"), "100");
+        get("resize-width").dispatchEvent(new Event("input", { bubbles: true }));
+        check(get("enable-trim"), true);
+        const start = get("trim-timeline").querySelector('[data-edge="start"]');
+        assert(start, "No trim grip");
+        start.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", shiftKey: true, bubbles: true }));
+        frames = await exportVideo();
+        const size = `${frames[0].canvas.width}×${frames[0].canvas.height}`;
+        assert(frames[0].canvas.width === Number(get("resize-width").value), `Resized export is ${size}`);
+        assert(frames.length < 40, `Trim had no effect: ${frames.length} frames`);
+        await checkFrames(frames, 4.5 - frames.length / 10);
+        pass(`Trimmed and resized export (${size}) keeps following`);
+
+        // GIF
+        change(get("gif-width"), "200");
+        change(get("gif-height"), "0");
+        get("gif-export-btn").click();
+        await until(() => /Done|failed/.test(get("gif-status").textContent), "GIF did not finish");
+        assert(/Done/.test(get("gif-status").textContent), get("gif-status").textContent);
+        // A GIF drawn from an <img> shows its first frame: the start of the trim
+        const gif = new Image();
+        gif.src = root.querySelector("#gif-preview-real").src;
+        await gif.decode();
+        const gifFrame = document.createElement("canvas");
+        gifFrame.width = gif.naturalWidth; gifFrame.height = gif.naturalHeight;
+        gifFrame.getContext("2d").drawImage(gif, 0, 0);
+        const gifStart = 4.5 - frames.length / 10;
+        const gifExpected = photoAt(gifStart) - (await boxAt(gifStart + 0.01));
+        const gifFound = findPhoto(gifFrame, clip, gifFrame.height / HEIGHT);
+        assert(near(gifFound, gifExpected, 14), `GIF starts with the photo at ${gifFound}, expected ${gifExpected}`);
+        pass("GIF export uses the moving crop");
+
+        // Dragging the box to an empty spot holds it there
+        await seek(4);
+        const grip = root.querySelector('#video-workspace .crop-move');
+        grip.setPointerCapture = () => {};
+        const rect = grip.getBoundingClientRect();
+        const stageWidth = video.parentElement.getBoundingClientRect().width;
+        const pointer = (type, x) => grip.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, clientX: x, clientY: rect.y }));
+        pointer("pointerdown", rect.x);
+        pointer("pointermove", rect.x + stageWidth * 0.6);
+        pointer("pointerup", rect.x + stageWidth * 0.6);
+        await seek(3.8);
+        const held = Number(get("crop-x").value);
+        assert(held > WIDTH * 0.45, `The box did not hold where it was dropped: ${held}`);
+        assert((await boxAt(0.3)) < WIDTH * 0.3, "Holding one shot changed another");
+        pass("Dropping the box on an empty spot holds it for that shot only");
+
+        // Off again
+        check(get("enable-crop-video"), false);
+        assert(!get("crop-follow-enable").checked && !get("crop-x").disabled, "Turning crop off should turn following off");
+        pass("Turning crop off turns following off");
+
+        const outside = [...new Set(performance.getEntriesByType("resource").map(r => new URL(r.name)).filter(u => u.protocol.startsWith("http") && u.origin !== location.origin).map(u => u.host + u.pathname.replace(/[^/]*$/, "")))];
+        assert(outside.every(u => /^cdn\.jsdelivr\.net\/npm\/@mediapipe|^storage\.googleapis\.com\/mediapipe-/.test(u)), `Unexpected requests: ${outside}`);
+        // (the model itself is absent when it came from the browser's cache)
+        pass(`Only MediaPipe's files were fetched: ${outside.join(", ")}`);
+      }
+
+      try {
+        unitTests();
+        await toolkitTests();
+        document.body.dataset.result = "passed";
+      } catch (error) {
+        document.body.dataset.result = "failed";
+        results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>

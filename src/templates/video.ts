@@ -1,5 +1,5 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
-import { uiIcon, uiRangeField, uiNumberField, uiSwitch } from "../uiKit";
+import { uiIcon, uiRangeField, uiNumberField, uiSwitch, uiSwitchGroup } from "../uiKit";
 import { configCard, consoleCard, trimSectionsMarkup, trimTimelineHint, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, upscaleCard, bgRemoveCard, outputFolderCard, saveTarget } from "./sharedCards";
 
 /** Single-video workspace: info | settings | output. */
@@ -209,6 +209,33 @@ None detected</pre
                       <button type="button" id="crop-full" class="secondary">Use Full Frame</button>
                       <button type="button" id="crop-square" class="secondary">Centered Square</button>
                     </div>
+                    ${uiSwitchGroup({ id: "crop-follow-enable", label: "Follow a person", bodyClass: "ui-stack" }, /*html*/ `
+                      <small class="ui-hint">
+                        The box moves to keep the main person in frame, and jumps at cuts. To follow someone else,
+                        drag it onto them; drop it on an empty spot to hold it there.
+                      </small>
+                      <div>
+                        <span id="crop-follow-motion-label" class="ui-field-label">Movement</span>
+                        <div class="ui-segmented" role="radiogroup" aria-labelledby="crop-follow-motion-label">
+                          <label class="ui-segmented-item">
+                            <input type="radio" name="crop-follow-motion" value="smooth" /><span>Smooth</span>
+                          </label>
+                          <label class="ui-segmented-item">
+                            <input type="radio" name="crop-follow-motion" value="balanced" checked /><span>Balanced</span>
+                          </label>
+                          <label class="ui-segmented-item">
+                            <input type="radio" name="crop-follow-motion" value="quick" /><span>Quick</span>
+                          </label>
+                        </div>
+                      </div>
+                      <div class="ui-toolbar ui-toolbar--compact">
+                        <button type="button" id="crop-follow-find" class="secondary">${uiIcon("person")}Find people</button>
+                        <button type="button" id="crop-follow-next" class="secondary outline" hidden>${uiIcon("refresh")}Follow someone else</button>
+                        <button type="button" id="crop-follow-cancel" class="secondary outline" hidden>Cancel</button>
+                      </div>
+                      <progress id="crop-follow-progress" max="1" hidden></progress>
+                      <small id="crop-follow-status" class="ui-hint" aria-live="polite"></small>
+                    `)}
                   </div>
                   </div>
                 `)}
@@ -912,7 +939,7 @@ None detected</pre
           </div>
           <!-- Column 3: output / download -->
           <div class="workshop-output">
-            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
+            <h3 class="column-heading"><span class="column-step">3</span>Export & Output</h3>
             ${outputFolderCard("video")}
             <div class="output-actions">
               <button type="submit" form="conversion-form" id="convert-btn" class="contrast">

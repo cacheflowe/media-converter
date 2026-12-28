@@ -18,6 +18,8 @@ export type GifExportOptions = {
   sourceDuration: number;
   /** Region of the (rotated) source frame to use, in source pixels. */
   region: { x: number; y: number; width: number; height: number };
+  /** Top-left corner of the region at a source time, when it moves (following a person). */
+  regionAt?: ((time: number) => { x: number; y: number }) | null;
   /** Kept sections of the source, or null for the whole clip. */
   ranges: TimeRange[] | null;
   /** Speed factor (>1 faster), or null for 1×. */
@@ -105,12 +107,29 @@ export async function exportGif(o: GifExportOptions): Promise<GifExportResult> {
   // (Nearest sampling decodes at full size: any intermediate scaling would blur the pixel blocks.)
   const cap = Math.max(640, Math.max(outW, outH) * 3);
   const scale = o.resample === "nearest" ? 1 : Math.min(1, cap / Math.max(rect.width, rect.height));
-  const sink = new CanvasSink(track, {
-    crop: { left: rect.x, top: rect.y, width: rect.width, height: rect.height },
-    width: Math.max(1, Math.round(rect.width * scale)),
-    height: Math.max(1, Math.round(rect.height * scale)),
-    fit: "fill",
-  });
+  const width = Math.max(1, Math.round(rect.width * scale));
+  const height = Math.max(1, Math.round(rect.height * scale));
+  const { regionAt } = o;
+  // A region that moves is cut out of each whole frame below instead of by the decoder
+  const sink = regionAt
+    ? new CanvasSink(track, { poolSize: 1 })
+    : new CanvasSink(track, {
+        crop: { left: rect.x, top: rect.y, width: rect.width, height: rect.height },
+        width,
+        height,
+        fit: "fill",
+      });
+  const cutOut = (frame: HTMLCanvasElement | OffscreenCanvas, time: number) => {
+    if (!regionAt) return frame;
+    const at = regionAt(time);
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext("2d")!.drawImage(
+      frame, at.x + rect.x - o.region.x, at.y + rect.y - o.region.y, rect.width, rect.height, 0, 0, width, height,
+    );
+    return canvas;
+  };
 
   const frames: Uint8Array[] = [];
   const slotFrame = new Int32Array(count);
@@ -157,7 +176,7 @@ export async function exportGif(o: GifExportOptions): Promise<GifExportResult> {
       const start = seen ? joined / speed : 0;
       if (start >= total) break outer;
       settle(start);
-      prev = wrapped.canvas;
+      prev = cutOut(wrapped.canvas, wrapped.timestamp);
       seen = true;
       o.onProgress?.((nextSlot / count) * 0.7);
       if (nextSlot % 16 === 0) await new Promise<void>((res) => setTimeout(res, 0));

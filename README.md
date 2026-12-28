@@ -101,6 +101,15 @@ Features:
   the crop box to the target aspect (drag it to choose what stays in frame);
   **Fit whole frame** keeps everything and fills the bars with a blurred, darkened
   copy of the picture or a solid color. While on, it replaces the Resize panel.
+- **Follow a person** (video): under **Crop / Frame** (or **Follow a person** in Social
+  Format), the crop box moves to keep the main person in frame, e.g. to turn 16:9
+  footage into 9:16. It picks the largest, most central person, jumps at cuts, ignores
+  small movements and eases the rest (**Smooth / Balanced / Quick**). **Find people**
+  previews the move on the player; exporting runs it if you haven't. **Follow someone
+  else** switches person at the playhead, and so does dragging the box onto them; drop
+  it on an empty spot to hold it there. Each choice lasts until the next one or the next
+  cut. The video export and GIF both use the moving crop, and Export Frame uses the box
+  at the playhead. It can't be combined with Rotation Correction.
 - **Scene detection** (video): finds the cuts between shots (a 0–100 sensitivity
   slider, from hard cuts only to every subtle change, and shortest scene 0.5–5 s) and lists each scene with a
   thumbnail and its own **Play**, **Trim to scene** (Time Crop keeps just that scene)
@@ -359,6 +368,7 @@ The exact same UI and logic build into **three targets** from one shared codebas
 | `src/frameInterpolation.ts` | RIFE interpolator and its video process hook. |
 | `src/captionPanel.ts`, `src/transcribe.ts`, `src/captions.ts`, `src/captionEdit.ts` | Captions: panel UI + player preview + caption editor; Whisper word-timestamp transcription ([transformers.js](https://github.com/huggingface/transformers.js), lazy-loaded); caption grouping, highlight-style drawing, .srt / .vtt, and the burn-in video process hook; pure edit operations (text with word-timing alignment, split, merge, retime, add, delete). |
 | `src/sceneDetect.ts`, `src/scenePanel.ts` | Scene (shot) detection from thumbnail-size frames (color histogram + RGB difference against a moving average), and its panel: scene list, keep-in-trim, clip downloads. |
+| `src/subjectTracking.ts`, `src/personDetector.ts`, `src/followPanel.ts` | Follow a person: shots, per-person tracks and the smoothed crop path; the lazy MediaPipe person detector; and its controls in the Crop panel. |
 | `src/transcriptEdit.ts`, `src/transcriptEditPanel.ts` | Edit by transcript: loudness envelope and adaptive pause detection, filler matching, cut words/pauses to kept Time Crop sections; and its panel (transcript document, selection, cut/restore, undo). |
 | `src/privacy.ts` | Privacy pass: the shared "Remove metadata" setting, Mediabunny `tags` options, and metadata scanning (JPEG/PNG/WebP EXIF, GPS, XMP, IPTC; container tags). |
 | `src/shared.ts` | Formatters, quality maps, codec/format helpers, image decoding (incl. HEIC). |
@@ -431,7 +441,7 @@ and helpers rather than adding one-off styles:
   nothing to do yet (a full-frame crop, no captions).
 - `.ui-checkerboard` — checkerboard behind media that may be transparent (cutouts, background previews).
 - `src/uiKit.ts` — `uiButton()`, `uiHint()`, and `uiIcon()` (with `.ui-icon` crisp stroke SVGs) DOM builders.
-  Icons include `shield` (privacy notice), `scenes` (scene detection), `transcript` (edit by
+  Icons include `person` (Follow a person), `shield` (privacy notice), `scenes` (scene detection), `transcript` (edit by
   transcript), `text-scan` (OCR and the Text tool), `camera` (Export Frame), `close` (remove / dismiss), `arrow-right` (the organizer's send arrows), `arrow-left` (Back to folder), `check` (confirm, e.g. create a folder), `copy`, `play` / `pause` (play toggles, e.g. Time Crop's section transport) and `download`; the gallery lists them all.
   Panel and action icons replace emoji throughout: `scissors`, `crop`, `resize`, `format`, `compress`, `rotate`,
   `sparkles` (AI interpolation), `speed`, `music`, `volume`, `captions`, `waveform`, `film` (GIF), `code`,
@@ -534,6 +544,9 @@ Open `/tests/aiBatch.html` for AI batch mode: Enhance Voice across audio and vid
 batches, and the background-removal cards' format checks in the batch workspaces.
 Open `/tests/audioBatch.html` to drop generated WAV files through the real file
 input and check routing, length probing, the size estimate, and shared settings.
+Open `/tests/followPerson.html` for Follow a person: tracks, camera path, pins and cuts on
+made-up detections, then the real model (downloads about 20 MB) on a generated clip through
+preview, social, trimmed + resized and GIF exports.
 Open `/tests/cropEditor.html` for the crop loupe: zoom and drag speed with and without Shift.
 
 Open `/tests/uiTimeline.html` for the timeline component: timecode parsing, pointer
@@ -675,6 +688,22 @@ loads on first use, so it costs nothing until someone enables it:
   frames are upscaled first and then fitted under it.
 
 See [src/upscaler.ts](src/upscaler.ts).
+
+## Follow a person
+
+People are found with [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector)'s
+Object Detector (EfficientDet-Lite0, limited to "person"), about eight times a second on
+a small copy of the video. It runs locally on the GPU, or the CPU if that fails. On first
+use it downloads the 7 MB model (kept in the Cache API) from Google's model storage and
+the ~10 MB WASM runtime from jsDelivr.
+
+- `@mediapipe/tasks-vision` is pinned to **0.10.35**. Versions from 1.0 send usage metrics
+  to Google with no public way to turn them off, which this app's privacy promise rules
+  out. `npm run update-libs` skips it; check for that before updating it by hand, and
+  change `MEDIAPIPE_VERSION` in `src/personDetector.ts` along with it.
+- Only the box's position is automatic. Its size is yours, or the social format's.
+
+See [src/subjectTracking.ts](src/subjectTracking.ts).
 
 ## Extract text (OCR)
 

@@ -27,6 +27,8 @@ export interface CropEditorOptions {
   getCrop: () => CropRect;
   /** Propose a new crop; the host clamps/syncs it and calls `render()`. */
   setCrop: (crop: CropRect) => void;
+  /** A drag or arrow key finished; `moved` = the box was moved rather than resized. */
+  onCommit?: (moved: boolean) => void;
   /** Drawable for the loupe; may be larger/smaller than the source size (it's scaled to match). */
   getLoupeSource: () => CanvasImageSource | null;
   /** Smallest width/height a corner drag may produce. */
@@ -40,6 +42,8 @@ export interface CropEditor {
   setVisible(visible: boolean): void;
   /** When false, the box still shows but its handles ignore pointer input. */
   setInteractive(interactive: boolean): void;
+  /** True while a handle is being dragged. */
+  isDragging(): boolean;
 }
 
 type Handle = "nw" | "ne" | "sw" | "se" | "move";
@@ -267,10 +271,12 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
 
   const endDrag = (e: PointerEvent) => {
     if (!drag || e.pointerId !== drag.pointerId) return;
+    const { handle, dx, dy } = drag;
     drag = null;
     window.removeEventListener("keydown", onShiftKey);
     window.removeEventListener("keyup", onShiftKey);
     loupe.style.display = "none";
+    if (dx || dy) opts.onCommit?.(handle === "move");
   };
   box.addEventListener("pointerup", endDrag);
 
@@ -298,11 +304,13 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
         height: c.height,
       });
     }
+    opts.onCommit?.(!e.shiftKey);
   });
   box.addEventListener("pointercancel", endDrag);
 
   return {
     render,
+    isDragging: () => drag !== null,
     setVisible(visible) {
       overlay.style.display = visible ? "block" : "none";
       if (visible) render();

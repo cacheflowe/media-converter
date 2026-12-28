@@ -9,10 +9,6 @@ Working list of planned work. Loosely ordered; not all required for a first rele
       WebGPU should manage roughly real time at the 512 px matte size; fall back to recording plain
       video (and removing the background afterwards) when it can't keep up.
 
-- [ ] **Auto-reframe.**
-      Builds on Social format's crop to fill: track a face/subject so a 9:16 (or 1:1, 4:5) crop window follows
-      it through a 16:9 source, with smoothing to avoid jitter.
-
 - [ ] **More OCR.** Follow-ups to Extract Text: a Privacy pass option that redacts detected text
       (all, or just emails and phone numbers) through the existing redaction mask; an OCR step in the
       image batch (a .txt per file or one CSV); reading the current video frame, or each detected scene
@@ -30,6 +26,9 @@ Working list of planned work. Loosely ordered; not all required for a first rele
       the video workspace handles AV1 MP4 input well.
 
 ## Done
+
+- [x] **Follow a person (auto-reframe)** (`src/subjectTracking.ts`, `src/personDetector.ts`, `src/followPanel.ts`).
+      MediaPipe person detection moves the crop box through the video, with smoothing, cuts and per-shot choices.
 
 - [x] **Folder workspace** (`src/folderWorkspace.ts`, `src/folderPanelDock.ts`, `src/folderActions.ts`,
       `src/folderMemory.ts`): one folder view for Choose folder and Organize files; Edit / Batch / Join in

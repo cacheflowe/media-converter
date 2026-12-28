@@ -180,6 +180,7 @@ export const socialFormatCard = (prefix: "video" | "img") =>
       <input type="color" id="${prefix}-social-color" value="#1e1e1e" aria-label="Background color" hidden />
     </div>
     <small id="${prefix}-social-hint" class="ui-hint"></small>
+    ${prefix === "video" ? `<button type="button" id="video-social-follow" class="secondary outline ui-btn-sm">${uiIcon("person")}Follow a person</button>` : ""}
   </div>
 </div>`,
   );
