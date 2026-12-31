@@ -1,12 +1,14 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiRangeField, uiNumberField, uiSwitch, uiSwitchGroup } from "../uiKit";
-import { configCard, consoleCard, trimSectionsMarkup, trimTimelineHint, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, upscaleCard, bgRemoveCard, outputFolderCard, saveTarget } from "./sharedCards";
+import { configCard, consoleCard, socialFormatCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, whisperSettings, whisperDownloadHint, captionStyleFields, upscaleCard, bgRemoveCard, outputFolderCard, saveTarget } from "./sharedCards";
 
 /** Single-video workspace: info | settings | output. */
 export const VIDEO_MARKUP = /*html*/ `        <div id="video-workspace" class="workshop-layout">
           <!-- Column 1: input / info -->
           <div class="workshop-sidebar">
             <h3 class="column-heading"><span class="column-step">1</span>Input</h3>
+            <!-- Shown while this is a video made on the timeline, whose clips are still loaded -->
+            <button type="button" id="back-to-clips" class="secondary outline ui-btn-block" hidden>${uiIcon("arrow-left")}Back to timeline</button>
             <!-- Live Video Preview & Seeking -->
             <article class="info-card">
               <header class="card-header">
@@ -79,25 +81,28 @@ None detected</pre
             <h3 class="column-heading"><span class="column-step">2</span>Edit & Configure</h3>
             <!-- Settings & Form Options Block -->
             <form id="conversion-form" class="settings-stack">
-                ${configCard({ id: "panel-trim", icon: "scissors", title: "Time Crop & Trim" }, /*html*/ `
-                <div class="ui-switch-group">
-                  ${uiSwitch({ id: "enable-trim", name: "enable-trim", label: "Trim / keep sections" })}
-                <div id="trim-controls-group" class="ui-switch-body">
-                  <!-- Phone-only copy of the player, so the frame under the handles is visible without scrolling up -->
-                  <div class="trim-mobile-preview">
-                    <canvas id="trim-mobile-canvas" aria-label="Frame at the trim handles"></canvas>
+                ${configCard({ id: "panel-trim", icon: "scissors", title: "Cut & Trim", open: true }, /*html*/ `
+                  <div id="trim-start" class="ui-stack ui-toolbar--touch">
+                    <p class="ui-hint">Trim, split and reorder on the timeline, where you can also add more clips, captions, sound and a crop for each clip.</p>
+                    <button type="button" id="trim-to-timeline" class="secondary ui-btn-block" title="Starts a timeline with this video, or with the parts kept below. Other settings here aren't carried over.">${uiIcon("film")}Open on the timeline</button>
                   </div>
-                  <div id="trim-timeline" class="ui-stack"></div>
-                  ${trimTimelineHint("video")}
-
-                  ${trimSectionsMarkup("", "video")}
-                </div>
-                </div>
-              
+                  <p id="trim-from-timeline" class="ui-hint" hidden>This video was made on the timeline. Use <strong>Back to timeline</strong> to change a cut.</p>
+                  <!-- What Scene Detection or Edit by Transcript kept (src/keptParts.ts) -->
+                  <div id="kept-parts" class="kept-parts" hidden>
+                    ${uiSwitchGroup({ id: "kept-enable", label: "Keep only the chosen parts", bodyClass: "ui-stack ui-toolbar--touch" }, /*html*/ `
+                      <span id="kept-summary" class="ui-hint" role="status"></span>
+                      <button type="button" id="kept-play" class="secondary outline ui-btn-sm"></button>
+                      <div id="kept-separate-row">
+                        ${uiSwitch({ id: "kept-separate", label: "Export each part as its own file" })}
+                      </div>
+                    `)}
+                  </div>
+                  <!-- Backup state (src/projectAutosave.ts); empty until the first cut -->
+                  <p id="trim-backup" class="ui-hint" role="status"></p>
                 `)}
 
                 ${configCard({ id: "panel-scenes", icon: "scenes", title: "Scene Detection" }, /*html*/ `
-                <p class="ui-hint">Finds the cuts between shots. Each scene can be played, downloaded as its own clip, or sent to Time Crop. Tick several to keep them as Time Crop sections and export one re-stitched video.</p>
+                <p class="ui-hint">Finds the cuts between shots. Each scene can be played, downloaded as its own clip, or kept while the rest is cut. Tick several to keep them all, and export them as one video.</p>
                 <div class="grid">
                   <div>
                     ${uiRangeField({ id: "scene-sensitivity", label: "Sensitivity", min: 0, max: 100, step: 1, value: 45, format: "{v}", scale: ["Hard cuts only", "Every subtle change"] })}
@@ -126,12 +131,13 @@ None detected</pre
                   </div>
                   <ol id="scene-list" class="ui-list ui-list--scroll"></ol>
                   <div class="ui-toolbar ui-toolbar--compact">
-                    <button type="button" id="scene-keep-btn">Copy scenes to trim</button>
+                    <button type="button" id="scene-keep-btn">Keep scenes</button>
                     <button type="button" id="scene-export-btn" class="secondary">${uiIcon("download")}Download clips</button>
                   </div>
                   <small class="ui-hint">
-                    Copying scenes to trim turns on Time Crop with one section per selected scene (replacing its sections),
-                    ready to fine-tune; the main export then joins them with all your other settings. <strong>Trim to scene</strong> keeps just that scene.
+                    Keeping scenes cuts out the rest: the preview and every export then follow the selected scenes, with all your
+                    other settings. <strong>Keep only this</strong> keeps just that scene. To fine-tune the cuts, use
+                    <strong>Open on the timeline</strong> under Cut &amp; Trim.
                     Downloaded clips use the Output Format, codec and quality only.
                   </small>
                 </div>
@@ -140,7 +146,7 @@ None detected</pre
                 ${configCard({ id: "panel-transcript-edit", icon: "transcript", title: "Edit by Transcript" }, /*html*/ `
                 <p class="ui-hint">
                   Edit the video like a document: cut words, sentences, pauses and filler sounds from the transcript.
-                  Cuts become Time Crop sections, so the preview and every export follow them. Transcribed in your
+                  The preview and every export follow your cuts. Transcribed in your
                   browser with Whisper; Captions and this panel share one transcript.
                 </p>
                 ${whisperSettings("transcript-edit")}
@@ -171,7 +177,7 @@ None detected</pre
                   <small id="transcript-edit-help" class="ui-hint">
                     Click a word to jump there. Drag across words or <kbd>Shift</kbd>+click to select, double-click for a
                     sentence, then <kbd>Delete</kbd> to cut (again to restore); arrow keys move the selection and
-                    <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes. Click a pause to cut it. Your cuts replace the Time Crop sections.
+                    <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes. Click a pause to cut it. Your cuts replace any scenes you chose to keep.
                     Whisper often leaves out "um" and "uh", so Cut fillers only finds the ones it wrote down.
                   </small>
                 </div>
@@ -674,10 +680,7 @@ None detected</pre
                     Editor times refer to the original video. Preview, subtitle downloads, and burn-in follow the edited video.
                   </small>
                   ${whisperSettings("caption")}
-                  <small class="ui-hint">
-                    Downloads the model on first use, then it's cached: base is about 80 MB (200 MB with a GPU), small
-                    about 250 MB (600 MB with a GPU). Fast with a GPU (WebGPU); much slower without. Phones use the CPU, where Fast is the better pick.
-                  </small>
+                  ${whisperDownloadHint}
                   <div class="grid">
                     <button type="button" id="caption-transcribe" class="secondary">${uiIcon("transcript")}Transcribe</button>
                     <button type="button" id="caption-cancel" class="secondary outline" style="display: none">Cancel</button>
@@ -686,51 +689,7 @@ None detected</pre
                   <small class="ui-hint" id="caption-status"></small>
 
                   <div id="caption-results" class="result-block" style="display: none">
-                    <div class="ui-switch-group">
-                    ${uiSwitch({ id: "caption-burn", label: "Burn captions into the video (shown on the player)", checked: true })}
-                    <div class="ui-switch-body">
-                    <div class="grid caption-style-grid">
-                      <div>
-                        <label for="caption-position">Position</label>
-                        <select id="caption-position">
-                          <option value="bottom" selected>Bottom</option>
-                          <option value="middle">Middle</option>
-                          <option value="top">Top</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label for="caption-size">Size</label>
-                        <select id="caption-size">
-                          <option value="small">Small</option>
-                          <option value="medium" selected>Medium</option>
-                          <option value="large">Large</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label for="caption-color">Highlight</label>
-                        <select id="caption-color">
-                          <option value="yellow" selected>Yellow</option>
-                          <option value="green">Green</option>
-                          <option value="pink">Pink</option>
-                          <option value="cyan">Cyan</option>
-                          <option value="none">None</option>
-                        </select>
-                      </div>
-                    </div>
-                    <fieldset>
-                      <label for="caption-uppercase">
-                        <input type="checkbox" id="caption-uppercase" checked /> UPPERCASE
-                      </label>
-                    </fieldset>
-                    </div>
-                    </div>
-                    <div class="caption-results-header">
-                      <span id="caption-summary"></span>
-                      <span>
-                        <button type="button" id="caption-download-srt" class="secondary outline">${uiIcon("download")}.srt</button>
-                        <button type="button" id="caption-download-vtt" class="secondary outline">${uiIcon("download")}.vtt</button>
-                      </span>
-                    </div>
+                    ${captionStyleFields("caption", "Burn captions into the video (shown on the player)")}
                     <!-- Copy of the player (crop area + captions), so the frame stays in view while editing -->
                     <div class="caption-preview">
                       <canvas id="caption-preview-canvas" aria-label="Preview with captions. Click to play or pause."></canvas>
@@ -740,7 +699,7 @@ None detected</pre
                       <button type="button" id="caption-add" class="secondary outline ui-btn-sm" title="Add a caption at the playhead">${uiIcon("plus")}Add at playhead</button>
                       <button type="button" id="caption-undo" class="secondary outline ui-btn-sm" title="Undo (Ctrl+Z)" disabled>${uiIcon("undo")}Undo</button>
                       <button type="button" id="caption-reset" class="secondary outline ui-btn-sm" title="Discard edits and regroup the transcript" disabled>${uiIcon("restart")}Reset</button>
-                      <span class="caption-shift" title="Move every caption earlier or later, if they lead or lag the speech">
+                      <span class="caption-shift ui-toolbar--touch" title="Move every caption earlier or later, if they lead or lag the speech">
                         Shift all
                         <button type="button" id="caption-shift-earlier" class="secondary outline ui-btn-sm" title="All captions 0.05 s earlier" aria-label="All captions 0.05 s earlier">${uiIcon("prev")}</button>
                         <span id="caption-shift-value" class="time-val">0.00 s</span>
@@ -757,7 +716,7 @@ None detected</pre
                 <!-- Extract just the audio track, as a download or straight into the audio editor -->
                 ${configCard({ id: "panel-extract-audio", icon: "waveform", title: "Extract Audio" }, /*html*/ `
                   <small class="ui-hint">
-                    Pull the audio out of this video. Follows the trim / sections above; Export also applies
+                    Pull the audio out of this video. Follows your cuts above; Export also applies
                     Enhance Voice if it's on.
                   </small>
                   <div class="grid">
@@ -793,7 +752,7 @@ None detected</pre
                 <!-- Animated GIF export: honors trim, crop and speed from the panels above -->
                 ${configCard({ id: "panel-gif", icon: "film", title: "Export as GIF" }, /*html*/ `
                   <small class="ui-hint">
-                    Makes an animated GIF from this video. Follows the trim / sections, crop box and speed set above.
+                    Makes an animated GIF from this video. Follows your cuts, crop box and speed set above.
                     Frames are area-averaged down, share one palette, and unchanged pixels are skipped to keep it small.
                   </small>
                   <label for="gif-preset">Preset</label>

@@ -3,7 +3,7 @@
   <head><meta charset="utf-8" /><title>Scene detection tests</title></head>
   <body>
     <h1>Scene detection tests</h1>
-    <p>Cut-detector unit checks, then the full toolkit on a generated three-scene clip: detect, copy scenes to trim, export, and download a scene clip.</p>
+    <p>Cut-detector unit checks, then the full toolkit on a generated three-scene clip: detect, keep scenes, export, and download a scene clip.</p>
     <pre id="results" role="status">Running...</pre>
     <script type="module">
       import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, Input, Output, WebMOutputFormat } from "mediabunny";
@@ -146,22 +146,32 @@
         assert(rows.every(r => r.querySelector("canvas.scene-thumb")), "Scene rows are missing thumbnails");
         passed.push(`Detected 3 scenes in the generated clip (${times.join(" | ")})`);
 
-        // Copy all: back-to-back scenes stay separate Time Crop sections, ready to adjust one by one
-        assert(get("scene-keep-btn").textContent === "Copy all scenes to trim", `Keep button label: ${get("scene-keep-btn").textContent}`);
+        // Keep all: nothing is cut, and back-to-back scenes stay separate parts
+        const kept = () => get("kept-parts").hidden || !get("kept-enable").checked ? "" : get("kept-summary").textContent;
+        assert(!kept(), "Parts are kept before any were chosen");
+        assert(get("scene-keep-btn").textContent === "Keep all scenes", `Keep button label: ${get("scene-keep-btn").textContent}`);
         get("scene-keep-btn").click();
-        assert(get("enable-trim").checked && get("trim-section-list").children.length === 3,
-          `Copying all 3 scenes should give 3 trim sections, got ${get("trim-section-list").children.length}`);
-        passed.push("Copy all scenes to trim makes one Time Crop section per detected scene, even though the scenes touch");
+        assert(/^3 parts kept/.test(kept()) && get("panel-trim").open, `Keeping all 3 scenes: ${kept()}`);
+        passed.push("Keep all scenes makes one part per detected scene, even though the scenes touch");
 
-        // Keep scenes 1 and 3 → two trim sections, export ≈ 3 s
+        // Keep scenes 1 and 3: two parts, export of about 3 s
         rows[1].querySelector("input[type=checkbox]").click();
-        assert(/Copy 2 scenes to trim/.test(get("scene-keep-btn").textContent), `Keep button label: ${get("scene-keep-btn").textContent}`);
+        assert(get("scene-keep-btn").textContent === "Keep 2 scenes", `Keep button label: ${get("scene-keep-btn").textContent}`);
         get("scene-keep-btn").click();
-        assert(get("enable-trim").checked, "Keeping scenes did not enable Time Crop");
-        const sectionRows = get("trim-section-list").children.length;
-        assert(sectionRows === 2, `Expected 2 trim sections, got ${sectionRows}`);
-        const sceneLabels = [...get("trim-section-list").querySelectorAll(".trim-section-label")].map(i => i.value).join(",");
-        assert(sceneLabels === "scene01,scene03", `Copied sections should be labelled with their scenes: ${sceneLabels}`);
+        assert(/^2 parts kept/.test(kept()), kept());
+
+        // Playing skips the scene in between, and stops at the start again
+        const video = get("preview-video");
+        video.muted = true;
+        const seen = [];
+        const watch = setInterval(() => seen.push(video.currentTime), 10);
+        get("kept-play").click();
+        await until(() => !video.paused && video.currentTime > 0.1, "The result didn't play");
+        await until(() => video.paused && video.currentTime < 0.05, () => `The result didn't stop at its start: ${video.currentTime}`);
+        clearInterval(watch);
+        assert(seen.some(t => t > 3.3) && !seen.some(t => t > 1.75 && t < 2.8), `Played what was cut: ${seen.filter(t => t > 1.75 && t < 2.8)}`);
+        passed.push("Playing the result skips what was cut and rewinds at the end");
+
         get("result-section").style.display = "none";
         get("conversion-form").requestSubmit();
         await until(() => get("result-section").style.display === "block", "Re-stitched export did not finish");
@@ -170,24 +180,26 @@
         assert(close(stitchedDuration, 3.0, 0.25), `Re-stitched video should be ~3 s, got ${stitchedDuration}`);
         passed.push(`Keeping scenes 1 and 3 re-stitches them into one ${stitchedDuration.toFixed(2)} s video`);
 
-        // Section labels become file-name suffixes: one section on its own, then separate files
-        const labelInput = get("trim-section-list").children[1].querySelector(".trim-section-label");
-        labelInput.value = "Intro shot?";
-        labelInput.dispatchEvent(new Event("input"));
-        get("result-section").style.display = "none";
-        get("trim-section-list").children[1].querySelector(".trim-section-export").click();
-        await until(() => get("result-section").style.display === "block", "Labelled section export did not finish");
-        assert(get("download-anchor").download === "scenes_section02_Intro-shot.webm", `Labelled file name: ${get("download-anchor").download}`);
-        get("trim-separate").click();
+        assert(!get("kept-separate-row").hidden, "No way to export the parts as separate files");
+        get("kept-separate").click();
         get("result-section").style.display = "none";
         get("conversion-form").requestSubmit();
         await until(() => get("result-section").style.display === "block", "Separate-files export did not finish");
         const resultNames = [...get("section-results").querySelectorAll("a[download]")].map(a => a.download);
-        assert(resultNames.join(",") === "scenes_section01_scene01.webm,scenes_section02_Intro-shot.webm", `Separate file names: ${resultNames}`);
-        assert(/Intro shot\?/.test(get("section-results").textContent), "Results list should show the label");
-        assert(get("trim-section-list").children[1].querySelector(".trim-section-label").value === "Intro shot?", "Label lost on re-render");
-        get("trim-separate").click();
-        passed.push("Section labels are added to exported file names (one section, and separate files)");
+        assert(resultNames.join(",") === "scenes_section01_scene01.webm,scenes_section02_scene03.webm", `Separate file names: ${resultNames}`);
+        get("kept-separate").click();
+        passed.push("Kept scenes export as separate files, named after their scenes");
+
+        // Switched off, the whole video is exported, and the choice stays
+        get("kept-enable").click();
+        get("result-section").style.display = "none";
+        get("conversion-form").requestSubmit();
+        await until(() => get("result-section").style.display === "block", "Whole export did not finish");
+        const whole = await durationOf(await (await fetch(get("download-anchor").href)).blob());
+        assert(close(whole, 4.5, 0.25), `The whole video should be about 4.5 s, got ${whole}`);
+        get("kept-enable").click();
+        assert(/^2 parts kept/.test(kept()), "The choice was lost");
+        passed.push("Turning the kept parts off exports the whole video, and on again restores them");
 
         // Download a single scene clip (capture the download instead of saving it)
         const downloads = [];
@@ -204,11 +216,11 @@
         assert(close(clipDuration, 1.5, 0.25), `Scene 2 clip should be ~1.5 s, got ${clipDuration}`);
         passed.push(`Scene 2 downloads as its own ${clipDuration.toFixed(2)} s clip (${downloads[0].name})`);
 
-        // Per-scene row buttons: Download and Trim to scene, no checkboxes involved
+        // Per-scene row buttons: Download and Keep only this, no checkboxes involved
         const row3 = get("scene-list").children[2];
         const rowButton = (row, label) => [...row.querySelectorAll("button")].find(b => b.textContent.trim() === label);
-        assert(rowButton(row3, "Play") && rowButton(row3, "Trim to scene") && rowButton(row3, "Download"),
-          "Scene rows should have Play, Trim to scene and Download buttons");
+        assert(rowButton(row3, "Play") && rowButton(row3, "Keep only this") && rowButton(row3, "Download"),
+          "Scene rows should have Play, Keep only this and Download buttons");
         HTMLAnchorElement.prototype.click = function () { if (this.download) downloads.push({ href: this.href, name: this.download }); else originalClick.call(this); };
         rowButton(row3, "Download").click();
         await until(() => downloads.length === 2, "Per-scene download did not happen");
@@ -216,11 +228,26 @@
         assert(downloads[1].name === "scenes_scene03.webm", `Per-scene clip name is wrong: ${downloads[1].name}`);
         const clip3 = await durationOf(await (await fetch(downloads[1].href)).blob());
         assert(close(clip3, 1.5, 0.25), `Scene 3 clip should be ~1.5 s, got ${clip3}`);
-        rowButton(get("scene-list").children[1], "Trim to scene").click();
-        assert(get("enable-trim").checked && get("trim-section-list").children.length === 1,
-          `Trim to scene should leave one section, got ${get("trim-section-list").children.length}`);
+        rowButton(get("scene-list").children[1], "Keep only this").click();
+        assert(/^1 part kept/.test(kept()) && get("kept-separate-row").hidden, `Keep only this: ${kept()}`);
         assert(/only scene 2/.test(get("scene-status").textContent), `Status: ${get("scene-status").textContent}`);
-        passed.push(`Each scene row downloads its own clip (${downloads[1].name}, ${clip3.toFixed(2)} s) and trims to just that scene`);
+        passed.push(`Each scene row downloads its own clip (${downloads[1].name}, ${clip3.toFixed(2)} s) and can be kept alone`);
+
+        // The kept parts go along to the timeline, as clips
+        get("scene-list").children[2].querySelector("input[type=checkbox]").click();
+        get("scene-keep-btn").click();
+        const parts = Number(kept().match(/^\d+/)[0]);
+        assert(parts === 2, kept());
+        get("trim-to-timeline").click();
+        await until(() => root.querySelectorAll("#timeline-strip .ui-clip").length === parts, "The kept scenes did not become clips");
+        assert(get("timeline-to-batch").textContent === "Editor", "One video goes back to the editor, not to a batch");
+        const realConfirm = window.confirm;
+        window.confirm = () => true;
+        get("timeline-to-batch").click();
+        window.confirm = realConfirm;
+        await until(() => get("video-workspace").style.display === "grid" && !get("dropzone").classList.contains("loading"), "The editor did not open again");
+        assert(get("kept-parts").hidden, "A reopened video starts whole");
+        passed.push("Kept scenes open on the timeline as clips, and one video goes back to the editor");
 
         document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");

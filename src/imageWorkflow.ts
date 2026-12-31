@@ -159,6 +159,9 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
   let activeCropDrag: {
     handle: CropDragHandle;
     startPoint: { x: number; y: number };
+    /** The pointer's last position, and where the drag has got to (behind it after a slow Shift drag). */
+    lastPoint: { x: number; y: number };
+    dragPoint: { x: number; y: number };
     startCrop: { x: number; y: number; width: number; height: number };
   } | null = null;
 
@@ -967,6 +970,8 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
       activeCropDrag = {
         handle,
         startPoint: point,
+        lastPoint: point,
+        dragPoint: point,
         startCrop: getNormalizedCrop(),
       };
     } else if (tool === "paint") {
@@ -986,7 +991,14 @@ export function createImageWorkflow({ root, formatBytes, revealLoadedSection }: 
     if (!point) return;
 
     if (activeCropDrag) {
-      applyCropDrag(point);
+      // Shift moves the box at most one source pixel per screen pixel, as its center grip does
+      const { handle, lastPoint, dragPoint } = activeCropDrag;
+      const rate = handle === "move" && e.shiftKey ? Math.min(1, previewTransform.drawWidth / sourceImageWidth) : 1;
+      activeCropDrag.lastPoint = point;
+      activeCropDrag.dragPoint = handle === "move"
+        ? { x: dragPoint.x + (point.x - lastPoint.x) * rate, y: dragPoint.y + (point.y - lastPoint.y) * rate }
+        : point;
+      applyCropDrag(activeCropDrag.dragPoint);
       syncImageOutputFromCrop();
       renderImageWorkspace();
       return;

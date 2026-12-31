@@ -1,11 +1,14 @@
 import { logger } from "./logger";
 import {
   ALL_FORMATS, AudioBufferSource, BlobSource, BufferTarget, CanvasSource, Input, Output, VideoSampleSink,
-  canEncodeAudio, canEncodeVideo, type VideoCodec,
+  canEncodeAudio, canEncodeVideo, type VideoCodec, type VideoSample,
 } from "mediabunny";
 import { decodeMixAudio, MIX_SAMPLE_RATE } from "./audioMix";
 import { QUALITY_MAP, videoOutputSpec, type VideoContainer } from "./shared";
+import { drawPlaced, placePicture, type CropArea } from "./timelineCrop";
+import type { SoundMixer } from "./timelineSound";
 
+/** One stretch of a video. Several can share a `file` and `input` (sections of the same clip). */
 export interface SequenceClip {
   file: File;
   input: Input;
@@ -16,6 +19,10 @@ export interface SequenceClip {
   width: number;
   height: number;
   hasAudio: boolean;
+  /** Sound to use instead of the file's own, with the same times, e.g. after voice cleanup. */
+  audio?: Input;
+  /** The part of the picture to show. Missing: all of it. */
+  crop?: CropArea;
   thumbnail: string;
 }
 
@@ -27,6 +34,17 @@ export interface SequenceSettings {
   frameRate: number;
   quality: number;
   keepAudio: boolean;
+}
+
+function thumbnailOf(sample: VideoSample): string {
+  const canvas = document.createElement("canvas");
+  const scale = Math.min(1, 160 / sample.displayWidth);
+  canvas.width = Math.max(1, Math.round(sample.displayWidth * scale));
+  canvas.height = Math.max(1, Math.round(sample.displayHeight * scale));
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("A canvas is required to preview clips.");
+  sample.draw(ctx, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.7);
 }
 
 export async function inspectSequenceClip(file: File, signal: AbortSignal): Promise<SequenceClip> {
@@ -48,14 +66,7 @@ export async function inspectSequenceClip(file: File, signal: AbortSignal): Prom
       signal.throwIfAborted();
       width = sample.displayWidth;
       height = sample.displayHeight;
-      const canvas = document.createElement("canvas");
-      const scale = Math.min(1, 160 / width);
-      canvas.width = Math.max(1, Math.round(width * scale));
-      canvas.height = Math.max(1, Math.round(height * scale));
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("A canvas is required to preview clips.");
-      sample.draw(ctx, 0, 0, canvas.width, canvas.height);
-      thumbnail = canvas.toDataURL("image/jpeg", 0.7);
+      thumbnail = thumbnailOf(sample);
     } finally {
       sample.close();
     }
@@ -86,8 +97,9 @@ export async function prepareSequenceAudio(clip: SequenceClip, offset: number, s
   signal.throwIfAborted();
   const duration = clip.end - clip.start;
   const length = Math.round((offset + duration) * MIX_SAMPLE_RATE) - Math.round(offset * MIX_SAMPLE_RATE);
-  const decoded = clip.hasAudio ? await decodeMixAudio(clip.input, signal, {
-    input: clip.input, ranges: [{ start: clip.start, end: clip.end }], duration, speed: 1, speedAudio: "stretch",
+  const input = clip.audio ?? clip.input;
+  const decoded = clip.hasAudio ? await decodeMixAudio(input, signal, {
+    input, ranges: [{ start: clip.start, end: clip.end }], duration, speed: 1, speedAudio: "stretch",
   }) : null;
   signal.throwIfAborted();
   if (decoded?.length === length) return decoded;
@@ -105,6 +117,10 @@ export async function exportVideoSequence(
   settings: SequenceSettings,
   signal: AbortSignal,
   onProgress: (fraction: number, message: string) => void,
+  /** Draws on each finished frame, e.g. captions. `time` is on the joined video. */
+  overlay: ((ctx: CanvasRenderingContext2D, time: number, width: number, height: number) => void) | null = null,
+  /** Mixes added audio into each stretch of the clips' sound (src/timelineSound.ts). */
+  mixer: SoundMixer | null = null,
 ): Promise<File> {
   signal.throwIfAborted();
   const duration = sequenceDuration(clips);
@@ -119,10 +135,10 @@ export async function exportVideoSequence(
     || !await canEncodeVideo(settings.codec, { width, height, frameRate, quality: QUALITY_MAP[quality] })) {
     throw new Error("This browser cannot encode the selected video format. Try another codec or smaller output.");
   }
-  const hasAudio = settings.keepAudio && clips.some(clip => clip.hasAudio);
+  const hasAudio = !!mixer || (settings.keepAudio && clips.some(clip => clip.hasAudio));
   const audioCodec = settings.container === "mp4" ? "aac" : "opus";
   if (hasAudio && !await canEncodeAudio(audioCodec, { sampleRate: MIX_SAMPLE_RATE, numberOfChannels: 2 })) {
-    throw new Error("This browser cannot encode the clip audio. Choose another format or turn off Keep clip audio.");
+    throw new Error("This browser cannot encode the audio. Choose another format or export without sound.");
   }
   signal.throwIfAborted();
   const canvas = document.createElement("canvas");
@@ -165,13 +181,10 @@ export async function exportVideoSequence(
           try {
             controller.signal.throwIfAborted();
             if (!sample) throw new Error("A frame in this trim range could not be decoded.");
-            const scale = Math.min(width / sample.displayWidth, height / sample.displayHeight);
-            const w = sample.displayWidth * scale;
-            const h = sample.displayHeight * scale;
-            ctx.fillStyle = "#000";
-            ctx.fillRect(0, 0, width, height);
-            sample.draw(ctx, (width - w) / 2, (height - h) / 2, w, h);
+            const placed = placePicture({ width: sample.displayWidth, height: sample.displayHeight }, clip.crop, settings);
+            drawPlaced(ctx, settings, placed, (x, y, w, h) => sample.draw(ctx, x, y, w, h));
             const time = frame / frameRate;
+            overlay?.(ctx, offset + time, width, height);
             const frameDuration = Math.min(1 / frameRate, clipDuration - time);
             await video.add(offset + time, frameDuration, { keyFrame: frame === 0 });
             frame++;
@@ -185,8 +198,10 @@ export async function exportVideoSequence(
       };
       const writeAudio = async () => {
         if (audio) {
-          const buffer = await prepareSequenceAudio(clip, offset, controller.signal);
+          const own = settings.keepAudio ? clip : { ...clip, hasAudio: false };
+          const buffer = await prepareSequenceAudio(own, offset, controller.signal);
           controller.signal.throwIfAborted();
+          await mixer?.mix(buffer, offset, controller.signal);
           await audio.add(buffer);
         }
       };

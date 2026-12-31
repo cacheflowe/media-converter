@@ -1,7 +1,7 @@
 // Edit by transcript: the pure part. Words come from Whisper (source time);
 // pauses come from the audio's loudness, since Whisper's word timings often
 // stretch a word across the silence after it. Cut words and pauses become the
-// Time Crop sections to keep, so the preview and every export follow them.
+// parts to keep, so the preview and every export follow them.
 
 import type { CaptionWord } from "./transcribe";
 
@@ -60,6 +60,71 @@ export function findPauses(levels: Float32Array, minSeconds: number, thresholdDb
     }
   }
   return pauses;
+}
+
+/** Shorter silences happen inside words and phrases. */
+const WORD_PAUSE_SECONDS = 0.25;
+/** Room left around the sound: soft consonants fall under the silence threshold. */
+const WORD_EDGE_SECONDS = 0.08;
+/** A word placed wholly in a pause belongs to the speech this close to it. */
+const WORD_SNAP_SECONDS = 0.5;
+
+/**
+ * The pauses to trust for word timing. One holding several whole words isn't
+ * silence but quieter speech (e.g. a softer clip joined to a loud one), so it is
+ * measured again against its own levels.
+ */
+function pausesBetweenWords(words: CaptionWord[], levels: Float32Array): TimeSpan[] {
+  const inside = (pause: TimeSpan) => words.filter((w) => w.start >= pause.start && w.end <= pause.end).length;
+  return findPauses(levels, WORD_PAUSE_SECONDS).flatMap((pause) => {
+    if (inside(pause) < 2) return [pause];
+    const first = Math.round(pause.start / LEVEL_FRAME_SECONDS);
+    const own = levels.subarray(first, Math.round(pause.end / LEVEL_FRAME_SECONDS));
+    return findPauses(own, WORD_PAUSE_SECONDS)
+      .map((p) => ({ start: p.start + pause.start, end: p.end + pause.start }))
+      .filter((p) => inside(p) < 2);
+  });
+}
+
+/**
+ * Whisper often stretches a word over the silence before or after it, which
+ * makes captions appear early or linger. Trims each word to the side of a pause
+ * where its sound is. Words keep their order; steady background sound (no
+ * pauses) leaves them unchanged.
+ */
+export function fitWordsToSpeech(words: CaptionWord[], levels: Float32Array): CaptionWord[] {
+  const pauses = pausesBetweenWords(words, levels);
+  const fitted: CaptionWord[] = [];
+  for (const word of words) {
+    let { start, end } = word;
+    for (const pause of pauses) {
+      if (pause.end <= start || pause.start >= end) continue;
+      const before = pause.start - start;
+      const after = end - pause.end;
+      if (before <= 0 && after <= 0) {
+        if (pause.end - start <= WORD_SNAP_SECONDS) {
+          end = pause.end + (end - start);
+          start = pause.end - WORD_EDGE_SECONDS;
+        } else if (start - pause.start <= WORD_SNAP_SECONDS) {
+          start = pause.start - WORD_EDGE_SECONDS;
+          end = pause.start + WORD_EDGE_SECONDS;
+        }
+        break;
+      }
+      if (before >= after) {
+        end = Math.min(end, pause.start + WORD_EDGE_SECONDS);
+        break;
+      }
+      start = Math.max(start, pause.end - WORD_EDGE_SECONDS);
+    }
+    const previous = fitted[fitted.length - 1];
+    if (previous) {
+      start = Math.max(start, previous.start + 0.05);
+      previous.end = Math.min(previous.end, start);
+    }
+    fitted.push({ ...word, start: Math.max(0, start), end: Math.max(end, start + 0.05) });
+  }
+  return fitted;
 }
 
 // Hesitations only: words like "like" or "so" are often meant, so they stay.

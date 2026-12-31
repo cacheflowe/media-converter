@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Timeline tests</title></head>
+  <body>
+    <h1>Timeline tests</h1>
+    <p>Generated videos and a separate test database; your own saved project isn't touched.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, Input, Output, VideoSampleSink, WebMOutputFormat } from "mediabunny";
+      import appCss from "../src/style.css?inline";
+      import { readProject } from "../src/project.ts";
+      import { createProjectStore } from "../src/projectStore.ts";
+      import { createHistory, duplicatePiece, movePiece, newPiece, pieceOffsets, removePiece, splitPiece, trimPiece } from "../src/timelineEdit.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const near = (a, b, message, by = 0.011) => assert(Math.abs(a - b) < by, `${message}: ${a} != ${b}`);
+      const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+      const until = async (predicate, message, ms = 10000) => {
+        const deadline = performance.now() + ms;
+        while (!(await predicate())) {
+          if (performance.now() > deadline) throw new Error(`Timed out: ${typeof message === "function" ? message() : message}`);
+          await sleep(20);
+        }
+      };
+      const test = async (name, run) => { await run(); passed.push(name); results.textContent = `${passed.length} passed; running...`; };
+
+      async function videoFile(name, frames, color) {
+        const canvas = document.createElement("canvas");
+        [canvas.width, canvas.height] = [96, 64];
+        const ctx = canvas.getContext("2d");
+        const target = new BufferTarget();
+        const output = new Output({ target, format: new WebMOutputFormat() });
+        const source = new CanvasSource(canvas, { codec: "vp8", bitrate: 200000 });
+        output.addVideoTrack(source, { frameRate: 10 });
+        await output.start();
+        for (let i = 0; i < frames; i++) {
+          ctx.fillStyle = color; ctx.fillRect(0, 0, 96, 64);
+          await source.add(i / 10, 0.1);
+        }
+        source.close();
+        await output.finalize();
+        return new File([target.buffer], name, { type: "video/webm" });
+      }
+      const colorName = ([r, g, b]) => (r > 150 && g < 90 ? "red" : g > 90 && r < 90 && b < 90 ? "green" : b > 150 && r < 90 ? "blue" : `${r},${g},${b}`);
+
+      const store = createProjectStore("media-converter-timeline-test");
+      let host;
+      function boot() {
+        host?.remove();
+        host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = `<style>${appCss.replace(/:root\b/g, ":host")}</style><div data-theme="dark">${TOOLKIT_MARKUP}</div>`;
+        document.body.append(host);
+        mountToolkit(root, { themeElement: root.querySelector("[data-theme]"), autosave: { store } });
+        return { root, get: id => root.getElementById(id) };
+      }
+      const choose = (app, id, ...files) => {
+        const data = new DataTransfer();
+        files.forEach(file => data.items.add(file));
+        app.get(id).files = data.files;
+        app.get(id).dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      const lengths = app => [...app.root.querySelectorAll("#timeline-strip .ui-clip-length")].map(el => el.textContent).join(" ");
+      const total = app => app.get("timeline-time").textContent.split(" / ")[1];
+      const current = app => app.get("timeline-current").textContent;
+      const say = app => app.get("timeline-status").textContent;
+      const press = (app, id) => { assert(!app.get(id).disabled, `${id} is disabled`); app.get(id).click(); };
+      const key = (target, name, extra = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true, ...extra }));
+      const scrollTo = async (app, time) => {
+        const scroller = app.root.querySelector(".ui-clip-strip-scroll");
+        scroller.scrollLeft = time * 48;
+        await until(() => Math.abs(parseTime(app) - time) < 0.06, () => `scroll to ${time}, at ${app.get("timeline-time").textContent}`);
+      };
+      const parseTime = app => { const [m, s] = app.get("timeline-time").textContent.split(" / ")[0].split(":"); return m * 60 + +s; };
+      const stageColor = app => { const c = app.get("timeline-stage"); return colorName(c.getContext("2d").getImageData(c.width / 2, c.height / 2, 1, 1).data); };
+      const isColor = (app, color) => until(() => stageColor(app) === color, () => `${color}, shows ${stageColor(app)}`);
+      const onTimeline = app => app.get("timeline-workspace").style.display === "block";
+
+      const realConfirm = window.confirm;
+      const realAlert = window.alert;
+      window.alert = message => { throw new Error(`Unexpected alert: ${message}`); };
+      try {
+        await store.remove(); await store.keepOnly([]);
+        const red = await videoFile("red.webm", 40, "#f00");
+        const green = await videoFile("green.webm", 30, "#0a0");
+        const blue = await videoFile("blue.webm", 20, "#00f");
+
+        await test("Editing: split, trim, move, duplicate and delete never change the earlier state", async () => {
+          const clip = { firstTimestamp: 0, start: 0, end: 10, duration: 10 };
+          const one = [newPiece(clip)];
+          const two = splitPiece(one, 0, 4);
+          assert(one.length === 1 && one[0].end === 10 && two.length === 2, "split changed its input");
+          near(two[0].end, 4, "first"); near(two[1].start, 4, "second");
+          assert(splitPiece(two, 0, 0.05) === null && splitPiece(two, 1, 9.95) === null, "split left a sliver");
+          assert(trimPiece(two, 0, "start", -5)[0].start === 0 && trimPiece(two, 1, "end", 50)[1].end === 10, "trimmed past the clip");
+          near(trimPiece(two, 0, "end", 0)[0].end, 0.1, "shortest");
+          assert(movePiece(two, 0, 1)[1] === two[0] && movePiece(two, 1, 0)[0] === two[1], "move");
+          assert(new Set(duplicatePiece(two, 0).map(p => p.id)).size === 3, "duplicate shares an id");
+          assert(removePiece(two, 0)[0] === two[1] && pieceOffsets(two).join() === "0,4", "remove / offsets");
+        });
+
+        await test("Undo and redo step through states; held keys count once; a new edit clears redo", async () => {
+          const h = createHistory(0);
+          h.push(1); h.push(2, "k"); h.push(3, "k"); h.push(4, "other");
+          assert(h.undo() === 3 && h.undo() === 1 && h.undo() === 0 && !h.canUndo(), "undo");
+          assert(h.redo() === 1 && h.redo() === 3, "redo");
+          h.push(9);
+          assert(!h.canRedo() && h.undo() === 3, "redo wasn't cleared");
+        });
+
+        await test("The saved format takes a timeline, and still reads older time crop projects", async () => {
+          const project = { version: 1, id: "p", updatedAt: 1, media: [{ id: "a", name: "a", size: 1, type: "", duration: 9 }],
+            pieces: [{ media: "a", start: 0, end: 1 }], trim: { enabled: true, active: 0 } };
+          assert(readProject(project) && readProject({ ...project, screen: "timeline", output: { fps: "30", audio: true } }), "refused");
+          assert(!readProject({ ...project, screen: "x" }) && !readProject({ ...project, output: { fps: 3 } }), "accepted nonsense");
+        });
+
+        let app = boot();
+        await test("Batch opens its clips on the timeline, in order", async () => {
+          choose(app, "video-file-input", red, green, blue);
+          await until(() => app.get("vbatch-workspace")?.style.display === "block" || app.root.getElementById("vbatch-timeline").offsetParent, "no batch");
+          await until(() => app.root.getElementById("vbatch-timeline").offsetParent && !app.get("dropzone").classList.contains("loading"), "no batch");
+          press(app, "vbatch-timeline");
+          await until(() => lengths(app) === "4.0s 3.0s 2.0s", () => `${lengths(app)} ${say(app)}`);
+          assert(/0:09\.0/.test(total(app)) && /Clip 1 of 3: “red/.test(current(app)), current(app));
+          await isColor(app, "red");
+          await sleep(1000);
+          assert(await store.load() === null, "Stored something before any edit");
+        });
+
+        await test("Scrolling the strip shows the frame there and makes that clip current", async () => {
+          await scrollTo(app, 5);
+          await isColor(app, "green");
+          assert(/Clip 2 of 3/.test(current(app)), current(app));
+          await scrollTo(app, 8.5);
+          await isColor(app, "blue");
+        });
+
+        await test("Split, reorder, duplicate, delete, undo and redo", async () => {
+          await scrollTo(app, 1);
+          press(app, "timeline-split");
+          assert(lengths(app) === "1.0s 3.0s 3.0s 2.0s" && /Clip 2 of 4/.test(current(app)), lengths(app));
+          press(app, "timeline-later");
+          assert(lengths(app) === "1.0s 3.0s 3.0s 2.0s" && /Clip 3 of 4: “red/.test(current(app)), current(app));
+          await scrollTo(app, 2);
+          await isColor(app, "green");
+          await scrollTo(app, 8);
+          press(app, "timeline-delete");
+          assert(lengths(app) === "1.0s 3.0s 3.0s", lengths(app));
+          press(app, "timeline-undo");
+          assert(lengths(app) === "1.0s 3.0s 3.0s 2.0s", "undo");
+          press(app, "timeline-redo");
+          assert(lengths(app) === "1.0s 3.0s 3.0s" && app.get("timeline-redo").disabled, "redo");
+          press(app, "timeline-undo");
+          press(app, "timeline-duplicate");
+          assert(lengths(app).split(" ").length === 5, "duplicate");
+          press(app, "timeline-undo");
+        });
+
+        await test("Grips trim with the keyboard, and keyboard shortcuts work", async () => {
+          await scrollTo(app, 0.5);
+          const grip = app.root.querySelector(".ui-clip.is-current .ui-clip-grip--end");
+          key(grip, "ArrowRight", { shiftKey: true });
+          assert(lengths(app).startsWith("2.0s"), lengths(app));
+          const strip = app.root.querySelector(".ui-clip-strip-scroll");
+          key(strip, "z", { ctrlKey: true });
+          assert(lengths(app).startsWith("1.0s"), `ctrl+z: ${lengths(app)}`);
+          // 48 px is 1 s, or 1/8 s with Shift; switching midway doesn't jump
+          await scrollTo(app, 0.5);
+          const held = app.root.querySelector(".ui-clip.is-current .ui-clip-grip--end");
+          held.setPointerCapture = () => {};
+          const drag = (type, clientX, shiftKey = false) => held.dispatchEvent(new PointerEvent(type, {
+            bubbles: true, cancelable: true, pointerId: 5, pointerType: "mouse", button: 0, clientX, clientY: 10, shiftKey }));
+          drag("pointerdown", 100); drag("pointermove", 148); drag("pointermove", 244, true); drag("pointermove", 268); drag("pointerup", 268);
+          assert(/\(2\.75s\)/.test(current(app)), `Shift drag, expected 1 + 1 + 0.25 + 0.5 s: ${current(app)}`);
+          key(strip, "z", { ctrlKey: true });
+          key(strip, "Home"); near(parseTime(app), 0, "home", 0.06);
+          key(strip, "ArrowRight", { shiftKey: true }); near(parseTime(app), 1, "arrow", 0.06);
+          // Typing in a settings field must not edit the timeline
+          key(app.get("timeline-fps"), "Delete");
+          assert(lengths(app).split(" ").length === 4, "a key in a field edited the timeline");
+        });
+
+        await test("Play runs straight through the cuts and stops at the end", async () => {
+          await scrollTo(app, 0);
+          await isColor(app, "red");
+          const seen = [];
+          press(app, "timeline-play");
+          const watch = setInterval(() => { const c = stageColor(app); if (seen.at(-1) !== c) seen.push(c); }, 30);
+          await until(() => /Pause/.test(app.get("timeline-play").textContent), "didn't start");
+          await until(() => /Play/.test(app.get("timeline-play").textContent), "didn't stop", 15000);
+          clearInterval(watch);
+          assert(seen.join() === "red,green,red,blue", seen.join());
+          near(parseTime(app), 9, "end", 0.06);
+        });
+
+        await test("Edits are backed up with a copy of every clip", async () => {
+          await until(() => /copy of the videos are backed up/.test(app.get("timeline-backup").textContent), () => app.get("timeline-backup").textContent);
+          await until(async () => (await store.load()).pieces.length === 4, "pieces");
+          const saved = await store.load();
+          assert(saved.screen === "timeline" && saved.media.length === 3, JSON.stringify(saved));
+          for (const { id } of saved.media) assert((await store.getMedia(id)).blob.size > 0, "copy missing");
+        });
+
+        await test("After a reload, Resume brings back the same timeline and its settings", async () => {
+          app.get("timeline-fps").value = "24";
+          app.get("timeline-fps").dispatchEvent(new Event("change", { bubbles: true }));
+          app.get("home-link").click();
+          await sleep(200);
+          app = boot();
+          await until(() => !app.get("resume-project").hidden, "no card");
+          assert(/red\.webm” and 2 more: 4 clips on the timeline/.test(app.get("resume-text").textContent), app.get("resume-text").textContent);
+          press(app, "resume-open");
+          await until(() => lengths(app) === "1.0s 3.0s 3.0s 2.0s" && /restored/.test(app.get("timeline-backup").textContent), () => `${lengths(app)} ${say(app)}`);
+          assert(app.get("timeline-fps").value === "24" && app.get("timeline-undo").disabled, "settings or history");
+          const before = await store.load();
+          await scrollTo(app, 8);
+          press(app, "timeline-delete");
+          await until(async () => (await store.load()).pieces.length === 3, "not saved after resuming");
+          assert((await store.load()).id === before.id, "Resuming started another project");
+          press(app, "timeline-undo");
+          await until(async () => (await store.load()).pieces.length === 4, "undo not saved");
+        });
+
+        await test("Missing clips are asked for; going on without them keeps the rest", async () => {
+          app.get("home-link").click();
+          await sleep(200);
+          const saved = await store.load();
+          const id = name => saved.media.find(media => media.name === name).id;
+          await store.keepOnly([id("red.webm")]);
+          app = boot();
+          await until(() => !app.get("resume-project").hidden, "no card");
+          press(app, "resume-open");
+          await until(() => !app.get("resume-choose").hidden, "didn't ask");
+          assert(/and 1 more can't be reached/.test(app.get("resume-text").textContent), app.get("resume-text").textContent);
+          choose(app, "resume-file", green);
+          await until(() => /“blue\.webm” can't be reached/.test(app.get("resume-text").textContent), () => app.get("resume-text").textContent);
+          press(app, "resume-skip");
+          await until(() => lengths(app) === "1.0s 3.0s 3.0s", () => `${lengths(app)} ${app.get("resume-text").textContent}`);
+          await until(async () => (await store.load()).pieces.length === 3 && /copy of the videos/.test(app.get("timeline-backup").textContent), "not saved again");
+        });
+
+        await test("Export joins the cuts in order, and a new edit withdraws the old result", async () => {
+          app.get("timeline-format").value = "webm";
+          app.get("timeline-format").dispatchEvent(new Event("change", { bubbles: true }));
+          app.get("timeline-codec").value = "vp8";
+          app.get("timeline-codec").dispatchEvent(new Event("change", { bubbles: true }));
+          press(app, "timeline-export");
+          assert(app.get("timeline-split").disabled, "Editing stayed on during the export");
+          await until(() => !app.get("timeline-result").hidden, () => say(app), 30000);
+          const blob = await (await fetch(app.get("timeline-download").href)).blob();
+          const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(blob) });
+          near(await input.computeDuration(), 7, "length", 0.1);
+          const sink = new VideoSampleSink(await input.getPrimaryVideoTrack());
+          for (const [time, color] of [[0.5, "red"], [2.5, "green"], [5.5, "red"]]) {
+            const sample = await sink.getSample(time);
+            const canvas = new OffscreenCanvas(sample.displayWidth, sample.displayHeight);
+            const ctx = canvas.getContext("2d"); sample.draw(ctx, 0, 0); sample.close();
+            assert(colorName(ctx.getImageData(40, 30, 1, 1).data) === color, `not ${color} at ${time}`);
+          }
+          input.dispose();
+          await scrollTo(app, 0.5);
+          press(app, "timeline-split");
+          assert(app.get("timeline-result").hidden && !app.get("timeline-download").hasAttribute("href"), "The old result stayed");
+          press(app, "timeline-undo");
+        });
+
+        await test("Continue to edit opens one video; Back to timeline keeps the cuts and the backup", async () => {
+          press(app, "timeline-edit");
+          await until(() => app.get("loaded-file-section").style.display === "block" && !app.get("dropzone").classList.contains("loading"), () => say(app), 30000);
+          await until(() => /timeline is backed up/.test(app.get("trim-backup").textContent), "no backup note");
+          assert(app.get("trim-start").hidden && !app.get("trim-from-timeline").hidden, "Offered to put the joined video on a timeline");
+          const back = app.get("back-to-clips");
+          assert(back && !back.hidden && /Back to timeline/.test(back.textContent), "no way back");
+          app.get("enable-crop-video").click();
+          await sleep(1000);
+          assert((await store.load()).screen === "timeline", "The joined video replaced the timeline backup");
+          back.click();
+          assert(onTimeline(app) && lengths(app) === "1.0s 3.0s 3.0s", lengths(app));
+          assert(/Return to the editor/.test(app.get("timeline-edit").textContent), app.get("timeline-edit").textContent);
+          await scrollTo(app, 3);
+          await isColor(app, "green");
+          press(app, "timeline-split");
+          assert(!app.get("timeline-reset-note").hidden, "no warning that the editor will start over");
+        });
+
+        await test("One open video goes to the timeline and back; several go back to the batch", async () => {
+          window.confirm = () => true;
+          app.get("home-link").click();
+          await sleep(200);
+          choose(app, "video-file-input", red);
+          const open = () => app.get("video-workspace").style.display === "grid" && app.get("meta-name").textContent === "red.webm" && !app.get("dropzone").classList.contains("loading");
+          await until(open, "red didn't open");
+          press(app, "trim-to-timeline");
+          await until(() => lengths(app) === "4.0s", () => `${lengths(app)} ${say(app)}`);
+          assert(app.get("timeline-to-batch").textContent === "Editor", app.get("timeline-to-batch").textContent);
+          press(app, "timeline-to-batch");
+          await until(open, "the editor didn't open");
+          assert(!app.get("trim-start").hidden && app.get("trim-from-timeline").hidden, "no way to the timeline");
+          press(app, "trim-to-timeline");
+          await until(() => lengths(app) === "4.0s" && !app.get("timeline-add").disabled, () => say(app));
+          choose(app, "timeline-files", blue);
+          await until(() => lengths(app) === "4.0s 2.0s", () => say(app));
+          assert(app.get("timeline-to-batch").textContent === "Batch", app.get("timeline-to-batch").textContent);
+          press(app, "timeline-to-batch");
+          await until(() => app.get("video-batch-workspace").style.display === "block" && app.get("vbatch-input-count").textContent === "2", "no batch");
+          press(app, "vbatch-timeline");
+          await until(() => lengths(app) === "4.0s 2.0s", () => say(app));
+        });
+
+        await test("A file that can't be read leaves the timeline as it was", async () => {
+          choose(app, "timeline-files", new File(["nope"], "broken.mp4", { type: "video/mp4" }));
+          await until(() => /broken\.mp4/.test(say(app)) && app.get("timeline-status").classList.contains("sequence-error"), () => say(app));
+          assert(lengths(app) === "4.0s 2.0s" && !app.get("timeline-split").disabled, "The timeline changed");
+        });
+
+        app.get("home-link").click();
+        await sleep(200);
+        await store.remove(); await store.keepOnly([]);
+        host.remove();
+        results.textContent = `All ${passed.length} tests passed.\n- ${passed.join("\n- ")}`;
+        document.body.dataset.result = "passed";
+      } catch (error) {
+        results.textContent = `FAILED after ${passed.length}: ${error.stack ?? error}\nPassed:\n- ${passed.join("\n- ")}`;
+        document.body.dataset.result = "failed";
+      } finally {
+        window.confirm = realConfirm;
+        window.alert = realAlert;
+      }
+    </script>
+  </body>
+</html>

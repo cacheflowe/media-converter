@@ -52,7 +52,7 @@ export async function loadFilmstrip(track: InputVideoTrack, signal?: AbortSignal
   }
 }
 
-/** Filmstrip for a file (e.g. a clip in the join list); opens and disposes its own Input. */
+/** Filmstrip for a file (e.g. a clip on the timeline); opens and disposes its own Input. */
 export async function loadFilmstripForFile(file: Blob, signal?: AbortSignal): Promise<TimelinePaint | null> {
   const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(file) });
   try {

@@ -142,9 +142,22 @@
   margin: 0;
 }
 
+.ui-toolbar > [hidden] {
+  display: none !important;
+}
+
 .ui-toolbar--compact > :is(button, a[role="button"]) {
   font-size: 0.8rem;
   padding: 0.3rem 0.6rem;
+}
+
+/* Buttons used over and over while editing: finger-sized on touch screens */
+@media (pointer: coarse) {
+  .ui-toolbar--touch > :is(button, a[role="button"]) {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 0.875rem;
+  }
 }
 
 /* The final action of a flow (e.g. Download after converting): a large filled button */
@@ -216,7 +229,8 @@
   border-left-color: rgb(46, 204, 113);
 }
 
-.ui-callout:empty {
+.ui-callout:empty,
+.ui-callout[hidden] {
   display: none;
 }
 
@@ -306,6 +320,12 @@ button.ui-chip:is(:hover, :focus):not(:disabled) {
   border-color: var(--pico-primary);
   color: var(--pico-primary);
   background: transparent;
+}
+
+/* A chip that is picked */
+button.ui-chip[aria-pressed="true"] {
+  border-color: var(--pico-primary);
+  background: color-mix(in srgb, var(--pico-primary-background) 20%, transparent);
 }
 
 /* Toggle switch row (paired with Pico's input[role="switch"]) */
@@ -696,9 +716,10 @@ details.ui-disclosure[open] > summary {
   --ui-timeline-height: 56px;
   --ui-timeline-accent: var(--pico-primary-background);
   --ui-timeline-grip: 14px;
+  --ui-timeline-cap: 20px;
   position: relative;
-  /* Room for the drag bubble above and the grips, which sit outside the range */
-  padding: 1.6rem var(--ui-timeline-grip) 0;
+  /* Room for the playhead's cap above and the grips, which sit outside the range */
+  padding: max(1.6rem, var(--ui-timeline-cap) + 6px) var(--ui-timeline-grip) 0;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -830,6 +851,7 @@ details.ui-disclosure[open] > summary {
 @media (pointer: coarse) {
   .ui-timeline {
     --ui-timeline-grip: 22px;
+    --ui-timeline-cap: 28px;
   }
 }
 
@@ -856,34 +878,47 @@ details.ui-disclosure[open] > summary {
   cursor: default;
 }
 
+.ui-timeline.no-playhead {
+  --ui-timeline-cap: 4px;
+}
+
+/* Nothing to drag: only a marker */
+.ui-timeline.no-scrub {
+  --ui-timeline-cap: 12px;
+}
+
 .ui-timeline.no-scrub .ui-timeline-playhead-cap {
   pointer-events: none;
 }
 
-/* The cap is the playhead's grip: a bigger invisible hit area above the track
-   (not below, where the range grips are) */
-.ui-timeline-playhead-cap::before {
-  content: "";
-  position: absolute;
-  inset: -8px -8px 0;
-}
-
+/* The cap is the playhead's grip: a tab above the track (not below, where the
+   range grips are) inside a wider invisible area to catch */
 .ui-timeline-playhead-cap {
   position: absolute;
   pointer-events: auto;
   cursor: ew-resize;
   touch-action: none;
-  top: -4px;
+  bottom: calc(100% - 6px);
   left: 50%;
-  width: 12px;
-  height: 10px;
+  width: calc(var(--ui-timeline-cap) + 14px);
+  height: calc(var(--ui-timeline-cap) + 4px);
+  transform: translateX(-50%);
+}
+
+.ui-timeline-playhead-cap::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--ui-timeline-cap);
+  height: var(--ui-timeline-cap);
   transform: translateX(-50%);
   background: var(--pico-color);
-  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
 }
 
 .ui-timeline.is-scrubbing .ui-timeline-playhead,
-.ui-timeline.is-scrubbing .ui-timeline-playhead-cap {
+.ui-timeline.is-scrubbing .ui-timeline-playhead-cap::after {
   background: var(--ui-timeline-accent);
 }
 
@@ -898,7 +933,8 @@ details.ui-disclosure[open] > summary {
 
 .ui-timeline-bubble {
   position: absolute;
-  bottom: calc(100% + 8px);
+  /* Clear of the playhead's cap, which follows a dragged grip */
+  bottom: calc(100% + var(--ui-timeline-cap) + 4px);
   transform: translateX(-50%);
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
@@ -1006,6 +1042,19 @@ details.ui-disclosure[open] > summary {
   margin: 0;
   font-size: 0.8rem;
   color: var(--pico-muted-color);
+}
+
+/* Too narrow for both edges in one line: labels go above their fields */
+@container (max-width: 360px) {
+  .ui-timeline-edge {
+    align-items: flex-end;
+  }
+
+  .ui-timeline-edge .ui-time-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
 }
 
 input.ui-time-field {
@@ -1126,6 +1175,60 @@ label.ui-list-main input {
 .ui-list-meta {
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* Reordering (uiSortable()): the grip, the row being dragged, and where it will land */
+.ui-drag-handle {
+  flex: none;
+  width: auto;
+  margin: 0;
+  padding: 0.35rem 0.15rem;
+  border: 0;
+  background: transparent;
+  color: var(--pico-muted-color);
+  box-shadow: none;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ui-drag-handle:hover {
+  color: var(--pico-color);
+}
+
+.ui-drag-handle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
+}
+
+.ui-list-row.is-dragging {
+  position: relative;
+  z-index: 1;
+  background: var(--pico-card-background-color);
+  box-shadow: var(--pico-card-box-shadow);
+  opacity: 0.9;
+}
+
+.is-dragging .ui-drag-handle {
+  cursor: grabbing;
+}
+
+.ui-list-row.is-drop-before {
+  box-shadow: 0 -3px 0 var(--pico-primary);
+}
+
+.ui-list-row.is-drop-after {
+  box-shadow: 0 3px 0 var(--pico-primary);
+}
+
+/* A small video frame at the start of a row */
+.ui-list-thumb {
+  flex: none;
+  width: 64px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: calc(var(--pico-border-radius) / 2);
+  background: #000;
 }
 
 .ui-list-actions {
@@ -1252,4 +1355,353 @@ input.ui-input-sm {
 /* Checkerboard behind media that may be transparent (cutouts, alpha video previews) */
 .ui-checkerboard {
   background: repeating-conic-gradient(#8883 0% 25%, transparent 0% 50%) 50% / 20px 20px;
+}
+
+/* Clip strip (createClipStrip()): clips scroll under a fixed center playhead */
+.ui-clip-strip {
+  --ui-clip-height: 64px;
+  --ui-clip-grip: 16px;
+  position: relative;
+  container-type: inline-size;
+  margin-bottom: var(--pico-spacing);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.ui-clip-strip-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 0;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.ui-clip-strip-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.ui-clip-strip-scroll:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+}
+
+.ui-clip-strip-row {
+  display: flex;
+  box-sizing: border-box;
+  width: max-content;
+  height: var(--ui-clip-height);
+}
+
+/* Half a strip of room on each side, so both ends reach the playhead */
+.ui-clip-strip-row::before,
+.ui-clip-strip-row::after {
+  content: "";
+  flex: none;
+  width: 50cqw;
+}
+
+.ui-clip {
+  position: relative;
+  flex: none;
+  height: 100%;
+}
+
+.ui-clip-body {
+  position: absolute;
+  inset: 0 1px;
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: var(--pico-code-background-color);
+  cursor: inherit;
+  touch-action: inherit;
+}
+
+.ui-clip-film {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  pointer-events: none;
+}
+
+.ui-clip-film > canvas {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.ui-clip-length {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.ui-clip.is-current {
+  z-index: 1;
+}
+
+.ui-clip.is-current > .ui-clip-body {
+  box-shadow: inset 0 0 0 3px var(--pico-primary-background);
+}
+
+.ui-clip.is-current .ui-clip-film {
+  inset: 3px;
+}
+
+.ui-clip.is-current .ui-clip-length {
+  left: calc(var(--ui-clip-grip) + 2px);
+}
+
+/* Trim grips, inside the current clip's edges with a wider area to catch */
+.ui-clip-grip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: none;
+  width: min(var(--ui-clip-grip), 45%);
+  background: var(--pico-primary-background);
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.ui-clip.is-current > .ui-clip-grip {
+  display: block;
+}
+
+.ui-clip-grip--start {
+  left: 1px;
+  border-radius: 6px 0 0 6px;
+}
+
+.ui-clip-grip--end {
+  right: 1px;
+  border-radius: 0 6px 6px 0;
+}
+
+.ui-clip-grip::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10px;
+}
+
+.ui-clip-grip--start::before {
+  right: 0;
+}
+
+.ui-clip-grip--end::before {
+  left: 0;
+}
+
+.ui-clip-grip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border-radius: 1px;
+  background: var(--pico-primary-inverse);
+}
+
+.ui-clip-grip:focus-visible {
+  outline: 3px solid var(--pico-primary-focus);
+}
+
+.ui-clip-strip.is-fine .ui-clip.is-current > .ui-clip-grip {
+  box-shadow: 0 0 0 4px var(--pico-primary-focus);
+}
+
+@media (pointer: coarse) {
+  .ui-clip-strip {
+    --ui-clip-grip: 20px;
+  }
+}
+
+.ui-clip-strip-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--pico-color);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* Moving a clip: every clip shrinks to a thumbnail (width: SMALL in src/uiClipStrip.ts) */
+.ui-clip-strip.is-moving .ui-clip {
+  width: 56px !important;
+}
+
+.ui-clip-strip.is-moving :is(.ui-clip-grip, .ui-clip-length),
+.ui-clip-strip.is-moving .ui-clip-strip-playhead {
+  display: none !important;
+}
+
+.ui-clip-strip.is-moving .ui-clip-strip-scroll {
+  cursor: grabbing;
+}
+
+.ui-clip.is-dragging {
+  z-index: 3;
+  opacity: 0.85;
+}
+
+.ui-clip.is-drop-before::before,
+.ui-clip.is-drop-after::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: -2px;
+  z-index: 2;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--pico-primary);
+}
+
+.ui-clip.is-drop-after::before {
+  right: -2px;
+  left: auto;
+}
+
+/* Items under the clips (setLane()), e.g. captions. Placed in seconds; the strip sets the scale. */
+.ui-clip-lane {
+  --ui-clip-lane-height: 30px;
+  --ui-clip-lane-step: calc(var(--ui-clip-lane-height) + 4px);
+  position: relative;
+  height: calc(var(--rows, 1) * var(--ui-clip-lane-step) - 4px);
+  margin-top: 6px;
+}
+
+.ui-clip-lane[hidden] {
+  display: none;
+}
+
+.ui-clip-lane > .ui-clip-lane-block {
+  position: absolute;
+  box-sizing: border-box;
+  top: calc(var(--row, 0) * var(--ui-clip-lane-step));
+  height: var(--ui-clip-lane-height);
+  left: calc(50cqw + var(--start) * var(--ui-clip-scale) * 1px);
+  width: max(4px, calc(var(--length) * var(--ui-clip-scale) * 1px - 2px));
+  margin: 0;
+  padding: 0 0.3rem;
+  /* Not hidden: that would keep the text from sticking to the strip's edge */
+  overflow: clip;
+  border: 1px solid color-mix(in srgb, var(--pico-primary-background) 45%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--pico-primary-background) 16%, var(--pico-card-background-color));
+  color: var(--pico-form-element-color);
+  font-size: 0.72rem;
+  line-height: 1;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: inherit;
+  touch-action: inherit;
+}
+
+.ui-clip-lane > .ui-clip-lane-block.is-dragging {
+  z-index: 3;
+  opacity: 0.85;
+}
+
+/* Stays in sight while a long item scrolls by */
+.ui-clip-lane-text {
+  position: sticky;
+  left: 0.3rem;
+}
+
+/* The outline keeps its place in time while the item's edges move */
+.ui-clip-lane-wave {
+  position: absolute;
+  top: 0;
+  left: calc(var(--wave-at) * var(--ui-clip-scale) * 1px - 1px);
+  width: calc(var(--wave-length) * var(--ui-clip-scale) * 1px);
+  height: 100%;
+  fill: var(--pico-primary-background);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.ui-clip-lane > .ui-clip-lane-block[aria-pressed="true"] {
+  z-index: 1;
+  border-color: var(--pico-primary-background);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--pico-primary-background) 34%, var(--pico-card-background-color));
+}
+
+/* Outside the item, so short ones stay readable and easy to grab */
+.ui-clip-lane-grip {
+  position: absolute;
+  top: calc(var(--row, 0) * var(--ui-clip-lane-step));
+  height: var(--ui-clip-lane-height);
+  left: calc(50cqw + var(--start) * var(--ui-clip-scale) * 1px - var(--ui-clip-grip));
+  z-index: 2;
+  width: var(--ui-clip-grip);
+  border-radius: 6px 0 0 6px;
+  background: var(--pico-primary-background);
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.ui-clip-lane-grip--end {
+  left: calc(50cqw + (var(--start) + var(--length)) * var(--ui-clip-scale) * 1px - 2px);
+  border-radius: 0 6px 6px 0;
+}
+
+.ui-clip-lane-grip::before {
+  content: "";
+  position: absolute;
+  inset: 0 -8px;
+}
+
+.ui-clip-lane-grip--start::before {
+  right: 0;
+}
+
+.ui-clip-lane-grip--end::before {
+  left: 0;
+}
+
+.ui-clip-lane-grip::after {
+  content: "";
+  position: absolute;
+  inset: 25% calc(50% - 1px);
+  border-radius: 1px;
+  background: var(--pico-primary-inverse);
+}
+
+.ui-clip-lane-grip:focus-visible {
+  outline: 3px solid var(--pico-primary-focus);
+}
+
+@media (pointer: coarse) {
+  .ui-clip-lane {
+    --ui-clip-lane-height: 40px;
+  }
+}
+
+/* It can't follow the clips while one is being trimmed or moved */
+.ui-clip-strip:is(.is-trimming, .is-moving) .ui-clip-lane {
+  visibility: hidden;
 }

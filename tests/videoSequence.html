@@ -12,8 +12,6 @@
       } from "mediabunny";
       import { inspectSequenceClip, sequenceDuration, prepareSequenceAudio, exportVideoSequence } from "../src/videoSequence.ts";
       import { decodeMixAudio } from "../src/audioMix.ts";
-      import { createVideoSequenceWorkflow } from "../src/videoSequenceWorkflow.ts";
-      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
 
       const results = document.querySelector("#results");
       const passed = [];
@@ -22,14 +20,6 @@
       const signal = () => new AbortController().signal;
       const assert = (condition, message) => { if (!condition) throw new Error(message); };
       const near = (a, b, message, epsilon = 0.0001) => assert(Math.abs(a - b) < epsilon, `${message}: ${a} != ${b}`);
-      const tick = () => new Promise(resolve => setTimeout(resolve, 10));
-      async function until(predicate, message) {
-        const deadline = performance.now() + 5000;
-        while (!predicate()) {
-          if (performance.now() > deadline) throw new Error(message);
-          await tick();
-        }
-      }
       function inputFor(blob) {
         const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(blob) });
         inputs.push(input);
@@ -71,8 +61,6 @@
         finally { sample.close(); }
       }
       const settings = { container: "webm", codec: "vp8", width: 96, height: 64, frameRate: 30, quality: 3, keepAudio: false };
-      let workflow = null;
-      let host = null;
       try {
         const files = [
           await videoFile("portrait.webm", 32, 64, ["#ff0000", "#00ff00"]),
@@ -145,6 +133,15 @@
           "Audio is not synchronized after silent clip", 0.003);
         passed.push("Real PCM trims/resamples to stereo, pads short tracks and keeps audio aligned across silent clips");
 
+        const [red, green] = [{ ...clips[0], start: 0, end: 0.4 }, { ...clips[0], start: 0.6, end: 1 }];
+        const mixed = await inputFor(await exportVideoSequence(
+          [green, { ...clips[1], start: 0, end: 0.4 }, red], settings, signal(), () => {},
+        )).getPrimaryVideoTrack();
+        const colors = [];
+        for (const time of [0.2, 0.6, 1]) colors.push((await pixel(mixed, time, 48, 32)).slice(0, 3).findIndex(value => value > 200));
+        assert(colors.join() === "1,2,0", `Sections of one clip did not interleave with another clip: ${colors}`);
+        passed.push("Two sections of one clip export out of time order, around another clip");
+
         const canceled = new AbortController();
         let progressCalls = 0;
         let stopped = false;
@@ -159,99 +156,6 @@
         assert(retry.size > 0, "Cancellation prevents a subsequent export");
         passed.push("Mid-export cancellation stops encoding and leaves inputs reusable for retry");
 
-        host = document.createElement("div");
-        const root = host.attachShadow({ mode: "open" });
-        const template = document.createElement("template");
-        template.innerHTML = TOOLKIT_MARKUP;
-        root.append(template.content.querySelector("#video-sequence-workspace"));
-        document.body.append(host);
-        root.getElementById("video-sequence-workspace").style.display = "block";
-        const get = id => root.getElementById(`sequence-${id}`);
-        let edited = null;
-        let batchFiles = null;
-        let exportedClips = null;
-        let exportedSettings = null;
-        let exportPending = null;
-        let inspectPending = null;
-        let deferExport = false;
-        let deferInspect = false;
-        let rejectInspect = false;
-        let released = 0;
-        const mockClip = file => ({
-          ...clips[files.indexOf(file)] ?? clips[0], file, start: 0, end: 1.2,
-          input: { dispose: () => { released++; } },
-        });
-        const services = {
-          inspect: async source => {
-            if (deferInspect) return new Promise(resolve => { inspectPending = resolve; });
-            if (rejectInspect && source.name === "bad.webm") throw new Error("Invalid clip");
-            return mockClip(source);
-          },
-          export: async (items, config) => {
-            exportedClips = items; exportedSettings = config;
-            if (deferExport) return new Promise(resolve => { exportPending = resolve; });
-            return file;
-          },
-        };
-        workflow = createVideoSequenceWorkflow({
-          root, onBatch: values => { batchFiles = values; }, onEdit: async value => { edited = value; },
-        }, services);
-        await workflow.start(files);
-        const rows = () => [...get("list").children];
-        assert(rows().length === 2, "UI did not list clips");
-        rows()[1].querySelector('[data-action="up"]').click();
-        assert(rows()[0].textContent.includes("landscape.webm"), "Move up did not reorder");
-        rows()[0].querySelector(".sequence-choose").click();
-        get("start").value = "0.1"; get("start").dispatchEvent(new Event("input"));
-        get("end").value = "0.6"; get("end").dispatchEvent(new Event("input"));
-        assert(get("summary").textContent.includes("0:01.70"), "Per-clip trims did not update duration");
-        get("end").value = "0"; get("end").dispatchEvent(new Event("input"));
-        assert(get("export").disabled && get("status").classList.contains("sequence-error"), "Invalid trim can be exported");
-        get("end").value = "0.6"; get("end").dispatchEvent(new Event("input"));
-        get("format").value = "webm"; get("format").dispatchEvent(new Event("change", { bubbles: true }));
-        get("audio").checked = false;
-        get("export").click();
-        await until(() => !get("result").hidden, "UI export did not finish");
-        assert(exportedClips[0].file === files[1] && exportedClips[0].start === 0.1 && exportedClips[0].end === 0.6,
-          "Export did not consume reordered trims");
-        assert(exportedSettings.container === "webm" && exportedSettings.codec === "vp9" && !exportedSettings.keepAudio,
-          "Output settings were not forwarded");
-        get("edit").click();
-        await until(() => edited, "Edit joined video did not receive the export");
-        assert(edited === file && get("download").download === file.name, "Joined file handoff/download is incorrect");
-        rows()[0].querySelector('[data-action="down"]').click();
-        assert(get("result").hidden && !get("download").hasAttribute("href"), "Reorder retained a stale export");
-        get("batch").click();
-        assert(batchFiles[0] === files[0], "Convert separately did not preserve the current file order");
-        rows()[1].querySelector('[data-action="remove"]').click();
-        assert(rows().length === 1 && released === 1, "Removing a clip did not dispose its input");
-        passed.push("UI supports selection, reorder, trims, validation, settings, stale-result cleanup and editor/batch handoff");
-
-        deferExport = true;
-        get("export").click();
-        await until(() => exportPending, "Pending export did not start");
-        assert(get("queue-fields").disabled && get("settings").disabled, "Sequence is editable during export");
-        get("cancel").click();
-        exportPending(file); exportPending = null;
-        await until(() => !get("export").disabled, "Canceled export did not release controls");
-        assert(get("result").hidden, "Canceled export installed a late result");
-        deferExport = false;
-        rejectInspect = true;
-        const badFiles = new DataTransfer();
-        badFiles.items.add(files[0]); badFiles.items.add(new File([], "bad.webm"));
-        get("files").files = badFiles.files; get("files").dispatchEvent(new Event("change"));
-        await until(() => !get("queue-fields").disabled, "Failed import stayed busy");
-        assert(rows().length === 1 && released === 2 && get("status").textContent.includes("Invalid clip"),
-          "Failed multi-file import partially changed the queue or leaked staged inputs");
-        deferInspect = true;
-        const lateFiles = new DataTransfer(); lateFiles.items.add(files[0]);
-        get("files").files = lateFiles.files; get("files").dispatchEvent(new Event("change"));
-        await until(() => inspectPending, "Pending import did not start");
-        workflow.dispose();
-        inspectPending(mockClip(files[0])); inspectPending = null;
-        await tick();
-        assert(rows().length === 0 && released === 4 && get("result").hidden, "Dispose leaked a late clip or restored old UI");
-        passed.push("Cancel, failed imports and Home/reset release inputs and discard late import/export results");
         document.body.dataset.result = "passed";
         results.textContent = passed.map(name => `PASS ${name}`).join("\n");
       } catch (error) {
@@ -259,8 +163,6 @@
         results.textContent = `${passed.map(name => `PASS ${name}`).join("\n")}\nFAIL ${error.stack || error}`;
         console.error(error);
       } finally {
-        workflow?.dispose();
-        host?.remove();
         clips.forEach(clip => clip.input.dispose());
         inputs.forEach(input => input.dispose());
       }

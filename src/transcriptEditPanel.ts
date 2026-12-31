@@ -1,7 +1,7 @@
 // "Edit by Transcript" panel in the video workspace: the soundtrack's words as
 // a document. Select words (click, drag, Shift+click, double-click for a
 // sentence) and cut them; cut pauses and filler sounds in one click. Every
-// change turns into Time Crop sections (see transcriptEdit.ts), so the trim
+// change turns into the parts to keep (see transcriptEdit.ts), so the trim
 // timeline, the preview's gap skipping and every export follow it. Shares one
 // transcript with the Captions panel through `onTranscribed` / `useTranscript`.
 
@@ -26,7 +26,7 @@ export interface TranscriptEditDeps {
   /** Source duration in seconds. */
   getDuration(): number;
   media: HTMLVideoElement;
-  /** Turns Time Crop on with these sections, or back off with null. */
+  /** Cuts everything but these parts, or nothing with null. */
   applyRanges(ranges: TrimRange[] | null): void;
   /** A new transcript of the original soundtrack (for the Captions panel). */
   onTranscribed?(words: CaptionWord[], levels: Float32Array | null): void;
@@ -72,7 +72,7 @@ export function createTranscriptEditPanel(root: Document | ShadowRoot, deps: Tra
   let anchor = -1;
   let focus = -1;
   let dragging = false;
-  // Whether the Time Crop sections currently come from this panel
+  // Whether the kept parts currently come from this panel
   let applied = false;
   let running = false;
   let cancelRequested = false;
@@ -112,7 +112,7 @@ export function createTranscriptEditPanel(root: Document | ShadowRoot, deps: Tra
     }
   }
 
-  /** Runs one undoable change, then updates the view and the Time Crop. */
+  /** Runs one undoable change, then updates the view and the cuts. */
   function edit(change: () => void, done?: string) {
     const before = snapshot();
     change();

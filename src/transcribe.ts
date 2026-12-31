@@ -15,6 +15,7 @@ import { AudioSampleSink } from "mediabunny";
 import type { InputAudioTrack } from "mediabunny";
 import type { ModelProgress } from "./onnxRuntime";
 import { getOrtBackend } from "./onnxRuntime";
+import { fitWordsToSpeech, loudnessEnvelope } from "./transcriptEdit";
 
 export type CaptionWord = { text: string; start: number; end: number };
 
@@ -288,5 +289,5 @@ async function transcribeAudio(
     if (result.text.trim()) text.push(result.text.trim());
   }
   onProgress("Transcribing… 100%", 1);
-  return { words, text: text.join("\n") };
+  return { words: words.length ? fitWordsToSpeech(words, loudnessEnvelope(pcm, SAMPLE_RATE)) : words, text: text.join("\n") };
 }

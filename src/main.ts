@@ -6,4 +6,4 @@ import { mountToolkit } from "./toolkitCore";
 
 document.body.innerHTML = TOOLKIT_MARKUP;
 // The standalone site owns the page, so mirror the whole console into the log panels
-mountToolkit(document, { themeElement: document.documentElement, captureConsole: true });
+mountToolkit(document, { themeElement: document.documentElement, captureConsole: true, autosave: true });

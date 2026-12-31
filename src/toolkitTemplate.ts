@@ -9,7 +9,7 @@ import { AUDIO_MARKUP } from "./templates/audio";
 import { IMAGE_BATCH_MARKUP } from "./templates/imageBatch";
 import { VIDEO_BATCH_MARKUP } from "./templates/videoBatch";
 import { AUDIO_BATCH_MARKUP } from "./templates/audioBatch";
-import { VIDEO_SEQUENCE_MARKUP } from "./templates/videoSequence";
+import { TIMELINE_MARKUP } from "./templates/timeline";
 
 export const TOOLKIT_MARKUP = /*html*/ `
 <nav class="brand-nav">
@@ -78,7 +78,7 @@ ${IMAGE_BATCH_MARKUP}
 ${VIDEO_BATCH_MARKUP}
 
 ${AUDIO_BATCH_MARKUP}
-${VIDEO_SEQUENCE_MARKUP}
+${TIMELINE_MARKUP}
       </section>
     </main>
 

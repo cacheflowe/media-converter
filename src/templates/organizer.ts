@@ -136,7 +136,7 @@ export const ORGANIZER_MARKUP = /*html*/ `        <section id="organizer-workspa
                   <button type="button" id="folder-batch" class="secondary" disabled>Batch convert</button>
                   <button type="button" id="folder-join" class="secondary outline" disabled>Join videos</button>
                 </div>
-                <p id="folder-actions-hint" class="ui-hint">Edit opens the file you're previewing. Select several files to batch convert them, or two or more videos to join them. Double-click a file to edit it straight away.</p>
+                <p id="folder-actions-hint" class="ui-hint">Edit opens the file you're previewing. Select several files to batch convert them, or two or more videos to join them on the timeline. Double-click a file to edit it straight away.</p>
                 <p id="folder-actions-output" class="ui-hint" role="status"></p>
               </article>
               ${configCard({ title: "Recent transfers (this session)" }, /*html*/ `

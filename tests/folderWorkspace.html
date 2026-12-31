@@ -230,10 +230,10 @@
         await until(() => get("folder-join").textContent === "Join 2 videos" && !get("folder-join").disabled, `Join: ${get("folder-join").textContent}`);
         assert(get("folder-batch").textContent === "Batch convert 2 videos", get("folder-batch").textContent);
         get("folder-join").click();
-        await until(() => shown("video-sequence-workspace") && get("sequence-list").children.length === 2, "Join did not open the clips in Join clips");
-        await until(() => slotOf("video-sequence-workspace").contains(panel), "The panel should dock under Join clips");
-        assert(marked() === "e-clip.webm:In join,f-clip.webm:In join", `Marks: ${marked()}`);
-        passed.push("Join opens the selected videos in Join clips with the panel docked and the clips marked");
+        await until(() => shown("timeline-workspace") && root.querySelectorAll("#timeline-strip .ui-clip").length === 2, "Join did not open the clips on the timeline");
+        await until(() => slotOf("timeline-workspace").contains(panel), "The panel should dock in the timeline");
+        assert(marked() === "e-clip.webm:On timeline,f-clip.webm:On timeline", `Marks: ${marked()}`);
+        passed.push("Join opens the selected videos on the timeline with the panel docked and the clips marked");
 
         // Subfolders are remembered between visits
         get("home-link").click();

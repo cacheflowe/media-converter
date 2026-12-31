@@ -6,6 +6,7 @@
 // loupe shows the source pixels at 100% (or more, when the preview is already
 // zoomed in) around that corner; holding Shift doubles the loupe's zoom and moves
 // the corner at most one source pixel per screen pixel for exact placement.
+// Shift slows moving the box the same way.
 //
 // The host owns the crop state and its rules (clamping, even sizes, syncing
 // inputs): the editor proposes rects via `setCrop`, then the host calls
@@ -33,6 +34,8 @@ export interface CropEditorOptions {
   getLoupeSource: () => CanvasImageSource | null;
   /** Smallest width/height a corner drag may produce. */
   minSize?: number;
+  /** Dragging anywhere in the box moves it, for media without controls underneath. */
+  moveAnywhere?: boolean;
 }
 
 export interface CropEditor {
@@ -61,12 +64,12 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
   overlay.className = "crop-overlay";
   overlay.style.display = "none";
   const box = document.createElement("div");
-  box.className = "crop-box";
+  box.className = opts.moveAnywhere ? "crop-box crop-box--movable" : "crop-box";
   for (const h of ["nw", "ne", "sw", "se", "move"] as Handle[]) {
     const el = document.createElement("span");
     el.className = h === "move" ? "crop-move" : "crop-handle";
     el.dataset.handle = h;
-    el.title = h === "move" ? "Drag to move the crop" : "Drag to resize (hold Shift for 2× zoom and finer movement)";
+    el.title = h === "move" ? "Drag to move the crop (hold Shift to move it slowly)" : "Drag to resize (hold Shift for 2× zoom and finer movement)";
     if (h === "move") {
       // Keyboard access: the move grip is the crop box's focus target
       el.tabIndex = 0;
@@ -197,9 +200,9 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
   }
 
   function setFine(fine: boolean) {
-    if (!drag || drag.handle === "move" || drag.fine === fine) return;
+    if (!drag || drag.fine === fine) return;
     drag.fine = fine;
-    drawLoupe();
+    if (drag.handle !== "move") drawLoupe();
   }
 
   // Zoom as soon as Shift goes down or up, without waiting for the pointer to move
@@ -208,12 +211,12 @@ export function createCropEditor(opts: CropEditorOptions): CropEditor {
   };
 
   box.addEventListener("pointerdown", (e) => {
-    const handle = (e.target as HTMLElement).dataset?.handle as Handle | undefined;
-    if (!handle) return;
+    const handle = ((e.target as HTMLElement).dataset?.handle ?? (opts.moveAnywhere && e.target === box ? "move" : undefined)) as Handle | undefined;
+    if (!handle || drag) return;
     e.preventDefault();
     e.stopPropagation();
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
-    drag = { handle, pointerId: e.pointerId, lastX: e.clientX, lastY: e.clientY, dx: 0, dy: 0, start: { ...getCrop() }, fine: handle !== "move" && e.shiftKey };
+    drag = { handle, pointerId: e.pointerId, lastX: e.clientX, lastY: e.clientY, dx: 0, dy: 0, start: { ...getCrop() }, fine: e.shiftKey };
     if (handle !== "move") {
       window.addEventListener("keydown", onShiftKey);
       window.addEventListener("keyup", onShiftKey);

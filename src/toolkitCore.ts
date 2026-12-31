@@ -22,12 +22,14 @@ import { createAudioWorkflow } from "./audioWorkflow";
 import { createImageBatchWorkflow } from "./imageBatchWorkflow";
 import { createVideoBatchWorkflow } from "./videoBatchWorkflow";
 import { createAudioBatchWorkflow } from "./audioBatchWorkflow";
-import { createVideoSequenceWorkflow } from "./videoSequenceWorkflow";
 import { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
 import { createFolderWorkspace, type FolderWorkspace } from "./folderWorkspace";
-import { createTrimController, type TrimRange } from "./trimController";
+import { createKeptParts } from "./keptParts";
+import type { TrimRange } from "./trimController";
+import { createProjectAutosave, editorAutosaveSource, type ProjectAutosave, type ProjectAutosaveOptions } from "./projectAutosave";
+import { pickLinkedFiles, takeDroppedFiles } from "./projectStore";
+import { createTimelineWorkflow, type TimelineStart } from "./timelineWorkflow";
 import { showSectionExports } from "./sectionResults";
-import { loadFilmstrip } from "./timelineBackgrounds";
 import { createCropEditor } from "./cropEditor";
 import { executeCancelable } from "./cancelableConversion";
 import { createCropProcess, type CropFrameRect } from "./cropProcess";
@@ -88,6 +90,12 @@ export interface MountToolkitOptions {
    * shows its own logs; the standalone site turns it on.
    */
   captureConsole?: boolean;
+  /**
+   * Back up the cuts of a video in this browser and offer to resume it. Off by
+   * default: an embedded component would keep copies of videos in the host
+   * page's storage. An object replaces its parts (tests).
+   */
+  autosave?: boolean | Pick<ProjectAutosaveOptions, "store" | "freeSpace">;
 }
 
 interface PanelGroup {
@@ -141,7 +149,7 @@ function moveExportPanels(root: ToolkitRoot, targetId: string, headingText: stri
  * Wire up the entire MediaBunny toolkit inside `root`. The markup (see
  * toolkitTemplate.ts) must already be present in `root` before calling this.
  */
-export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: captureAll = false }: MountToolkitOptions) {
+export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: captureAll = false, autosave = false }: MountToolkitOptions) {
   if (captureAll) captureConsole();
   // Slider fills and auto readouts for every .ui-range in the markup
   uiBindRanges(root);
@@ -250,10 +258,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   const batchWorkspace = root.getElementById("batch-workspace") as HTMLElement;
   const videoBatchWorkspace = root.getElementById("video-batch-workspace") as HTMLElement;
   const audioBatchWorkspace = root.getElementById("audio-batch-workspace") as HTMLElement;
-  const videoSequenceWorkspace = root.getElementById("video-sequence-workspace") as HTMLElement;
+  const timelineWorkspace = root.getElementById("timeline-workspace") as HTMLElement;
   const organizerWorkspace = root.getElementById("organizer-workspace") as HTMLElement;
   const previewVideo = root.getElementById("preview-video") as HTMLVideoElement;
-  const trimMobileCanvas = root.getElementById("trim-mobile-canvas") as HTMLCanvasElement;
+  const trimBackup = root.getElementById("trim-backup") as HTMLElement;
 
   // Metadata Elements
   const metaName = root.getElementById("meta-name") as HTMLSpanElement;
@@ -272,8 +280,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   // Form Toggles & Groups
   const conversionForm = root.getElementById("conversion-form") as HTMLFormElement;
-  const enableTrim = root.getElementById("enable-trim") as HTMLInputElement;
-  const trimSeparate = root.getElementById("trim-separate") as HTMLInputElement;
 
   const enableResize = root.getElementById("enable-resize") as HTMLInputElement;
   const resizePreset = root.getElementById("resize-preset") as HTMLSelectElement;
@@ -408,13 +414,18 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   let addedAudioPanel: ReturnType<typeof createVideoAudioPanel> | null = null;
   let audioMixAbort: AbortController | null = null;
 
-  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "abatch" | "sequence" | "organizer";
+  type MediaKind = "video" | "image" | "audio" | "batch" | "vbatch" | "abatch" | "timeline" | "organizer";
   let imageWorkflow: ReturnType<typeof createImageWorkflow> | null = null;
   let audioWorkflow: ReturnType<typeof createAudioWorkflow> | null = null;
   let imageBatchWorkflow: ReturnType<typeof createImageBatchWorkflow> | null = null;
   let videoBatchWorkflow: ReturnType<typeof createVideoBatchWorkflow> | null = null;
   let audioBatchWorkflow: ReturnType<typeof createAudioBatchWorkflow> | null = null;
-  let videoSequenceWorkflow: ReturnType<typeof createVideoSequenceWorkflow> | null = null;
+  let timelineWorkflow: ReturnType<typeof createTimelineWorkflow> | null = null;
+  const backToClips = root.getElementById("back-to-clips") as HTMLButtonElement;
+  /** The video made on the timeline that is open in the editor, while its clips stay loaded there (Back to timeline). */
+  let joinedFile: File | null = null;
+  /** Backs up the cuts while they're edited, when the page asked for it. */
+  let projectAutosave: ProjectAutosave | null = null;
 
   // --- Frame Interpolation / Blending State ---
   interface InterpolationState {
@@ -485,6 +496,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   function revealLoadedSection() {
     featureOverview.hidden = true;
+    projectAutosave?.hideCard();
     loadedFileSection.style.display = "block";
     loadedFileSection.scrollIntoView({ behavior: "smooth" });
   }
@@ -522,7 +534,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     batch: batchWorkspace,
     vbatch: videoBatchWorkspace,
     abatch: audioBatchWorkspace,
-    sequence: videoSequenceWorkspace,
+    timeline: timelineWorkspace,
   };
   folderWorkspace = createFolderWorkspace({
     root,
@@ -540,11 +552,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         openingFromFolder = false;
       }
     },
-    openJoin: async (files) => {
-      setWorkspaceMode("sequence");
-      revealLoadedSection();
-      await videoSequenceWorkflow?.start(files);
-    },
+    openTimeline: async (files) => openTimeline(files.map((file) => ({ file }))),
     workspaceElement: (kind) => workspaceElements[kind] ?? null,
     canLeave: () => {
       if (isLoading || fileOrganizerWorkflow.isMoving()) return false;
@@ -555,37 +563,91 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       return true;
     },
   });
-  videoSequenceWorkflow = createVideoSequenceWorkflow({
-    root,
-    onBatch: (files) => {
-      if (!files.length) { goHome(); return; }
-      setWorkspaceMode("vbatch");
-      videoBatchWorkflow?.start(files);
-      root.getElementById("vbatch-mode-batch")?.focus();
-    },
-    // Joined clips from the folder workspace are still its files: keep its panel and destination
-    onEdit: async (file) => {
-      openingFromFolder = true;
-      try {
-        await withLoadingIndicator([file], () => handleFileLoad(file));
-      } finally {
-        openingFromFolder = false;
-      }
-    },
-  });
-  root.getElementById("vbatch-join")!.addEventListener("click", () => {
-    if (videoBatchWorkflow?.isProcessing()) {
-      alert("Finish processing the batch before joining its clips.");
+
+  /** Opens a joined video in the editor, or returns to it, keeping its clips loaded for Back to timeline. */
+  async function openJoined(file: File) {
+    // Same cuts as before: the editor still has this video open, with every edit in place
+    if (file === joinedFile && currentFile === file) {
+      showWorkspace("video");
+      backToClips.focus();
       return;
     }
-    const files = videoBatchWorkflow?.getFiles() ?? [];
-    setWorkspaceMode("sequence");
+    joinedFile = file;
+    // Joined clips from the folder workspace are still its files: keep its panel and destination
+    openingFromFolder = true;
+    let failure: unknown = null;
+    try {
+      await withLoadingIndicator([file], () => handleFileLoad(file), (error) => (failure = error));
+    } finally {
+      openingFromFolder = false;
+    }
+    if (failure) {
+      joinedFile = null;
+      showWorkspace("timeline");
+      throw failure;
+    }
+    // withLoadingIndicator can decline (e.g. a file transfer is running)
+    if (currentFile !== file) joinedFile = null;
+  }
+
+  function startBatch(files: File[]) {
+    if (!files.length) { goHome(); return; }
+    setWorkspaceMode("vbatch");
+    videoBatchWorkflow?.start(files);
+    root.getElementById("vbatch-mode-batch")?.focus();
+  }
+
+  /** Shows an empty timeline and follows it for autosave. */
+  function showTimeline() {
+    setWorkspaceMode("timeline");
     revealLoadedSection();
-    void videoSequenceWorkflow?.start(files).then(() => {
-      if (videoSequenceWorkspace.style.display === "block") {
-        root.getElementById("sequence-mode-join")?.focus();
-      }
-    });
+  }
+  function openTimeline(from: TimelineStart[]) {
+    showTimeline();
+    // Followed before the clips are in, so cuts brought along are backed up
+    void timelineWorkflow?.start(from);
+    if (timelineWorkflow) projectAutosave?.track(timelineWorkflow.autosave);
+    root.getElementById("timeline-mode")?.focus({ preventScroll: true });
+  }
+  timelineWorkflow = createTimelineWorkflow({
+    root,
+    onLeave: (files) => (files.length === 1 ? void withLoadingIndicator(files, () => handleFileLoad(files[0])) : startBatch(files)),
+    async onEdit(file, captions, captionStyle) {
+      const returning = file === joinedFile && currentFile === file;
+      await openJoined(file);
+      if (!returning && currentFile === file) captionPanel.useCaptions(captions, captionStyle);
+    },
+    onChange: () => projectAutosave?.changed(),
+    linkFiles: () => !!projectAutosave,
+  });
+  backToClips.addEventListener("click", () => {
+    if (videoExportRunning || currentActiveConversion || addedAudioPanel?.isLoading()) {
+      alert("Finish or cancel the export or recording before going back to the timeline.");
+      return;
+    }
+    // The editor keeps everything, for returning without changing a cut
+    previewVideo.pause();
+    outputVideo.pause();
+    showWorkspace("timeline");
+    timelineWorkspace.scrollIntoView({ block: "start" });
+    root.getElementById("timeline-edit")?.focus({ preventScroll: true });
+  });
+  root.getElementById("vbatch-timeline")!.addEventListener("click", () => {
+    if (videoBatchWorkflow?.isProcessing()) {
+      alert("Finish processing the batch before putting its clips on the timeline.");
+      return;
+    }
+    openTimeline((videoBatchWorkflow?.getFiles() ?? []).map((file) => ({ file })));
+  });
+  // The open video, with the parts that were kept as separate clips
+  root.getElementById("trim-to-timeline")!.addEventListener("click", () => {
+    if (!currentFile || isLoading) return;
+    if (videoExportRunning || currentActiveConversion || addedAudioPanel?.isLoading()) {
+      alert("Finish or cancel the export or recording before opening the timeline.");
+      return;
+    }
+    const file = currentFile;
+    openTimeline(keptParts.getRanges()?.map(({ start, end }) => ({ file, start, end })) ?? [{ file }]);
   });
 
   // Screen recordings (video) and screenshots (PNG) load like a dropped file
@@ -612,7 +674,12 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   // feedback in the drop zone and ignore new files until it's done.
   let isLoading = false;
 
-  async function withLoadingIndicator(files: File[], load: () => Promise<void>) {
+  async function withLoadingIndicator(
+    files: File[],
+    load: () => Promise<void>,
+    // A file that can't be opened returns to the start screen with an explanation
+    onFailure = (error: unknown) => showLoadError(loadFailureMessage(files, error)),
+  ) {
     if (fileOrganizerWorkflow.isMoving()) {
       alert("Finish or cancel the file transfer before opening media.");
       return;
@@ -631,11 +698,10 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     try {
       await load();
     } catch (error) {
-      // A file that can't be opened returns to the start screen with an explanation
       logger.error("Could not open the file:", error);
       dropzone.classList.remove("loading");
       isLoading = false;
-      showLoadError(loadFailureMessage(files, error));
+      onFailure(error);
     } finally {
       dropzone.classList.remove("loading");
       isLoading = false;
@@ -663,11 +729,25 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
   // --- Drag & Drop Operations ---
   // Choose files; a click on the card's empty space does the same (its buttons handle their own clicks)
   root.getElementById("choose-files")!.addEventListener("click", () => {
-    if (!isLoading) videoFileInput.click();
+    if (!isLoading) void chooseFiles();
   });
   dropzone.addEventListener("click", (e) => {
-    if (!isLoading && !(e.target as Element).closest("button, input, a")) videoFileInput.click();
+    if (!isLoading && !(e.target as Element).closest("button, input, a")) void chooseFiles();
   });
+
+  /** With autosave on desktop Chrome / Edge, files are picked with a link back to them, so a backup needn't copy them. */
+  async function chooseFiles() {
+    if (projectAutosave) {
+      try {
+        const files = await pickLinkedFiles({ "video/*": [], "image/*": [".heic", ".heif"], "audio/*": [] }, "Media");
+        if (files) void handleFiles(files);
+        return;
+      } catch {
+        // Only the normal chooser works here
+      }
+    }
+    videoFileInput.click();
+  }
 
   ["dragenter", "dragover"].forEach((eventName) => {
     dropzone.addEventListener(
@@ -714,8 +794,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         });
       return;
     }
-    const files = e.dataTransfer?.files;
-    if (files && files.length > 0) handleFiles(Array.from(files));
+    const files = e.dataTransfer ? takeDroppedFiles(e.dataTransfer) : [];
+    if (files.length) handleFiles(files);
   });
 
   videoFileInput.addEventListener("change", () => {
@@ -808,7 +888,28 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     return null;
   }
 
-  function setWorkspaceMode(kind: MediaKind) {
+  /** Shows one workspace, leaving every workspace's state alone. */
+  function showWorkspace(kind: MediaKind) {
+    videoWorkspace.style.display = kind === "video" ? "grid" : "none";
+    imageWorkspace.style.display = kind === "image" ? "grid" : "none";
+    audioWorkspace.style.display = kind === "audio" ? "grid" : "none";
+    batchWorkspace.style.display = kind === "batch" ? "block" : "none";
+    videoBatchWorkspace.style.display = kind === "vbatch" ? "block" : "none";
+    audioBatchWorkspace.style.display = kind === "abatch" ? "block" : "none";
+    timelineWorkspace.style.display = kind === "timeline" ? "block" : "none";
+    if (kind !== "timeline") timelineWorkflow?.pause();
+    organizerWorkspace.style.display = kind === "organizer" ? "block" : "none";
+    // Shows the organizer, or docks its folder panel into this workspace while a file from it is open
+    folderWorkspace?.onWorkspaceChange(kind);
+    backToClips.hidden = kind !== "video" || !joinedFile;
+  }
+
+  /** Switches workspaces and unloads the others. `keepClips` keeps the timeline loaded for Back to timeline. */
+  function setWorkspaceMode(kind: MediaKind, keepClips = false) {
+    if (!keepClips) {
+      joinedFile = null;
+      projectAutosave?.close();
+    }
     if (kind !== "video") {
       videoTranscript.reset();
       previewVideo.pause();
@@ -816,16 +917,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       audioMixAbort?.abort();
       addedAudioPanel?.reset();
     }
-    videoWorkspace.style.display = kind === "video" ? "grid" : "none";
-    imageWorkspace.style.display = kind === "image" ? "grid" : "none";
-    audioWorkspace.style.display = kind === "audio" ? "grid" : "none";
-    batchWorkspace.style.display = kind === "batch" ? "block" : "none";
-    videoBatchWorkspace.style.display = kind === "vbatch" ? "block" : "none";
-    audioBatchWorkspace.style.display = kind === "abatch" ? "block" : "none";
-    videoSequenceWorkspace.style.display = kind === "sequence" ? "block" : "none";
-    organizerWorkspace.style.display = kind === "organizer" ? "block" : "none";
-    // Shows the organizer, or docks its folder panel into this workspace while a file from it is open
-    folderWorkspace?.onWorkspaceChange(kind);
+    showWorkspace(kind);
     progressSection.style.display = "none";
     resultSection.style.display = "none";
     outputPlaceholder.style.display = "";
@@ -835,7 +927,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     if (kind !== "batch") imageBatchWorkflow?.dispose();
     if (kind !== "vbatch") videoBatchWorkflow?.dispose();
     if (kind !== "abatch") audioBatchWorkflow?.dispose();
-    if (kind !== "sequence") videoSequenceWorkflow?.dispose();
+    if (kind !== "timeline" && !keepClips) timelineWorkflow?.dispose();
   }
 
   async function handleFileLoad(file: File) {
@@ -860,11 +952,17 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   // --- Loaded Video Processing & Attributes Checking ---
   async function handleVideoLoad(file: File) {
+    // A joined timeline stays the project that is backed up, not the video made from it
+    const fromTimeline = file === joinedFile;
+    if (!fromTimeline) projectAutosave?.close();
+    // A joined video already has its clips behind it (Back to timeline)
+    root.getElementById("trim-start")!.hidden = fromTimeline;
+    root.getElementById("trim-from-timeline")!.hidden = !fromTimeline;
     videoTranscript.reset();
     audioMixAbort?.abort();
     addedAudioPanel?.reset();
     currentFile = file;
-    setWorkspaceMode("video");
+    setWorkspaceMode("video", file === joinedFile);
     logger.log(`Loading video file: "${file.name}" (${formatBytes(file.size)})`);
     imageWorkflow?.dispose();
     audioWorkflow?.dispose();
@@ -938,8 +1036,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
               );
             }
             // iOS often won't load <video> data until Play, leaving the player blank.
-            // This frame was decoded with WebCodecs, so use it as the poster and for
-            // the trim preview instead of waiting on the element.
+            // This frame was decoded with WebCodecs, so use it as the poster
+            // instead of waiting on the element.
             try {
               const scale = Math.min(1, 1280 / Math.max(firstSample.displayWidth, firstSample.displayHeight));
               const pw = Math.max(1, Math.round(firstSample.displayWidth * scale));
@@ -949,11 +1047,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
               posterCanvas.height = ph;
               firstSample.draw(posterCanvas.getContext("2d")!, 0, 0, pw, ph);
               previewVideo.poster = posterCanvas.toDataURL("image/jpeg", 0.85);
-              const mw = Math.min(640, pw);
-              const mh = Math.round((mw * ph) / pw);
-              trimMobileCanvas.width = mw;
-              trimMobileCanvas.height = mh;
-              trimMobileCanvas.getContext("2d")?.drawImage(posterCanvas, 0, 0, mw, mh);
             } catch (err) {
               logger.warn("Could not draw the first frame as a poster:", err);
             }
@@ -1002,14 +1095,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         resizeWidth.max = String(sourceVideoWidth * 2);
         resizeHeight.max = String(sourceVideoHeight * 2);
 
-        // Initialize trim range to the full clip, with a filmstrip of this video behind it
-        videoTrim.setDuration(sourceVideoDuration);
-        videoTrim.timeline.setBackground(null);
-        filmstripAbort?.abort();
-        const filmstripController = (filmstripAbort = new AbortController());
-        loadFilmstrip(primaryVideo, filmstripController.signal).then((paint) => {
-          if (!filmstripController.signal.aborted && paint) videoTrim.timeline.setBackground(paint);
-        });
+        keptParts.reset(sourceVideoDuration);
 
         // Reset spatial crop to the full new frame
         cropFollow.reset();
@@ -1064,56 +1150,25 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       if (!enableRife.checked) delete enableRife.dataset.touched;
       updateRifeUI();
       updateSizeEstimate();
+      if (projectAutosave && currentFile === file) {
+        if (!fromTimeline && sourceVideoDuration) projectAutosave.track(editorAutosaveSource(keptParts, trimBackup, file, sourceVideoDuration));
+        else trimBackup.textContent = fromTimeline ? "Your timeline is backed up on this device, but changes made here aren't." : "";
+      }
     } catch (error: any) {
       logger.error("An error occurred during video analysis profiling: ", error);
       throw error;
     }
   }
 
-  // --- Trim (timeline with filmstrip, sections), shared with the audio workspace ---
-  let filmstripAbort: AbortController | null = null;
-  const videoTrim = createTrimController({
+  // --- What Scene Detection or Edit by Transcript kept of this video ---
+  const keptParts = createKeptParts({
+    root,
     media: previewVideo,
-    enable: enableTrim,
-    host: root.getElementById("trim-timeline") as HTMLElement,
-    label: "Video trim",
-    sectionList: root.getElementById("trim-section-list") as HTMLElement,
-    addSectionButton: root.getElementById("trim-add-section") as HTMLButtonElement,
-    totalLabel: root.getElementById("trim-total") as HTMLElement,
-    // Shift-drag moves a handle one frame per pixel
-    fineSecondsPerPixel: () => 1 / (sourceFps || 30),
-    onExportSection: (range, index) => void runVideoExport({ range, index }),
     onChange: () => {
       addedAudioPanel?.invalidateTimeline();
       updateSizeEstimate();
+      projectAutosave?.changed();
     },
-  });
-
-  // Phone-only frame copy: draw the main player's current frame into a canvas.
-  // The canvas reuses the frame the main player already decoded, so there is no
-  // second <video> decoder for mobile browsers to fail on, and drawing works even
-  // while the trim panel is hidden or collapsed.
-  const drawTrimMobileFrame = () => {
-    if (!previewVideo.videoWidth || previewVideo.readyState < 2) return;
-    const w = Math.min(640, previewVideo.videoWidth);
-    const h = Math.round((w * previewVideo.videoHeight) / previewVideo.videoWidth);
-    if (trimMobileCanvas.width !== w || trimMobileCanvas.height !== h) {
-      trimMobileCanvas.width = w;
-      trimMobileCanvas.height = h;
-    }
-    trimMobileCanvas.getContext("2d")?.drawImage(previewVideo, 0, 0, w, h);
-  };
-  // The first frame comes from the WebCodecs decode in the metadata step; the
-  // copy then follows the main player's seeks.
-  previewVideo.addEventListener("seeked", drawTrimMobileFrame);
-  previewVideo.addEventListener("timeupdate", () => {
-    if (previewVideo.paused) drawTrimMobileFrame();
-  });
-  enableTrim.addEventListener("change", () => {
-    if (enableTrim.checked) drawTrimMobileFrame();
-  });
-  (root.getElementById("panel-trim") as HTMLDetailsElement).addEventListener("toggle", (e) => {
-    if ((e.currentTarget as HTMLDetailsElement).open) drawTrimMobileFrame();
   });
 
   // On touch devices the video download goes through the share sheet instead,
@@ -1428,7 +1483,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     getInput: () => currentSourceInput,
     media: previewVideo,
     getSpan: () => {
-      const ranges = videoTrim.getRanges();
+      const ranges = keptParts.getRanges();
       return ranges?.length
         ? { start: ranges[0].start, end: ranges[ranges.length - 1].end }
         : { start: 0, end: sourceVideoDuration };
@@ -1564,7 +1619,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
     // Duration (trim-aware)
     let duration = sourceVideoDuration;
-    const ranges = videoTrim.getRanges();
+    const ranges = keptParts.getRanges();
     if (ranges) duration = ranges.reduce((sum, r) => sum + (r.end - r.start), 0);
 
     // Effective dimensions: crop sets the frame size, resize (if on) overrides
@@ -1733,17 +1788,16 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   conversionForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    void runVideoExport(null);
+    void runVideoExport();
   });
 
   let videoExportRunning = false;
 
   /**
-   * Runs the video export with every setting: the whole edit (`only` null), or
-   * one Time Crop section on its own. With "Export sections as separate files"
-   * on, the whole edit becomes one file per section.
+   * Runs the video export with every setting. With "Export each part as its own
+   * file" on, the edit becomes one file per kept part.
    */
-  async function runVideoExport(only: { range: TrimRange; index: number } | null) {
+  async function runVideoExport() {
     if (!currentFile || !currentSourceInput) {
       alert("Please load a source media file before executing transcription.");
       return;
@@ -1781,10 +1835,9 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     const startTime = performance.now();
 
     try {
-      const allRanges = videoTrim.getRanges();
-      const jobs: { ranges: TrimRange[] | null; index: number }[] = only
-        ? [{ ranges: [only.range], index: only.index }]
-        : trimSeparate.checked && allRanges && allRanges.length > 1
+      const allRanges = keptParts.getRanges();
+      const jobs: { ranges: TrimRange[] | null; index: number }[] =
+        keptParts.isSeparate() && allRanges
           ? allRanges.map((range, index) => ({ ranges: [range], index }))
           : [{ ranges: allRanges, index: -1 }];
 
@@ -1808,7 +1861,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       const results: VideoJobResult[] = [];
       for (let k = 0; k < jobs.length; k++) {
         const { ranges, index } = jobs[k];
-        if (jobs.length > 1 || only) logger.log(`✂️ Exporting section ${index + 1}${jobs.length > 1 ? ` (${k + 1} of ${jobs.length})` : " on its own"}.`);
+        if (jobs.length > 1) logger.log(`✂️ Exporting part ${k + 1} of ${jobs.length}.`);
         let mixBuffer: AudioBuffer | null = null;
         if (fullMix) {
           mixBuffer =
@@ -1820,13 +1873,13 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
                   (ranges![0].end - ranges![0].start) / mixSpeed,
                 );
         }
-        const label = jobs.length > 1 ? `Section ${k + 1} of ${jobs.length}: ` : only ? `Section ${index + 1}: ` : "";
+        const label = jobs.length > 1 ? `Part ${k + 1} of ${jobs.length}: ` : "";
         results.push({ ...(await convertVideoJob(ranges, mixBuffer, label, k, jobs.length, cropPath)), index });
         mixSignal.throwIfAborted();
       }
 
       // 5. Package output and reveal details
-      showVideoResults(results, sourceFile.name, only !== null || results.length > 1);
+      showVideoResults(results, sourceFile.name, results.length > 1);
     } catch (error: any) {
       if (mixSignal.aborted || error.name === "AbortError" || error.name === "ConversionCanceledError" || error.message?.includes("canceled")) {
         logger.warn("Transcoding canceled by the operator.");
@@ -2163,7 +2216,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
       if (ranges && ranges.length > 1) {
         if (wantsFastCopy) {
-          throw new Error("Joining multiple sections requires re-encoding. Turn off Fast Copy, or use a single section.");
+          throw new Error("Joining several parts requires re-encoding. Turn off Fast Copy, keep a single part, or export each part as its own file.");
         }
         // Map a timestamp (relative to the trim start) to its place in the joined
         // output, or null when it falls in a gap between sections.
@@ -2446,7 +2499,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         baseName,
         spec,
         bitrate: parseInt(extractBitrate.value) || 192000,
-        ranges: videoTrim.getRanges(),
+        ranges: keptParts.getRanges(),
         enhance,
         onStatus: (message) => (progressTitle.textContent = message),
         onProgress: (fraction) => {
@@ -2497,7 +2550,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     getFileName: () => currentFile?.name ?? null,
     media: previewVideo,
     keepRanges: (ranges) => {
-      videoTrim.setRanges(ranges);
+      keptParts.set(ranges);
       (root.getElementById("panel-trim") as HTMLDetailsElement).open = true;
     },
     getOutputSettings: () => ({
@@ -2529,7 +2582,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
         clearInterval(poll);
       }
     },
-    getRanges: () => videoTrim.getRanges(),
+    getRanges: () => keptParts.getRanges(),
     getSpeed: () => getSpeed(),
   });
 
@@ -2551,7 +2604,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
 
   function getVideoAudioTimeline() {
     if (!currentSourceInput) throw new Error("Load a video before adding audio.");
-    const ranges = videoTrim.getRanges();
+    const ranges = keptParts.getRanges();
     const speed = fastCopyTag.checked ? 1 : getSpeed() ?? 1;
     const duration = (ranges
       ? ranges.reduce((sum, range) => sum + range.end - range.start, 0)
@@ -2581,17 +2634,14 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     onTranscribed: (words, levels) => transcriptEdit.useTranscript(words, levels),
   });
 
-  // --- Edit by Transcript: cut words / pauses / fillers as Time Crop sections ---
+  // --- Edit by Transcript: cut words / pauses / fillers ---
   const transcriptEdit = createTranscriptEditPanel(root, {
     getInput: () => currentSourceInput,
     getDuration: () => sourceVideoDuration,
     media: previewVideo,
     applyRanges: (ranges) => {
-      if (ranges) videoTrim.setRanges(ranges);
-      else if (enableTrim.checked) {
-        enableTrim.checked = false;
-        enableTrim.dispatchEvent(new Event("change"));
-      }
+      if (ranges) keptParts.set(ranges);
+      else keptParts.clear();
     },
     onTranscribed: (words) => captionPanel.useTranscript(words),
   });
@@ -2614,6 +2664,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
       alert("Finish or cancel the file transfer before leaving Organize files.");
       return;
     }
+    projectAutosave?.close();
     folderWorkspace?.release();
     fileOrganizerWorkflow.setActive(false);
     audioMixAbort?.abort();
@@ -2631,7 +2682,8 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     imageBatchWorkflow?.dispose();
     videoBatchWorkflow?.dispose();
     audioBatchWorkflow?.dispose();
-    videoSequenceWorkflow?.dispose();
+    joinedFile = null;
+    timelineWorkflow?.dispose();
     if (currentSourceInput) {
       currentSourceInput.dispose();
       currentSourceInput = null;
@@ -2641,7 +2693,6 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     previewVideo.pause();
     if (previewVideo.src) URL.revokeObjectURL(previewVideo.src);
     previewVideo.removeAttribute("src");
-    trimMobileCanvas.getContext("2d")?.clearRect(0, 0, trimMobileCanvas.width, trimMobileCanvas.height);
     if (outputVideo.src) URL.revokeObjectURL(outputVideo.src);
     outputVideo.removeAttribute("src");
     resultSection.style.display = "none";
@@ -2651,6 +2702,7 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     videoFileInput.value = "";
     loadedFileSection.style.display = "none";
     featureOverview.hidden = false;
+    void projectAutosave?.showCard();
     themeElement.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -2658,4 +2710,20 @@ export function mountToolkit(root: ToolkitRoot, { themeElement, captureConsole: 
     e.preventDefault();
     goHome();
   });
+
+  if (autosave && typeof indexedDB !== "undefined") {
+    projectAutosave = createProjectAutosave({
+      ...(typeof autosave === "object" ? autosave : {}),
+      root,
+      open: async (project, files) => {
+        showTimeline();
+        if (await timelineWorkflow!.restore(project, files)) return timelineWorkflow!.autosave;
+        // Something else may have been opened meanwhile: leave that alone
+        if (timelineWorkspace.style.display !== "block") return null;
+        goHome();
+        showLoadError("The saved timeline wasn't reopened. It's still saved, so you can try again.");
+        return null;
+      },
+    });
+  }
 }

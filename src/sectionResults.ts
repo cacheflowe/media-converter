@@ -1,5 +1,5 @@
 // Result UI shared by the video and audio exports: file names for the whole
-// edit or per Time Crop section, and the "one file or several" result display
+// edit or per section, and the "one file or several" result display
 // (one file on the big Download button; several as a ZIP on it plus a row per
 // section to play or save).
 import { formatBytes } from "./shared";
@@ -16,6 +16,8 @@ export interface SectionExport {
   /** The section's range (with its label) for a per-section file. */
   range: TrimRange | null;
   index: number;
+  /** The file it came from, when the exports come from several. */
+  source?: string;
 }
 
 /** A file name without its extension. */
@@ -28,10 +30,10 @@ export function baseName(name: string): string {
  * base_web_export.ext for the whole edit; base_section02.ext per section, or
  * base_section02_Intro-shot.ext when the section has a label.
  */
-export function exportFileName(base: string, result: SectionExport, bySection: boolean): string {
+export function exportFileName(base: string, result: SectionExport, bySection: boolean, noun = "section"): string {
   if (!bySection) return `${base}_web_export.${result.ext}`;
   const label = sectionFileLabel(result.range?.label);
-  return `${base}_section${String(result.index + 1).padStart(2, "0")}${label ? `_${label}` : ""}.${result.ext}`;
+  return `${result.source ? baseName(result.source) : base}_${noun}${String(result.index + 1).padStart(2, "0")}${label ? `_${label}` : ""}.${result.ext}`;
 }
 
 export interface ShowSectionExportsOptions {
@@ -44,6 +46,8 @@ export interface ShowSectionExportsOptions {
   anchorLabel: HTMLElement;
   /** Its text for a single file, e.g. "Download Processed Video". */
   singleLabel: string;
+  /** What one file holds. Default "section". */
+  noun?: string;
   sizeTag: HTMLElement;
   /** `.ui-list` for the per-section rows (hidden for a single file). */
   list: HTMLElement;
@@ -62,7 +66,8 @@ export function showSectionExports(o: ShowSectionExportsOptions): { blob: Blob; 
     return url;
   };
   const base = baseName(o.sourceName);
-  const name = (r: SectionExport) => exportFileName(base, r, o.bySection);
+  const noun = o.noun ?? "section";
+  const name = (r: SectionExport) => exportFileName(base, r, o.bySection, noun);
 
   o.list.replaceChildren();
   o.list.hidden = o.results.length < 2;
@@ -79,8 +84,8 @@ export function showSectionExports(o: ShowSectionExportsOptions): { blob: Blob; 
 
   const zip = zipStore(o.results.map((r) => ({ name: name(r), data: r.data })));
   o.anchor.href = objectUrl(zip);
-  o.anchor.download = `${base}_sections.zip`;
-  o.anchorLabel.textContent = `Download ${o.results.length} Sections (ZIP)`;
+  o.anchor.download = `${base}_${noun}s.zip`;
+  o.anchorLabel.textContent = `Download ${o.results.length} ${noun[0].toUpperCase()}${noun.slice(1)}s (ZIP)`;
   o.sizeTag.textContent = `Size: ${formatBytes(zip.size)}`;
   for (const r of o.results) {
     const url = objectUrl(r.blob);
@@ -89,12 +94,12 @@ export function showSectionExports(o: ShowSectionExportsOptions): { blob: Blob; 
     row.className = "ui-list-row";
     const text = document.createElement("span");
     text.className = "ui-list-main section-results-label";
-    text.textContent = `${r.index + 1}. ${range.label ? `${range.label} · ` : ""}${formatTimecode(range.start)} – ${formatTimecode(range.end)} · ${formatBytes(r.blob.size)}`;
+    text.textContent = `${r.index + 1}. ${r.source ? `${r.source} · ` : ""}${range.label ? `${range.label} · ` : ""}${formatTimecode(range.start)} – ${formatTimecode(range.end)} · ${formatBytes(r.blob.size)}`;
     const play = document.createElement("button");
     play.type = "button";
     play.className = "secondary outline ui-btn-sm";
     play.innerHTML = `${uiIcon("play")}Play`;
-    play.setAttribute("aria-label", `Play section ${r.index + 1}`);
+    play.setAttribute("aria-label", `Play ${noun} ${r.index + 1}`);
     play.addEventListener("click", () => {
       o.player.src = url;
       void o.player.play();
@@ -105,9 +110,9 @@ export function showSectionExports(o: ShowSectionExportsOptions): { blob: Blob; 
     save.href = url;
     save.download = name(r);
     save.innerHTML = `${uiIcon("download")}Download`;
-    save.setAttribute("aria-label", `Download section ${r.index + 1}`);
+    save.setAttribute("aria-label", `Download ${noun} ${r.index + 1}`);
     const actions = document.createElement("div");
-    actions.className = "ui-list-actions";
+    actions.className = "ui-list-actions ui-toolbar--touch";
     actions.append(play, save);
     row.append(text, actions);
     o.list.append(row);

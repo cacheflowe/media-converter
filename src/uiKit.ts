@@ -1,5 +1,7 @@
 /** Shared DOM helpers matching the styles in `src/ui-kit.css`. */
 
+import { fineDragRate } from "./fineDrag";
+
 export const UI_ICONS = {
   media:
     '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/>',
@@ -8,6 +10,8 @@ export const UI_ICONS = {
   image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
   video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/>',
   "arrow-up": '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
+  "arrow-down": '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  grip: '<path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01" stroke-width="3"/>',
   "arrow-left": '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
   "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
@@ -18,6 +22,7 @@ export const UI_ICONS = {
   crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
   redact:
     '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>',
+  redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/>',
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>',
   "bg-remove":
     '<path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="3"/>',
@@ -164,6 +169,7 @@ const nativeValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 
 /**
  * Keeps every `.ui-range` slider in `root` current: the track fill follows the
  * value (also when code sets `.value`), and readouts with `data-format` show it.
+ * Holding Shift while dragging one with the mouse moves it more slowly.
  */
 export function uiBindRanges(root: Document | ShadowRoot | HTMLElement) {
   for (const input of root.querySelectorAll<HTMLInputElement>('.ui-range input[type="range"]')) {
@@ -188,8 +194,50 @@ export function uiBindRanges(root: Document | ShadowRoot | HTMLElement) {
     });
     input.addEventListener("input", update);
     input.addEventListener("change", update);
+    bindFineRangeDrag(input);
     update();
   }
+}
+
+/** Takes over a slider's mouse drag, since browsers can't slow theirs. Touch and keys stay native. */
+function bindFineRangeDrag(input: HTMLInputElement) {
+  input.addEventListener("mousedown", (down) => {
+    if (down.button !== 0 || input.disabled) return;
+    const rect = input.getBoundingClientRect();
+    const min = Number(input.min || 0);
+    const length = Number(input.max || 100) - min;
+    // The thumb's center travels the slider's width less one thumb (1.25rem, from Pico)
+    const thumb = 1.25 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const travel = rect.width - thumb;
+    if (travel <= 0 || length <= 0) return;
+    down.preventDefault();
+    input.focus();
+    const before = input.value;
+    const set = (value: number) => {
+      const old = input.value;
+      input.value = String(Math.min(min + length, Math.max(min, value)));
+      if (input.value !== old) input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    };
+    // A press on the thumb holds it where it was caught; anywhere else brings it to the pointer
+    let wanted = Number(before);
+    const pointed = min + ((down.clientX - rect.left - thumb / 2) / travel) * length;
+    if (Math.abs(pointed - wanted) > (thumb / 2 / travel) * length) set((wanted = pointed));
+    let lastX = down.clientX;
+    const move = (e: MouseEvent) => {
+      wanted += ((e.clientX - lastX) / travel) * length * fineDragRate(e.shiftKey ? 1 : 0);
+      lastX = e.clientX;
+      set(wanted);
+    };
+    const end = () => {
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("mouseup", end);
+      window.removeEventListener("blur", end);
+      if (input.value !== before) input.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", end);
+    window.addEventListener("blur", end);
+  });
 }
 
 export type UiNumberFieldOptions = {
@@ -248,6 +296,94 @@ export function uiSwitchGroup(o: UiSwitchOptions & { bodyId?: string; bodyClass?
  * a switch is on but has nothing to do yet (e.g. a crop of the full frame).
  */
 export const uiStatus = (label = "On") => /*html*/ `<span class="ui-status"><span>${label}</span></span>`;
+
+/** The grip that drags a row of a `uiSortable()` list (`.ui-drag-handle`). */
+export function uiDragHandle(label: string): HTMLButtonElement {
+  const handle = document.createElement("button");
+  handle.type = "button";
+  handle.className = "ui-drag-handle";
+  handle.innerHTML = uiIcon("grip");
+  handle.title = "Drag to reorder (or press the up / down arrow keys)";
+  handle.setAttribute("aria-label", `${label}: drag, or press the up and down arrow keys, to reorder`);
+  return handle;
+}
+
+/**
+ * Lets the rows (children) of `list` be reordered by their `uiDragHandle()`:
+ * mouse, touch and pen drags, or Up / Down on the focused handle. Escape cancels
+ * a drag. `onMove` gets the row's old and new index and must re-render the list
+ * right away; rows may be rebuilt freely. Dragging has no single-tap equivalent,
+ * so give rows Move up / Move down buttons as well.
+ */
+export function uiSortable(list: HTMLElement, onMove: (from: number, to: number) => void) {
+  const rows = () => Array.from(list.children) as HTMLElement[];
+  const handleOf = (event: Event) => {
+    const handle = (event.target as Element).closest<HTMLButtonElement>(".ui-drag-handle");
+    return handle && !handle.matches(":disabled") ? handle : null;
+  };
+
+  list.addEventListener("keydown", (event) => {
+    const handle = handleOf(event);
+    if (!handle || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
+    event.preventDefault();
+    const all = rows();
+    const from = all.findIndex((row) => row.contains(handle));
+    const to = from + (event.key === "ArrowUp" ? -1 : 1);
+    if (from < 0 || to < 0 || to >= all.length) return;
+    onMove(from, to);
+    rows()[to]?.querySelector<HTMLElement>(".ui-drag-handle")?.focus();
+  });
+
+  list.addEventListener("pointerdown", (event) => {
+    const handle = handleOf(event);
+    if (!handle || event.button !== 0) return;
+    event.preventDefault();
+    handle.focus();
+    handle.setPointerCapture(event.pointerId);
+    const all = rows();
+    const from = all.findIndex((row) => row.contains(handle));
+    const row = all[from];
+    // Measured from the list, so scrolling while dragging keeps the row under the pointer
+    const pointerY = (e: PointerEvent) => e.clientY - list.getBoundingClientRect().top + list.scrollTop;
+    const startY = pointerY(event);
+    const centers = all.map((el) => el.offsetTop + el.offsetHeight / 2);
+    let to = from;
+    row.classList.add("is-dragging");
+
+    const move = (e: PointerEvent) => {
+      const dy = pointerY(e) - startY;
+      row.style.transform = `translateY(${dy}px)`;
+      const center = centers[from] + dy;
+      to = centers.filter((c, i) => i !== from && c < center).length;
+      all.forEach((el, i) => {
+        el.classList.toggle("is-drop-before", i === to && to < from);
+        el.classList.toggle("is-drop-after", i === to && to > from);
+      });
+    };
+    const finish = (commit: boolean) => {
+      handle.removeEventListener("pointermove", move);
+      handle.removeEventListener("pointerup", drop);
+      handle.removeEventListener("lostpointercapture", cancel);
+      window.removeEventListener("keydown", escape, true);
+      row.classList.remove("is-dragging");
+      row.style.transform = "";
+      all.forEach((el) => el.classList.remove("is-drop-before", "is-drop-after"));
+      if (commit && to !== from) onMove(from, to);
+    };
+    const drop = () => finish(true);
+    const cancel = () => finish(false);
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      cancel();
+    };
+    handle.addEventListener("pointermove", move);
+    handle.addEventListener("pointerup", drop);
+    // Also covers pointercancel and the row being removed mid-drag
+    handle.addEventListener("lostpointercapture", cancel);
+    window.addEventListener("keydown", escape, true);
+  });
+}
 
 export type UiToastTone = "info" | "success" | "warn";
 

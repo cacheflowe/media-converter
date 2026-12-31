@@ -59,6 +59,7 @@ export function lockRectAspect(
   rect: { x: number; y: number; width: number; height: number },
   aspect: number,
   bounds: { width: number; height: number },
+  round: (value: number) => number = Math.round,
 ) {
   const cx = rect.x + rect.width / 2;
   const cy = rect.y + rect.height / 2;
@@ -74,7 +75,7 @@ export function lockRectAspect(
   h *= scale;
   const x = Math.min(Math.max(0, cx - w / 2), bounds.width - w);
   const y = Math.min(Math.max(0, cy - h / 2), bounds.height - h);
-  return { x: Math.round(x), y: Math.round(y), width: Math.round(w), height: Math.round(h) };
+  return { x: round(x), y: round(y), width: round(w), height: round(h) };
 }
 
 /** Working canvases reused across frames. */

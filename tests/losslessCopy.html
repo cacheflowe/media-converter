@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Lossless copy and separate files</title></head>
+  <body>
+    <h1>Lossless copy and separate files</h1>
+    <p>Generated videos and a separate test database; your own saved project isn't touched.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { ALL_FORMATS, AudioBufferSource, BlobSource, BufferTarget, CanvasSource, EncodedPacketSink, Input, Output, VideoSampleSink, WebMOutputFormat } from "mediabunny";
+      import appCss from "../src/style.css?inline";
+      import { createProjectStore } from "../src/projectStore.ts";
+      import { planCopy, copyParts } from "../src/losslessCopy.ts";
+      import { inspectSequenceClip } from "../src/videoSequence.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const near = (a, b, message, by = 0.011) => assert(Math.abs(a - b) < by, `${message}: ${a} != ${b}`);
+      const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+      const until = async (predicate, message, ms = 10000) => {
+        const deadline = performance.now() + ms;
+        while (!(await predicate())) {
+          if (performance.now() > deadline) throw new Error(`Timed out: ${typeof message === "function" ? message() : message}`);
+          await sleep(20);
+        }
+      };
+      const test = async (name, run) => { await run(); passed.push(name); results.textContent = `${passed.length} passed; running...`; };
+
+      const store = createProjectStore("media-converter-lossless-test");
+      let host;
+      function boot() {
+        host?.remove();
+        host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = `<style>${appCss.replace(/:root\b/g, ":host")}</style><div data-theme="dark">${TOOLKIT_MARKUP}</div>`;
+        document.body.append(host);
+        mountToolkit(root, { themeElement: root.querySelector("[data-theme]"), autosave: { store } });
+        return { root, get: id => root.getElementById(id) };
+      }
+      const choose = (app, id, ...files) => {
+        const data = new DataTransfer();
+        files.forEach(file => data.items.add(file));
+        app.get(id).files = data.files;
+        app.get(id).dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      const lengths = app => [...app.root.querySelectorAll("#timeline-strip .ui-clip-length")].map(el => el.textContent).join(" ");
+      const total = app => app.get("timeline-time").textContent.split(" / ")[1];
+      const current = app => app.get("timeline-current").textContent;
+      const say = app => app.get("timeline-status").textContent;
+      const press = (app, id) => { assert(!app.get(id).disabled, `${id} is disabled`); app.get(id).click(); };
+      const key = (target, name, extra = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true, ...extra }));
+      const scrollTo = async (app, time) => {
+        const scroller = app.root.querySelector(".ui-clip-strip-scroll");
+        scroller.scrollLeft = time * 48;
+        await until(() => Math.abs(parseTime(app) - time) < 0.06, () => `scroll to ${time}, at ${app.get("timeline-time").textContent}`);
+      };
+      const parseTime = app => { const [m, s] = app.get("timeline-time").textContent.split(" / ")[0].split(":"); return m * 60 + +s; };
+      const SIZE = [96, 64];
+      /** 10 fps with a key frame every second; the picture's color says which second it is. */
+      const SECONDS = [[230, 0, 0], [0, 170, 0], [0, 0, 230], [220, 220, 0], [220, 0, 220]];
+      async function videoFile(name, seconds, { size = SIZE, tone = 0 } = {}) {
+        const canvas = document.createElement("canvas");
+        [canvas.width, canvas.height] = size;
+        const ctx = canvas.getContext("2d");
+        const target = new BufferTarget();
+        const output = new Output({ target, format: new WebMOutputFormat() });
+        const source = new CanvasSource(canvas, { codec: "vp8", bitrate: 200000 });
+        const audio = tone ? new AudioBufferSource({ codec: "opus", bitrate: 96000 }) : null;
+        output.addVideoTrack(source, { frameRate: 10 });
+        if (audio) output.addAudioTrack(audio);
+        await output.start();
+        for (let i = 0; i < seconds * 10; i++) {
+          ctx.fillStyle = `rgb(${SECONDS[Math.floor(i / 10)]})`; ctx.fillRect(0, 0, ...size);
+          await source.add(i / 10, 0.1, { keyFrame: i % 10 === 0 });
+        }
+        if (audio) {
+          // Silent except in the third second
+          const buffer = new AudioBuffer({ numberOfChannels: 2, sampleRate: 48000, length: seconds * 48000 });
+          for (let c = 0; c < 2; c++) buffer.getChannelData(c).forEach((_, i, d) => { d[i] = Math.floor(i / 48000) === 2 ? Math.sin(i / 48000 * 2 * Math.PI * tone) * 0.5 : 0; });
+          await audio.add(buffer);
+          audio.close();
+        }
+        source.close();
+        await output.finalize();
+        return new File([target.buffer], name, { type: "video/webm" });
+      }
+      const signal = new AbortController().signal;
+      const opened = [];
+      const clipOf = async file => { const clip = await inspectSequenceClip(file, signal); opened.push(clip.input); return clip; };
+      async function read(blob) {
+        const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(blob) });
+        const packets = [];
+        const track = await input.getPrimaryVideoTrack();
+        for await (const packet of new EncodedPacketSink(track).packets()) packets.push(packet);
+        const colors = async (...times) => {
+          const names = [];
+          for (const time of times) {
+            const sample = await new VideoSampleSink(track).getSample(time);
+            const ctx = new OffscreenCanvas(sample.displayWidth, sample.displayHeight).getContext("2d");
+            sample.draw(ctx, 0, 0); sample.close();
+            const px = ctx.getImageData(40, 30, 1, 1).data;
+            names.push(SECONDS.findIndex(c => c.every((v, i) => Math.abs(v - px[i]) < 60)));
+          }
+          return names.join("");
+        };
+        const result = { packets, colors, duration: await input.computeDuration(), audio: await input.getPrimaryAudioTrack(), track };
+        opened.push(input);
+        return result;
+      }
+      const same = (a, b) => a.byteLength === b.byteLength && a.every((v, i) => v === b[i]);
+      const change = (app, id, value) => { const e = app.get(id); if (typeof value === "boolean") e.checked = value; else e.value = value; e.dispatchEvent(new Event("change", { bubbles: true })); };
+      const names = app => [...app.get("timeline-files-list").querySelectorAll("a[download]")].map(a => a.download).join();
+      const note = app => app.get("timeline-copy-note").textContent;
+      const fetchFile = async a => (await fetch(a.href)).blob();
+      const exportNow = async app => {
+        press(app, "timeline-export");
+        await until(() => !app.get("timeline-export").disabled, () => say(app), 30000);
+        assert(!app.get("timeline-result").hidden, say(app));
+      };
+
+      const realConfirm = window.confirm;
+      try {
+        await store.remove(); await store.keepOnly([]);
+        const five = await videoFile("five.webm", 5, { tone: 440 });
+        const other = await videoFile("other.webm", 3, { tone: 440 });
+        const wide = await videoFile("wide.webm", 3, { size: [128, 64], tone: 440 });
+        const quiet = await videoFile("quiet.webm", 3);
+        const clip = await clipOf(five);
+
+        await test("Copies start at the key frame before each cut, and say how much earlier", async () => {
+          const parts = await planCopy([{ clip, start: 1.4, end: 2 }, { clip, start: 4, end: 4.5 }], true);
+          assert(parts.length === 2 && parts[0].extra[0].index === 0 && !parts[1].extra.length, JSON.stringify(parts.map(p => p.extra)));
+          near(parts[0].start, 1, "start"); near(parts[0].extra[0].seconds, 0.4, "extra"); near(parts[1].start, 4, "exact");
+        });
+
+        await test("Joined, cuts with nothing between them copy once; a gap without a key frame can't be cut", async () => {
+          let parts = await planCopy([{ clip, start: 0, end: 1.5 }, { clip, start: 1.5, end: 3 }], true);
+          assert(parts.length === 1 && !parts[0].extra.length && parts[0].end === 3, "a plain split repeats footage");
+          parts = await planCopy([{ clip, start: 0, end: 1.3 }, { clip, start: 1.6, end: 3 }], true);
+          assert(parts.length === 1 && parts[0].extra[0].index === 1, "the gap");
+          near(parts[0].extra[0].seconds, 0.3, "kept gap");
+          // Going back in the clip is a real cut, also when it touches
+          assert((await planCopy([{ clip, start: 2, end: 3 }, { clip, start: 0, end: 2 }], true)).length === 2, "reordered pieces were merged");
+          assert((await planCopy([{ clip, start: 0, end: 1.5 }, { clip, start: 1.5, end: 3 }], false)).length === 2, "separate files were merged");
+        });
+
+        await test("A joined copy holds the source's own frames, in order and without gaps", async () => {
+          const parts = await planCopy([{ clip, start: 3, end: 4 }, { clip, start: 1, end: 1.7 }], true);
+          const file = await copyParts(parts, { keepAudio: true, name: "x" }, signal, () => {});
+          assert(file.name === "x.webm" && file.type.startsWith("video/webm"), `${file.name} ${file.type}`);
+          const [source, copy] = [await read(five), await read(file)];
+          assert(copy.packets.length === 17, `${copy.packets.length} frames`);
+          copy.packets.forEach((packet, i) => {
+            assert(same(packet.data, source.packets[i < 10 ? 30 + i : 10 + i - 10].data), `frame ${i} was changed`);
+            near(packet.timestamp, i / 10, `time of ${i}`, 0.003);
+          });
+          assert(await copy.colors(0.5, 1.5) === "31", await copy.colors(0.5, 1.5));
+        });
+
+        await test("Sound is copied with its picture, or left out", async () => {
+          // The tone is in second 2, which plays from 1 to 2 here
+          const parts = await planCopy([{ clip, start: 0, end: 1 }, { clip, start: 2, end: 4 }], true);
+          const file = await copyParts(parts, { keepAudio: true, name: "x" }, signal, () => {});
+          const context = new OfflineAudioContext(2, 48000, 48000);
+          const sound = await context.decodeAudioData(await file.arrayBuffer());
+          const level = (from, to) => { const d = sound.getChannelData(0).subarray(from * 48000, to * 48000); return Math.sqrt(d.reduce((s, v) => s + v * v, 0) / d.length); };
+          assert(level(0.1, 0.9) < 0.02 && level(1.1, 1.9) > 0.3 && level(2.1, 2.9) < 0.02, [level(0.1, 0.9), level(1.1, 1.9), level(2.1, 2.9)].join());
+          near(sound.duration, 3, "sound length", 0.05);
+          assert(!(await read(await copyParts(parts, { keepAudio: false, name: "x" }, signal, () => {}))).audio, "sound wasn't left out");
+        });
+
+        await test("Clips of one kind join; another size or missing sound is refused by name", async () => {
+          const [b, c, d] = [await clipOf(other), await clipOf(wide), await clipOf(quiet)];
+          const cut = one => ({ clip: one, start: 0, end: 1 });
+          const joined = await read(await copyParts(await planCopy([cut(clip), cut(b)], true), { keepAudio: true, name: "x" }, signal, () => {}));
+          near(joined.duration, 2, "length", 0.03);
+          const refused = async (...list) => { try { await planCopy(list.map(cut), true); return ""; } catch (error) { return error.message; } };
+          assert(/video of “wide\.webm”/.test(await refused(clip, c)), await refused(clip, c));
+          assert(/sound of “quiet\.webm”/.test(await refused(clip, d)), await refused(clip, d));
+          assert((await planCopy([cut(clip), cut(c), cut(d)], false)).length === 3, "separate files don't have to match");
+        });
+
+        await test("Canceling stops a copy", async () => {
+          const controller = new AbortController();
+          const parts = await planCopy([{ clip, start: 0, end: 5 }], true);
+          let failed = null;
+          await copyParts(parts, { keepAudio: true, name: "x" }, controller.signal, () => controller.abort()).catch(error => { failed = error; });
+          assert(failed?.name === "AbortError", `${failed}`);
+        });
+
+        const app = boot();
+        await test("Timeline: copying says what it does and leaves out, then exports the original frames", async () => {
+          choose(app, "video-file-input", five, wide);
+          await until(() => app.get("vbatch-timeline").offsetParent && !app.get("dropzone").classList.contains("loading"), "no batch");
+          press(app, "vbatch-timeline");
+          await until(() => lengths(app) === "5.0s 3.0s" && !app.get("timeline-export").disabled, () => say(app));
+          assert(app.get("timeline-copy-note").hidden && app.get("timeline-copy-skips").hidden, "notes without copying");
+          change(app, "timeline-copy", true);
+          await until(() => /can't be joined without re-encoding/.test(note(app)), () => note(app));
+          assert(app.get("timeline-size").disabled && !app.get("timeline-audio").disabled, "settings that do nothing stayed on");
+          press(app, "timeline-export");
+          await until(() => /can't be joined/.test(say(app)) && !app.get("timeline-export").disabled, () => say(app));
+          await scrollTo(app, 6);
+          press(app, "timeline-delete");
+          await until(() => /exactly at your cut/.test(note(app)), () => note(app));
+          await scrollTo(app, 1.5);
+          press(app, "timeline-split");
+          await scrollTo(app, 0.5);
+          press(app, "timeline-delete");
+          await until(() => /clip 1 by 0\.[45]\d s/.test(note(app)), () => note(app));
+          change(app, "timeline-size", "1080x1920");
+          assert(/output size/.test(app.get("timeline-copy-skips").textContent) && !app.get("timeline-copy-skips").hidden, app.get("timeline-copy-skips").textContent);
+          await exportNow(app);
+          assert(/Not in the copy: the output size/.test(say(app)), say(app));
+          const copy = await read(await fetchFile(app.get("timeline-download")));
+          near(copy.duration, 4, "length", 0.05);
+          assert(same(copy.packets[0].data, (await read(five)).packets[10].data), "the first frame isn't the original");
+          await until(() => /0:04\.0/.test(app.get("timeline-result-info").textContent), () => app.get("timeline-result-info").textContent);
+          change(app, "timeline-size", "first");
+          assert(app.get("timeline-result").hidden, "The old result stayed");
+        });
+
+        await test("Timeline: every clip as its own copied file, with a ZIP of all", async () => {
+          await scrollTo(app, 1.5);
+          press(app, "timeline-split");
+          change(app, "timeline-separate", true);
+          assert(app.get("timeline-export").textContent === "Export 2 files", app.get("timeline-export").textContent);
+          await exportNow(app);
+          assert(names(app) === "five_clip01.webm,five_clip02.webm", names(app));
+          assert(app.get("timeline-download").download === "five_clips.zip" && /Download 2 Clips/.test(app.get("timeline-download").textContent), app.get("timeline-download").download);
+          const links = [...app.get("timeline-files-list").querySelectorAll("a[download]")];
+          near((await read(await fetchFile(links[0]))).duration, 2, "first, from its key frame", 0.05);
+          near((await read(await fetchFile(links[1]))).duration, 2, "second", 0.05);
+        });
+
+        await test("Timeline: re-encoded separate files are cut exactly, each in its clip's own size", async () => {
+          choose(app, "timeline-files", wide);
+          await until(() => lengths(app).split(" ").length === 3 && !app.get("timeline-export").disabled, () => say(app));
+          change(app, "timeline-copy", false);
+          assert(!app.get("timeline-size").disabled && app.get("timeline-copy-note").hidden, "copying stayed on");
+          change(app, "timeline-format", "webm");
+          change(app, "timeline-codec", "vp8");
+          await exportNow(app);
+          assert(names(app) === "five_clip01.webm,five_clip02.webm,wide_clip03.webm", names(app));
+          const links = [...app.get("timeline-files-list").querySelectorAll("a[download]")];
+          const files = await Promise.all(links.map(async a => read(await fetchFile(a))));
+          near(files[0].duration, 1.5, "first", 0.05); near(files[1].duration, 2, "second", 0.05); near(files[2].duration, 3, "third", 0.05);
+          assert(await files[0].colors(0.2, 1) === "12" && await files[2].colors(1.5) === "1", "wrong pictures");
+          assert(files[0].track.displayWidth === 96 && files[2].track.displayWidth === 128, "sizes");
+        });
+
+        await test("Both switches come back with the saved timeline", async () => {
+          change(app, "timeline-copy", true);
+          await until(async () => { const saved = await store.load(); return saved?.output.copy === true && saved.output.separate === true; }, "not saved");
+          await until(() => /backed up/.test(app.get("timeline-backup").textContent), "no backup");
+          app.get("home-link").click();
+          await sleep(200);
+          const again = boot();
+          await until(() => !again.get("resume-project").hidden, "no resume card");
+          press(again, "resume-open");
+          await until(() => lengths(again).split(" ").length === 3 && !again.get("timeline-export").disabled, () => say(again));
+          assert(again.get("timeline-copy").checked && again.get("timeline-separate").checked && again.get("timeline-export").textContent === "Export 3 files", "not restored");
+          window.confirm = () => true;
+          again.get("home-link").click();
+          await sleep(200);
+        });
+
+        await store.remove(); await store.keepOnly([]);
+        host.remove();
+        results.textContent = `All ${passed.length} tests passed.\n- ${passed.join("\n- ")}`;
+        document.body.dataset.result = "passed";
+      } catch (error) {
+        results.textContent = `FAILED after ${passed.length}: ${error.stack ?? error}\nPassed:\n- ${passed.join("\n- ")}`;
+        document.body.dataset.result = "failed";
+      } finally {
+        window.confirm = realConfirm;
+        opened.forEach(input => input.dispose());
+      }
+    </script>
+  </body>
+</html>

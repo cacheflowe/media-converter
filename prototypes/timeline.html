@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Timeline playback prototype</title>
+    <style>
+      main { max-width: 760px; }
+      #stage { display: block; width: 100%; max-height: 52vh; object-fit: contain; background: #000; border-radius: var(--pico-border-radius); }
+      .strip-frame { position: relative; }
+      .strip-frame::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 2px; margin-left: -1px; background: var(--pico-color); pointer-events: none; }
+      #strip { overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+      #strip::-webkit-scrollbar { display: none; }
+      #blocks { display: flex; padding: 0 50%; width: max-content; }
+      #blocks button { flex: none; box-sizing: border-box; height: 64px; margin: 0; padding: 4px; overflow: hidden; border: 2px solid transparent; background-clip: padding-box; border-radius: 8px; background-color: var(--pico-secondary-background); background-size: auto 100%; background-repeat: repeat-x; }
+      #blocks button[aria-pressed="true"] { border-color: var(--pico-contrast); }
+      #time { text-align: center; font-variant-numeric: tabular-nums; }
+      #cuts-frame { overflow-x: auto; }
+      #cuts { font-variant-numeric: tabular-nums; margin: 0; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="container ui-stack">
+      <hgroup>
+        <h1>Timeline playback prototype</h1>
+        <p>Plays several clips back to back without joining them first. Nothing is saved or uploaded.</p>
+      </hgroup>
+      <input type="file" id="files" accept="video/*" multiple hidden />
+      <div class="ui-toolbar" id="sources"></div>
+      <p class="ui-hint" id="status" role="status">Add a few clips from your phone, or use the samples.</p>
+      <div class="ui-stack" id="editor" hidden>
+        <canvas id="stage" width="1280" height="720"></canvas>
+        <div id="time">0:00.0</div>
+        <div class="strip-frame"><div id="strip" tabindex="0" aria-label="Timeline: scroll to move through the video"><div id="blocks"></div></div></div>
+        <div class="ui-toolbar ui-toolbar--compact" id="tools"></div>
+        <div id="options"></div>
+        <article>
+          <header>Smoothness</header>
+          <p id="verdict" class="ui-callout" role="status">Press play and let it run across a few cuts.</p>
+          <div id="cuts-frame"><table id="cuts" hidden>
+            <thead><tr><th>Cut</th><th>Next frame late by</th><th>Freeze at the cut</th><th>Ready in time</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="ui-toolbar ui-toolbar--compact" id="report-tools"></div>
+        </article>
+      </div>
+    </main>
+    <script type="module" src="./timeline.ts"></script>
+  </body>
+</html>

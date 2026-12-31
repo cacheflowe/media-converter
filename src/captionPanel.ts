@@ -11,27 +11,15 @@ import {
   drawCaption,
   findCue,
   groupCaptions,
-  HIGHLIGHT_COLORS,
   toSrt,
   toVtt,
   type CaptionCue,
-  type CaptionStyle,
 } from "./captions";
-import {
-  cueBounds,
-  deleteCue,
-  insertCue,
-  mergeWithNext,
-  retimeCue,
-  setCueText,
-  shiftAll,
-  splitCue,
-  tokenize,
-} from "./captionEdit";
+import { insertCue, shiftAll } from "./captionEdit";
+import { createCaptionEditor, cueLabel } from "./captionEditor";
+import { createCaptionStyle, type SavedCaptionStyle } from "./captionStyle";
 import type { ToolkitRoot } from "./toolkitCore";
 import { sourceTimeToMixTime } from "./audioMix";
-import { bindTimeField, createTimeline } from "./uiTimeline";
-import { uiIcon } from "./uiKit";
 import {
   captionsForOutput,
   captionTimeToSourceTime,
@@ -82,11 +70,7 @@ export function createCaptionPanel(
   const progress = get<HTMLProgressElement>("caption-progress");
   const status = get<HTMLElement>("caption-status");
   const results = get<HTMLElement>("caption-results");
-  const burn = get<HTMLInputElement>("caption-burn");
-  const position = get<HTMLSelectElement>("caption-position");
-  const size = get<HTMLSelectElement>("caption-size");
-  const color = get<HTMLSelectElement>("caption-color");
-  const uppercase = get<HTMLInputElement>("caption-uppercase");
+  const style = createCaptionStyle(root, "caption", () => render());
   const summary = get<HTMLElement>("caption-summary");
   const srtBtn = get<HTMLButtonElement>("caption-download-srt");
   const vttBtn = get<HTMLButtonElement>("caption-download-vtt");
@@ -149,15 +133,6 @@ export function createCaptionPanel(
     video.currentTime = target;
   }
 
-  function getStyle(): CaptionStyle {
-    return {
-      position: position.value as CaptionStyle["position"],
-      size: size.value as CaptionStyle["size"],
-      highlight: HIGHLIGHT_COLORS[color.value] ?? null,
-      uppercase: uppercase.checked,
-    };
-  }
-
   // --- Preview over the player ---
   // A canvas over the video (below the crop overlay) draws the caption at the
   // player's position with the same function the export uses. It ignores the
@@ -201,7 +176,7 @@ export function createCaptionPanel(
 
     const frame = deps.getFrame();
     if (frame) renderPreview(frame, cue, t ?? 0);
-    if (!cue || t === null || !burn.checked || !frame || !w) return;
+    if (!cue || t === null || !style.burns() || !frame || !w) return;
     const scale = w / frame.width;
     const { region } = frame;
     drawCaption(
@@ -209,7 +184,7 @@ export function createCaptionPanel(
       { x: region.x * scale, y: region.y * scale, width: region.width * scale, height: region.height * scale },
       cue,
       t,
-      getStyle(),
+      style.read(),
     );
   }
 
@@ -237,7 +212,7 @@ export function createCaptionPanel(
     const sx = video.videoWidth / frame.width;
     const sy = video.videoHeight / frame.height;
     previewCtx.drawImage(video, region.x * sx, region.y * sy, region.width * sx, region.height * sy, 0, 0, w, h);
-    if (cue && burn.checked) drawCaption(previewCtx, { x: 0, y: 0, width: w, height: h }, cue, t, getStyle());
+    if (cue && style.burns()) drawCaption(previewCtx, { x: 0, y: 0, width: w, height: h }, cue, t, style.read());
   }
 
   previewCanvas.addEventListener("click", () => {
@@ -260,90 +235,48 @@ export function createCaptionPanel(
   events.forEach((ev) => video.addEventListener(ev, render));
   const resizeObserver = new ResizeObserver(render);
   resizeObserver.observe(video);
-  [burn, position, size, color, uppercase].forEach((el) => el.addEventListener("change", render));
 
   // --- Caption list and editor ---
   // Each caption is a row; clicking one jumps there and opens the editor under
   // it: the text (applied as you type, so the preview follows), its timing, and
   // split / merge / delete.
-  const editor = document.createElement("div");
-  editor.className = "caption-editor";
-  const smallButton = (attrs: string, icon: Parameters<typeof uiIcon>[0], text: string, title: string) =>
-    `<button type="button" class="secondary outline ui-btn-sm" ${attrs} title="${title}" aria-label="${title}">${uiIcon(icon)}${text}</button>`;
-  editor.innerHTML = `
-    <input type="text" class="caption-edit-text" aria-label="Caption text" spellcheck="true" />
-    <div class="caption-edit-timeline"></div>
-    <div class="ui-timeline-controls"><div class="ui-timeline-controls-row">
-      <div class="ui-timeline-edge">
-        <label class="ui-time-label">Start <input type="text" class="caption-edit-start" aria-label="Caption start" /></label>
-        ${smallButton('data-playhead="start"', "mark-in", "", "Set the start to the playhead")}
-      </div>
-      <div class="ui-timeline-edge ui-timeline-edge--end">
-        ${smallButton('data-playhead="end"', "mark-out", "", "Set the end to the playhead")}
-        <label class="ui-time-label">End <input type="text" class="caption-edit-end" aria-label="Caption end" /></label>
-      </div>
-    </div></div>
-    <div class="ui-toolbar ui-toolbar--compact caption-edit-actions">
-      ${smallButton('data-action="split"', "scissors", "Split at cursor", "Split where the text cursor is")}
-      ${smallButton('data-action="merge"', "merge", "Merge with next", "Join with the next caption")}
-      ${smallButton('data-action="delete"', "trash", "Delete", "Delete this caption")}
-    </div>`;
-  const textInput = editor.querySelector<HTMLInputElement>(".caption-edit-text")!;
-
-  // Timing on the shared timeline: all captions as ranges (the selected one has
-  // grips), zoomed to the selected caption. Times are caption (source audio) time.
-  const CAPTION_STEP = 0.05;
-  const cueTimeline = createTimeline({
-    label: "Caption timing",
-    minLength: 0.1,
-    fineStep: () => CAPTION_STEP,
-    onSeek: (time) => seekCaption(time),
-    onSelect: (index) => {
+  const editor = createCaptionEditor({
+    getCues: () => cues,
+    getSelected: () => selected,
+    select(index) {
       selected = index;
       renderList();
       seekCaption(cues[index].start + 0.01);
     },
-    onChange: ({ ranges, active }) => retimeSelected(ranges[active].start, ranges[active].end),
+    commit: (next, select) => commit(next, select),
+    type(next, first) {
+      if (first) history.push(cues);
+      shiftOf.set(next, getShift(cues));
+      cues = next;
+      const row = list.children[selected]?.querySelector(".caption-text");
+      if (row) row.textContent = cueLabel(cues[selected]);
+      undoBtn.disabled = resetBtn.disabled = false;
+      render();
+    },
+    endTyping(next, select, undone) {
+      if (undone) history.pop();
+      if (!shiftOf.has(next)) shiftOf.set(next, getShift(cues));
+      cues = next;
+      selected = select;
+      renderList();
+    },
+    seek: seekCaption,
+    playhead: editorPlayhead,
+    noPlayhead: "Place the playhead within the added audio before setting caption timing.",
+    message: (text) => (status.textContent = text),
   });
-  editor.querySelector(".caption-edit-timeline")!.append(cueTimeline.element);
-  const showStart = bindTimeField(editor.querySelector<HTMLInputElement>(".caption-edit-start")!, {
-    step: () => CAPTION_STEP,
-    onCommit: (t) => cues[selected] && retimeSelected(t, cues[selected].end),
-  });
-  const showEnd = bindTimeField(editor.querySelector<HTMLInputElement>(".caption-edit-end")!, {
-    step: () => CAPTION_STEP,
-    onCommit: (t) => cues[selected] && retimeSelected(cues[selected].start, t),
-  });
-
-  /** Applies new timing to the selected caption, or explains why there's no room. */
-  function retimeSelected(start: number, end: number) {
-    const cue = cues[selected];
-    if (!cue) return;
-    const next = retimeCue(cues, selected, start, end);
-    if (next === cues) {
-      const { min, max } = cueBounds(cues, selected);
-      const until = Number.isFinite(max) ? formatTime(max) : "the end";
-      status.textContent = `No room: this caption has to stay between ${formatTime(min)} and ${until}.`;
-      updateEditor();
-      return;
-    }
-    status.textContent = "";
-    const movedStart = next[selected].start !== cue.start;
-    commit(next);
-    // Show the edge that moved
-    const moved = cues[selected];
-    seekCaption(movedStart ? moved.start + 0.01 : Math.max(moved.start, moved.end - 0.05));
-  }
 
   for (const event of ["timeupdate", "seeked"]) {
     video.addEventListener(event, () => {
       const t = editorPlayhead();
-      if (t !== null) cueTimeline.setPlayhead(t);
+      if (t !== null) editor.setPlayhead(t);
     });
   }
-  const mergeBtn = editor.querySelector<HTMLButtonElement>('[data-action="merge"]')!;
-
-  const cueLabel = (cue: CaptionCue) => cue.words.map((w) => w.text).join(" ");
 
   /** Replaces the captions, keeping the old list for undo. */
   function commit(next: CaptionCue[], select = selected) {
@@ -360,30 +293,9 @@ export function createCaptionPanel(
     const previous = history.pop();
     if (!previous) return;
     cues = previous;
-    textBase = null;
+    editor.forgetTyping();
     if (selected >= cues.length) selected = -1;
     renderList();
-  }
-
-  function updateEditor() {
-    const cue = cues[selected];
-    if (!cue) return;
-    if (root.activeElement !== textInput) textInput.value = cueLabel(cue);
-    showStart(cue.start);
-    showEnd(cue.end);
-    mergeBtn.disabled = selected >= cues.length - 1;
-    const total = Math.max(cues[cues.length - 1].end + 5, cueTimeline.getDuration());
-    if (total !== cueTimeline.getDuration()) cueTimeline.setDuration(total);
-    cueTimeline.setRanges(cues.map((c) => ({ start: c.start, end: c.end })), selected);
-    // Zoom to the caption (with some of its neighbours) unless it's already in view
-    const view = cueTimeline.getView();
-    const wide = view.end - view.start > Math.max(12, (cue.end - cue.start) * 6);
-    if (wide || cue.start < view.start || cue.end > view.end) {
-      const pad = Math.max(1.5, (cue.end - cue.start) * 0.75);
-      cueTimeline.setView(cue.start - pad, cue.end + pad);
-    }
-    const playhead = editorPlayhead();
-    if (playhead !== null) cueTimeline.setPlayhead(playhead);
   }
 
   /** Burn-in starts switched on; the panel says "On" only once there are captions to burn. */
@@ -418,88 +330,14 @@ export function createCaptionPanel(
           }
         });
         li.append(button);
-        if (i === selected) li.append(editor);
+        if (i === selected) li.append(editor.element);
         return li;
       }),
     );
-    updateEditor();
+    editor.update();
     activeRow = null;
     render();
   }
-
-  // Text: applied as you type. One undo step per edit; Escape puts back what
-  // was there when you started; emptying the field deletes the caption.
-  let textBase: CaptionCue[] | null = null;
-  textInput.addEventListener("input", () => {
-    if (selected < 0) return;
-    if (!textBase) {
-      textBase = cues;
-      history.push(cues);
-    }
-    if (!tokenize(textInput.value).length) return; // deleted when you leave the field
-    cues = setCueText(textBase, selected, textInput.value);
-    shiftOf.set(cues, getShift(textBase));
-    const row = list.children[selected]?.querySelector(".caption-text");
-    if (row) row.textContent = cueLabel(cues[selected]);
-    undoBtn.disabled = resetBtn.disabled = false;
-    render();
-  });
-  textInput.addEventListener("change", () => {
-    const base = textBase;
-    textBase = null;
-    if (base && selected >= 0 && !tokenize(textInput.value).length) {
-      cues = deleteCue(base, selected);
-      shiftOf.set(cues, getShift(base));
-      selected = -1;
-      renderList();
-    }
-  });
-  textInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") textInput.blur();
-    else if (e.key === "Escape" && textBase) {
-      cues = textBase;
-      textBase = null;
-      history.pop();
-      textInput.value = cueLabel(cues[selected]);
-      textInput.blur();
-      renderList();
-    }
-  });
-
-  // Set an edge to the playhead
-  editor.querySelectorAll<HTMLButtonElement>("[data-playhead]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const cue = cues[selected];
-      if (!cue) return;
-      const value = editorPlayhead();
-      if (value === null) {
-        status.textContent = "Place the playhead within the added audio before setting caption timing.";
-        return;
-      }
-      if (button.dataset.playhead === "start") retimeSelected(value, cue.end);
-      else retimeSelected(cue.start, value);
-    });
-  });
-
-  editor.querySelector('[data-action="split"]')!.addEventListener("click", () => {
-    if (selected < 0) return;
-    // Words before the text cursor stay in this caption (one the cursor is inside stays too)
-    const caret = textInput.selectionStart ?? textInput.value.length;
-    const next = splitCue(cues, selected, tokenize(textInput.value.slice(0, caret)).length);
-    if (!next) {
-      status.textContent = "To split, click in the text between two words, then Split.";
-      return;
-    }
-    status.textContent = "";
-    commit(next);
-  });
-  mergeBtn.addEventListener("click", () => {
-    const next = selected >= 0 ? mergeWithNext(cues, selected) : null;
-    if (next) commit(next);
-  });
-  editor.querySelector('[data-action="delete"]')!.addEventListener("click", () => {
-    if (selected >= 0) commit(deleteCue(cues, selected), -1);
-  });
 
   undoBtn.addEventListener("click", undo);
   addBtn.addEventListener("click", () => {
@@ -515,8 +353,7 @@ export function createCaptionPanel(
     }
     status.textContent = "";
     commit(added.cues, added.index);
-    textInput.focus();
-    textInput.select();
+    editor.focusText();
   });
   // Shift all: how far the captions have been moved from the transcript's
   // timing. Stored per caption list, so undo and reset show the right value.
@@ -546,7 +383,7 @@ export function createCaptionPanel(
   // Ctrl/Cmd+Z in the panel (outside the text field, which has its own undo)
   root.getElementById("panel-captions")?.addEventListener("keydown", (e) => {
     const ke = e as KeyboardEvent;
-    if ((ke.ctrlKey || ke.metaKey) && !ke.shiftKey && ke.key.toLowerCase() === "z" && ke.target !== textInput) {
+    if ((ke.ctrlKey || ke.metaKey) && !ke.shiftKey && ke.key.toLowerCase() === "z" && !(ke.target as HTMLElement).matches("input[type=text]")) {
       ke.preventDefault();
       undo();
     }
@@ -657,7 +494,7 @@ export function createCaptionPanel(
     cues = [];
     history = [];
     selected = -1;
-    textBase = null;
+    editor.forgetTyping();
     syncIdle();
     list.replaceChildren();
     results.style.display = "none";
@@ -687,11 +524,11 @@ export function createCaptionPanel(
     /** Captions and style for the export, or null when there's nothing to burn in. */
     getBurnIn() {
       const timeline = deps.getTimeline();
-      if (!burn.checked || !cues.length || !timeline) return null;
+      if (!style.burns() || !cues.length || !timeline) return null;
       const output = outputCues();
       return output.length ? {
         cues: output,
-        style: getStyle(),
+        style: style.read(),
         toCaptionTime: (sourceTime: number) => sourceTimeToMixTime(sourceTime, timeline),
       } : null;
     },
@@ -715,6 +552,16 @@ export function createCaptionPanel(
       showResults();
       status.textContent = "Using the transcript from Edit by Transcript.";
       return true;
+    },
+    /** Takes finished captions of the original soundtrack, e.g. from the timeline. */
+    useCaptions(next: CaptionCue[], look: SavedCaptionStyle) {
+      if (running || !next.length) return;
+      words = next.flatMap((cue) => cue.words);
+      style.restore(look);
+      showResults();
+      cues = next;
+      renderList();
+      status.textContent = "These are the captions from your timeline.";
     },
     onVideoLoaded() {
       sourceSelect.value = "original";

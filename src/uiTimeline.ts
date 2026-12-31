@@ -13,6 +13,8 @@
 //
 // It owns no media: callers react to `onSeek` / `onInput` / `onChange`.
 
+import { dragFineness, FINE_DRAG_SLOWDOWN } from "./fineDrag";
+
 export type TimeRange = { start: number; end: number };
 
 export type TimelineState = { ranges: TimeRange[]; active: number };
@@ -99,9 +101,6 @@ function rulerLabel(t: number, step: number) {
 }
 
 const RULER_STEPS = [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
-const FINE_DRAG_PX = 120;
-/** How much Shift slows a drag (at most; see dragRate). */
-const FINE_DRAG_SLOWDOWN = 8;
 
 type Drag =
   | { kind: "start" | "end"; pointerId: number; lastX: number; startY: number; value: number }
@@ -314,8 +313,7 @@ export function createTimeline(opts: TimelineOptions): Timeline {
     const width = track.clientWidth || 1;
     const normal = span() / width;
     const fine = Math.min(normal / FINE_DRAG_SLOWDOWN, Math.max(fineStep(), normal / 50));
-    const dragFineness = e.pointerType !== "mouse" ? Math.min(1, Math.max(0, (e.clientY - startY) / FINE_DRAG_PX)) : 0;
-    const fineness = e.shiftKey ? 1 : dragFineness;
+    const fineness = dragFineness(e, startY);
     return { perPixel: normal + (fine - normal) * fineness, isFine: fineness > 0.5 };
   }
 

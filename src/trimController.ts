@@ -1,4 +1,4 @@
-// Trim editor shared by the video and audio workspaces, built on the shared
+// The audio editor's Time Crop, built on the shared
 // timeline component (src/uiTimeline.ts): filmstrip / waveform track, draggable
 // start/end handles and range body, playhead scrubbing, time fields for exact
 // entry, frame stepping, and "set to playhead" buttons.
@@ -48,8 +48,6 @@ export interface TrimControllerOptions {
   totalLabel?: HTMLElement;
   /** Adds a download button to each section row (e.g. export that section on its own). */
   onExportSection?: (range: TrimRange, index: number) => void;
-  /** One step (seconds) for keys, frame buttons and fine drags (e.g. one video frame). Default 0.01. */
-  fineSecondsPerPixel?: () => number;
   /** Fired when the enable state or the selected range changes. */
   onChange?: () => void;
 }
@@ -57,13 +55,10 @@ export interface TrimControllerOptions {
 export interface TrimController {
   /** Set the media duration; resets to a single full-clip section. */
   setDuration(duration: number): void;
-  isEnabled(): boolean;
   /** The active section's range, or null when trimming is disabled. */
   getRange(): TrimRange | null;
   /** All sections, sorted and with overlaps merged (touching ones stay separate), or null when trimming is disabled. */
   getRanges(): TrimRange[] | null;
-  /** Turns trimming on with these sections (merged where they overlap), e.g. scenes to keep, one section each. */
-  setRanges(ranges: TrimRange[]): void;
   /** The timeline, e.g. to set a filmstrip or waveform background. */
   timeline: Timeline;
 }
@@ -94,7 +89,8 @@ export function createTrimController(
 ): TrimController {
   const { media, enable, host, onChange } = opts;
   const { sectionList, addSectionButton, totalLabel } = opts;
-  const step = () => opts.fineSecondsPerPixel?.() ?? 0.01;
+  /** One step (seconds) for keys, step buttons and fine drags. */
+  const step = () => 0.01;
   let duration = 0;
   let isDragging = false;
 
@@ -427,7 +423,7 @@ export function createTrimController(
     !media.paused && playMode === "section" ? media.pause() : playSection(), "Play section");
   const playAllButton = iconButton("play", "Play all sections in order", () =>
     !media.paused && playMode === "all" ? media.pause() : playAll(), "Play all");
-  if (transport && sectionList) {
+  if (transport) {
     transport.className = "ui-toolbar ui-toolbar--compact trim-transport";
     transport.append(transportLabel, toStartButton, playSectionButton, playAllButton);
     controls.after(transport); // right under the timeline and its Start / End row
@@ -607,26 +603,8 @@ export function createTrimController(
       render();
       renderPlayhead();
     },
-    isEnabled: () => enable.checked,
     getRange: () =>
       enable.checked ? { start: active.start, end: active.end, label: active.label } : null,
     getRanges: () => (enable.checked ? mergeRanges(sections) : null),
-    setRanges(ranges: TrimRange[]) {
-      if (!duration) return;
-      const clamped = mergeRanges(ranges)
-        .map((r) => ({
-          start: Math.max(0, r.start),
-          end: Math.min(duration, r.end),
-          label: r.label,
-        }))
-        .filter((r) => r.end - r.start >= MIN_LEN);
-      if (!clamped.length) return;
-      sections = clamped;
-      active = sections[0];
-      enable.checked = true;
-      media.pause();
-      media.currentTime = active.start;
-      render();
-    },
   };
 }

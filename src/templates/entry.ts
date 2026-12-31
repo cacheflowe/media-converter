@@ -11,7 +11,7 @@ const FEATURE_GROUPS: FeatureGroup[] = [
     how: "Most of these can be combined in one export.",
     wide: true,
     features: [
-      { icon: "scissors", name: "Trim and cut", text: "Keep one or more sections, joined or as separate files." },
+      { icon: "scissors", name: "Trim and cut", text: "Split, trim and reorder on a timeline." },
       { icon: "transcript", name: "Edit by transcript", text: "Delete words, pauses and “ums” to cut the video.", ai: true },
       { icon: "scenes", name: "Find scenes", text: "Detect the cuts, then keep or download the shots you want." },
       { icon: "crop", name: "Crop, resize, rotate", text: "Drag a crop box on the picture or type exact sizes." },
@@ -24,7 +24,7 @@ const FEATURE_GROUPS: FeatureGroup[] = [
       { icon: "film", name: "Smooth the motion", text: "Create in-between frames for higher frame rates or slow motion.", ai: true },
       { icon: "upscale", name: "Upscale 2×", text: "Enlarge low-resolution footage with sharper detail.", ai: true },
       { icon: "image", name: "Pull out a piece", text: "Save a GIF, a still frame, the soundtrack or a transcript." },
-      { icon: "compress", name: "Convert or shrink", text: "MP4 or WebM at the quality you choose, or trim without re-encoding." },
+      { icon: "compress", name: "Convert or shrink", text: "MP4 or WebM at the quality you choose, or copy it without re-encoding." },
     ],
   },
   {
@@ -56,7 +56,7 @@ const FEATURE_GROUPS: FeatureGroup[] = [
     features: [
       { icon: "copy", name: "Batch convert", text: "Same settings for every image, video or audio file, in one ZIP." },
       { icon: "sparkles", name: "Batch AI cleanup", text: "Upscale, remove backgrounds or clean up voices across the set.", ai: true },
-      { icon: "merge", name: "Join videos", text: "Order and trim clips, then export them as one video." },
+      { icon: "film", name: "Join videos on a timeline", text: "Split, trim, reorder, crop and caption several clips as one video, with music." },
       { icon: "media", name: "Browse a folder", text: "Preview its media and open files to edit without leaving it." },
     ],
   },
@@ -105,6 +105,17 @@ const featureGroup = (g: FeatureGroup) => /*html*/ `
 
 /** Start screen: drop zone, screen/camera capture cards, organizer entry and feature overview. */
 export const ENTRY_MARKUP = /*html*/ `      <p id="load-error" class="ui-callout ui-callout--danger" role="alert" hidden></p>
+      <!-- Saved work from last time (src/projectAutosave.ts) -->
+      <div id="resume-project" class="ui-callout resume-project" role="region" aria-label="Saved work" hidden>
+        <span id="resume-text" aria-live="polite"></span>
+        <div class="ui-toolbar ui-toolbar--compact">
+          <button type="button" id="resume-open">${uiIcon("undo")}Resume</button>
+          <button type="button" id="resume-choose" hidden>${uiIcon("video")}Choose the video</button>
+          <button type="button" id="resume-skip" class="secondary outline" hidden>Go on without</button>
+          <button type="button" id="resume-discard" class="secondary outline">${uiIcon("trash")}Discard</button>
+        </div>
+        <input type="file" id="resume-file" accept="video/*" multiple hidden />
+      </div>
       <div class="entry-grid">
       <div id="dropzone" role="region" aria-labelledby="dropzone-title">
         <div class="entry-intro">

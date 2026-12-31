@@ -1,7 +1,6 @@
 // "Scenes" panel in the video workspace: detect shot changes, then play,
-// download or trim to any one scene from its row, or keep the ticked scenes as
-// trim sections (the main export re-stitches them with every other setting)
-// or download them as separate clips.
+// download or keep any one scene from its row, or keep the ticked scenes and cut
+// the rest (every export follows that) or download them as separate clips.
 import { logger } from "./logger";
 import {
   BufferTarget,
@@ -23,7 +22,7 @@ export type ScenePanelOptions = {
   getInput: () => Input | null;
   getFileName: () => string | null;
   media: HTMLVideoElement;
-  /** Turns on Time Crop with these sections. */
+  /** Cuts everything but these parts. */
   keepRanges: (ranges: TrimRange[]) => void;
   /** Container ("mp4" | "webm"), codec and quality (1–5) from the main output settings. */
   getOutputSettings: () => { container: string; codec: VideoCodec; quality: number };
@@ -73,9 +72,9 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     keepBtn.disabled = n === 0 || controller !== null;
     exportBtn.disabled = n === 0 || controller !== null;
     keepBtn.textContent =
-      n === scenes.length ? "Copy all scenes to trim" : `Copy ${n} scene${n === 1 ? "" : "s"} to trim`;
+      n === scenes.length ? "Keep all scenes" : `Keep ${n} scene${n === 1 ? "" : "s"}`;
     exportBtn.innerHTML = `${uiIcon("download")}Download ${n} clip${n === 1 ? "" : "s"}${n > 1 ? " (ZIP)" : ""}`;
-    // Per-scene Trim / Download wait while detecting or exporting
+    // Per-scene Keep / Download wait while detecting or exporting
     for (const button of list.querySelectorAll<HTMLButtonElement>("button[data-idle-only]")) {
       button.disabled = controller !== null;
     }
@@ -124,9 +123,9 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
           stopPreviewAt = scene.end;
           void opts.media.play();
         }),
-        rowButton("scissors", "Trim to scene", `Trim the video to scene ${i + 1}`, () => {
+        rowButton("scissors", "Keep only this", `Keep only scene ${i + 1}`, () => {
           opts.keepRanges([{ start: scene.start, end: scene.end, label: sceneTag(i) }]);
-          status.textContent = `Time Crop now keeps only ${sceneLabel(scene, i)}. Export the video to save it with your other settings.`;
+          status.textContent = `The video now keeps only ${sceneLabel(scene, i)}. Export it to save it with your other settings.`;
         }, true),
         rowButton("download", "Download", `Download scene ${i + 1} as a clip`, () => void exportScenes([{ scene, index: i }]), true),
       );
@@ -223,7 +222,7 @@ export function createScenePanel(root: Document | ShadowRoot, opts: ScenePanelOp
     const keep = selectedScenes();
     if (!keep.length) return;
     opts.keepRanges(keep.map((s) => ({ start: s.start, end: s.end, label: sceneTag(scenes.indexOf(s)) })));
-    status.textContent = `Copied ${keep.length} scene${keep.length === 1 ? "" : "s"} to Time Crop, one section each. Adjust them there; exporting the video re-stitches them.`;
+    status.textContent = `The video now keeps ${keep.length} scene${keep.length === 1 ? "" : "s"}. Export it to join them with your other settings.`;
   });
 
   /** Encodes one scene with the main output format, codec and quality (no other edits). */

@@ -74,7 +74,7 @@
           <p><strong>Upscale 2×</strong> <span class="ui-tag">AI</span></p>
           <div class="ui-chip-list">
             <button type="button" class="ui-chip">📁 Kicks</button>
-            <button type="button" class="ui-chip">📁 Snares</button>
+            <button type="button" class="ui-chip" aria-pressed="true">📁 Snares</button>
             <button type="button" class="ui-chip">📁 Field recordings</button>
             <button type="button" class="ui-chip" disabled>📁 Locked</button>
           </div>
@@ -107,6 +107,10 @@
             <li class="ui-list-row"><span class="ui-list-name">a_very_long_file_name_that_truncates_with_an_ellipsis_in_the_row.mp4</span><span class="ui-list-meta">12.4 MB</span></li>
           </ol>
 
+          <h4 class="ui-section-title">Reorderable rows (uiSortable(), .ui-drag-handle, .ui-list-thumb)</h4>
+          <ol class="ui-list" id="demo-sortable"></ol>
+          <p class="ui-hint">Drag the grip, or focus it and press the up / down arrows. Escape cancels a drag.</p>
+
           <h4 class="ui-section-title">Feature switch (.ui-switch-group, uiSwitchGroup())</h4>
           <div id="demo-switch-groups"></div>
           <p class="ui-hint">Every toggleable tool uses this: the switch, then its settings, which show only while it's on (CSS <code>:has()</code>, so code that sets <code>.checked</code> stays in sync).</p>
@@ -134,6 +138,7 @@
           <p class="ui-callout ui-callout--warn">Warning callout: browser or environment caveat.</p>
           <p class="ui-callout ui-callout--danger">Danger callout: permanent deletion warning.</p>
           <p class="ui-callout ui-callout--success">Success callout: verified copy keeps originals.</p>
+          <p class="ui-callout" hidden>Hidden callout: must not show.</p>
 
           <details class="ui-disclosure" open>
             <summary>Inline disclosure tips</summary>
@@ -165,7 +170,7 @@
         <article class="info-card">
           <header class="card-header">Fields (uiRangeField() / uiNumberField())</header>
           <div id="demo-fields" class="ui-stack"></div>
-          <p class="ui-hint"><code>.ui-range</code>: label and value chip on one line, filled track, optional end labels. <code>uiBindRanges(root)</code> keeps the fill and <code>data-format</code> readouts current, also when code sets <code>.value</code>. <code>.ui-input-unit</code> puts the unit inside a number box.</p>
+          <p class="ui-hint"><code>.ui-range</code>: label and value chip on one line, filled track, optional end labels. Hold Shift to drag slowly. <code>uiBindRanges(root)</code> keeps the fill and <code>data-format</code> readouts current, also when code sets <code>.value</code>. <code>.ui-input-unit</code> puts the unit inside a number box.</p>
           <div class="ui-toolbar ui-toolbar--compact">
             <button type="button" class="secondary outline ui-btn-sm" id="demo-range-set">Set size to 40 from code</button>
           </div>
@@ -187,6 +192,16 @@
         </article>
 
         <article class="info-card">
+          <header class="card-header">Clip strip (.ui-clip-strip, createClipStrip())</header>
+          <div id="demo-clip-strip"></div>
+          <div class="ui-toolbar ui-toolbar--compact ui-toolbar--touch">
+            <button type="button" class="secondary outline" id="demo-clip-zoom-out">Zoom out</button>
+            <button type="button" class="secondary outline" id="demo-clip-zoom-in">Zoom in</button>
+          </div>
+          <p class="ui-hint">Clips scroll under a fixed playhead (<span id="demo-clip-time">0:00.0</span>). Tap a clip to go to it, drag its grips to trim, hold and drag to move it; pinch or Ctrl/⌘ + wheel zooms. Items under the clips (<code>setLane()</code>) sit in named lanes; they can be tapped, retimed with their grips and deleted with the Delete key. Lanes with <code>onMove</code> also let you hold and drag an item, and items can carry a waveform and a row. The buttons use <code>.ui-toolbar--touch</code>: 44 px on touch screens.</p>
+        </article>
+
+        <article class="info-card">
           <header class="card-header">SVG Icons (.ui-icon)</header>
           <div id="demo-icons" class="ui-chip-list" style="max-height: none"></div>
           <p class="ui-hint">Shared crisp stroke icons from <code>uiIcon()</code>; folder paths and chips intentionally keep the <code>📁</code> emoji for legibility.</p>
@@ -196,10 +211,103 @@
 
     <script type="module">
       import "../src/style.css";
-      import { UI_ICONS, uiBindRanges, uiIcon, uiNumberField, uiProgressEnd, uiProgressStart, uiRangeField, uiStatus, uiSwitchGroup, uiToast } from "../src/uiKit.ts";
+      import { UI_ICONS, uiBindRanges, uiDragHandle, uiIcon, uiNumberField, uiProgressEnd, uiProgressStart, uiRangeField, uiSortable, uiStatus, uiSwitchGroup, uiToast } from "../src/uiKit.ts";
+      import { createClipStrip } from "../src/uiClipStrip.ts";
       import { createFolderTree } from "../src/uiFolderTree.ts";
       import { bindTimeField, createTimeline, formatTimecode } from "../src/uiTimeline.ts";
       import { waveformPaint } from "../src/timelineBackgrounds.ts";
+
+      // Clip strip: the caller owns the clips and passes every change back in
+      let demoClips = [["Beach", 200], ["Dinner", 30], ["Fireworks", 280]].map(([label, hue], id) => ({
+        id, label, start: 0, end: 3 + id, min: 0, max: 3 + id,
+        paint: (ctx, w, h, view) => {
+          for (let t = Math.floor(view.start); t < view.end; t++) {
+            ctx.fillStyle = `hsl(${hue} 45% ${35 + (t % 2) * 10}%)`;
+            ctx.fillRect(((t - view.start) / (view.end - view.start)) * w, 0, w, h);
+          }
+        },
+      }));
+      const demoOffset = (index) => demoClips.slice(0, index).reduce((sum, clip) => sum + clip.end - clip.start, 0);
+      const demoSeek = (time) => {
+        document.getElementById("demo-clip-time").textContent = formatTimecode(time, 1);
+        strip.setTime(time);
+        strip.setCurrent(demoClips.findLastIndex((_, index) => time >= demoOffset(index) - 1e-4));
+      };
+      const strip = createClipStrip({
+        label: "Demo clips",
+        onScrub: demoSeek,
+        onSelect: (index) => demoSeek(demoOffset(index)),
+        onTrim: (index, edge, time, final) => {
+          if (!final) return;
+          demoClips = demoClips.map((clip, i) => (i === index ? { ...clip, [edge]: time } : clip));
+          strip.setClips(demoClips);
+          demoSeek(demoOffset(index));
+        },
+        onMove: (from, to) => {
+          demoClips.splice(to, 0, ...demoClips.splice(from, 1));
+          strip.setClips(demoClips);
+          demoSeek(demoOffset(to));
+        },
+        lanes: {
+          captions: {
+            itemLabel: "Caption",
+            onSelect: (index) => demoLane(index),
+            onTrim: (index, edge, time, final) => {
+              if (!final) return;
+              demoItems[index][edge] = time;
+              demoLane(index);
+            },
+            onDelete: (index) => { demoItems.splice(index, 1); demoLane(-1); },
+          },
+          sounds: {
+            itemLabel: "Sound",
+            onSelect: (index) => demoSoundLane(index),
+            onTrim: (index, edge, time, final) => {
+              if (!final) return;
+              demoSounds[index][edge] = time;
+              demoSoundLane(index);
+            },
+            onMove: (index, time, final) => {
+              if (!final) return;
+              const sound = demoSounds[index];
+              const by = time - sound.start;
+              demoSounds[index] = { ...sound, start: time, end: sound.end + by, at: sound.at + by };
+              demoSoundLane(index);
+            },
+            onDelete: (index) => { demoSounds.splice(index, 1); demoSoundLane(-1); },
+          },
+        },
+      });
+      document.getElementById("demo-clip-strip").append(strip.element);
+      strip.setClips(demoClips);
+      const demoItems = [["What a day", 0.5, 2], ["at the beach", 2.2, 3.8], ["then dinner", 5, 6.5]].map(([text, start, end]) => ({ text, start, end }));
+      const demoLane = (picked) => strip.setLane("captions", demoItems.map((item, i) => (
+        { ...item, min: demoItems[i - 1]?.end ?? 0, max: demoItems[i + 1]?.start ?? 12 })), picked);
+      demoLane(1);
+      // Two rows, with an outline that stays in place while the ends move
+      const demoWave = `M0 0${Array.from({ length: 200 }, (_, x) => `L${x} ${-Math.abs(Math.sin(x / 3) * Math.sin(x / 17)).toFixed(2)}`).join("")}L200 0Z`;
+      const demoSounds = [{ text: "music.mp3", start: 1, end: 9, at: 0 }, { text: "voice.m4a", start: 3, end: 6, at: 3 }];
+      const demoSoundLane = (picked) => strip.setLane("sounds", demoSounds.map(({ at, ...sound }, row) => (
+        { ...sound, row, min: Math.max(0, at), max: Math.min(12, at + 10), moveMax: 11, wave: { path: demoWave, width: 200, at, length: 10 } })), picked);
+      demoSoundLane(1);
+      demoSeek(3.5);
+      document.getElementById("demo-clip-zoom-in").addEventListener("click", () => strip.zoomBy(1.5));
+      document.getElementById("demo-clip-zoom-out").addEventListener("click", () => strip.zoomBy(1 / 1.5));
+
+      const sortable = document.getElementById("demo-sortable");
+      const sortableNames = ["Intro", "Interview", "Outro"];
+      const renderSortable = () => sortable.replaceChildren(...sortableNames.map((name, i) => {
+        const row = document.createElement("li");
+        row.className = "ui-list-row";
+        row.innerHTML = `<div class="ui-list-main"><img class="ui-list-thumb" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='steelblue'/%3E%3C/svg%3E" /><span class="ui-list-text"><strong>${i + 1}. ${name}</strong><small>0:03.60 – 0:06.00</small></span></div>`;
+        row.prepend(uiDragHandle(name));
+        return row;
+      }));
+      renderSortable();
+      uiSortable(sortable, (from, to) => {
+        sortableNames.splice(to, 0, ...sortableNames.splice(from, 1));
+        renderSortable();
+      });
 
       const progressRegion = document.getElementById("demo-progress-region");
       const progressBar = document.getElementById("demo-progress");

@@ -6,6 +6,8 @@
     <p>Synthetic audio and a fixed transcript; no model downloads.</p>
     <pre id="results" role="status">Running...</pre>
     <script type="module">
+      import { fitWordsToSpeech } from "../src/transcriptEdit.ts";
+      import { groupCaptions } from "../src/captions.ts";
       import {
         cutSpans, findPauses, isFiller, keptRanges, loudnessEnvelope, pauseSlots, sentenceAround, silenceThreshold,
       } from "../src/transcriptEdit.ts";
@@ -66,6 +68,30 @@
         assert(sentenceAround(WORDS, 6).join() === "4,7" && sentenceAround(WORDS, 0).join() === "0,3", "Sentence bounds");
         assert(pauseSlots(WORDS, pauses).join() === "4,8", "Pauses sit before the next word (or at the end)");
         passed.push("Fillers, sentence bounds and pause placement");
+
+        // Sound per [from, to, level]; the rest is silence
+        const sound = (seconds, ...spans) => Float32Array.from({ length: seconds * 100 }, (_, f) =>
+          spans.find(([from, to]) => f >= from * 100 && f < to * 100)?.[2] ?? 0.0001);
+        const w = (text, start, end) => ({ text, start, end });
+        const isNear = (a, b) => Math.abs(a - b) <= 0.1;
+        // Times as real Whisper returned them for speech with pauses at 1-4 s and 5-6.5 s
+        const stretched = [w("the", 0, 0.5), w("workshop", 0.5, 3.4), w("And", 3.2, 4.3), w("part", 4.3, 6.4), w("of", 6.42, 6.6), w("it", 6.6, 8)];
+        const levelsWithPauses = sound(8, [0, 1, 0.2], [4, 5, 0.2], [6.5, 7, 0.2]);
+        const fit = fitWordsToSpeech(stretched, levelsWithPauses);
+        assert(isNear(fit[1].end, 1) && isNear(fit[2].start, 4) && isNear(fit[3].end, 5) && isNear(fit[4].start, 6.5) && isNear(fit[5].end, 7),
+          `Words were not trimmed to their sound: ${JSON.stringify(fit)}`);
+        assert(fit.every((word, k) => word.end > word.start && (!k || word.start >= fit[k - 1].end - 1e-9)), "Fitted words overlap or run backwards");
+        const shown = groupCaptions(fit);
+        assert(shown.length === 3 && shown[0].end < 1.5 && shown[1].start > 3.8 && shown[1].end < 5.5 && shown[2].start > 6.3,
+          `Captions still run across pauses: ${JSON.stringify(shown)}`);
+        const steady = fitWordsToSpeech(stretched, new Float32Array(800).fill(0.1));
+        assert(steady.every((word, k) => word.start >= stretched[k].start - 1e-9), "Steady sound should not pull words earlier");
+        // A much quieter clip joined after a loud one: its words are speech, not a pause
+        const quietWords = [w("loud", 0, 2), w("soft", 4, 4.4), w("spoken", 4.4, 5), w("words", 5, 7.5), w("here", 7.5, 8)];
+        const quiet = fitWordsToSpeech(quietWords, sound(9, [0, 2, 0.5], [4, 5.5, 0.004], [7.5, 8, 0.004]));
+        assert(isNear(quiet[1].start, 4) && isNear(quiet[2].end, 5) && isNear(quiet[3].end, 5.5) && isNear(quiet[4].start, 7.5),
+          `Quiet clip's words were misplaced: ${JSON.stringify(quiet)}`);
+        passed.push("Words stretched over silence shrink to their sound, also in a quiet clip joined to a loud one");
 
         const base = { words: WORDS, cutWords: new Set(), pauses, cutPauses: new Set(), duration: 10, padding: 0.15 };
         assert(keptRanges(base) === null, "Nothing cut should keep the whole video");

@@ -1,6 +1,6 @@
 // Markup fragment composed into TOOLKIT_MARKUP by src/toolkitTemplate.ts.
 import { uiIcon, uiSwitch } from "../uiKit";
-import { audioOutputCard, configCard, consoleCard, trimSectionsMarkup, trimTimelineHint, enhanceVoiceCard, transcriptExportCard, privacyNotice, outputFolderCard, saveTarget } from "./sharedCards";
+import { audioOutputCard, configCard, consoleCard, enhanceVoiceCard, transcriptExportCard, privacyNotice, outputFolderCard, saveTarget } from "./sharedCards";
 
 /** Single-audio workspace (`src/audioWorkflow.ts`). */
 export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="workshop-layout" style="display: none">
@@ -51,9 +51,32 @@ export const AUDIO_MARKUP = /*html*/ `        <div id="audio-workspace" class="w
                   ${uiSwitch({ id: "audio-enable-trim", label: "Trim / keep sections" })}
                 <div id="audio-trim-controls" class="ui-switch-body">
                   <div id="audio-trim-timeline" class="ui-stack"></div>
-                  ${trimTimelineHint("audio")}
+                  <small class="ui-hint">
+                    Drag the handles to set the start and end, or drag the highlighted range to move it. Drag the playhead's handle or
+                    the time ruler (or press a gap) to scrub. Hold <kbd>Shift</kbd> for fine precision (touch: drag down, then
+                    sideways). Type exact times (<code>1:02.5</code> or <code>62.5</code>) in Start / End.
+                  </small>
 
-                  ${trimSectionsMarkup("audio-", "audio")}
+                  <!-- Wired by createTrimController's section options -->
+                  <div class="trim-sections">
+                    <div class="trim-sections-header">
+                      <span class="trim-sections-title">Sections</span>
+                      <span>Output length: <span class="time-val" id="audio-trim-total">0.00s</span></span>
+                    </div>
+                    <ol id="audio-trim-section-list" class="ui-list"></ol>
+                    <button type="button" id="audio-trim-add-section" class="secondary outline ui-btn-block trim-add-section">${uiIcon("plus")}Add Section</button>
+                    <small class="ui-hint">
+                      Click a section to edit it with the handles. Multiple sections are joined in time order; new sections start
+                      at the player's current position (with no room left, the section there splits in two). ${uiIcon("download")} exports
+                      one section on its own, with all your other settings. A section's label is added to its file name.
+                    </small>
+                    <div class="ui-stack trim-separate">
+                      ${uiSwitch({ id: "audio-trim-separate", name: "audio-trim-separate", label: "Export sections as separate files" })}
+                      <small class="ui-hint">
+                        Convert makes one file per section instead of joining them: download them together as a ZIP, or one at a time.
+                      </small>
+                    </div>
+                  </div>
                 </div>
                 </div>
               `)}

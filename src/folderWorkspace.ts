@@ -17,6 +17,7 @@ import { createFolderPanelDock } from "./folderPanelDock";
 import type { createFileOrganizerWorkflow } from "./fileOrganizerWorkflow";
 import { logger } from "./logger";
 import { describeOutputTarget, getOutputFolder, linkOutputFolder, onOutputFolderChange, onOutputSave } from "./outputFolder";
+import { rememberFileHandle } from "./projectStore";
 import type { ToolkitRoot } from "./toolkitCore";
 import { uiIcon } from "./uiKit";
 
@@ -30,8 +31,8 @@ export type FolderWorkspaceOptions = {
   show: () => void;
   /** Opens files as a drop would (one file: its editor; several: a batch). */
   openFiles: (files: File[]) => Promise<void>;
-  /** Opens videos in Join clips. */
-  openJoin: (files: File[]) => Promise<void>;
+  /** Opens videos on the timeline. */
+  openTimeline: (files: File[]) => Promise<void>;
   /** The element of a workspace, to dock the panel into its slot. */
   workspaceElement: (kind: string) => HTMLElement | null;
   /** False (after telling the user why) while leaving the current work isn't safe. */
@@ -101,8 +102,8 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
   function setAway(workspace: HTMLElement | null) {
     away = workspace;
     resultBacks.splice(0).forEach((button) => button.remove());
-    // Beside each finished result (single-file editors and Join clips); those stay hidden until done
-    workspace?.querySelectorAll<HTMLElement>(".success-note, #sequence-result").forEach((result) => {
+    // Beside each finished result (single-file editors and the timeline); those stay hidden until done
+    workspace?.querySelectorAll<HTMLElement>(".success-note, #timeline-result").forEach((result) => {
       const button = backButton("folder-back--result");
       result.append(button);
       resultBacks.push(button);
@@ -186,14 +187,18 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
     root,
     onEdit: (file) => void open([file], "Editing"),
     onBatch: (files) => void open(files, "In batch"),
-    onJoin: (files) => void open(files, "In join", true),
+    onJoin: (files) => void open(files, "On timeline", true),
   });
 
-  async function open(handles: Handle[], mark: string, join = false) {
+  async function open(handles: Handle[], mark: string, timeline = false) {
     if (!handles.length || !opts.canLeave()) return;
     let files: File[];
     try {
-      files = await Promise.all(handles.map((handle) => handle.getFile()));
+      files = await Promise.all(handles.map(async (handle) => {
+        const file = await handle.getFile();
+        rememberFileHandle(file, handle);
+        return file;
+      }));
     } catch (error) {
       logger.error("Could not read the file:", error);
       return;
@@ -202,7 +207,7 @@ export function createFolderWorkspace(opts: FolderWorkspaceOptions) {
     openMarks = new Map(handles.map((handle) => [handle.name, mark]));
     syncMarks();
     await linkDestination();
-    await (join ? opts.openJoin(files) : opts.openFiles(files));
+    await (timeline ? opts.openTimeline(files) : opts.openFiles(files));
   }
 
   /** Forget the trip into an editor: files were opened another way, or the user went home. */

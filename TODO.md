@@ -4,6 +4,12 @@ Working list of planned work. Loosely ordered; not all required for a first rele
 
 ## Planned
 
+- [ ] **Timeline: what it can't do yet.** Following a person, resizing or rotating a clip, recording narration,
+      and separate volumes per clip.
+      Still to check on phones: 4K, HEVC / HDR and long clips.
+- [ ] **Back up more than the timeline and kept parts**: crop, the main editor's captions, transcript edits, added audio,
+      settings, and finished recordings (`src/projectAutosave.ts`).
+
 - [ ] **Live background blur / replace in camera recording.**
       Reuse `createFrameCompositor()` (src/videoBackground.ts) on the camera preview loop. MODNet on
       WebGPU should manage roughly real time at the 512 px matte size; fall back to recording plain
@@ -26,6 +32,19 @@ Working list of planned work. Loosely ordered; not all required for a first rele
       the video workspace handles AV1 MP4 input well.
 
 ## Done
+
+- [x] **Lossless and per-clip export on the timeline** (`src/losslessCopy.ts`): copy the original video and sound without
+      re-encoding, joined or one file per clip.
+
+- [x] **Timeline editor** (`src/timelineWorkflow.ts`): one row of clips with captions and added audio in lanes below,
+      voice cleanup, a crop per clip, backup, and one export from the originals. It replaced the video
+      Time Crop and Join & edit; audio keeps Time Crop.
+
+- [x] **Time Crop backup** (`src/project.ts`, `src/projectStore.ts`, `src/projectAutosave.ts`): cuts save as
+      you make them and can be resumed from the start screen, with the video linked or copied.
+
+- [x] **Join & edit**: several sections per clip, one drag-to-reorder list across clips, and Continue to
+      edit / Back to clips between Join videos and the main editor.
 
 - [x] **Follow a person (auto-reframe)** (`src/subjectTracking.ts`, `src/personDetector.ts`, `src/followPanel.ts`).
       MediaPipe person detection moves the crop box through the video, with smoothing, cuts and per-shot choices.

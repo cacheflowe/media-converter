@@ -80,6 +80,19 @@
         big.send("pointerup", 130);
         passed.push("Drag end and starting with Shift held");
 
+        const move = document.querySelector('[data-handle="move"]');
+        move.setPointerCapture = () => {};
+        const shove = (type, x, shiftKey = false) =>
+          move.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, clientX: x, clientY: 100, shiftKey }));
+        const from = big.crop().x;
+        shove("pointerdown", 200);
+        shove("pointermove", 210);
+        assert(big.crop().x === from + 40, `Move follows the cursor: ${big.crop().x - from}`);
+        shove("pointermove", 220, true);
+        assert(big.crop().x === from + 50 && big.loupe.style.display === "none", `Shift move is 1:1, without the loupe: ${big.crop().x - from}`);
+        shove("pointerup", 220);
+        passed.push("Shift slows moving the box too");
+
         const small = setup(100, 60);
         small.send("pointerdown", 100);
         assert(small.zoom() === "500", `Enlarged preview: ${small.zoom()}`);

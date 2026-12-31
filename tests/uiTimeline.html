@@ -10,6 +10,7 @@
       import "../src/style.css";
       import { ALL_FORMATS, BlobSource, BufferTarget, CanvasSource, Input, Output, WebMOutputFormat } from "mediabunny";
       import { bindTimeField, createTimeline, formatTimecode, parseTimecode } from "../src/uiTimeline.ts";
+      import { uiBindRanges, uiRangeField } from "../src/uiKit.ts";
       import { mountToolkit } from "../src/toolkitCore.ts";
       import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
 
@@ -199,6 +200,11 @@
         const cap = tl.element.querySelector(".ui-timeline-playhead-cap");
         const capBox = cap.getBoundingClientRect();
         assert(document.elementFromPoint(capBox.left + capBox.width / 2, capBox.top + 2) === cap, "The playhead cap should be grabbable");
+        const line = capBox.left + capBox.width / 2;
+        for (const dx of [-15, 15]) {
+          assert(document.elementFromPoint(line + dx, capBox.top + capBox.height / 2) === cap, `The cap can't be caught ${dx} px from its line`);
+        }
+        assert(document.elementFromPoint(line, rect.top + 10) !== cap, "The cap covers the track");
         pointer(cap, "pointerdown", x(3) + 7);
         pointer(track, "pointermove", x(3) + 57);
         pointer(track, "pointerup", x(3) + 57);
@@ -217,66 +223,95 @@
         tl.destroy();
         input.remove();
 
-        // --- Full toolkit: video trim panel ---
-        const canvas = document.createElement("canvas");
-        canvas.width = 160; canvas.height = 90;
-        const ctx = canvas.getContext("2d");
-        const target = new BufferTarget();
-        const output = new Output({ target, format: new WebMOutputFormat() });
-        const source = new CanvasSource(canvas, { codec: "vp8", bitrate: 300_000 });
-        output.addVideoTrack(source, { frameRate: 10 });
-        await output.start();
-        for (let f = 0; f < 30; f++) {
-          ctx.fillStyle = `hsl(${f * 12} 70% 50%)`; ctx.fillRect(0, 0, 160, 90);
-          await source.add(f / 10, 0.1);
-        }
-        source.close();
-        await output.finalize();
+        // --- Sliders: a mouse drag follows the pointer, and Shift slows it 8x without a jump ---
+        const sliderHost = document.createElement("div");
+        sliderHost.innerHTML = uiRangeField({ id: "s", label: "S", min: 0, max: 1000, step: 1, value: 500 });
+        document.getElementById("stage").append(sliderHost);
+        uiBindRanges(sliderHost);
+        const slider = sliderHost.querySelector("input");
+        slider.style.width = "520px"; // 500 px of travel: 2 per px
+        const sliderBox = slider.getBoundingClientRect();
+        const seen = { input: 0, change: 0 };
+        slider.addEventListener("input", () => seen.input++);
+        slider.addEventListener("change", () => seen.change++);
+        const mouse = (target, type, dx, shiftKey = false) => target.dispatchEvent(new MouseEvent(type, {
+          bubbles: true, cancelable: true, button: 0, clientX: sliderBox.left + sliderBox.width / 2 + dx, shiftKey }));
+        mouse(slider, "mousedown", 4);
+        assert(slider.value === "500", `Catching the thumb moved it: ${slider.value}`);
+        mouse(window, "mousemove", 54);
+        assert(near(+slider.value, 600, 1), `Plain drag: ${slider.value}`);
+        mouse(window, "mousemove", 94, true);
+        assert(near(+slider.value, 610, 1), `Shift drag: ${slider.value}`);
+        mouse(window, "mousemove", 104);
+        assert(near(+slider.value, 630, 1) && seen.change === 0, `After Shift: ${slider.value}`);
+        mouse(window, "mouseup", 104);
+        mouse(window, "mousemove", 200);
+        assert(near(+slider.value, 630, 1) && seen.input === 3 && seen.change === 1, `Events: ${JSON.stringify(seen)}`);
+        mouse(slider, "mousedown", -100); mouse(window, "mouseup", -100);
+        assert(near(+slider.value, 300, 1) && seen.change === 2, `A press on the track should jump there: ${slider.value}`);
+        sliderHost.remove();
+        passed.push("Sliders: dragging follows the mouse, Shift slows it, and a press on the track jumps there");
+
+        // --- Full toolkit: the audio editor's trim panel ---
+        const wav = (seconds) => {
+          const rate = 8000, n = rate * seconds;
+          const view = new DataView(new ArrayBuffer(44 + n * 2));
+          const text = (o, t) => [...t].forEach((c, i) => view.setUint8(o + i, c.charCodeAt(0)));
+          text(0, "RIFF"); view.setUint32(4, 36 + n * 2, true); text(8, "WAVEfmt ");
+          view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+          view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+          text(36, "data"); view.setUint32(40, n * 2, true);
+          for (let i = 0; i < n; i++) view.setInt16(44 + i * 2, Math.sin(i / 8) * 8000, true);
+          return new File([view.buffer], "tone.wav", { type: "audio/wav" });
+        };
         const host = document.createElement("div");
         const root = host.attachShadow({ mode: "open" });
         root.innerHTML = `<div id="theme">${TOOLKIT_MARKUP}</div>`;
         document.body.append(host);
         const get = id => root.getElementById(id);
         mountToolkit(root, { themeElement: get("theme") });
-        const dt = new DataTransfer();
-        dt.items.add(new File([target.buffer], "clip.webm", { type: "video/webm" }));
-        get("video-file-input").files = dt.files;
-        get("video-file-input").dispatchEvent(new Event("change", { bubbles: true }));
-        await until(() => get("crop-w").value === "160", "Video did not load");
-        get("panel-trim").open = true;
-        get("enable-trim").checked = true;
-        get("enable-trim").dispatchEvent(new Event("change"));
-        const panelTimeline = get("trim-timeline").querySelector(".ui-timeline");
-        await until(() => panelTimeline.classList.contains("has-background"), "Filmstrip was not painted");
-        assert(get("trim-timeline-end").value === "0:03.00", `End field: ${get("trim-timeline-end").value}`);
-        get("trim-timeline-start").value = "0:00.5";
-        get("trim-timeline-start").dispatchEvent(new Event("change"));
-        get("trim-timeline-end").value = "2";
-        get("trim-timeline-end").dispatchEvent(new Event("change"));
-        const section = get("trim-section-list").textContent;
+        const openTone = async (seconds) => {
+          const dt = new DataTransfer();
+          dt.items.add(wav(seconds));
+          get("video-file-input").files = dt.files;
+          get("video-file-input").dispatchEvent(new Event("change", { bubbles: true }));
+          await until(() => get("audio-trim-timeline-end")?.value === `0:0${seconds}.00`, "Audio did not load into the editor");
+        };
+        await openTone(3);
+        get("panel-audio-trim").open = true;
+        get("audio-enable-trim").checked = true;
+        get("audio-enable-trim").dispatchEvent(new Event("change"));
+        const panelTimeline = get("audio-trim-timeline").querySelector(".ui-timeline");
+        await until(() => panelTimeline.classList.contains("has-background"), "Waveform was not painted");
+        assert(get("audio-trim-timeline-end").value === "0:03.00", `End field: ${get("audio-trim-timeline-end").value}`);
+        get("audio-trim-timeline-start").value = "0:00.5";
+        get("audio-trim-timeline-start").dispatchEvent(new Event("change"));
+        get("audio-trim-timeline-end").value = "2";
+        get("audio-trim-timeline-end").dispatchEvent(new Event("change"));
+        const section = get("audio-trim-section-list").textContent;
         assert(/0:00\.50 – 0:02\.00 \(1\.50s\)/.test(section), `Section list after typing: ${section}`);
         const region = panelTimeline.querySelector(".ui-timeline-region.is-active");
         assert(near(parseFloat(region.style.left), 100 / 6, 0.1) && near(parseFloat(region.style.width), 50, 0.1),
           `Region did not follow the fields: ${region.style.left} ${region.style.width}`);
-        root.querySelector('[aria-label="Set end to the playhead"]').click();
-        root.querySelector('#trim-timeline [aria-label="Zoom in around the playhead"]').click();
+        root.querySelector('#audio-trim-timeline [aria-label="Set end to the playhead"]').click();
+        root.querySelector('#audio-trim-timeline [aria-label="Zoom in around the playhead"]').click();
         const zoomedView = panelTimeline.querySelector(".ui-timeline-ruler").children.length;
         assert(panelTimeline.classList.contains("is-zoomed") && zoomedView > 0, "Trim zoom-in button did not zoom");
-        root.querySelector('#trim-timeline [aria-label="Zoom out"]').click();
+        root.querySelector('#audio-trim-timeline [aria-label="Zoom out"]').click();
         assert(!panelTimeline.classList.contains("is-zoomed"), "Trim zoom-out button did not zoom back out");
-        passed.push("Video trim panel: filmstrip background, typed Start/End update the range and the section list");
+        passed.push("Audio trim panel: waveform background, typed Start/End update the range and the section list");
 
         // --- Section playback: play one section and stop at its end, or play them all ---
-        const video = get("preview-video");
+        const video = get("audio-preview");
         video.muted = true;
         const setField = (id, value) => { get(id).value = value; get(id).dispatchEvent(new Event("change")); };
-        setField("trim-timeline-start", "0");
-        setField("trim-timeline-end", "1");
+        setField("audio-trim-timeline-start", "0");
+        setField("audio-trim-timeline-end", "1");
         video.currentTime = 2;
-        get("trim-add-section").click();
+        get("audio-trim-add-section").click();
         const label = () => root.querySelector(".trim-transport-label").textContent;
         assert(label() === "Section 2 of 2", `Transport label after adding: ${label()}`);
-        get("trim-section-list").querySelector(".trim-section-pick").click();
+        get("audio-trim-section-list").querySelector(".trim-section-pick").click();
         assert(label() === "Section 1 of 2", `Transport label after picking: ${label()}`);
         const watch = async (start, what) => {
           let max = 0;
@@ -300,40 +335,25 @@
         passed.push("Trim sections: Play section and the player's play stop at the section end; Play all follows every section");
 
         // --- Add Section never overlaps: fills the gap after the playhead, then splits ---
-        const rows = () => [...get("trim-section-list").querySelectorAll(".trim-section-pick")].map(b => b.textContent.replace(/^\d+\. /, "").replace(/ \(.*/, ""));
+        const rows = () => [...get("audio-trim-section-list").querySelectorAll(".trim-section-pick")].map(b => b.textContent.replace(/^\d+\. /, "").replace(/ \(.*/, ""));
         video.currentTime = 0.5;
-        get("trim-add-section").click();
+        get("audio-trim-add-section").click();
         assert(rows().join(" | ") === "0:00.00 – 0:01.00 | 0:01.00 – 0:02.00 | 0:02.00 – 0:03.00", `Add fills the next gap: ${rows().join(" | ")}`);
         video.currentTime = 2.5;
-        get("trim-add-section").click();
+        get("audio-trim-add-section").click();
         assert(rows().join(" | ") === "0:00.00 – 0:01.00 | 0:01.00 – 0:02.00 | 0:02.00 – 0:02.50 | 0:02.50 – 0:03.00", `Add splits at the playhead: ${rows().join(" | ")}`);
         assert(label() === "Section 4 of 4", `New split section is selected: ${label()}`);
         video.currentTime = 3;
-        get("trim-add-section").click();
+        get("audio-trim-add-section").click();
         assert(rows().at(-1) === "0:02.75 – 0:03.00" && rows().length === 5, `Add at the clip end splits the last section in the middle: ${rows().join(" | ")}`);
         passed.push("Add Section fills free time at or after the playhead, else splits the section there; sections never overlap");
 
-        // --- Audio editor: the same sections, labels and per-section exports ---
-        const wav = (() => {
-          const rate = 8000, seconds = 4, n = rate * seconds;
-          const view = new DataView(new ArrayBuffer(44 + n * 2));
-          const text = (o, t) => [...t].forEach((c, i) => view.setUint8(o + i, c.charCodeAt(0)));
-          text(0, "RIFF"); view.setUint32(4, 36 + n * 2, true); text(8, "WAVEfmt ");
-          view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
-          view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
-          text(36, "data"); view.setUint32(40, n * 2, true);
-          for (let i = 0; i < n; i++) view.setInt16(44 + i * 2, Math.sin(i / 8) * 8000, true);
-          return new File([view.buffer], "tone.wav", { type: "audio/wav" });
-        })();
+        // --- The same sections, labels and per-section exports ---
         const durationOf = async (blob) => {
           const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(blob) });
           try { return await input.computeDuration(); } finally { input.dispose(); }
         };
-        const audioFiles = new DataTransfer();
-        audioFiles.items.add(wav);
-        get("video-file-input").files = audioFiles.files;
-        get("video-file-input").dispatchEvent(new Event("change", { bubbles: true }));
-        await until(() => get("audio-trim-timeline-end")?.value === "0:04.00", "Audio did not load into the editor");
+        await openTone(4);
         get("audio-enable-trim").checked = true;
         get("audio-enable-trim").dispatchEvent(new Event("change"));
         const audioRows = () => [...get("audio-trim-section-list").querySelectorAll(".trim-section-pick")].map(b => b.textContent.replace(/^\d+\. /, "").replace(/ \(.*/, ""));

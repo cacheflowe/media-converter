@@ -45,7 +45,12 @@ export class MediaConverter extends HTMLElement {
     shadow.appendChild(wrapper);
 
     // Opt-in: `<media-converter capture-console>` also mirrors the host page's console
-    mountToolkit(shadow, { themeElement: wrapper, captureConsole: this.hasAttribute("capture-console") });
+    // Opt-in: `<media-converter autosave>` keeps the latest edit, with a copy of its video, in this site's storage
+    mountToolkit(shadow, {
+      themeElement: wrapper,
+      captureConsole: this.hasAttribute("capture-console"),
+      autosave: this.hasAttribute("autosave"),
+    });
   }
 }
 

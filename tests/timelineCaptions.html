@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Timeline caption tests</title></head>
+  <body>
+    <h1>Timeline caption tests</h1>
+    <p>Generated videos and made-up transcripts; no model downloads. A separate test database: your own saved project isn't touched.</p>
+    <pre id="results" role="status">Running...</pre>
+    <script type="module">
+      import { ALL_FORMATS, AudioBufferSource, BlobSource, BufferTarget, CanvasSource, Input, Output, VideoSampleSink, WebMOutputFormat } from "mediabunny";
+      import appCss from "../src/style.css?inline";
+      import { groupCaptions } from "../src/captions.ts";
+      import { readProject } from "../src/project.ts";
+      import { createProjectStore } from "../src/projectStore.ts";
+      import { addTimelineCaption, clipTimeToTimeline, timelineCaptions } from "../src/timelineCaptions.ts";
+      import { createTimelineWorkflow } from "../src/timelineWorkflow.ts";
+      import { TOOLKIT_MARKUP } from "../src/toolkitTemplate.ts";
+      import { mountToolkit } from "../src/toolkitCore.ts";
+
+      const results = document.querySelector("#results");
+      const passed = [];
+      const assert = (condition, message) => { if (!condition) throw new Error(message); };
+      const near = (a, b, message, by = 0.011) => assert(Math.abs(a - b) < by, `${message}: ${a} != ${b}`);
+      const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+      const until = async (predicate, message, ms = 10000) => {
+        const deadline = performance.now() + ms;
+        while (!(await predicate())) {
+          if (performance.now() > deadline) throw new Error(`Timed out: ${typeof message === "function" ? message() : message}`);
+          await sleep(20);
+        }
+      };
+      const test = async (name, run) => { await run(); passed.push(name); results.textContent = `${passed.length} passed; running...`; };
+
+      async function videoFile(name, seconds, color, sound = true) {
+        const canvas = document.createElement("canvas");
+        [canvas.width, canvas.height] = [320, 180];
+        const ctx = canvas.getContext("2d");
+        const target = new BufferTarget();
+        const output = new Output({ target, format: new WebMOutputFormat() });
+        const video = new CanvasSource(canvas, { codec: "vp8", bitrate: 400000 });
+        const audio = sound ? new AudioBufferSource({ codec: "opus", bitrate: 64000 }) : null;
+        output.addVideoTrack(video, { frameRate: 10 });
+        if (audio) output.addAudioTrack(audio);
+        await output.start();
+        for (let i = 0; i < seconds * 10; i++) {
+          ctx.fillStyle = color; ctx.fillRect(0, 0, 320, 180);
+          await video.add(i / 10, 0.1);
+        }
+        if (audio) await audio.add(new AudioBuffer({ length: seconds * 48000, sampleRate: 48000 }));
+        await output.finalize();
+        return new File([target.buffer], name, { type: "video/webm" });
+      }
+      const word = (text, start, end) => ({ text, start, end });
+      const TRANSCRIPTS = [
+        [word("Hello", 0.5, 1), word("there.", 1, 1.45), word("Red", 2.5, 3), word("clip.", 3, 3.45)],
+        [word("Green", 0.5, 1), word("words.", 1, 1.45)],
+      ];
+
+      let host;
+      function markup() {
+        host?.remove();
+        host = document.createElement("div");
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = `<style>${appCss.replace(/:root\b/g, ":host")}</style><div data-theme="dark">${TOOLKIT_MARKUP}</div>`;
+        document.body.append(host);
+        return root;
+      }
+      const appOf = root => ({ root, get: id => root.getElementById(id) });
+      const press = (app, id) => { assert(!app.get(id).disabled, `${id} is disabled`); app.get(id).click(); };
+      const key = (target, name, extra = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true, ...extra }));
+      const blocks = app => [...app.root.querySelectorAll("#timeline-strip .ui-clip-lane-block")];
+      const lane = app => blocks(app).map(b => {
+        const at = +b.style.getPropertyValue("--start");
+        return `${b.textContent}@${at.toFixed(1)}-${(at + +b.style.getPropertyValue("--length")).toFixed(1)}`;
+      }).join(" | ");
+      const laneIs = (app, expected, what) => assert(lane(app) === expected, `${what}: expected ${expected}, got ${lane(app)}`);
+      const parseTime = app => { const [m, s] = app.get("timeline-time").textContent.split(" / ")[0].split(":"); return m * 60 + +s; };
+      const scrollTo = async (app, time) => {
+        app.root.querySelector(".ui-clip-strip-scroll").scrollLeft = time * 48;
+        await until(() => Math.abs(parseTime(app) - time) < 0.06, () => `scroll to ${time}, at ${app.get("timeline-time").textContent}`);
+      };
+      const edit = (app, selector) => app.root.querySelector(`#timeline-caption-editor ${selector}`);
+      const set = (app, id, value) => { app.get(id).value = value; app.get(id).dispatchEvent(new Event("change", { bubbles: true })); };
+      /** Bright pixels in the lower part: the caption's white and yellow. */
+      const lit = canvas => {
+        const { data } = canvas.getContext("2d").getImageData(0, Math.round(canvas.height * 0.6), canvas.width, Math.round(canvas.height * 0.4));
+        let count = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 200 && data[i] > 180 && data[i + 1] > 180) count++;
+        return count;
+      };
+
+      const store = createProjectStore("media-converter-timeline-captions-test");
+      const workflows = [];
+      try {
+        const red = await videoFile("red.webm", 4, "#a00");
+        const green = await videoFile("green.webm", 3, "#060");
+        const silent = await videoFile("silent.webm", 1, "#006", false);
+
+        await test("Captions follow their clip through splits, trims, moves and duplicates", async () => {
+          const [a, b] = [{}, {}];
+          const captions = new Map([[a, groupCaptions(TRANSCRIPTS[0])], [b, groupCaptions(TRANSCRIPTS[1])]]);
+          const show = pieces => timelineCaptions(pieces, captions).map(c => `${c.words.map(w => w.text).join(" ")}@${c.start.toFixed(2)}-${c.end.toFixed(2)}`).join(" | ");
+          const whole = "Hello there.@0.50-1.70 | Red clip.@2.50-3.70 | Green words.@4.50-5.70";
+          assert(show([{ clip: a, start: 0, end: 4 }, { clip: b, start: 0, end: 3 }]) === whole, show([{ clip: a, start: 0, end: 4 }, { clip: b, start: 0, end: 3 }]));
+          // A split alone, even through a word, changes nothing
+          assert(show([{ clip: a, start: 0, end: 1.2 }, { clip: a, start: 1.2, end: 4 }, { clip: b, start: 0, end: 3 }]) === whole, "split");
+          assert(show([{ clip: b, start: 0, end: 3 }, { clip: a, start: 2, end: 4 }]) === "Green words.@0.50-1.70 | Red clip.@3.50-4.70", "move and trim");
+          assert(show([{ clip: a, start: 0, end: 0.9 }, { clip: a, start: 2, end: 4 }]) === "Hello@0.50-0.90 | Red clip.@1.40-2.60", "a cut inside a caption");
+          assert(show([{ clip: b, start: 0, end: 3 }, { clip: b, start: 0, end: 3 }]) === "Green words.@0.50-1.70 | Green words.@3.50-4.70", "duplicate");
+          const twice = [{ clip: b, start: 0, end: 3 }, { clip: b, start: 0, end: 3 }];
+          near(clipTimeToTimeline(twice, b, 1, 4), 4, "nearest play"); assert(clipTimeToTimeline(twice, a, 1) === null, "a clip that isn't there");
+          assert(addTimelineCaption(twice, captions, 1, "x") === null, "added on top of another");
+          const added = addTimelineCaption([{ clip: b, start: 0, end: 2.5 }], captions, 2, "New");
+          assert(added.index === 1, "place"); near(added.cues[1].start, 2, "start"); near(added.cues[1].end, 2.5, "kept inside the part");
+        });
+
+        await test("The saved format takes captions and refuses damaged ones", async () => {
+          const project = { version: 1, id: "p", updatedAt: 1, media: [{ id: "a", name: "a", size: 1, type: "", duration: 9 }],
+            pieces: [{ media: "a", start: 0, end: 1 }], trim: { enabled: true, active: 0 }, screen: "timeline" };
+          const cue = { start: 0, end: 1, words: [word("x", 0, 1)] };
+          assert(readProject({ ...project, captions: [{ media: "a", cues: [cue] }, { media: "a", cues: [] }], captionStyle: { size: "large", burn: false } }), "refused");
+          for (const bad of [[{ media: "b", cues: [cue] }], [{ media: "a", cues: [{ ...cue, words: [] }] }], [{ media: "a", cues: [{ ...cue, end: "1" }] }], {}]) {
+            assert(!readProject({ ...project, captions: bad }), `accepted ${JSON.stringify(bad)}`);
+          }
+          assert(!readProject({ ...project, captionStyle: { size: 3 } }), "accepted a bad style");
+        });
+
+        const calls = [];
+        let answer = async index => TRANSCRIPTS[index];
+        let changes = 0;
+        const start = root => {
+          const app = appOf(root);
+          app.get("loaded-file-section").style.display = app.get("timeline-workspace").style.display = "block";
+          app.workflow = createTimelineWorkflow({
+            root, onBatch() {}, onJoin() {}, onEdit: async () => {}, onChange: () => changes++, linkFiles: () => false,
+            async transcribe(track, opts) {
+              const index = (await track.computeDuration()) > 3.5 ? 0 : 1;
+              calls.push(index);
+              opts.onProgress("Transcribing…", 0.5);
+              return answer(index, opts);
+            },
+          });
+          workflows.push(app.workflow);
+          return app;
+        };
+        const app = start(markup());
+
+        await test("Transcribing fills the lane, one clip at a time, and skips silent clips", async () => {
+          await app.workflow.start([red, green, silent].map(file => ({ file })));
+          assert(app.root.querySelector(".ui-clip-lane").hidden, "an empty lane is showing");
+          assert(app.get("panel-timeline-captions").hasAttribute("data-idle"), "says On without captions");
+          press(app, "timeline-caption-transcribe");
+          assert(app.get("timeline-export").disabled && !app.get("timeline-split").disabled, "export should wait; editing shouldn't");
+          await until(() => /Captions added/.test(app.get("timeline-caption-status").textContent), () => app.get("timeline-caption-status").textContent);
+          assert(calls.join() === "0,1", `transcribed ${calls}`);
+          laneIs(app, "Hello there.@0.5-1.7 | Red clip.@2.5-3.7 | Green words.@4.5-5.7", "lane");
+          assert(!app.get("timeline-export").disabled && /3 captions/.test(app.get("timeline-caption-summary").textContent), "summary");
+        });
+
+        await test("The lane sits under the clips, lined up with them, at any zoom", async () => {
+          const check = () => {
+            const clip = app.root.querySelectorAll(".ui-clip")[1].getBoundingClientRect();
+            const block = blocks(app)[2].getBoundingClientRect();
+            const scale = clip.width / 3;
+            near(block.left, clip.left + 0.5 * scale, "left", 1.5);
+            near(block.width, 1.2 * scale - 2, "width", 1.5);
+            assert(block.top >= clip.bottom, "overlaps the clips");
+          };
+          check(); press(app, "timeline-zoom-in"); check(); press(app, "timeline-zoom-out"); check();
+        });
+
+        await test("The caption at the playhead is drawn over the preview, and goes with the switch", async () => {
+          const overlay = app.get("timeline-caption-overlay");
+          await scrollTo(app, 1);
+          assert(lit(overlay) > 200, "no caption on the preview");
+          assert(overlay.width === app.get("timeline-stage").width, "overlay size");
+          const [o, s] = [overlay, app.get("timeline-stage")].map(c => c.getBoundingClientRect());
+          near(o.width, s.width, "overlay width", 1); near(o.height, s.height, "overlay height", 1);
+          await scrollTo(app, 2.2);
+          assert(lit(overlay) === 0, "the caption stayed");
+          await scrollTo(app, 1);
+          app.get("timeline-caption-burn").click(); assert(lit(overlay) === 0, "drawn while off");
+          app.get("timeline-caption-burn").click(); assert(lit(overlay) > 200, "not drawn again");
+        });
+
+        await test("Splitting, moving, trimming and undoing clips carries the captions", async () => {
+          await scrollTo(app, 2);
+          press(app, "timeline-split");
+          laneIs(app, "Hello there.@0.5-1.7 | Red clip.@2.5-3.7 | Green words.@4.5-5.7", "split");
+          press(app, "timeline-later");
+          laneIs(app, "Hello there.@0.5-1.7 | Green words.@2.5-3.7 | Red clip.@5.5-6.7", "move");
+          press(app, "timeline-undo"); press(app, "timeline-undo");
+          laneIs(app, "Hello there.@0.5-1.7 | Red clip.@2.5-3.7 | Green words.@4.5-5.7", "undo");
+        });
+
+        await test("Tapping a caption opens it; typing is one undo step, and Escape takes it back", async () => {
+          blocks(app)[1].click();
+          assert(!app.get("timeline-caption-editor").hidden && blocks(app)[1].getAttribute("aria-pressed") === "true", "not open");
+          await until(() => Math.abs(parseTime(app) - 2.5) < 0.06, "didn't go there");
+          const text = edit(app, ".caption-edit-text");
+          assert(text.value === "Red clip.", text.value);
+          const type = value => { text.value = value; text.dispatchEvent(new Event("input", { bubbles: true })); };
+          text.focus(); type("Blue"); type("Blue clip."); type("Blue clip!");
+          assert(blocks(app)[1].textContent === "Blue clip!", lane(app));
+          text.dispatchEvent(new Event("change", { bubbles: true })); text.blur();
+          press(app, "timeline-undo");
+          assert(blocks(app)[1].textContent === "Red clip." && text.value === "Red clip.", `undo: ${lane(app)}, ${text.value}`);
+          press(app, "timeline-redo");
+          assert(blocks(app)[1].textContent === "Blue clip!", "redo");
+          text.focus(); type("Oops"); key(text, "Escape");
+          assert(blocks(app)[1].textContent === "Blue clip!", "Escape");
+          press(app, "timeline-undo");
+          assert(blocks(app)[1].textContent === "Red clip.", "Escape left an undo step");
+        });
+
+        await test("Time boxes and grips retime on the timeline, between the neighbors", async () => {
+          blocks(app)[2].click();
+          const end = edit(app, ".caption-edit-end");
+          assert(/^0?0?:?0?4\.5/.test(edit(app, ".caption-edit-start").value) || edit(app, ".caption-edit-start").value.includes("4.5"), edit(app, ".caption-edit-start").value);
+          end.value = "6.5"; end.dispatchEvent(new Event("change", { bubbles: true }));
+          laneIs(app, "Hello there.@0.5-1.7 | Red clip.@2.5-3.7 | Green words.@4.5-6.5", "typed end");
+          const grip = app.root.querySelector(".ui-clip-lane-grip--start");
+          grip.setPointerCapture = () => {};
+          const drag = (type, clientX, shiftKey = false) => grip.dispatchEvent(new PointerEvent(type, {
+            bubbles: true, cancelable: true, pointerId: 5, pointerType: "mouse", button: 0, clientX, clientY: 10, shiftKey }));
+          drag("pointerdown", 100); drag("pointermove", 124); drag("pointermove", 172, true); drag("pointerup", 172);
+          laneIs(app, "Hello there.@0.5-1.7 | Red clip.@2.5-3.7 | Green words.@5.1-6.5", "dragged start (0.5 s, then 1/8 speed)");
+          drag("pointerdown", 100); drag("pointermove", -900); drag("pointerup", -900);
+          laneIs(app, "Hello there.@0.5-1.7 | Red clip.@2.5-3.7 | Green words.@4.0-6.5", "stops at the clip's start");
+          drag("pointerdown", 100); drag("pointermove", 148); key(window, "Escape");
+          laneIs(app, "Hello there.@0.5-1.7 | Red clip.@2.5-3.7 | Green words.@4.0-6.5", "Escape");
+          for (let i = 0; i < 3; i++) press(app, "timeline-undo");
+          laneIs(app, "Hello there.@0.5-1.7 | Red clip.@2.5-3.7 | Green words.@4.5-5.7", "undo");
+        });
+
+        await test("Add, delete, split and shift captions; Delete on a caption keeps the clip", async () => {
+          await scrollTo(app, 6);
+          press(app, "timeline-caption-add");
+          laneIs(app, "Hello there.@0.5-1.7 | Red clip.@2.5-3.7 | Green words.@4.5-5.7 | New caption@6.0-7.0", "add");
+          key(blocks(app)[3], "Delete");
+          assert(blocks(app).length === 3 && app.root.querySelectorAll(".ui-clip").length === 3, "delete");
+          blocks(app)[0].click();
+          const text = edit(app, ".caption-edit-text");
+          text.focus(); text.setSelectionRange(5, 5);
+          edit(app, '[data-action="split"]').click();
+          assert(lane(app).startsWith("Hello@0.5-1.0 | there.@1.0-1.7"), lane(app));
+          press(app, "timeline-undo");
+          app.get("timeline-caption-shift-later").click(); app.get("timeline-caption-shift-later").click();
+          laneIs(app, "Hello there.@0.6-1.8 | Red clip.@2.6-3.8 | Green words.@4.6-5.8", "shift");
+          press(app, "timeline-undo"); press(app, "timeline-undo");
+          edit(app, '[data-action="done"]').click();
+          assert(app.get("timeline-caption-editor").hidden, "Done");
+        });
+
+        await test("Canceling, or leaving, a transcription changes nothing", async () => {
+          let release;
+          answer = (index, opts) => new Promise(resolve => { release = () => resolve(opts.isCancelled() ? null : TRANSCRIPTS[index]); });
+          const before = lane(app);
+          assert(/again/.test(app.get("timeline-caption-transcribe").textContent), "label");
+          press(app, "timeline-caption-transcribe");
+          await until(() => release, "didn't start");
+          press(app, "timeline-caption-cancel"); release();
+          await until(() => !app.get("timeline-caption-transcribe").disabled, "still running");
+          assert(lane(app) === before && !app.get("timeline-export").disabled, lane(app));
+          answer = async index => TRANSCRIPTS[index];
+        });
+
+        await test("Export burns the captions in at the right moments", async () => {
+          await scrollTo(app, 2); press(app, "timeline-split"); press(app, "timeline-later");
+          set(app, "timeline-format", "webm"); set(app, "timeline-codec", "vp8");
+          press(app, "timeline-export");
+          await until(() => !app.get("timeline-result").hidden, () => app.get("timeline-status").textContent, 30000);
+          const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(await (await fetch(app.get("timeline-download").href)).blob()) });
+          const sink = new VideoSampleSink(await input.getPrimaryVideoTrack());
+          for (const [time, on] of [[1, true], [2.1, false], [3, true], [4.5, false], [6, true], [7.5, false]]) {
+            const sample = await sink.getSample(time);
+            const canvas = new OffscreenCanvas(sample.displayWidth, sample.displayHeight);
+            sample.draw(canvas.getContext("2d"), 0, 0); sample.close();
+            assert(lit(canvas) > 100 === on, `caption ${on ? "missing" : "showing"} at ${time} (${lit(canvas)})`);
+          }
+          input.dispose();
+          set(app, "timeline-caption-size", "large");
+          assert(app.get("timeline-result").hidden, "the old look's result stayed");
+        });
+
+        await test("Captions and their look are saved and restored", async () => {
+          let next = 0;
+          const content = app.workflow.autosave.snapshot(() => `m${++next}`);
+          const project = readProject(JSON.parse(JSON.stringify({ version: 1, id: "p", updatedAt: 1, screen: "timeline",
+            ...content, media: content.media.map(({ id, file, duration }) => ({ id, name: file.name, size: file.size, type: file.type, duration })) })));
+          assert(project, "the saved project can't be read");
+          const files = new Map(content.media.map(({ id, file }) => [id, file]));
+          const before = lane(app);
+          app.workflow.dispose();
+          const again = start(markup());
+          await again.workflow.restore(project, files);
+          assert(lane(again) === before && before.length > 40, `${lane(again)} != ${before}`);
+          assert(again.get("timeline-caption-size").value === "large", "look");
+          again.workflow.dispose();
+          assert(again.root.querySelector(".ui-clip-lane").hidden, "captions stayed after leaving");
+        });
+
+        await test("Continue to edit takes the captions along, still editable and not burned in", async () => {
+          await store.remove(); await store.keepOnly([]);
+          const root = markup();
+          const real = appOf(root);
+          mountToolkit(root, { themeElement: root.querySelector("[data-theme]"), autosave: { store } });
+          const files = new DataTransfer(); [red, green].forEach(file => files.items.add(file));
+          real.get("video-file-input").files = files.files;
+          real.get("video-file-input").dispatchEvent(new Event("change", { bubbles: true }));
+          await until(() => real.get("vbatch-timeline").offsetParent && !real.get("dropzone").classList.contains("loading"), "no batch");
+          press(real, "vbatch-timeline");
+          await until(() => real.root.querySelectorAll(".ui-clip").length === 2, "no timeline");
+          await scrollTo(real, 5);
+          press(real, "timeline-caption-add");
+          await until(async () => (await store.load())?.captions?.[0]?.cues.length === 1, "captions weren't backed up");
+          set(real, "timeline-caption-color", "pink");
+          press(real, "timeline-edit");
+          await until(() => real.get("loaded-file-section").style.display === "block" && real.root.querySelectorAll("#caption-list li").length === 1,
+            () => real.get("timeline-status").textContent, 30000);
+          assert(/New caption/.test(real.get("caption-list").textContent) && /0:05\.0/.test(real.get("caption-list").textContent), real.get("caption-list").textContent);
+          assert(real.get("caption-color").value === "pink", "look");
+          const player = real.get("preview-video") ?? real.root.querySelector("video");
+          const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(await (await fetch(player.currentSrc || player.src)).blob()) });
+          const sample = await new VideoSampleSink(await input.getPrimaryVideoTrack()).getSample(5.5);
+          const canvas = new OffscreenCanvas(sample.displayWidth, sample.displayHeight);
+          sample.draw(canvas.getContext("2d"), 0, 0); sample.close(); input.dispose();
+          assert(lit(canvas) === 0, "burned in as well");
+          real.get("home-link").click();
+          await sleep(200);
+        });
+
+        await store.remove(); await store.keepOnly([]);
+        host.remove();
+        results.textContent = `All ${passed.length} tests passed.\n- ${passed.join("\n- ")}`;
+        document.body.dataset.result = "passed";
+      } catch (error) {
+        results.textContent = `FAILED after ${passed.length}: ${error.stack ?? error}\nPassed:\n- ${passed.join("\n- ")}`;
+        document.body.dataset.result = "failed";
+      }
+    </script>
+  </body>
+</html>

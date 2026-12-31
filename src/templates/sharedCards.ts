@@ -2,13 +2,16 @@
 import { SOCIAL_PRESETS } from "../socialFormat";
 import { uiIcon, uiRangeField, uiStatus, uiSwitch, type UiIconName } from "../uiKit";
 
-/** "Enhance Voice" card, used by both the video and audio workspaces (IDs are `${prefix}-enhance-*`). */
-export const enhanceVoiceCard = (prefix: string) => /*html*/ `
+/** "Enhance Voice" card, used by the video, audio and timeline workspaces (IDs are `${prefix}-enhance-*`). */
+export const enhanceVoiceCard = (
+  prefix: string,
+  { label = "Clean up and master a voiceover (re-encodes the audio)", note = "Applied on conversion. Loudness is measured first, so this adds an extra pass.", after = "" } = {},
+) => /*html*/ `
 <details class="config-card" id="panel-${prefix}-enhance">
                 <summary class="card-header">${uiIcon("mic")}Enhance Voice${uiStatus()}</summary>
                 <div class="config-card-body">
                   <div class="ui-switch-group">
-                    ${uiSwitch({ id: `${prefix}-enhance-enable`, label: "Clean up and master a voiceover (re-encodes the audio)" })}
+                    ${uiSwitch({ id: `${prefix}-enhance-enable`, label })}
                   <div id="${prefix}-enhance-controls" class="ui-switch-body">
                     <fieldset>
                       <label for="${prefix}-enhance-neural" title="Resemble Enhance's denoiser, run in your browser (ONNX). Removes background noise and room tone without generating new audio.">
@@ -46,9 +49,10 @@ export const enhanceVoiceCard = (prefix: string) => /*html*/ `
                       <option value="off" selected>Don't change the level</option>
                     </select>
                     <small class="ui-hint">
-                      Applied on conversion. Loudness is measured first, so this adds an extra pass.
+                      ${note}
                     </small>
                   </div>
+                  ${after}
                   </div>
                 </div>
               </details>`;
@@ -83,6 +87,60 @@ export const whisperSettings = (prefix: string) => /*html*/ `
         </select>
       </div>
     </div>`;
+
+export const whisperDownloadHint = /*html*/ `
+<small class="ui-hint">
+  Downloads the model on first use, then it's cached: base is about 80 MB (200 MB with a GPU), small
+  about 250 MB (600 MB with a GPU). Fast with a GPU (WebGPU); much slower without. Phones use the CPU, where Fast is the better pick.
+</small>`;
+
+/** The caption look, a count and the subtitle downloads (Captions, Timeline). The look is wired by src/captionStyle.ts. */
+export const captionStyleFields = (prefix: string, burnLabel: string) => /*html*/ `
+<div class="ui-switch-group">
+${uiSwitch({ id: `${prefix}-burn`, label: burnLabel, checked: true })}
+<div class="ui-switch-body">
+<div class="grid caption-style-grid">
+  <div>
+    <label for="${prefix}-position">Position</label>
+    <select id="${prefix}-position">
+      <option value="bottom" selected>Bottom</option>
+      <option value="middle">Middle</option>
+      <option value="top">Top</option>
+    </select>
+  </div>
+  <div>
+    <label for="${prefix}-size">Size</label>
+    <select id="${prefix}-size">
+      <option value="small">Small</option>
+      <option value="medium" selected>Medium</option>
+      <option value="large">Large</option>
+    </select>
+  </div>
+  <div>
+    <label for="${prefix}-color">Highlight</label>
+    <select id="${prefix}-color">
+      <option value="yellow" selected>Yellow</option>
+      <option value="green">Green</option>
+      <option value="pink">Pink</option>
+      <option value="cyan">Cyan</option>
+      <option value="none">None</option>
+    </select>
+  </div>
+</div>
+<fieldset>
+  <label for="${prefix}-uppercase">
+    <input type="checkbox" id="${prefix}-uppercase" checked /> UPPERCASE
+  </label>
+</fieldset>
+</div>
+</div>
+<div class="caption-results-header">
+  <span id="${prefix}-summary"></span>
+  <span class="ui-toolbar--touch">
+    <button type="button" id="${prefix}-download-srt" class="secondary outline">${uiIcon("download")}.srt</button>
+    <button type="button" id="${prefix}-download-vtt" class="secondary outline">${uiIcon("download")}.vtt</button>
+  </span>
+</div>`;
 
 export const transcriptExportCard = (prefix: "audio" | "video") => /*html*/ `
 <details class="config-card" id="panel-${prefix}-transcript">
@@ -323,42 +381,6 @@ export const outputFolderCard = (prefix: string) => /*html*/ `
 </details>`;
 
 /**
- * Time Crop's sections block (list, Add Section, separate-files switch), shared
- * by the video and audio editors; wired by createTrimController's section
- * options. IDs: `${prefix}trim-section-list`, `${prefix}trim-add-section`,
- * `${prefix}trim-total`, `${prefix}trim-separate`.
- */
-export const trimSectionsMarkup = (prefix: "" | "audio-", media: "video" | "audio") => /*html*/ `
-<div class="trim-sections">
-  <div class="trim-sections-header">
-    <span class="trim-sections-title">Sections</span>
-    <span>Output length: <span class="time-val" id="${prefix}trim-total">0.00s</span></span>
-  </div>
-  <ol id="${prefix}trim-section-list" class="ui-list"></ol>
-  <button type="button" id="${prefix}trim-add-section" class="secondary outline ui-btn-block trim-add-section">${uiIcon("plus")}Add Section</button>
-  <small class="ui-hint">
-    Click a section to edit it with the handles. Multiple sections are joined in time order; new sections start
-    at the player's current position (with no room left, the section there splits in two). ${uiIcon("download")} exports
-    one section on its own, with all your other settings. A section's label is added to its file name.
-  </small>
-  <div class="ui-stack trim-separate">
-    ${uiSwitch({ id: `${prefix}trim-separate`, name: `${prefix}trim-separate`, label: "Export sections as separate files" })}
-    <small class="ui-hint">
-      Convert makes one file per section instead of joining them: download them together as a ZIP, or one at a
-      time.${media === "video" ? " Fast Copy works here too, since nothing is joined." : ""}
-    </small>
-  </div>
-</div>`;
-
-/** The hint under a Time Crop timeline (video and audio editors). */
-export const trimTimelineHint = (media: "video" | "audio") => /*html*/ `
-<small class="ui-hint">
-  Drag the handles to set the start and end, or drag the highlighted range to move it. Drag the playhead's top or
-  the time ruler (or press a gap) to scrub. Hold <kbd>Shift</kbd> for ${media === "video" ? "frame-by-frame" : "fine"}
-  precision (touch: drag down, then sideways). Type exact times (<code>1:02.5</code> or <code>62.5</code>) in Start / End.
-</small>`;
-
-/**
  * Audio "Output Format & Encoding" panel, shared by the audio editor and the
  * audio batch (IDs are `${prefix}-out-format`, `-out-bitrate`, `-out-samplerate`,
  * `-out-channels`; the bitrate field sits in `${prefix}-bitrate-wrap`).
@@ -411,3 +433,40 @@ export const audioOutputCard = (prefix: "audio" | "abatch", opts: { open?: boole
   </div>${opts.hint ? `
   <small class="ui-hint">${opts.hint}</small>` : ""}`,
   );
+
+/** Output settings for several clips made into one video (the timeline). Wired by src/sequenceOutput.ts. */
+export const sequenceOutputFields = (prefix: string) => /*html*/ `
+                <fieldset id="${prefix}-settings">
+                  <div class="grid">
+                    <label>Format
+                      <select id="${prefix}-format"><option value="mp4">MP4 (.mp4)</option><option value="webm">WebM (.webm)</option></select>
+                    </label>
+                    <label>Video codec
+                      <select id="${prefix}-codec"><option value="avc">H.264 / AVC</option><option value="hevc">H.265 / HEVC</option></select>
+                    </label>
+                  </div>
+                  <label>Output size
+                    <select id="${prefix}-size">
+                      <option value="first">Match first clip</option>
+                      <option value="1920x1080">Landscape 1920 x 1080</option>
+                      <option value="1280x720">Landscape 1280 x 720</option>
+                      <option value="1080x1920">Portrait 1080 x 1920</option>
+                      <option value="1080x1350">Portrait 1080 x 1350</option>
+                      <option value="1080x1080">Square 1080 x 1080</option>
+                    </select>
+                  </label>
+                  <small id="${prefix}-dimensions" class="ui-hint"></small>
+                  <div class="grid">
+                    <label>Frame rate
+                      <select id="${prefix}-fps"><option value="24">24 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select>
+                    </label>
+                    <label>Quality
+                      <select id="${prefix}-quality">
+                        <option value="1">Very low</option><option value="2">Low</option><option value="3" selected>Medium</option>
+                        <option value="4">High</option><option value="5">Very high</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label><input type="checkbox" id="${prefix}-audio" checked /> Keep clip audio</label>
+                  <small class="ui-hint">Audio is normalized to stereo 48 kHz, 128 kbps AAC (MP4) or Opus (WebM). Silent clips stay silent. Video is re-encoded; audio preparation and the output use memory.</small>
+                </fieldset>`;

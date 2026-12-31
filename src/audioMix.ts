@@ -45,6 +45,28 @@ export function validateAudioMix(settings: AudioMixSettings, addedDuration: numb
   }
 }
 
+/**
+ * Puts silence in the gaps between audio samples, from time 0 on: a WAV just joins
+ * packets, which would close them up. For a conversion's `process` hook, at its sample rate.
+ */
+export function createGapFiller() {
+  let written = 0;
+  return (samples: AudioSample[]): AudioSample[] => samples.flatMap((sample) => {
+    const { sampleRate, numberOfChannels } = sample;
+    const first = Math.max(0, Math.round(sample.timestamp * sampleRate));
+    const missing = first - written;
+    const gap = missing > 0 ? [new AudioSample({
+      data: new Float32Array(missing * numberOfChannels),
+      format: "f32-planar",
+      numberOfChannels,
+      sampleRate,
+      timestamp: written / sampleRate,
+    })] : [];
+    written = first + sample.numberOfFrames;
+    return [...gap, sample];
+  });
+}
+
 export async function decodeMixAudio(
   input: Input,
   signal: AbortSignal,
@@ -60,7 +82,8 @@ export async function decodeMixAudio(
     ? createEditedAudioProcess(ranges ?? null, timeline.speed === 1 ? null : timeline.speed,
       timeline.speedAudio === "remove" ? "stretch" : timeline.speedAudio)
     : undefined;
-  let framesWritten = 0;
+  const fillGaps = createGapFiller();
+  let heard = false;
   const start = ranges?.[0].start ?? (timeline ? Math.max(0, await input.getFirstTimestamp()) : undefined);
   const conversion = await Conversion.init({
     input,
@@ -75,22 +98,8 @@ export async function decodeMixAudio(
       process: timeline ? async (sample) => {
         const kept = edited ? await edited(sample) : sample;
         if (!kept) return null;
-        const out: AudioSample[] = [];
-        for (const piece of Array.isArray(kept) ? kept : [kept]) {
-          const firstFrame = Math.max(0, Math.round(piece.timestamp * MIX_SAMPLE_RATE));
-          // WAV concatenates packets, so materialize timeline gaps as PCM silence.
-          if (firstFrame > framesWritten) {
-            out.push(new AudioSample({
-              data: new Float32Array((firstFrame - framesWritten) * 2),
-              format: "f32-planar",
-              numberOfChannels: 2,
-              sampleRate: MIX_SAMPLE_RATE,
-              timestamp: framesWritten / MIX_SAMPLE_RATE,
-            }));
-          }
-          framesWritten = firstFrame + piece.numberOfFrames;
-          out.push(piece);
-        }
+        const out = fillGaps(Array.isArray(kept) ? kept : [kept]);
+        heard ||= out.length > 0;
         return out;
       } : undefined,
     },
@@ -103,7 +112,7 @@ export async function decodeMixAudio(
     signal.throwIfAborted();
     await conversion.execute();
     signal.throwIfAborted();
-    if (timeline && framesWritten === 0) {
+    if (timeline && !heard) {
       return new AudioBuffer({ numberOfChannels: 2, length: 1, sampleRate: MIX_SAMPLE_RATE });
     }
     if (!target.buffer) throw new Error("Audio preparation produced no samples.");

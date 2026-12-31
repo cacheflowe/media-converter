@@ -359,6 +359,20 @@ export function bindEnhanceControls(root: Document | ShadowRoot, prefix: string)
     return any ? opts : null;
   }
 
-  return { getOptions, panel: root.getElementById(`panel-${prefix}-enhance`) as HTMLElement | null };
+  const fields = { enable, neural, neuralMix, lowCut, eq, compress, gate, loudness };
+  /** Every setting by name, for saved projects. */
+  const save = (): Record<string, string | boolean> => Object.fromEntries(Object.entries(fields)
+    .map(([name, field]) => [name, field instanceof HTMLInputElement ? field.checked : field.value]));
+  function restore(saved: Record<string, string | boolean>) {
+    for (const [name, field] of Object.entries(fields)) {
+      const value = saved[name];
+      if (field instanceof HTMLInputElement) {
+        if (typeof value === "boolean") field.checked = value;
+      } else if ([...field.options].some((option) => option.value === value)) field.value = String(value);
+    }
+    neuralMix.disabled = !neural.checked;
+  }
+
+  return { getOptions, save, restore, panel: root.getElementById(`panel-${prefix}-enhance`) as HTMLElement | null };
 }
 

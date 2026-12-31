@@ -14,9 +14,9 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
                 </header>
                 <div class="batch-mode-toggle ui-segmented" role="group" aria-label="Video processing mode">
                   <button type="button" class="ui-segmented-item" id="vbatch-mode-batch" aria-pressed="true">Batch</button>
-                  <button type="button" class="ui-segmented-item" id="vbatch-join" aria-pressed="false">Join</button>
+                  <button type="button" class="ui-segmented-item" id="vbatch-timeline" aria-pressed="false">Timeline</button>
                 </div>
-                <small class="ui-hint">Batch converts each video separately. Join combines trimmed clips into one video.</small>
+                <small class="ui-hint">Batch converts each video separately. Timeline cuts and joins them into one video, with captions, sound and crops.</small>
                 <div id="vbatch-thumbs" class="batch-thumbs"></div>
                 <small class="ui-hint">
                   Total input size: <strong id="vbatch-total-size">-</strong>
@@ -97,7 +97,7 @@ export const VIDEO_BATCH_MARKUP = /*html*/ `        <div id="video-batch-workspa
 
             <!-- Column 3: actions, results queue, and logs -->
             <div class="workshop-output">
-              <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
+              <h3 class="column-heading"><span class="column-step">3</span>Output</h3>
               ${outputFolderCard("vbatch")}
               <div class="output-actions">
                 <button type="button" id="vbatch-process-btn" class="contrast">${uiIcon("zap")}Process All Videos</button>

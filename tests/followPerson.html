@@ -242,14 +242,13 @@
         change(get("resize-height"), "180");
         change(get("resize-width"), "100");
         get("resize-width").dispatchEvent(new Event("input", { bubbles: true }));
-        check(get("enable-trim"), true);
-        const start = get("trim-timeline").querySelector('[data-edge="start"]');
-        assert(start, "No trim grip");
-        start.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", shiftKey: true, bubbles: true }));
+        get("scene-detect-btn").click();
+        await until(() => !get("scene-detect-btn").disabled && get("scene-list").children.length > 1, "No scenes found");
+        [...get("scene-list").lastElementChild.querySelectorAll("button")].find(b => b.textContent === "Keep only this").click();
         frames = await exportVideo();
         const size = `${frames[0].canvas.width}×${frames[0].canvas.height}`;
         assert(frames[0].canvas.width === Number(get("resize-width").value), `Resized export is ${size}`);
-        assert(frames.length < 40, `Trim had no effect: ${frames.length} frames`);
+        assert(frames.length < 40, `Keeping one scene had no effect: ${frames.length} frames`);
         await checkFrames(frames, 4.5 - frames.length / 10);
         pass(`Trimmed and resized export (${size}) keeps following`);
 
