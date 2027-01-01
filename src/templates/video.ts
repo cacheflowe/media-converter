@@ -708,7 +708,7 @@ None detected</pre
                     </div>
                     <ol id="caption-list" class="caption-list"></ol>
                     <small class="ui-hint">
-                      Click a caption to jump there and edit it. Edits keep the word timing, so the highlight stays in sync.
+                      The list follows the video and marks the caption at the playhead. Click a caption to jump there and edit it. Edits keep the word timing, so the highlight stays in sync.
                     </small>
                   </div>
                 `)}

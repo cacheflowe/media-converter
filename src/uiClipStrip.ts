@@ -392,6 +392,13 @@ export function createClipStrip(opts: ClipStripOptions) {
     const shortest = lane.minLength ?? 0.2;
     let blocks: { block: StripBlock; button: HTMLButtonElement; label: HTMLElement; wave: SVGSVGElement | null }[] = [];
     let picked = -1;
+    let current = -1;
+    const markCurrent = (index: number) => {
+      if (index === current) return;
+      blocks[current]?.button.removeAttribute("aria-current");
+      blocks[index]?.button.setAttribute("aria-current", "true");
+      current = index;
+    };
 
     // Positions follow the zoom through --ui-clip-scale, so zooming needn't touch every block
     function place(target: HTMLElement, { start, end, row: at = 0, wave }: StripBlock) {
@@ -503,9 +510,12 @@ export function createClipStrip(opts: ClipStripOptions) {
 
     return {
       node,
+      markCurrent,
       /** Shows these items (none hides the lane); `index` is the picked one, with grips. */
       set(next: StripBlock[], index: number) {
         node.hidden = !next.length;
+        // The items may be others now: the caller marks the current one again
+        markCurrent(-1);
         node.style.setProperty("--rows", String(Math.max(0, ...next.map((block) => block.row ?? 0)) + 1));
         while (blocks.length > next.length) blocks.pop()!.button.remove();
         next.forEach((block, i) => {
@@ -575,6 +585,11 @@ export function createClipStrip(opts: ClipStripOptions) {
   /** Shows these items in a lane (none hides it); `index` is the picked one, with grips. */
   function setLane(name: string, blocks: StripBlock[], index: number) {
     lanes.get(name)?.set(blocks, index);
+  }
+
+  /** Marks the item at the playhead, -1 for none. setLane() clears it. */
+  function setLaneCurrent(name: string, index: number) {
+    lanes.get(name)?.markCurrent(index);
   }
 
   // --- Mouse panning, and hold to move ---
@@ -761,6 +776,7 @@ export function createClipStrip(opts: ClipStripOptions) {
     element,
     setClips,
     setLane,
+    setLaneCurrent,
     /** The user is dragging or pinching: don't change the clips now. */
     isHeld: () => !!holding,
     /** Swaps in filmstrips that have finished loading. */

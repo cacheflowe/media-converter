@@ -7,6 +7,7 @@
     <pre id="results" role="status">Running...</pre>
     <script type="module">
       import { VideoSample } from "mediabunny";
+      import appCss from "../src/style.css?inline";
       import { captionsForOutput, captionTimeToSourceTime, sourceTimeToCaptionTime } from "../src/captionTiming.ts";
       import { sourceTimeToMixTime } from "../src/audioMix.ts";
       import { createCaptionProcess, findCue, toSrt, toVtt } from "../src/captions.ts";
@@ -277,6 +278,70 @@
         panel.onVideoLoaded();
         assert(source.value === "original" && !panel.getBurnIn(), "New video retained previous captions");
         passed.push("Cancel, replacement, removal, source switches and new videos reject stale captions and permit retry");
+
+        {
+          const followHost = document.createElement("div");
+          const followRoot = followHost.attachShadow({ mode: "open" });
+          followRoot.innerHTML = `<style>${appCss.replace(/:root\b/g, ":host")}</style><div data-theme="dark"></div>`;
+          const markup = document.createElement("template");
+          markup.innerHTML = TOOLKIT_MARKUP;
+          const player = document.createElement("video");
+          followRoot.lastChild.append(player, markup.content.querySelector("#panel-captions"));
+          document.body.append(followHost);
+          followRoot.getElementById("panel-captions").open = true;
+          const following = createCaptionPanel(followRoot, {
+            getInput: () => ({ getPrimaryAudioTrack: async () => ({ canDecode: async () => true }) }),
+            getFileName: () => "long.mp4",
+            getTimeline: () => ({ ranges: [{ start: 0, end: 200 }], speed: 1, duration: 200 }),
+            getAddedAudio: () => null, isAddedAudioBusy: () => false, video: player, getFrame: () => null,
+          }, { track: async () => Array.from({ length: 60 }, (_, i) => word(`Line ${i}.`, i * 3 + 1, i * 3 + 2)), buffer: async () => [] });
+          const rows = followRoot.getElementById("caption-list");
+          followRoot.getElementById("caption-transcribe").click();
+          await until(() => rows.children.length === 60, `Expected 60 captions, got ${rows.children.length}`);
+          const scrub = time => { player.currentTime = time; player.dispatchEvent(new Event("seeked")); };
+          const inSight = index => {
+            const [row, box] = [rows.children[index].firstElementChild, rows].map(node => node.getBoundingClientRect());
+            return row.top >= box.top - 1 && row.bottom <= box.bottom + 1;
+          };
+          const page = document.documentElement.scrollTop;
+          scrub(121.5);
+          assert(rows.querySelector("li.active") === rows.children[40] && inSight(40), "The list didn't go to the caption at the playhead");
+          assert(rows.querySelectorAll('[aria-current="true"]').length === 1, "aria-current");
+          scrub(30); // between captions 9 and 10
+          assert(!rows.querySelector("li.active") && inSight(9), "Between captions, the last one should be in sight");
+          assert(document.documentElement.scrollTop === page, "The page moved");
+          // Tapping a row must not move the list under the finger
+          rows.scrollTop = 0;
+          const held = rows.scrollTop;
+          rows.dispatchEvent(new PointerEvent("pointerdown"));
+          scrub(91.5);
+          assert(rows.scrollTop === held, "The list moved while in use");
+          await new Promise(resolve => setTimeout(resolve, 550));
+          // Typing in a caption keeps it in place too
+          rows.children[2].firstElementChild.click();
+          const field = followRoot.querySelector(".caption-edit-text");
+          rows.children[45].firstElementChild.click();
+          const [opened, view] = [followRoot.querySelector(".caption-editor"), rows].map(node => node.getBoundingClientRect());
+          assert(opened.top < view.bottom && (opened.bottom <= view.bottom + 1 || Math.abs(rows.children[45].getBoundingClientRect().top - view.top) < 3),
+            "The editor opened out of sight");
+          for (const width of [320, 280]) {
+            rows.style.width = `${width}px`;
+            // The timing strip redraws for its new width a moment later
+            await until(() => rows.scrollWidth <= rows.clientWidth, `The editor is wider than a ${width} px list`);
+          }
+          rows.style.width = "";
+          rows.children[2].firstElementChild.click();
+          field.value = "Fixed."; field.dispatchEvent(new Event("input"));
+          const typing = rows.scrollTop;
+          scrub(151.5);
+          assert(rows.scrollTop === typing, "The list moved while typing");
+          field.dispatchEvent(new Event("change"));
+          scrub(154.5);
+          assert(inSight(51) && rows.children[2].textContent.includes("Fixed."), "The list stopped following after typing");
+          following.onVideoLoaded();
+          followHost.remove();
+          passed.push("The caption list follows the playhead, but not while it is touched or typed in");
+        }
 
         for (const prefix of ["audio", "video"]) {
           const transcriptTemplate = document.createElement("template");

@@ -198,7 +198,7 @@
             <button type="button" class="secondary outline" id="demo-clip-zoom-out">Zoom out</button>
             <button type="button" class="secondary outline" id="demo-clip-zoom-in">Zoom in</button>
           </div>
-          <p class="ui-hint">Clips scroll under a fixed playhead (<span id="demo-clip-time">0:00.0</span>). Tap a clip to go to it, drag its grips to trim, hold and drag to move it; pinch or Ctrl/⌘ + wheel zooms. Items under the clips (<code>setLane()</code>) sit in named lanes; they can be tapped, retimed with their grips and deleted with the Delete key. Lanes with <code>onMove</code> also let you hold and drag an item, and items can carry a waveform and a row. The buttons use <code>.ui-toolbar--touch</code>: 44 px on touch screens.</p>
+          <p class="ui-hint">Clips scroll under a fixed playhead (<span id="demo-clip-time">0:00.0</span>). Tap a clip to go to it, drag its grips to trim, hold and drag to move it; pinch or Ctrl/⌘ + wheel zooms. Items under the clips (<code>setLane()</code>) sit in named lanes; they can be tapped, retimed with their grips and deleted with the Delete key; the one at the playhead has a bar along its lower edge (<code>setLaneCurrent()</code>). Lanes with <code>onMove</code> also let you hold and drag an item, and items can carry a waveform and a row. The buttons use <code>.ui-toolbar--touch</code>: 44 px on touch screens.</p>
         </article>
 
         <article class="info-card">
@@ -228,10 +228,15 @@
         },
       }));
       const demoOffset = (index) => demoClips.slice(0, index).reduce((sum, clip) => sum + clip.end - clip.start, 0);
+      const demoItems = [["What a day", 0.5, 2], ["at the beach", 2.2, 3.8], ["then dinner", 5, 6.5]].map(([text, start, end]) => ({ text, start, end }));
+      let demoTime = 0;
+      const markDemoCaption = () => strip.setLaneCurrent("captions", demoItems.findIndex(({ start, end }) => demoTime >= start && demoTime < end));
       const demoSeek = (time) => {
         document.getElementById("demo-clip-time").textContent = formatTimecode(time, 1);
         strip.setTime(time);
         strip.setCurrent(demoClips.findLastIndex((_, index) => time >= demoOffset(index) - 1e-4));
+        demoTime = time;
+        markDemoCaption();
       };
       const strip = createClipStrip({
         label: "Demo clips",
@@ -280,9 +285,11 @@
       });
       document.getElementById("demo-clip-strip").append(strip.element);
       strip.setClips(demoClips);
-      const demoItems = [["What a day", 0.5, 2], ["at the beach", 2.2, 3.8], ["then dinner", 5, 6.5]].map(([text, start, end]) => ({ text, start, end }));
-      const demoLane = (picked) => strip.setLane("captions", demoItems.map((item, i) => (
-        { ...item, min: demoItems[i - 1]?.end ?? 0, max: demoItems[i + 1]?.start ?? 12 })), picked);
+      const demoLane = (picked) => {
+        strip.setLane("captions", demoItems.map((item, i) => (
+          { ...item, min: demoItems[i - 1]?.end ?? 0, max: demoItems[i + 1]?.start ?? 12 })), picked);
+        markDemoCaption();
+      };
       demoLane(1);
       // Two rows, with an outline that stays in place while the ends move
       const demoWave = `M0 0${Array.from({ length: 200 }, (_, x) => `L${x} ${-Math.abs(Math.sin(x / 3) * Math.sin(x / 17)).toFixed(2)}`).join("")}L200 0Z`;

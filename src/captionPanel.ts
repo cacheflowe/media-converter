@@ -147,6 +147,42 @@ export function createCaptionPanel(
   const previewState = get<HTMLElement>("caption-preview-state");
   const previewCtx = previewCanvas.getContext("2d")!;
 
+  function markRow(row: HTMLElement | null, on: boolean) {
+    row?.classList.toggle("active", on);
+    if (on) row?.firstElementChild?.setAttribute("aria-current", "true");
+    else row?.firstElementChild?.removeAttribute("aria-current");
+  }
+
+  // The list scrolls along with the video, so the caption to fix is in sight
+  // when you get to it (between captions: the last one before the playhead).
+  // Not while you type, or just after you scrolled or tapped the list yourself.
+  const HANDS_OFF_MS = { playing: 3000, paused: 500 };
+  let followed = -1;
+  let handsOn = -Infinity;
+  for (const event of ["wheel", "touchmove", "pointerdown", "pointermove"]) {
+    list.addEventListener(event, (e) => {
+      if (event !== "pointermove" || (e as PointerEvent).buttons) handsOn = performance.now();
+    }, { passive: true });
+  }
+  function followPlayhead(time: number | null) {
+    // Hidden, or in a closed panel: catch up once it shows
+    if (time === null || !list.clientHeight) return;
+    const next = cues.findIndex((cue) => cue.start > time);
+    const index = (next < 0 ? cues.length : next) - 1;
+    if (index === followed || editor.isTyping()) return;
+    const handsOff = performance.now() - handsOn >= HANDS_OFF_MS[video.paused ? "paused" : "playing"];
+    // Paused, it was your tap in the list that moved the video: you're there already
+    if (handsOff || video.paused) followed = index;
+    if (!handsOff) return;
+    const row = list.children[Math.max(0, index)]?.firstElementChild as HTMLElement | undefined;
+    if (!row) return;
+    // Only the list moves, never the page
+    const top = row.offsetTop - list.scrollTop;
+    if (top < 0 || top + row.offsetHeight > list.clientHeight) {
+      list.scrollTop = row.offsetTop - (list.clientHeight - row.offsetHeight) / 3;
+    }
+  }
+
   function render() {
     const dpr = window.devicePixelRatio || 1;
     const w = Math.round(video.clientWidth * dpr);
@@ -169,10 +205,11 @@ export function createCaptionPanel(
 
     const row = cue && originalCue ? (list.children[cues.indexOf(originalCue)] as HTMLElement | undefined) ?? null : null;
     if (row !== activeRow) {
-      activeRow?.classList.remove("active");
-      row?.classList.add("active");
+      markRow(activeRow, false);
+      markRow(row, true);
       activeRow = row;
     }
+    followPlayhead(editorTime);
 
     const frame = deps.getFrame();
     if (frame) renderPreview(frame, cue, t ?? 0);
@@ -327,6 +364,7 @@ export function createCaptionPanel(
           if (selected !== i) {
             selected = i;
             renderList();
+            showEditor();
           }
         });
         li.append(button);
@@ -337,6 +375,14 @@ export function createCaptionPanel(
     editor.update();
     activeRow = null;
     render();
+  }
+
+  /** Brings the opened editor into the list's view, as far as it fits below its caption. */
+  function showEditor() {
+    const item = list.children[selected] as HTMLElement | undefined;
+    if (!item) return;
+    const hidden = item.offsetTop + item.offsetHeight - (list.scrollTop + list.clientHeight);
+    if (hidden > 0) list.scrollTop = Math.min(item.offsetTop, list.scrollTop + hidden);
   }
 
   undoBtn.addEventListener("click", undo);
@@ -393,6 +439,8 @@ export function createCaptionPanel(
     cues = groupCaptions(words);
     history = [];
     selected = -1;
+    followed = -1;
+    list.scrollTop = 0;
     renderList();
   }
 

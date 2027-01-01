@@ -2230,6 +2230,7 @@ details.organizer-saved {
 }
 
 .caption-list {
+  position: relative; /* rows' offsetTop, for scrolling to the caption at the playhead */
   max-height: 22rem;
   overflow-y: auto;
   margin: 0;
@@ -2251,7 +2252,9 @@ details.organizer-saved {
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--pico-color);
+  /* Not --pico-color: Pico redefines it on buttons as the inverse, which is
+     near-black in the dark theme */
+  color: var(--pico-form-element-color);
   font-size: 0.82rem;
   text-align: left;
 }
@@ -2260,8 +2263,14 @@ details.organizer-saved {
   background: color-mix(in srgb, var(--pico-primary-background) 8%, transparent);
 }
 
+/* The caption at the playhead */
 .caption-list li.active .caption-row {
-  background: color-mix(in srgb, var(--pico-primary-background) 18%, transparent);
+  background: color-mix(in srgb, var(--pico-primary-background) 26%, transparent);
+  box-shadow: inset 4px 0 0 var(--pico-primary);
+}
+
+.caption-list li.active .caption-time {
+  color: inherit;
 }
 
 .caption-list .caption-time {

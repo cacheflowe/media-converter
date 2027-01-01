@@ -50,7 +50,8 @@
 }
 
 .ui-segmented > .ui-segmented-item:hover {
-  color: var(--pico-color);
+  /* Not --pico-color: on buttons Pico makes that the inverse */
+  color: var(--pico-form-element-color);
   background: var(--pico-muted-border-color);
 }
 
@@ -588,7 +589,8 @@ details:not([data-idle]):has(.ui-switch-group > .ui-switch input:checked:not(:di
 .ui-tree-row > .ui-tree-row-button:hover:not(:disabled) {
   border-color: var(--pico-muted-border-color);
   background: var(--pico-muted-border-color);
-  color: var(--pico-color);
+  /* Not --pico-color: on buttons Pico makes that the inverse */
+  color: var(--pico-form-element-color);
 }
 
 .ui-tree-row > :is(.ui-tree-action, .ui-tree-row-button):focus-visible {
@@ -1044,8 +1046,21 @@ details.ui-disclosure[open] > summary {
   color: var(--pico-muted-color);
 }
 
-/* Too narrow for both edges in one line: labels go above their fields */
+/* Too narrow for both edges in one line: labels go above their fields, which shrink if they must */
 @container (max-width: 360px) {
+  .ui-timeline-controls-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ui-timeline-edge,
+  .ui-timeline-edge .ui-time-label {
+    min-width: 0;
+  }
+
+  .ui-timeline-edge input.ui-time-field {
+    max-width: 100%;
+  }
+
   .ui-timeline-edge {
     align-items: flex-end;
   }
@@ -1193,7 +1208,8 @@ label.ui-list-main input {
 }
 
 .ui-drag-handle:hover {
-  color: var(--pico-color);
+  /* Not --pico-color: on buttons Pico makes that the inverse */
+  color: var(--pico-form-element-color);
 }
 
 .ui-drag-handle:focus-visible {
@@ -1648,6 +1664,12 @@ input.ui-input-sm {
   border-color: var(--pico-primary-background);
   border-radius: 0;
   background: color-mix(in srgb, var(--pico-primary-background) 34%, var(--pico-card-background-color));
+}
+
+/* Under the playhead (setLaneCurrent()): a bar along the item's lower edge */
+.ui-clip-lane > .ui-clip-lane-block[aria-current="true"] {
+  border-color: var(--pico-primary);
+  box-shadow: inset 0 -3px 0 var(--pico-primary);
 }
 
 /* Outside the item, so short ones stay readable and easy to grab */

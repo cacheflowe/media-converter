@@ -48,7 +48,8 @@ Features:
   selected source audio; caption clicks and playhead edits map to the video.
   Preview, .srt/.vtt downloads, and burn-in share the edited timeline, excluding
   trimmed words and clipping at the video end. Added speech keeps its own speed,
-  just like the audio mix. Replacing, removing, or disabling added audio clears
+  just like the audio mix. The caption list follows the video and marks the caption at
+  the playhead (it holds still while you type or scroll it). Replacing, removing, or disabling added audio clears
   its captions and cancels pending transcription. Changing caption sources also
   clears the previous source's captions. The source player still plays its original
   soundtrack; use **Prepare mix preview** in Add Audio to hear added audio.
@@ -510,7 +511,7 @@ and helpers rather than adding one-off styles:
   state: react to its callbacks and pass the result to `setClips()`. `setLane(name, items, picked)` shows
   timed items (`.ui-clip-lane`) under the clips, with grips on the picked one; each lane is set up in the `lanes`
   option. Items that overlap get a `row`, a `wave` draws an outline behind the text, and a lane with `onMove` lets its
-  items be held and dragged. Used by the timeline workspace, with a lane for captions and one for added audio.
+  items be held and dragged. `setLaneCurrent(name, index)` marks the item at the playhead. Used by the timeline workspace, with a lane for captions and one for added audio.
 - `bindTimeField(input, { onCommit })` with `.ui-time-field` / `.ui-time-label` — a compact `m:ss.cc`
   text field that also accepts seconds; `formatTimecode()` / `parseTimecode()`; `setSecondsField()`
   feeds timeline edits into existing `<input type="number">` second fields.
@@ -554,7 +555,7 @@ Open `/tests/narration.html` and click **Run narration tests** to check recordin
 edited playback timing, microphone cleanup, cancellation, and permission errors.
 It substitutes synthetic microphone audio and never requests real device access.
 Open `/tests/captionSources.html` to check caption source routing, trim/offset and
-section/speed timing, subtitle files, burn-in, editing, and stale-result cancellation.
+section/speed timing, subtitle files, burn-in, editing, the list following the playhead, and stale-result cancellation.
 It uses deterministic transcripts instead of downloading Whisper models, plus real
 PCM resampling and frame drawing.
 Open `/tests/imageRotation.html` to check image rotation, output sizes, crop, and

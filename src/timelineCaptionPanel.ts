@@ -181,8 +181,9 @@ export function createTimelineCaptionPanel(deps: TimelineCaptionDeps) {
       drawn = false;
     }
     clear();
-    const cue = style.burns() ? findCue(output, time) : null;
-    if (!cue) return;
+    const cue = findCue(output, time);
+    strip.setLaneCurrent("captions", output.findIndex((other) => other === cue));
+    if (!cue || !style.burns()) return;
     const shown = player.isPlaying() ? time : Math.max(time, Math.min(cue.start + FADE_IN, cue.end));
     drawCaption(overlayContext, { x: 0, y: 0, width: overlay.width, height: overlay.height }, cue, shown, style.read());
     drawn = true;

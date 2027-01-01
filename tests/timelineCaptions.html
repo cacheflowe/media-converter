@@ -182,6 +182,15 @@
           app.get("timeline-caption-burn").click(); assert(lit(overlay) > 200, "not drawn again");
         });
 
+        await test("The lane marks the caption at the playhead, also when they aren't burned in", async () => {
+          const marked = () => blocks(app).filter(b => b.getAttribute("aria-current") === "true").map(b => b.textContent).join();
+          await scrollTo(app, 1); assert(marked() === "Hello there.", `at 1: ${marked()}`);
+          await scrollTo(app, 2.2); assert(marked() === "", `between captions: ${marked()}`);
+          app.get("timeline-caption-burn").click();
+          await scrollTo(app, 5); assert(marked() === "Green words.", `at 5: ${marked()}`);
+          app.get("timeline-caption-burn").click();
+        });
+
         await test("Splitting, moving, trimming and undoing clips carries the captions", async () => {
           await scrollTo(app, 2);
           press(app, "timeline-split");
@@ -319,6 +328,16 @@
             () => real.get("timeline-status").textContent, 30000);
           assert(/New caption/.test(real.get("caption-list").textContent) && /0:05\.0/.test(real.get("caption-list").textContent), real.get("caption-list").textContent);
           assert(real.get("caption-color").value === "pink", "look");
+          // Caption rows are buttons, where Pico's --pico-color is the inverse: it was near-black on the dark card
+          const rgb = css => { const c = new OffscreenCanvas(1, 1).getContext("2d"); c.fillStyle = css; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; };
+          // A color fading to the new theme would stand still in a background tab
+          real.root.append(Object.assign(document.createElement("style"), { textContent: "* { transition: none !important; }" }));
+          for (const theme of ["dark", "light"]) {
+            const themed = real.root.querySelector("[data-theme]"); themed.dataset.theme = theme;
+            const [r, g, b] = rgb(getComputedStyle(real.root.querySelector(".caption-row .caption-text")).color);
+            assert(theme === "dark" ? Math.min(r, g, b) > 150 : Math.max(r, g, b) < 100, `caption text in the ${theme} theme: ${[r, g, b]}`);
+            themed.dataset.theme = "dark";
+          }
           const player = real.get("preview-video") ?? real.root.querySelector("video");
           const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(await (await fetch(player.currentSrc || player.src)).blob()) });
           const sample = await new VideoSampleSink(await input.getPrimaryVideoTrack()).getSample(5.5);
